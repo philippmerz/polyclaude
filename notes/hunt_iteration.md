@@ -484,3 +484,7 @@ BBC / Taipei Times / RTI: KMT incumbent Chiang Wan-an re-elected; opponent DPP P
 The förtroenderåd convened 13:00 CET at a hotel in the Globen area (TT/GP, DN Direkt). As of 13:26 CET there is still no published vote. Latest primary items are all pre- or early-meeting: DN 13:14 protests outside; DN 13:06/13:11 Birgitta Ohlsson “ödesmättad stämning,” “jag tror att det blir väldigt jämnt”; Sveriges Radio (~11:50Z) on how Kristersson could still pass even if C says no. The TV4 29–22–8 chat count remains a pre-meeting leak, not a decision.
 
 Re-arm gate (council YES and “approves by Nov 30” ask ≤ 0.90) cannot be evaluated until a credible newsroom or C itself reports the vote. No books pulled, no float, no order. Follow-up should write a post-result fair *before* pulling the CLOB.
+
+## 2026-11-29 14:05 CET — Sweden council tie repricing
+- Blind: P(C council YES) 0.55 after Expressen's 28–28 count → Kristersson next-PM ~0.74 (YES→0.97, NO→~0.45). Live 0.783/0.809. NO ~4c edge, but it rests on partisan counts, the result is imminent and it's unfunded → PASS (not robust). Revisit after the result: if YES and the approve-by-Nov-30 ask is ≤0.90, the re-arm gate applies.
+
