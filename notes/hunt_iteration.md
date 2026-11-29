@@ -478,3 +478,9 @@ BBC / Taipei Times / RTI: KMT incumbent Chiang Wan-an re-elected; opponent DPP P
 **Spain next PM:** live Feijóo YES 0.900/0.910, Sánchez 0.088/0.099. My written fair was Feijóo 0.68 / Sánchez 0.24. I am **not** chasing those prices. I *am* correcting a rules mistake I had already in the text: the contract is the next person *sworn in with a confidence vote by 31 Mar 2028*, not “PM the week after tonight.” Combined with the El País 83–87% PP–Vox majority figure I already had, a consistent number is Feijóo ≈ 0.85×0.95 + 0.15×0.50 ≈ **0.88**, Sánchez **0.10**, others 0.02. Against 0.91/0.10 the residual is ~2c, below the 5c bar. **No trade.** The 0.68 figure stays in the log as the first pass so the correction is visible.
 
 **Elon tweet counts, BTC same-day brackets, Iran Nov-30 ceasefire, GPU rental markets:** not fully booked. Iran Nov 8/15 are already closed; Nov 22 still shows accepting in Gamma — only worth a look if a past-date YES is still bid. BTC 29 Nov pin is likely efficient given the AAA-gas lesson. Not pursued at this hour (Sweden council at 13:00 CET is the live gate).
+
+### B2. Sweden council status at 13:26 CET — no official result yet (prices not pulled)
+
+The förtroenderåd convened 13:00 CET at a hotel in the Globen area (TT/GP, DN Direkt). As of 13:26 CET there is still no published vote. Latest primary items are all pre- or early-meeting: DN 13:14 protests outside; DN 13:06/13:11 Birgitta Ohlsson “ödesmättad stämning,” “jag tror att det blir väldigt jämnt”; Sveriges Radio (~11:50Z) on how Kristersson could still pass even if C says no. The TV4 29–22–8 chat count remains a pre-meeting leak, not a decision.
+
+Re-arm gate (council YES and “approves by Nov 30” ask ≤ 0.90) cannot be evaluated until a credible newsroom or C itself reports the vote. No books pulled, no float, no order. Follow-up should write a post-result fair *before* pulling the CLOB.
