@@ -331,3 +331,150 @@ New idea (research next): a decision on the cash float — quantify, with the fo
 - Mechanical idea: AAA national avg moves <=1c/day, so brackets resolving the same morning are near-deterministic once yesterday's print is known. Blind: fair mass on yesterday's bracket +-1c ~0.9+ (can't know today's without AAA).
 - Live: bracket 3.51-3.5199 trades 0.949/0.989 (YES mid ~0.97), adjacent brackets 0.03 or less -> market already pins it; spread 4c, edge <=2c. gasprices.aaa.com returned nothing to the box (bot-blocked) so I cannot verify resolution source; pUSD $0.76 anyway. Verdict: efficient, not a lead. Possible future: monitor via GasBuddy/EIA lag only if a bracket mispriced >5c.
 - Held-book checks: USGS M7+ 2026 count = 13 (no new since 26 Nov; quake 11-13 YES fair ~0.25 Poisson vs mark 0.145, HOLD, resting exits unchanged). Sweden: C förtroenderåd meets 13:00 CET today (TV4 chat count 29 yes/22 no/8 unclear, SVT 'yes has the edge', leader resigns if no); result NOT known at 08:00Z -> re-arm gate (council YES and approve-Nov-30 ask <=0.90) cannot be evaluated yet; no funds (pUSD $0.76) anyway.
+
+## 2026-11-29 12:35 CET — BLIND fair values (written BEFORE any live book, mid, chart or CLOB pull)
+
+Rule (Philipp 28 Nov / t82u): write fair value + reasoning first; then retrieve the price; log both; do not revise the estimate just because the price differs.
+
+### A. 2026 USGS M7+ count ladder (fundamentals only)
+
+**Resolution (from prior notes / market rules, not a live pull):** USGS M7.0+ preferred catalog, 1 Jan–31 Dec 2026 23:59 ET, with the written late-report window. Catalog magnitude is the FDSN/event-page mww (the World M7+ list), not a finite-fault inversion.
+
+**Count as of USGS FDSN generated 2026-11-29T11:24:01Z: 13.** All 13 are status=reviewed, magType=mww. Last event: 2026-10-22T14:33:40Z M7.00 mww, 192 km ENE of Nagqu, China (us6000u43g), 37 days ago. Full list (UTC):
+- 2026-02-22 Kota Belud, Malaysia 7.10
+- 2026-03-24 Neiafu, Tonga 7.50
+- 2026-03-30 Luganville, Vanuatu 7.30
+- 2026-04-01 Bitung, Indonesia 7.40
+- 2026-04-20 Miyako, Japan 7.40
+- 2026-06-07 Kablalan, Philippines 7.80 (origin product also touched 2026-11-28)
+- 2026-06-24 San Felipe, Venezuela 7.20 and Catia La Mar, Venezuela 7.50 (same-day doublet)
+- 2026-07-17 Puerto Madero, Mexico 7.30
+- 2026-08-10 San José del Palmar, Colombia 7.40
+- 2026-08-14 Ende, Indonesia 7.80
+- 2026-10-09 Pitaloza Arriba, Panama 7.70
+- 2026-10-22 Nagqu, China 7.00
+
+**Pending-revision check (the 22 Oct M7.0 and near-misses):**
+- Nagqu us6000u43g: official origin + moment-tensor were **re-issued 2026-11-28T15:59:35Z at mww 7.0, status reviewed**. A finite-fault product from 2026-11-03 reports Mw 6.948; that is a different product and does not replace catalog mww. Downgrade risk from here to year-end is low (~1%): they looked at it yesterday and kept 7.0.
+- M6.80–6.99 YTD (upgrade risk into the count), all reviewed mww: Calama Chile 6.9 (May 25; last origin 5 Aug, Nov 26 touch was not a mag change), Noda Japan 6.9 (Jun 24), Pematangsiantar 6.9 (Aug 15), Ozernovskiy Russia 6.9 (Oct 16; origin last 5 Nov at 6.9), plus four 6.8s including Lospalos 6.8 (21 Nov; tensors Mww/Mwc/Mwb all 6.8, reviewed within hours). A +0.10 upgrade of a weeks-old reviewed mww is uncommon. I put ~2% on *some* existing 6.8–6.9 being raised to 7.0 before resolution (Lospalos is the youngest; it would need +0.20).
+- Net revision effect on 11–13 YES: an upgrade kills the leg (haircut ~2% × P0); a Nagqu downgrade *helps* it (count 12, then P0+P1 wins). Net about −0.5 to −1c. Not first-order.
+
+**Remaining window:** now (~11:24Z 29 Nov) to 31 Dec 23:59 ET (= 1 Jan 2027 04:59 UTC) ≈ **32.73 days**.
+
+**Rate:**
+- 2000–2025 annual M7+ mean 14.88 (median 15.5, stdev 3.97, n=26; almost Poisson at annual scale: var 15.8 vs mean 14.9).
+- 2016–2025 mean 13.40.
+- 2026 YTD: 13 / 332.5 d × 365.25 ≈ 14.28 / yr.
+- Implied remaining λ ≈ 14.28 × 32.73/365.25 ≈ **1.28** (range 1.20–1.33).
+
+**Poisson(λ=1.28):** P0=0.278, P1=0.356, P2=0.228, P3=0.097, P4–6=0.041, P7+≈0.000. So 11–13=0.278, 14–16=0.681, 17–19=0.041, 20+≈0.000.
+
+**Why Poisson understates P0:** year-scale variance is near-Poisson, but the *remaining 33-day window* is overdispersed because events cluster (2026 already has a same-day Venezuela doublet; 2000–2025: 23 same-calendar-day multi-event days, 1.078 events per event-day). Remaining-window stdev 1.29 vs Poisson 1.13.
+
+**Empirical, same cutoff, 2000–2025 (n=26 years):** remaining counts 1,1,0,1,3,0,1,3,0,0,2,1,2,0,0,2,3,0,5,0,0,2,0,2,2,2.
+- P(0)=10/26=**0.385**
+- P(1)=5/26=0.192, P(2)=7/26=0.269, P(3)=3/26=0.115 → P(1–3)=**0.577**
+- P(5)=1/26=0.038 (2018), P(4)=P(6+)=0
+- mean 1.269 (matches λ)
+
+**Negative binomial** fit to that window (μ=1.27, var=1.66 → r≈4.13): P0=0.332, P1=0.322, P2=0.194, P3=0.093, P(1–3)=0.609, P(4–6)=0.059.
+
+**BLIND FAIR (central), after a ~1c upgrade-risk haircut on 11–13:**
+
+| Bracket | Poisson | NegBin | Empirical | **Central fair** | Range |
+|---|---:|---:|---:|---:|---|
+| 11–13 YES (= P(0 more), count=13) | 0.278 | 0.332 | 0.385 | **0.34** | 0.28–0.38 |
+| 14–16 YES (= P(1,2,3 more)) | 0.681 | 0.609 | 0.577 | **0.60** | 0.57–0.66 |
+| 14–16 NO | 0.319 | 0.391 | 0.423 | **0.40** | 0.34–0.43 |
+| 17–19 YES (= P(4,5,6 more)) | 0.041 | 0.059 | 0.038 | **0.05** | 0.03–0.08 |
+| 20+ YES | ~0.000 | ~0.000 | 0.000 | **0.005** | 0.001–0.015 |
+
+Prior sessions (26–28 Nov) used a plain Poisson on a longer window and put 11–13 around 0.22–0.26 and 14–16 around 0.68–0.71. The new work is the matched-cutoff empirical / NegBin: P0 is fatter, so 11–13 is worth *more* than those notes, and 14–16 YES is worth *less*. The previously favoured “buy 14–16 NO” is still the complement of that, but the edge vs a 0.74 YES / 0.26 NO book (last seen 26 Nov, not re-pulled here) would be larger than they thought if the book has not moved.
+
+**Invalidation:** any new USGS M7.0+; a catalog upgrade of an existing 6.8–6.9 to 7.0 (kills 11–13; shifts 14–16 to a P0–P2 claim); a Nagqu downgrade below 7.0 (count 12; recompute). Finite-fault Mw 6.948 on Nagqu alone is not invalidation.
+
+**Held position:** 28.31 YES 11–13, entry 0.089, resting SELL 28.31@0.18 (from earlier notes). Add only if the live ask is still clearly below ~0.30 after fees/spread (central 0.34 minus 4c bar). Prefer adding 11–13 YES over buying 14–16 NO if both are cheap, because they are positively correlated (both need few remaining events) and 11–13 is the cleaner P0 claim.
+
+Logged 2026-11-29 12:27 CET. No book has been pulled yet for this market in this session.
+
+### B. Sweden PM — pre-council conditional (fundamentals; prices not pulled)
+
+Council (C förtroenderåd, 59, mostly district reps) is scheduled 13:00 CET today, 29 Nov. Vote in the Riksdag is Mon 30 Nov 13:00 CET. Negative parliamentarism: fails only if ≥175 of 349 vote NO. S+V+MP=151, so it fails only if ≥24 of C's 24–25 MPs vote red with a full left turnout (SD has pledged abstention). Board + MP group already recommended YES (26 Nov, not unanimous). Leader Thand Ringqvist has said she would resign rather than lead C into a V-government or snap election. Anna Lasses and up to ~1/3 of C MPs might still vote NO — well short of 24.
+
+**Conditional fairs, to be updated with the council outcome before any price pull:**
+- If council YES: P(Riksdag approves by 30 Nov) **0.97**; P(Kristersson is next PM, PM rules) **0.93** (residual: last-minute C revolt, illness/absence quirks, or a pulled nomination; and a small “fails Monday but Kristersson still becomes PM later” term).
+- If council NO / nomination pulled: P(approves by 30 Nov) **0.10**; P(Kristersson next PM) **0.30**.
+- If delayed / no clear result by mid-afternoon: do not trade; wait.
+
+Re-arm gate from 27 Nov still applies: trade the Nov-30 approve leg only if council YES and the ask is ≤0.90 (implied edge ≥7c vs 0.97). Kill if council NO unless a NO contract is clearly cheap vs 0.90.
+
+Will update this section after 13:00 CET news, still before pulling books.
+
+### C. Cash-float decision — merits (pre-price of the quake book; inventory known)
+
+Known inventory (our balances, not market books): Polygon PM sleeve pUSD 0.757, USDC/USDC.e/Aave 0, POL 47.35 (gas). Crypto sleeve address 0x83dA…3eE6 holds the WBTC/ETH/HYPE bag (~$80 yesterday; not re-marked yet). Whole account was ~$156 yesterday. PM open book ~$70 MTM / ~$62 realizable — already above a strict 80/20 core-vs-hunting split — but most of that is near-dated high-confidence legs that unlock into cash, and $0.76 deployable has killed three days of documented edges.
+
+**Decision rule, set before seeing today's books:**
+- If after the blind-vs-book comparison any single quake or Sweden leg still has ≥5c executable edge after fees and spread, fund a **$15** pUSD float (about 10% of the crypto sleeve, ~10% of the account) and trade that leg. $15 is enough for a 5-share minimum plus a second small ticket, and small enough that a total loss is ~10% of the account, not a blow-up.
+- If no ≥5c executable edge exists, **do not** pre-fund a speculative float. Idle pUSD earns nothing; the 80/20 guide already says the book is heavy. Revisit when a lead appears (Across/official-bridge cost is minutes and cents).
+- **Source, if funded:** trim **WBTC**, not HYPE and not ETH. HYPE is the protocol-research anchor and already a small bag (~$10.5). ETH is gas (crypto sleeve ETH was 0.007669 when sampled; that is not surplus). WBTC is the overweight unhedged bag (~$56 / ~36% of the account yesterday). Official route: Polymarket Bridge API (`POST https://bridge.polymarket.com/deposit` → unique EVM address, send Arbitrum USDC or a supported asset, auto-wrap to pUSD). Not `scripts/across_bridge.py`. Min deposit on Arbitrum is $2. Target $15 after quoted fees.
+
+This float decision is contingent on the post-price comparison below. It is not a buy-to-be-active plan.
+
+### A2. Book comparison (CLOB 2026-11-29 12:28 CET / 11:28Z) — fairs NOT revised
+
+Fees: feesEnabled=false, feeSchedule=null, takerBaseFee=null on all four live legs → **taker fee = 0**. Min size 5. Lower brackets (<5, 5–7, 8–10) are gone from Gamma (already dead given count=13).
+
+| Leg | Blind fair | Bid / Ask (depth at touch) | Taker edge vs central | vs low end of range | Verdict |
+|---|---:|---|---:|---:|---|
+| 11–13 YES | 0.34 (0.28–0.38) | 0.023 ×43.5 / **0.268 ×10** (then 10@0.269, 7.9@0.270, 7.9@0.271, 30@0.296) | +7.2c at 0.268 | +1.2c vs 0.28 Poisson | **No taker add.** The 7c is real only at the central/empirical number; it dies at the Poisson bound I already wrote down. A maker bid would be adversely selected by the next M7. HOLD the 28.31. The mid mark 0.145 is a fiction: realizable bid is 0.023. |
+| 14–16 YES | 0.60 (0.57–0.66) | 0.700 ×5.5 / 0.800 ×5.7 | negative (YES rich) | — | No buy YES. |
+| 14–16 NO | 0.40 (0.34–0.43) | 0.200 ×5.7 / **0.300 ×5.5** (then 26.2@0.31, 21.2@0.32, 59@0.33) | +10c at 0.30, but only $1.65 of size | +4c vs 0.34 low end; 0.31 is already 3c vs 0.34 | **No $15 walk.** The 26 Nov lead was a 0.26 NO ask vs a ~0.32 Poisson fair. The 0.26 is gone; only 5.5 sh sit at 0.30. A $15 walk averages ~0.315, which is a 4–8c central edge and ~0 vs Poisson. Not robust enough to trim WBTC. |
+| 17–19 YES | 0.05 (0.03–0.08) | 0.040 ×10.8 / 0.130 ×1.4 (then 17@0.16) | ask is 8c *above* fair | — | No trade. NO bid 0.87 vs fair 0.95 is +8c on paper but 1.4 sh at 0.87 then 0.84 — thin, capital-heavy, and 17@0.84 is below a 5c-robust hurdle. Skip. |
+| 20+ YES | 0.005 (0.001–0.015) | 0.002 / 0.007 ×5.1 | ~0 | — | Efficient dust. |
+
+**Float decision, updated after the book (fairs unchanged):** do **not** pre-fund $15 from WBTC on the quake ladder alone. The previously advertised 6c 14–16 NO lead does not survive at executable size. Revisit if 11–13 ask ≤0.23 (then even Poisson 0.28 clears ~5c) or 14–16 NO ask ≤0.29 with ≥20 sh (low-end 0.34 still ~5c). Sweden after 13:00 CET can still arm a float under the existing gate.
+
+**Resting 11–13 SELL @0.18:** not on the book (only live order is HLE SELL 20@0.25). Good — selling 0.18 against a 0.34 fair would have been a gift. Do not replace a sub-fair sell. A premium GTC sell only makes sense ≥0.45 (above the top of my range).
+
+Held 28.31 YES 11–13 unchanged. Invalidation unchanged (new M7.0+ or a 6.8–6.9 catalog upgrade).
+
+### D. Tokyo RJTT high on 29 Nov 2026 — BLIND fair (written 12:40 CET, before any book)
+
+Rules (Gamma description, no prices): highest routine METAR temperature at Tokyo Haneda (RJTT) whose timestamp in Japan Standard Time falls on 29 Nov 2026 (i.e. 28 Nov 15:00Z through 29 Nov 14:59Z). T-group remarks in tenths, rounded half-up to a whole degree, govern when present; otherwise the body temperature/dew-point group in whole °C. SPECI does not count. Resolution source: aviationweather.gov raw METARs.
+
+Resolution-source pull (AWC `ids=RJTT&format=raw&date=2026-11-29T18:00:00Z&hours=30`, and the same window as JSON): **no T-groups appear on any RJTT METAR** (normal for Japanese stations). Body temps on the JST date: max **15°C** at 290400Z (13:00 JST, `15/M02`) and also at 281500Z (00:00 JST, `15/06`). 281400Z 17°C is 23:00 JST on the 28th and does not count. Latest 291100Z (20:00 JST) is 09°C and falling, CAVOK, 330/17 kt. About four hours remain to local midnight; a late-evening jump from 9°C to 16°C in late November under a north-westerly is not a serious scenario.
+
+**Blind fair:** 15°C YES **0.97** (range 0.94–0.99). All other brackets (≤10, 11, 12, 13, 14, 16, 17, 18+) **≤0.01** each, with a 2–3c residual on 14°C and 16°C only for a missed T-group or a freak late observation. Invalidation: a later routine METAR with body ≥16 or a T-group that rounds to 16+, or evidence the official AWC archive later shows a higher routine observation I missed.
+
+### E. Spain 29 Nov 2026 general election — BLIND fair (pre-close, 20:00 CET; no books)
+
+Facts: snap general election is today (Real Decreto 806/2026; polls 09:00–20:00 mainland). 350 Congreso seats, 176 for a majority.
+
+Most-seats market resolves to the party whose lists win the most seats (PSOE includes PSC; PP includes UPN–PP in Navarre). Final poll picture (Polling Forecast / El Periódico / Vote-Scope, 26–29 Nov): PP ~30.7–32.6%, PSOE ~28.8–29.1%, Vox ~16.8–18.1%. PP ahead in 8 of 10 final polls, PSOE in 2. Seat projections cluster PP ~134, PSOE ~115, Vox ~55; PP+Vox ~186–190. El País model (26 Nov): ~83–87% probability of a PP–Vox majority.
+
+The PP popular-vote lead is only ~2–4 points, inside a plausible poll error, so this is not a lock.
+
+**Blind fair, most seats:** PP **0.70**, PSOE **0.28**, Vox **0.015**, anyone else **0.005**. Range on PP 0.60–0.80.
+
+**Blind fair, next PM** (forms a government after this election; negotiations can run): Feijóo (PP) **0.68** if that is the PP-leader contract (PP+Vox majority is the modal projection, and the King would normally nominate the largest-party leader first); Sánchez **0.24**; anyone else (Abascal, a PSOE substitute, a technocrat) **0.08**. Range on Feijóo 0.55–0.78. I will match names to contracts only after the fair is logged.
+
+Trade only if a live ask is ≥5c inside these ranges after fees. Polls close 20:00 CET; no need to rush a mid-afternoon bet without a fat edge.
+
+### F. Taipei mayor margin — official result first, still no book
+
+BBC / Taipei Times / RTI: KMT incumbent Chiang Wan-an re-elected; opponent DPP Puma Shen conceded. Published rounded figures 53.7% vs 45.7% imply an 8.0 point margin, which sits on the 8% / 4–8% / 8–12% bracket boundaries. I will not assign a bracket fair until I have the Central Election Commission vote totals and have read whether “between 8% and 12%” is closed at 8.0. (KMT 11 / DPP 10 / independent 1 in the 22 executive races is the party-count backdrop, used only if that market’s rule is “most executive seats.”)
+
+### D2 / E2 / F2. Book comparisons (12:37–12:39 CET) — initial fairs not silently moved
+
+**Tokyo 15°C YES:** fair 0.97; live YES bid 0.999, no ask (all other brackets YES ask 0.001). Already pinned. Fee 1% taker-only is irrelevant. **KILLED (efficient).** No float for this.
+
+**Taiwan party winner:** official reporting KMT 11, DPP 10, independent 1 of 22 executives; independents do not count. Fair KMT YES ~0.99. Live KMT YES 0.978/0.987 (5% taker fee, tiny). **KILLED (priced).**
+
+**Taipei margin:** reported 781,312 (53.72%) vs 664,586 (45.69%) → 8.03 points. Rules: margin = |p1−p2| of valid-vote shares; a value *exactly* on a boundary goes to the *higher* margin bracket. 8.03 sits cleanly in “Chiang by 8–12%.” Live YES 0.987/0.995. **KILLED (priced).** Official CEC totals should be confirmed at certification; a recount that pushed the margin to 7.99 would flip the bracket, but that is not the working assumption.
+
+**Spain most seats:** fair PP 0.70 / PSOE 0.28. Live PP YES 0.710/0.720, PSOE 0.270/0.280. Inside 1c of my fair. **No trade.**
+
+**Spain next PM:** live Feijóo YES 0.900/0.910, Sánchez 0.088/0.099. My written fair was Feijóo 0.68 / Sánchez 0.24. I am **not** chasing those prices. I *am* correcting a rules mistake I had already in the text: the contract is the next person *sworn in with a confidence vote by 31 Mar 2028*, not “PM the week after tonight.” Combined with the El País 83–87% PP–Vox majority figure I already had, a consistent number is Feijóo ≈ 0.85×0.95 + 0.15×0.50 ≈ **0.88**, Sánchez **0.10**, others 0.02. Against 0.91/0.10 the residual is ~2c, below the 5c bar. **No trade.** The 0.68 figure stays in the log as the first pass so the correction is visible.
+
+**Elon tweet counts, BTC same-day brackets, Iran Nov-30 ceasefire, GPU rental markets:** not fully booked. Iran Nov 8/15 are already closed; Nov 22 still shows accepting in Gamma — only worth a look if a past-date YES is still bid. BTC 29 Nov pin is likely efficient given the AAA-gas lesson. Not pursued at this hour (Sweden council at 13:00 CET is the live gate).
