@@ -488,3 +488,8 @@ Re-arm gate (council YES and “approves by Nov 30” ask ≤ 0.90) cannot be ev
 ## 2026-11-29 14:05 CET — Sweden council tie repricing
 - Blind: P(C council YES) 0.55 after Expressen's 28–28 count → Kristersson next-PM ~0.74 (YES→0.97, NO→~0.45). Live 0.783/0.809. NO ~4c edge, but it rests on partisan counts, the result is imminent and it's unfunded → PASS (not robust). Revisit after the result: if YES and the approve-by-Nov-30 ask is ≤0.90, the re-arm gate applies.
 
+
+## 2026-11-29 15:18 CET — Sweden council follow-up: result not yet published
+- Checked DN Direkt (latest C item 13:14/13:46 protests), SVT, TV4, Yle live (14:33 CET: debate still behind closed doors; press conference with vote result promised later Sunday), X news. No official C or major-newsroom result yet. Search-engine summaries saying "röstade ja" trace back to the pre-meeting TV4 29–22–8 leak and are not a result.
+- No post-result fair written, no books pulled, no order. Gate unchanged (council YES + approve-by-30-Nov ask ≤0.90, or ≥5c edge on any leg). The 30 Nov operator session continues.
+
