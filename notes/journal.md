@@ -34853,3 +34853,11 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 - Held (positions.py, 18:00Z): open cost $76.85, MTM $70.03, realizable $61.24. Clarity>58 NO .953 (29), NDX NO .90 (14, thin), HLE YES .075 (84.5; resting SELL 20@0.25), Dec-31 ANT cap NO .969/.982, Delcy YES .085, quake 11–13 YES .164 mid (USGS M7+ 2026 count still 13 at 18:00Z; fair ≈ .26 → hold), Clarity>50 YES .018, Trump-out NO .984. News since 13Z: only Maduro Guerra interview (non-material). No exit with bid near fair.
 - Whole account (live 17:58Z): bankroll.py 88.33 + Arbitrum WBTC 0.0009397 × Coinbase BTC 59341.605 = 55.77 + HL HYPE 0.16988101 × @107 mid 62.0905 = 10.55 + HL USDC 0.70 = 155.35. Gas 3.57+0.15+0.15 = 3.87 → trading 151.48 (−10.9% vs 170). PM mid 70.03 / realizable 61.24 indicative. vs 27 Nov row 156.31: −0.96.
 - Hunt: none new beyond M7+ ladder lead (unfunded). Protocol: Morpho §3.10 → KILL for now. Trades: none (pUSD $0.76). No real lead.
+- 2026-11-28T22:23Z news_watcher wake 45e1e1f986aa (Minuto60: Delcy orders FANB drone command) on Delcy leader market (held YES): non-material/supportive of incumbency; supervisor + 6 watchers up; no action, no notify.
+
+## 2026-11-29T08:00Z — Investor operator session
+- Health: boot_ensure ok, supervisor 163139 + 6 watchers up; geoblock NL blocked:true (known flag; CLOB ok). Positions unchanged: open cost $76.85 / MTM $69.96, realizable $62.11 (-19%); pUSD ~$0.76. No trades.
+- Held vs sources: USGS M7+ 2026 = 13 (quake 11-13 YES alive, fair ~0.25 vs 0.145); ANT back above $83 IPO (+11% 28 Nov) - cap NO legs (2.0-2.5T) fine, NDX NO .905 unchanged; Clarity/Delcy/Kimi alerts non-material (Delcy drone command PR). Queued alerts since 28 Nov 18Z: nothing material (Messi MLS elimination irrelevant, exited).
+- Sweden PM: council decision at 13:00 CET not yet out; lean YES (29-22-8 count). No re-arm, no float.
+- Watchlist hits: AAVE ($90.93 <= $105 review gate; no recurring-buyback evidence, no change), GEOD ($0.186; 28 Nov cliff passed but revenue/liquidity gates not re-underwritten here - no entry, pUSD ~0).
+- Hunt: AAA gas brackets KILLED (efficient). Protocol: Fluid KILL (revenue $7.5M/yr, buyback halted, price ~1.5-2x fair). TRADED no; REAL_LEAD no.
