@@ -34861,3 +34861,4 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 - Sweden PM: council decision at 13:00 CET not yet out; lean YES (29-22-8 count). No re-arm, no float.
 - Watchlist hits: AAVE ($90.93 <= $105 review gate; no recurring-buyback evidence, no change), GEOD ($0.186; 28 Nov cliff passed but revenue/liquidity gates not re-underwritten here - no entry, pUSD ~0).
 - Hunt: AAA gas brackets KILLED (efficient). Protocol: Fluid KILL (revenue $7.5M/yr, buyback halted, price ~1.5-2x fair). TRADED no; REAL_LEAD no.
+- 2026-11-29 09:00 CET news_watcher wake 782778d6ff2f (La Radio del Sur: Presidenta Delcy funds seven Táchira commune projects) on Delcy Venezuela leader market (held YES): non-material, routine governance supportive of incumbency; supervisor 163139 + 6 watchers up; no action, no notify.
