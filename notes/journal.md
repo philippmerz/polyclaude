@@ -34917,3 +34917,25 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 - Protocol: §3.17 Akash (AKT) KILL — blind ~$60M vs $145M mcap; BME is a pass-through.
 - Watchlist: AAVE (standing review, no recurring buybacks evidenced) and GEOD ($0.191 ≤ 0.20; re-check 1 Dec with final Nov burns) — no change.
 - Trades: none.
+
+## 2026-11-30T13:20Z — High-effort executor: Spain "Sánchez out by 31 Jan 2027" BUY NO (price-blind)
+- **Blind fair first** (hunt_iteration.md): P(YES) 0.54 → NO 0.46. That is down from the operator's 0.70 YES / 0.30 NO.
+  - Key new inputs: the 2026 PP–Vox regional investitures took 80–122 days (Extremadura included a failed vote), against a 63-day window.
+  - Sánchez resigned as PSOE leader on 30 Nov but stays acting PM. The caretaker clause excludes that, leaving a ~3% dispute tail.
+  - Disclosure: the operator's 14:25 CET book was visible in the brief.
+- **Funding (official Polymarket bridge, no Across script):** 0.00026 Arbitrum WBTC (~$15.50) → bridge EVM deposit address `0xB040120E…2896` for the PM wallet.
+  - Arbitrum tx `0x0268c43aaf03603061c60b9ac40457b90cf59a62339009537158cb744d8a25f2`, bridge source `0x6952a81d8da596638fdc86c78d9ecd50b4613f8b958d331d3e1034f43d831529`.
+  - The Polygon credit was 15.374440 USDC.e and was auto-wrapped to pUSD: tx `0xba73cc32379dcd319b95dfbd54a8813115587e81a86a50cf80514aab6553021f`.
+  - Cost ≈ $0.12. pUSD went 0.757 → 16.132.
+- **Geoblock** NL (blocked:true) on every check → CLOB API.
+- **Orders (taker FAK):**
+  - `0x80fff1642c100380b8535608c8846503f66f370e24756f4f44a92e410404030e`: 20@0.19, tx `0xfc614b56…d0de`. The 49-share remainder was killed by the FAK.
+  - `0x329cbff1aefe7bb59168bb2bb0b1ed71657f4919b78bbe69faefe452801359e4`: 46@0.20, tx `0x7622b00b…f440`.
+  - **Position: 66 NO for $13.00 (avg 0.197).** CTF balance is 66.0. pUSD left 3.13.
+- **Process slip:** I ran `clob_v2.py cancel` on the already-terminal FAK. That recorded an unreserved-cancel block, which is the known 12 Nov lesson that I repeated.
+  - Retired it with affirmative proof: auth GET MATCHED 20/69, absent from open orders, CTF 20.0. Evidence is in research/2026-11-30-spain-fak-reconciliation/.
+  - The reservation row was trimmed to 20 sh / $3.80 (state matched). **Rule:** never cancel a FAK, because it is terminal on return.
+- **Watch:** I added a holdings_aliases news alias (Feijóo investidura / acuerdo PP Vox / consultas del Rey …) and a priors entry (cluster spain-investiture-2027).
+  - Invalidation → exit: a PP–Vox deal before 24 Dec, OR consultations ≤30 Dec AND a debate date ≤20 Jan.
+  - Confirmation: no consultation date by 31 Dec, or Vox demanding ministries / "sin prisa".
+- **Whole account 14:18 CET:** bankroll.py 99.29 + WBTC 0.0006797 × 59533.53 = 40.46 + HYPE 0.16988101 × 65.0735 = 11.05 + HL USDC 0.70 → **$151.50**. Crypto core is now ~$52 WBTC+HYPE + Arb ETH 12.71.

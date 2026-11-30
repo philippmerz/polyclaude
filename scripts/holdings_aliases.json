@@ -1,6 +1,9 @@
 {
   "_comment": "Curated news keywords for held/ordered markets. 'match' = case-insensitive substrings of the market or event slug. 'keywords' fire a wake; 'exclude' vetoes a match when present anywhere in headline+summary. Phrases are matched with word boundaries.",
   "aliases": [
+    {"match": ["pedro-snchez-out-as-pm-of-spain", "sanchez-out-as-pm-of-spain"],
+     "keywords": ["Feijóo investidura", "investidura de Feijóo", "Feijóo investiture", "Feijoo investiture", "acuerdo PP Vox", "pacto PP Vox", "PP-Vox deal", "PP and Vox agree", "Abascal Feijóo", "ronda de consultas", "consultas del Rey", "Felipe VI consultas", "Feijóo sworn in", "Feijóo presidente", "Sánchez dimite", "Sánchez resigns", "Sanchez resigns"],
+     "exclude": []},
     {"match": ["kimi", "moonshot"],
      "keywords": ["Kimi K3", "Kimi K2", "Moonshot AI", "Moonshot Kimi", "Kimi model", "Humanity's Last Exam", "Humanity’s Last Exam"],
      "exclude": ["Antonelli", "Formula 1", "Formula One", "F1", "Grand Prix", "Mercedes"]},

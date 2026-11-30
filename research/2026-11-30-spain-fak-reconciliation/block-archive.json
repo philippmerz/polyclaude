@@ -1,0 +1,13 @@
+[
+  {
+    "asset": "",
+    "conditionId": "",
+    "createdAt": "2026-11-30T13:17:20.260188+00:00",
+    "matchedSharesAtCancel": null,
+    "orderId": "0x80fff1642c100380b8535608c8846503f66f370e24756f4f44a92e410404030e",
+    "originalShares": null,
+    "price": null,
+    "reason": "cancel target absent from exhaustive pre-cancel inventory; it may have filled during indexing lag",
+    "side": "UNKNOWN"
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-11-30T13:17:39.879558+00:00",
+  "orderId": "0x80fff1642c100380b8535608c8846503f66f370e24756f4f44a92e410404030e",
+  "authOrder": {
+    "status_code": 200,
+    "body": {
+      "id": "0x80fff1642c100380b8535608c8846503f66f370e24756f4f44a92e410404030e",
+      "status": "MATCHED",
+      "owner": "[redacted]",
+      "maker_address": "0x9032ad983Ee5a22bfd078ECc4fD3D4D69E57267B",
+      "market": "0x4aa32bf54db5a3b4297e8c3ad46d9c56f14cd2efdf828812a69f5fb2e64fa396",
+      "asset_id": "76202189849322502515447678549175873738476524800338930883144412016478199011692",
+      "side": "BUY",
+      "original_size": "69",
+      "size_matched": "20",
+      "price": "0.19",
+      "outcome": "No",
+      "expiration": "0",
+      "order_type": "FAK",
+      "associate_trades": [
+        "3f144f5a-7ac5-4fd1-86d7-8d34dd16d28e"
+      ],
+      "created_at": 1796044426
+    }
+  },
+  "tradesForOrder": [],
+  "openOrdersContainsTarget": false,
+  "ctfBalanceNO": 20.0
+}

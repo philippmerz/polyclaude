@@ -521,3 +521,52 @@ Blind fairs:
 - Sánchez out by 31 Jan 2027: YES 0.82/0.84; NO book asks 0.18×182, 0.19×279, 0.20×186 / bids 0.16×218, 0.15×120. Blind P(YES)=0.70 → NO fair 0.30 vs ask 0.18 → **~12c, CANDIDATE** (caretaker explicitly excluded; YES needs a successful investiture vote, or an announced removal, by 31 Jan). Path: Cortes 23 Dec → consultations after Christmas → debate needs a closed PP–Vox deal; Vox publicly undecided coalition vs outside support. Market (Jan-15 0.45/0.46) prices a mid-January vote with ~17% slip to Feb; I put ~30% slip. Confidence in the 0.70 is moderate (n=3 precedents, none with this partner). Invalidation: PP–Vox deal announced before Christmas or King's consultations scheduled ≤ 30 Dec with an investiture date ≤ 20 Jan → fair NO < 0.15, exit. Unfunded (pUSD ~0.76) → handed to parent for high-effort decision.
 - Jan-15 market: no blind number written, so no trade view.
 
+
+## 2026-11-30 ~14:30 CET — Sánchez-out-by-31-Jan: HIGH-EFFORT executor, blind fair (written BEFORE pulling the book this session)
+Disclosure: the operator's 14:25 book (YES 0.82/0.84, NO asks 0.18–0.20) was in the brief and in this file, so I was not fully blind to price. I have not pulled anything new and I don't use that number below.
+
+**Rules (Gamma text read verbatim):** resolves YES if Sánchez "ceases to be Prime Minister ... for any period". Acting/caretaker status explicitly is **not** a cessation. An *announced resignation/removal* resolves YES immediately. Detention or incapacity also counts. Source: the government plus a consensus of credible reporting. End 2027-02-01 04:59Z (31 Jan 23:59 ET).
+- In practice YES = a successful investiture vote (Feijóo, or anyone) by 31 Jan ET. After that vote, the King's appointment and the cese are a formality reporters would call a removal.
+- **New fact 30 Nov (El País/RTVE/El Mundo/EFE, ~11:30 CET):** Sánchez resigned as PSOE secretary-general and as Socialist International president, and will not take his seat. He stays *presidente en funciones* until the new PM takes office. Ley 50/1997 art.13 lets a VP stand in only for vacancy, absence or illness. That is a PARTY resignation, not a PM one. Under the caretaker clause it does not trigger YES, but "Pedro Sánchez dimite" headlines create a real UMA-dispute/mis-proposal tail toward YES. I put it at ~3%.
+- Other YES routes (death, detention, a VP standing in for him because he's absent) ≈ 1%.
+
+**Procedure (a/b/c):**
+- Cortes constitute Wed 23 Dec (RD 806/2026). Groups have 5 days.
+- Zarzuela has used 4–7 days after the constitution; 15 days in Apr-2019. The earliest dates are 28–30 Dec; Europa Press, Expansión and RTVE say otherwise 4–5 Jan.
+- No legal deadline from consultations to the debate. January is constitutionally inhábil, so it needs an extraordinary plenary (trivial with PP+Vox).
+- First vote needs 176. The 2nd, 48h later, needs simple majority. PP+UPN 134 Yes vs ~164 No if Vox abstains → **Vox must vote YES in either round.** Outside support needs no ministries, so it could be fast.
+- Earliest debate is ~4–8 Jan; press consensus says 2nd–3rd week of January *if* PP–Vox close fast. PP (Ester Muñoz) says "sin duda" a government in January. But Sémper said 30 Nov that talks "todavía no" have begun. Abascal: "todo está abierto", Vox "hará valer sus votos". Casa Real has given no date.
+
+**Decisive base rate the operator didn't use — 2026 PP–Vox regional investitures (Vox's current playbook):**
+- Extremadura: election 21 Dec 2025 → deal 16 Apr → invested 22 Apr. That was **~122 days, including a failed investiture on 4 and 6 Mar**, with Vox threatening a repeat election.
+- Aragón: 8 Feb → invested 29 Apr (~80 days).
+- Castilla y León: 15 Mar → invested 9 Jun (~86 days).
+- In all three Vox ended up *inside* government after dragging. The 31-Jan window is 63 days from the election and ~39 days from the Cortes. That is shorter than every 2026 PP–Vox precedent.
+- Mitigants:
+  - National stakes are higher.
+  - The template (the "prioridad nacional" pacts) already exists.
+  - Feijóo/Génova are negotiating directly.
+  - Vox's stated #1 goal was to "echar a Sánchez", and a long caretaker period with a lame-duck Sánchez is now cheap for Vox, which cuts both ways.
+- Feijóo wants a PP-only government while Vox is reportedly asking for Interior/Educación/Agricultura/a VP. That is exactly the friction that took 3–4 months regionally.
+
+**Scenarios:**
+- Deal by early January and vote 7–20 Jan: 0.38.
+- Deal mid/late January and vote 21–31 Jan: 0.12.
+- Slips into February, or PP calls a first vote that Vox sinks to start the 2-month clock (the Extremadura pattern): 0.50.
+- Plus the dispute and other tails: ~0.04.
+
+**Blind fair P(YES by 31 Jan) = 0.54** (range 0.42–0.68) → **NO fair 0.46.** The operator's 0.70 was built on 2011/2019 precedents; I think the 2026 Vox base rate dominates. I'm only moderately confident because n=3 and these were regional, not national.
+
+**Invalidation (NO thesis):**
+- PP–Vox deal (coalition or investiture pact) announced before 24 Dec, or
+- consultations ≤30 Dec AND a debate date ≤20 Jan announced → NO fair <0.15, exit.
+
+**Confirmation:**
+- Vox publicly demands ministries / says "no prisa", or
+- no consultation date by 31 Dec.
+
+### Sánchez-out-by-31-Jan — book comparison and decision (13:05–13:18Z, after the blind fair above)
+- Book 13:05Z: NO asks 0.18×182 / 0.19×279 / 0.20×186 / 0.21×150, bids 0.16/0.15. By 13:13Z the 0.18 and 0.19 levels had been lifted by other buyers, leaving 0.19×20 / 0.20×186. No fees on this market (feesEnabled false).
+- Blind NO fair 0.46 vs ask 0.19–0.20 → **+26–27c edge**. A stressed fair of NO 0.36 still gives ≥16c. Well above the 5c bar.
+- **TRADED:** BUY NO 66 sh for $13.00, avg 0.197 (20@0.19 + 46@0.20). That is the 15% ticket cap ($13.29), just below half-Kelly ($14.77).
+- Hold to resolution. The exit book is thin, so I didn't rest an exit (thesis trade, not a farm). I exit early only on the invalidation triggers above.
