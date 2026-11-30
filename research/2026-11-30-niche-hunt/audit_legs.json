@@ -1,0 +1,173 @@
+{
+ "ETH1600": {
+  "cid": "0xb7fe442c015c0eaf92728a9b6dd9154f9776e16edd82b4f11af02cf35e53a678",
+  "slug": "will-ethereum-dip-to-1600-november-30-december-6-2026",
+  "q": "Will Ethereum dip to $1,600 November 30-December 6?",
+  "yes_tok": "71412858720788380569205089839130808721903354098121977444219578197834547075436",
+  "no_tok": "1192930103325649872860389495349573322399648936937349804857219053271735424726",
+  "end": "2026-12-07T05:00:00Z",
+  "desc": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for Ethereum (ETH/USDT) during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Low\" prices available at https://www.binance.com/en/trade/ETH_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance ETH/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+  "fs": {
+   "exponent": 1,
+   "rate": 0.01,
+   "takerOnly": true,
+   "rebateRate": 0.2
+  },
+  "tick": 0.01,
+  "minsz": 5,
+  "neg": false,
+  "closed": false
+ },
+ "AAPL352L": {
+  "cid": "0xc65bc6d68beb2c75b4d822e7ddb62f5a6d5fd8b9f528503dbebd61c6c036abf8",
+  "slug": "will-aapl-dip-to-352-by-november-30-2026",
+  "q": "Will Apple (AAPL) hit (LOW) $352 Week of November 30 2026?",
+  "yes_tok": "28554338357961461165502942039193864353931934199156716989742847101202439585379",
+  "no_tok": "66582728302644899547818132243171528060322934592792196577778051539248575527793",
+  "end": "2026-12-04T21:00:00Z",
+  "desc": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Apple (AAPL) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the Apple (AAPL) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.AAPL%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.AAPL%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
+  "fs": {
+   "exponent": 1,
+   "rate": 0.05,
+   "takerOnly": true,
+   "rebateRate": 0.25
+  },
+  "tick": 0.01,
+  "minsz": 5,
+  "neg": false,
+  "closed": false
+ },
+ "META650H": {
+  "cid": "0xfa15858754270ce6cc0ff3c32d939d1832253db67e7bcc56e1e35477ca731c69",
+  "slug": "will-meta-reach-650-by-november-30-2026",
+  "q": "Will Meta Platforms, Inc. (META) hit (HIGH) $650 Week of November 30 2026?",
+  "yes_tok": "61922565960783778347083175197425392557611481202354373103528859976710986106393",
+  "no_tok": "85074771879762878348274975148562061144430054140483681601664596538124765473468",
+  "end": "2026-12-04T21:00:00Z",
+  "desc": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Meta Platforms, Inc. (META) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the Meta Platforms, Inc. (META) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.META%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.META%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
+  "fs": {
+   "exponent": 1,
+   "rate": 0.05,
+   "takerOnly": true,
+   "rebateRate": 0.25
+  },
+  "tick": 0.01,
+  "minsz": 5,
+  "neg": false,
+  "closed": false
+ },
+ "META620L": {
+  "cid": "0xe28e45d94bd83401b65a078e7d022fabb4582b1a66b1429fb781891b01bc8f4b",
+  "slug": "will-meta-dip-to-620-by-november-30-2026",
+  "q": "Will Meta Platforms, Inc. (META) hit (LOW) $620 Week of November 30 2026?",
+  "yes_tok": "71855182838713213360637892618040871470460301313505962327213483040957055017937",
+  "no_tok": "15277279685051040299074419341957533522567480887005451974884946006675419196293",
+  "end": "2026-12-04T21:00:00Z",
+  "desc": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Meta Platforms, Inc. (META) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the Meta Platforms, Inc. (META) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.META%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.META%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
+  "fs": {
+   "exponent": 1,
+   "rate": 0.05,
+   "takerOnly": true,
+   "rebateRate": 0.25
+  },
+  "tick": 0.01,
+  "minsz": 5,
+  "neg": false,
+  "closed": false
+ },
+ "MSFT480L": {
+  "cid": "0xf9d2448efcccc8fdbb72108828c03a61026c41aaaba66ccc9ccf40de9296816b",
+  "slug": "will-msft-dip-to-480-by-november-30-2026",
+  "q": "Will Microsoft Corporation (MSFT) hit (LOW) $480 Week of November 30 2026?",
+  "yes_tok": "86348807705047801044310284900776225111597244689006563107879015616357608589855",
+  "no_tok": "17967485532080011203395176828605109987474152570870125487173630489886159144790",
+  "end": "2026-12-04T21:00:00Z",
+  "desc": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Microsoft Corporation (MSFT) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the Microsoft Corporation (MSFT) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.MSFT%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.MSFT%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
+  "fs": {
+   "exponent": 1,
+   "rate": 0.05,
+   "takerOnly": true,
+   "rebateRate": 0.25
+  },
+  "tick": 0.01,
+  "minsz": 5,
+  "neg": false,
+  "closed": false
+ },
+ "PLTR177H": {
+  "cid": "0x6751537668e17682158da3a69156f0e1f197de9ac5c5465d6a26919ea0fc21a3",
+  "slug": "will-pltr-reach-177-by-november-30-2026",
+  "q": "Will Palantir Technologies Inc. (PLTR) hit (HIGH) $177 Week of November 30 2026?",
+  "yes_tok": "36168251278498651981830456591052529776319552001651384390894236899010370147261",
+  "no_tok": "47481881306854424188833541203117617271288837327660103513635530676667914376255",
+  "end": "2026-12-04T21:00:00Z",
+  "desc": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Palantir Technologies Inc. (PLTR) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the Palantir Technologies Inc. (PLTR) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.PLTR%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.PLTR%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
+  "fs": {
+   "exponent": 1,
+   "rate": 0.05,
+   "takerOnly": true,
+   "rebateRate": 0.25
+  },
+  "tick": 0.01,
+  "minsz": 5,
+  "neg": false,
+  "closed": false
+ },
+ "HOOD72.5H": {
+  "cid": "0x04ef2fe73d1cfff81ff43f15b1d0a990007636d124f911105dc83c1f4b5ef015",
+  "slug": "will-hood-reach-72-50-by-november-30-2026",
+  "q": "Will Robinhood Markets, Inc. (HOOD) hit (HIGH) $72.50 Week of November 30 2026?",
+  "yes_tok": "52866783179849051724154229001717064595864550561030902632077747715666787192569",
+  "no_tok": "86348640784617086080957647043249316928678575318520244981170404158790503302998",
+  "end": "2026-12-04T21:00:00Z",
+  "desc": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Robinhood Markets, Inc. (HOOD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the Robinhood Markets, Inc. (HOOD) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.HOOD%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.HOOD%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
+  "fs": {
+   "exponent": 1,
+   "rate": 0.05,
+   "takerOnly": true,
+   "rebateRate": 0.25
+  },
+  "tick": 0.01,
+  "minsz": 5,
+  "neg": false,
+  "closed": false
+ },
+ "COIN100L": {
+  "cid": "0x97a6d24a0c0d335120d35a3bcb32d27aa59c09dbbe7e9dafa9f5806639f62745",
+  "slug": "will-coin-dip-to-100-by-november-30-2026",
+  "q": "Will Coinbase Global, Inc. (COIN) hit (LOW) $100 Week of November 30 2026?",
+  "yes_tok": "33451605970372825881056384725466261548976127409358442045034989735528043196359",
+  "no_tok": "84723607272991684605380787840390710870867184320474622706485428193099645064150",
+  "end": "2026-12-04T21:00:00Z",
+  "desc": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for Coinbase Global, Inc. (COIN) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the Coinbase Global, Inc. (COIN) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.COIN%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.COIN%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
+  "fs": {
+   "exponent": 1,
+   "rate": 0.05,
+   "takerOnly": true,
+   "rebateRate": 0.25
+  },
+  "tick": 0.01,
+  "minsz": 5,
+  "neg": false,
+  "closed": false
+ },
+ "MSTR85H": {
+  "cid": "0x9f118b346c1384cf901da468b08fd68d86d4f489da00ba634d2370baf6d5cd62",
+  "slug": "will-mstr-reach-85-by-november-30-2026",
+  "q": "Will MicroStrategy (MSTR) hit (HIGH) $85 Week of November 30 2026?",
+  "yes_tok": "32369274656608845714838338956908300135526280871301274963494771361721055350267",
+  "no_tok": "29130041665018465967812837368025934043237947658885278405711382696644202836617",
+  "end": "2026-12-04T21:00:00Z",
+  "desc": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of November 30 2026, any 1-minute candle for MicroStrategy (MSTR) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the MicroStrategy (MSTR) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.MSTR%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.MSTR%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
+  "fs": {
+   "exponent": 1,
+   "rate": 0.05,
+   "takerOnly": true,
+   "rebateRate": 0.25
+  },
+  "tick": 0.01,
+  "minsz": 5,
+  "neg": false,
+  "closed": false
+ }
+}

@@ -82,3 +82,15 @@ Canceled orders remain closed. Reposting or changing an existing specific pull i
 - BOI/earlier film canceled; OpenRouter/Messi/MI original BUYs filled, old pulls obsolete.278/294/300closedunplaced. Unfilled commitments are contingent promises, never purchases/profit.
 
 Full earlier financial history is byte-identical in [archive](resting_orders_20261019T0210_archive.md), SHA256 `e761aecc21d3672b3152e7e72c1e7e13201486cc3b73d8bea6945b0243f2841d`; later dated journal/outcomes supplement it. Never replay archived instructions.
+
+## 2026-11-30 22:55 CET — H5 touch-ladder NO tranche 1 (7 GTC post-only BUY NO, week of 30 Nov, expiry Fri 4 Dec 16:00 ET)
+| market slug | NO bid | shares | $ | order id |
+|---|---|---|---|---|
+| will-hood-reach-72-50-by-november-30-2026 | 0.29 | 13 | 3.77 | `0x4a5352f405613ac417495ef3b7e11122e1fea081be453b4850c1c3d2485ff43c` |
+| will-msft-dip-to-480-by-november-30-2026 | 0.24 | 16 | 3.84 | `0x467b6775d38ad74029b6c1bf23ccd3f1c16ac3e26b0a540ddd46d90a10d1d0f1` |
+| will-coin-dip-to-100-by-november-30-2026 | 0.37 | 10 | 3.70 | `0xf632939d71aab39ddef744dcb7ccb424d7bf2eb0acff322e8b5c4eeaade3e1d7` |
+| will-meta-dip-to-620-by-november-30-2026 | 0.33 | 12 | 3.96 | `0x25481025bb136fdc7607b11f416216a28d0a17f7ab0d8c1fe14fadae518abc29` |
+| will-meta-reach-650-by-november-30-2026 | 0.37 | 10 | 3.70 | `0xb657059c323801857a8d377aec413a68cce56cc3fdaa87f5af311639f18cea56` |
+| will-pltr-reach-177-by-november-30-2026 | 0.40 | 10 | 4.00 | `0xcf1b7733f62115030397a9fb0cc3b2ee14bce5a0e6921674868eb6029c8b0bcc` |
+| will-mstr-reach-85-by-november-30-2026 | 0.26 | 15 | 3.90 | `0xecadedf8b60f56da39c6f2695359a83539a6ea7e16f449b7931c1638f39732ac` |
+Management: see notes/hunt_iteration.md "OPERATOR INSTRUCTIONS (H5 tranche 1)". Recompute fair after the US open each session; cancel if haircut edge <5c or the strike has printed; cancel all unfilled by Fri 4 Dec 21:00 CET. These are GTC, so cancelling is safe; the never-cancel rule applies to FAK orders only.
