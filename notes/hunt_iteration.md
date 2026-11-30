@@ -577,7 +577,7 @@ Disclosure: the operator's 14:25 book (YES 0.82/0.84, NO asks 0.18–0.20) was i
 - Working: watchers/news routing catch held-market news within minutes; the whole-account mark is reproducible.
 - **Next idea:** a cross-market consistency check for Spain. Find any PM/other-venue markets on "Vox ministers in government", "Feijóo invested by X date", or "Spanish government formed by …". Their implied timelines should be coherent with Sánchez-out-by-31-Jan at 0.875. An inconsistency is either a cheap hedge or proof our timeline is wrong. Also run a forecast_log.csv calibration split by side (longshot YES vs favourite NO) to decide whether to ban sub-0.20 YES entries.
 
-## 2026-11-30 22:20–23:59 CET — Deep niche hunt (executor, t88u). Data: research/2026-11-30-niche-hunt/
+## 2026-11-30 22:20–22:45 CET — Deep niche hunt (executor, t88u). Data: research/2026-11-30-niche-hunt/
 
 ### H1. Post-election bracket markets still open 4 weeks after the 3 Nov midterms (~150 events: House/Senate/Gov margin, turnout, seat counts)
 Hypothesis: these resolve on *certified* results (weeks–months away), books are left to reward-farming MM bots (bid ~0.90–0.95 / ask 0.99+), and nobody re-prices them as counts finish or as the few remaining live races (LA runoffs, MN-1 recount) approach. Whoever does the arithmetic from official counts can buy the right bracket.
@@ -622,7 +622,7 @@ Hypothesis: YES buyers on near strikes (momentum/retail, "it's only 3% away") ov
 - Edge holds in BOTH directions on equities (SPY rose then fell over sample) → not just a 2026 crypto-bear artefact.
 - YES ∈ [0.30,0.50): no edge outside crypto-up (trend) → rule restricted to [0.50,0.90).
 
-### H5 live (30 Nov ~23:50 CET) — blind mechanical fair vs book
+### H5 live (30 Nov ~22:40 CET) — blind mechanical fair vs book
 Fair computed mechanically (RV20 reflection model → calibration map) BEFORE joining books. Leak: top-of-book list was seen earlier; no discretionary adjustments made.
 Monday 30 Nov intraday ranges checked: none of the strikes below touched yet. Excluded: gold/silver (GC=F/SI=F futures-vs-spot basis), BTC $60k weekly (Yahoo shows 60,546 high today — possible touch), NVDA/TSLA (<3c edge).
 
