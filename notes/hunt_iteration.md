@@ -504,3 +504,20 @@ Re-arm gate (council YES and “approves by Nov 30” ask ≤ 0.90) cannot be ev
 - New fact: USGS FDSN M>=7 2026 count = 14 (M7.4 mww, 295 km ESE of Attu, Alaska, 2026-11-30 03:07Z, reviewed). Our 11–13 YES (28.31 sh) is effectively dead (needs a downgrade below 7.0 of a reviewed 7.4).
 - BLIND fair (before any book): remaining window 30 Nov 09Z–31 Dec ≈ 31.6 days. Base rate ~15/yr; 2026 pace 14 in 11 months → λ ≈ 1.3, bumped to ~1.45 for Aleutian aftershock clustering (M7.4 → M7+ aftershock in the next weeks maybe ~5–8%). Poisson λ=1.45: P(0)=.23, P(1)=.34, P(2)=.25, P(>=3)=.18. Fair: 14–16 YES ≈ 0.82, 17–19 ≈ 0.16, 20+ ≈ 0.02, 11–13 ≈ 0.005.
 
+
+## 2026-11-30 14:20 CET — NEW: Spain post-election investiture-timing markets (calendar mechanics) — BLIND fairs (written BEFORE any PM/Kalshi price)
+Fundamentals: 29N result PP 132 + Vox 52 = 184 (>176 absolute majority); PSOE 116 conceded. RD 806/2026 art.5 (BOE-A-2026-20742): Cortes constitute **Wed 23 Dec 2026 10:00**. Then Mesa election, King's consultations, candidate proposal, investiture debate. Abascal (EFE/RTVE 30 Nov): spoke with Feijóo, "todo está abierto", no coalition vs. outside-support decision yet; Vox will "hacer valer sus votos".
+Precedents: 2011 (PP abs. majority alone) Cortes 13 Dec → investiture 20 Dec (7 days). 2019 Cortes 3 Dec → investiture 7 Jan (35 days, coalition talks). 2023 Cortes 17 Aug → failed Feijóo vote 27–29 Sep.
+Blind fairs:
+- Feijóo next PM / invested at all: **0.95** (184 seats; residual = Vox abstains to extract coalition and talks drag/fail, or PP split — very unlikely).
+- Feijóo invested by 31 Dec 2026: **0.05** (Cortes 23 Dec + Christmas + consultations; 2011's 7-day best case lands 30 Dec, and that had no partner to negotiate).
+- Invested by 31 Jan 2027: **0.70**.
+- Sánchez remains PM (acting) through 31 Dec: **0.97** (en funciones until a successor is sworn in).
+
+
+### Spain — book comparison (CLOB/gamma 14:25 CET), blind fairs NOT revised
+- Feijóo next PM 0.980/0.982 vs 0.95 blind → market slightly richer than me; no trade (my residual is soft, 3c on a ~2-month lockup).
+- Sánchez out by 31 Dec: 0.11/0.13 vs blind investiture-by-31-Dec 0.05. BUT rules (created pre-election) lack the "acting/caretaker is not a cessation" clause that the Jan-31 market has, and CE art.101 says the Government "cesa tras la celebración de elecciones generales" → real resolution-dispute tail. NO fair ≈ 0.95 × ~0.9 ≈ 0.85 vs NO ask ~0.89 → **KILL**.
+- Sánchez out by 31 Jan 2027: YES 0.82/0.84; NO book asks 0.18×182, 0.19×279, 0.20×186 / bids 0.16×218, 0.15×120. Blind P(YES)=0.70 → NO fair 0.30 vs ask 0.18 → **~12c, CANDIDATE** (caretaker explicitly excluded; YES needs a successful investiture vote, or an announced removal, by 31 Jan). Path: Cortes 23 Dec → consultations after Christmas → debate needs a closed PP–Vox deal; Vox publicly undecided coalition vs outside support. Market (Jan-15 0.45/0.46) prices a mid-January vote with ~17% slip to Feb; I put ~30% slip. Confidence in the 0.70 is moderate (n=3 precedents, none with this partner). Invalidation: PP–Vox deal announced before Christmas or King's consultations scheduled ≤ 30 Dec with an investiture date ≤ 20 Jan → fair NO < 0.15, exit. Unfunded (pUSD ~0.76) → handed to parent for high-effort decision.
+- Jan-15 market: no blind number written, so no trade view.
+
