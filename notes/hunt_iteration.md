@@ -576,3 +576,74 @@ Disclosure: the operator's 14:25 book (YES 0.82/0.84, NO asks 0.18–0.20) was i
 - Pattern: the open longshot YES legs (Kimi HLE, Delcy, quake 11-13, Clarity >50) are all down 50–93%. The NO-favourite legs (Clarity >58, ANT caps, Trump-out) are all green. That fits the favourite-longshot bias: we keep paying the gamblers' side on longshots. Overall the trading account is -15.8% vs 170 with BTC soft.
 - Working: watchers/news routing catch held-market news within minutes; the whole-account mark is reproducible.
 - **Next idea:** a cross-market consistency check for Spain. Find any PM/other-venue markets on "Vox ministers in government", "Feijóo invested by X date", or "Spanish government formed by …". Their implied timelines should be coherent with Sánchez-out-by-31-Jan at 0.875. An inconsistency is either a cheap hedge or proof our timeline is wrong. Also run a forecast_log.csv calibration split by side (longshot YES vs favourite NO) to decide whether to ban sub-0.20 YES entries.
+
+## 2026-11-30 22:20–23:59 CET — Deep niche hunt (executor, t88u). Data: research/2026-11-30-niche-hunt/
+
+### H1. Post-election bracket markets still open 4 weeks after the 3 Nov midterms (~150 events: House/Senate/Gov margin, turnout, seat counts)
+Hypothesis: these resolve on *certified* results (weeks–months away), books are left to reward-farming MM bots (bid ~0.90–0.95 / ask 0.99+), and nobody re-prices them as counts finish or as the few remaining live races (LA runoffs, MN-1 recount) approach. Whoever does the arithmetic from official counts can buy the right bracket.
+Leak disclosure: I saw the scan's top-of-book (gamma bestBid/ask) for every event before writing the fairs below.
+
+**H1a. "Republican House seats after the 2026 midterms (lower brackets)": 170–174 vs 175–179 — BLIND fair (from fundamentals; book was seen in the scan only)**
+- AP 28 Nov: R 173 called, 3 uncalled: MN-1 (R Finstad trails D Johnson by 321 votes, recount 30 Nov–3 Dec), LA-5 and LA-6 runoffs on Sat 12 Dec (R vs D in each). Rules: runoff result decides the seat; party of election counts.
+- MN-1: a 321-vote deficit is ~10× the typical statewide-recount shift (tens of votes). P(R) ≈ 0.02.
+- LA-5: Nov 3 jungle primary R candidates 62% combined; same-day Senate in LA-5 Letlow 57.7 / Davis 42.3 (R+15.3). P(R) ≈ 0.95.
+- LA-6 (Baton Rouge anchor, redrawn redder): primary R candidates 150,729 = 57.4%, D 108,505 = 41.3%, L 1.3%; Banks (D) led Miguez (R) by 628 on a split R field. Same-day Senate in LA-6: Letlow 53.9 / Davis 46.1 (R+7.9) in a D+14 national environment (LA statewide swung ~20 pts to D vs 2024). Low-turnout December runoffs in Louisiana have historically leaned older/whiter → R; Banks (Black progressive, EBR Metro Council) is likelier to underperform Davis (rural white farmer) among white moderates than outperform him. Banks needs ~+4 over Davis' share. P(R) ≈ 0.82.
+- LA outcomes are positively correlated (one runoff electorate/environment). P(R wins both) ≈ 0.80; plus MN-1 R × exactly-one ≈ +0.003.
+- **Blind fair: 175–179 ≈ 0.80, 170–174 ≈ 0.20** (range 0.12–0.28 depending on LA-6: P(R) 0.72–0.88).
+- Next: LA SOS publishes daily early-vote counts by party and race (early voting 28 Nov–5 Dec) → a genuine information edge on runoff turnout composition before the books move.
+
+**H2. Brantford—Brant South federal by-election (Mon 7 Dec) — BLIND fair before any book:** open seat, CPC won 2025 52.4–41.1 (O'Donnell, now LPC candidate again); seat-projection models (RidingWatch/PollingForecast/CDNProjections, national swing only, no riding polls) all call it a tossup (CPC 53–56% / LPC 44–59%). By-elections usually punish the governing party; Independent Dave Carrol leads only a self-selected unweighted 104-response web poll (junk). Fair: CPC 0.55, LPC 0.40, Carrol 0.04, other 0.01. No information edge on my side → trade only if the book is >15pts off.
+- H2 book (after fair): LPC O'Donnell 0.80/0.82, CPC Davis 0.18/0.21. 34-pt gap → per the Spain lesson I asked what the market must know: national polls moved to L+9 (Liaison 21 Nov L41/C32 vs L+1.3 in Apr 2025), which puts uniform-swing models at L+5–8 here (Vote-Scope 45.8–38.1, Northern Vibe 71% LPC). My blind input set missed the national swing → my fair was wrong, not the market. Revised LPC ~0.65–0.75 vs 0.81: ≤10pts, no information edge. **KILL.**
+
+**H3. US November CPI (release Thu 10 Dec) — BLIND fair from the Cleveland Fed nowcast (30 Nov: CPI MoM −0.00, core MoM 0.21, CPI YoY 3.79, core YoY 2.87), before any PM/Kalshi price:**
+- Headline YoY (σ≈0.10 nowcast error): ≤3.6 0.08, 3.7 0.26, 3.8 0.38, 3.9 0.22, ≥4.0 0.06.
+- Core YoY (σ≈0.10): ≤2.7 0.05, 2.8 0.20, 2.9 0.38, 3.0 0.28, ≥3.1 0.10.
+- Headline MoM (σ≈0.12): ≤−0.2 0.09, −0.1 0.25, 0.0 0.32, 0.1 0.25, ≥0.2 0.09.
+- Edge thesis: none of my own beyond Cleveland; the only way to win is a venue that ignores the nowcast. Compare PM to Kalshi (read-only) and to the nowcast.
+- H3 books (after fair): PM headline YoY 3.6 .23/.24, 3.7 .46/.47, 3.8 .15/.18; Kalshi (read-only) >3.5 .91/.94, >3.6 .66/.67, >3.7 .19/.20 → identical to PM within 1–2c. Core YoY PM 2.9 .42/.43 vs Kalshi-implied 0.39; headline MoM PM −0.1 .48 vs Kalshi-implied 0.49. Both venues sit ~0.1pp BELOW Cleveland on headline (consensus/gasoline info beyond the nowcast). Cross-venue agreement + deep Kalshi books = sharp; betting Cleveland vs. the market is model-squeezing. **KILL.**
+
+### H4. Favourite-longshot / "nothing ever happens" on one-off deadline markets — proper backtest (N=24,452 resolved one-off binaries ≥$5k vol, Jun 2025–Nov 2026; entry at endDate−k with no lookahead; event-cluster bootstrap; fee 0.10×min(p,1−p) + half-spread)
+- Gross bias is real: deadline ("by/before <date>") YES at 0.10–0.35 resolves 5–11pp below price at k=30–60d.
+- Net of the 2026 fee + 1.5c half-spread with vol ≥$20k it shrinks to +0.5…+5%/trade and is NOT stable across horizons (k=21…45: only k=30 has a CI above 0) or halves (2025H2 −1%, 2026H1 +2%, 2026H2 +7%). Extreme-favourite buckets calibrated (matches the Jul-2026 falsification). The 0.35–0.85 deadline bucket is +24% but flips negative in 2026H2.
+- **Verdict: KILL as a population harvest** (fee eats it). Salvage: never buy sub-0.25 deadline YES without a catalyst; it is a structural headwind (explains our longshot-YES losses).
+
+### H5. Price-touch ladders ("What price will X hit in <month>/<week>") — systematic overpricing of likely touches — **PROMISING**
+Hypothesis: YES buyers on near strikes (momentum/retail, "it's only 3% away") overpay; NO at 0.10–0.50 ties up capital with full-loss risk so the ask side is thin; MM bots seed ladders crudely. BTC/ETH liquid strikes were already shown efficient vs Deribit (21 Nov), so the edge should concentrate in alts/equities/commodities.
+- Data: 5,702 resolved touch markets (28 underlyings: BTC/ETH/SOL/XRP/DOGE/BNB/HYPE/LINK/ENA, NVDA/TSLA/META/GOOGL/AMZN/MSFT/AAPL/PLTR/NFLX/OPEN/RKLB/ABNB/HOOD/EWY/SPY, gold/silver/WTI/NG), 12h point-in-time prices (verified = price at t vs 10-min series), Yahoo hourly highs/lows to drop already-touched snapshots. 17,590 snapshots / 5,210 markets.
+- Calibration: PM 0.30–0.50 → 33.9% realized vs 39.1% priced; **0.50–0.70 → 46.9% vs 58.3%; 0.70–0.90 → 62.6% vs 77.6%**; cheap strikes (<0.30) calibrated or slightly underpriced.
+- Rule "buy NO when YES ∈ [0.50, 0.90)", taker cost = (1−p) + 0.10·min(p,1−p) + 1c: **+23.6%/trade (CI90 +16.9…+30.6%), 1,213 snapshots / 454 event clusters.** Early half +12.6%, late half +37.6%; crypto +21.7%, non-crypto +25.8%; monthly +24.8%, weekly +22.0%; vol ≥$50k +36.5%, ≥$150k +43.6% (stronger with liquidity → not a stale-mid artifact); 5 of 6 quarters positive (2025Q2 ≈0). BTC +12% / ETH +10% (not significant — consistent with the Deribit result); SOL +38%, XRP +30%, equities +8…+48%; WTI −14% (n=22 events, the one negative).
+- **Trade-level validation (actual fills, data-api v2, 568 markets / 345 events):** YES traded at avg 0.648 before any touch; YES resolved 49.5%. Buying NO at the printed trade price: taker (with fee) **+32.1%/trade (CI90 +24…+40%)**, maker +47.6%. Early +24%, late +42%; ex-BTC/ETH +37%.
+- Caveats: per-event strikes are highly correlated (one underlying move decides the ladder) → size by event, not by strike; full-loss tail on each NO (lose 0.35 to win 0.65); intraday wick resolution (Binance 1-min / Pyth RTH) vs my Yahoo hourly filter could misclassify a few snapshots (bias direction: makes NO look worse, not better).
+- Blind rule fair (written before pulling any live touch book): for an untouched touch strike trading YES p ∈ [0.50, 0.90), fair YES ≈ 0.80·p (0.65 → 0.52; 0.80 → 0.63). Trade NO only if NO ask ≤ 1 − 0.80·p − fee − 2c.
+
+### H5 robustness — direction × asset (backtest, YES ∈ [0.50,0.90), NO return/$ net of fee)
+- equities UP strikes +38.7% (CI90 +19.5/+63.0, 115 ev); equities DOWN +25.2% (+4.1/+47.9, 112 ev)
+- crypto UP +28.7% (+13/+47); crypto DOWN +13.5% (−3.5/+31.7, NS)
+- Edge holds in BOTH directions on equities (SPY rose then fell over sample) → not just a 2026 crypto-bear artefact.
+- YES ∈ [0.30,0.50): no edge outside crypto-up (trend) → rule restricted to [0.50,0.90).
+
+### H5 live (30 Nov ~23:50 CET) — blind mechanical fair vs book
+Fair computed mechanically (RV20 reflection model → calibration map) BEFORE joining books. Leak: top-of-book list was seen earlier; no discretionary adjustments made.
+Monday 30 Nov intraday ranges checked: none of the strikes below touched yet. Excluded: gold/silver (GC=F/SI=F futures-vs-spot basis), BTC $60k weekly (Yahoo shows 60,546 high today — possible touch), NVDA/TSLA (<3c edge).
+
+| leg (week ends Fri 4 Dec; ETH Sun 6 Dec) | spot | fair YES | NO ask (shares) | NO cost incl fee | model edge |
+|---|---|---|---|---|---|
+| HOOD HIGH 72.50 | 69.31 | 0.445 | 0.33 (14) / 0.34 (88) | 0.363 | +19c |
+| MSFT LOW 480 | 487.20 | 0.538 | 0.29 (454) | 0.319 | +14c |
+| AAPL LOW 352 | 354.00 | 0.633 | 0.21 (58) / 0.22 (432) | 0.231 | +14c |
+| COIN LOW 100 | 103.91 | 0.476 | 0.41 (120) / 0.42 (414) | 0.451 | +7c |
+| META LOW 620 | 633.47 | 0.511 | 0.38 (420) | 0.418 | +7c |
+| META HIGH 650 | 633.47 | 0.469 | 0.42 (113) | 0.462 | +7c |
+| PLTR HIGH 177 | 168.39 | 0.393 | 0.47 (114) / 0.48 (475) | 0.517 | +9c |
+| MSTR HIGH 85 | 79.55 | 0.381 | 0.34 (33) / 0.35 (100) | 0.374 | +25c |
+| ETH dip 1600 (30 Nov–6 Dec) | 1640 | 0.575 | 0.24 (26) / 0.27 (4029) | 0.264 | +16c |
+
+Proposed (NOT placed): ~$5–6 per leg, 9 legs ≈ $50 total (each leg ≤4% of ~$147; aggregate ~34%). Mixed up/down legs partially hedge the market factor; the main risk is a vol spike (both sides of several names touch).
+Honest EV = backtest population rate ≈ +24% per $ (CI90 +17/+31), not the bigger model edges → ≈ +$12 expected on $50 over 4–6 days, 1σ roughly ±$15.
+Maker variant: rest NO bids 1–2c above best bid (no fee; backtest maker +47.6%) and let YES takers fill.
+Funding: pUSD ~$3.13 → bridge ~$50 from WBTC via the official Polymarket bridge; NL = CLOB API only; geoblock check before any order.
+
+### Other niches (one-liners)
+- Rice futures: KILL — no Polymarket venue and no legal crypto venue for us; Kalshi is read-only.
+- New-listing sniping: KILL for takers (Jul 2026 study: stub mids, takers lost). Maker-seat on new listings untested.
+- LA-6 / R House 170–174 bracket: WATCH. Trigger: LA SOS early-vote party composition (early voting 28 Nov–5 Dec); runoff 12 Dec.
