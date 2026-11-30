@@ -1,6 +1,6 @@
 {
   "_comment": "Per-position P(win) priors for portfolio_kelly.py. cluster + rho_within define correlation-discount applied via Kelly fraction. cluster_frac is the existing-deployment-as-fraction-of-bankroll for that cluster \u2014 used as the discount factor. Resolved-market entries are pruned (git history preserves them).",
-  "_updated": "2026-11-16T09:20:05Z",
+  "_updated": "2026-11-30T13:55:00Z",
   "_groups": {
     "treasury-5y-monotonicity-2026": {
       "label": "Treasury 5-year yield 4.35%/4.45% monotonicity pair",
@@ -2296,5 +2296,13 @@
     "condition_id": "0xe4eb1479ed7664b8f2c8f9926285be394331d2f92ecd42eabc8b996b7e8a209a",
     "criteria_sha256": "51da5e8edd8b5f8de23370baec1fbf62874f0b58ecb84d20049d075db6b6c209",
     "rationale": "Investor 2026-11-20 evening: same rules as the 2.25-2.5T leg (NOCP Dec31 x all economic shares from latest filing, ~13.1-13.24B). 2.0-2.25T needs ANT ~$151-172 on Dec 31 vs $84.69 at 1:00 PM ET Nov 20 (nasdaq.com cap 1.110T) = +79% to +103% in 28 sessions. Lognormal 90% vol: P(bracket) ~1.8%; 120% vol fat-tail stress ~3.4%. Mutually exclusive with held 2.25-2.5T NO (negRisk). Invalidation: filing restating the share count far higher (FD ~18B puts bracket at ~$111-125) or ANT > $130 before mid-Dec."
+  },
+  "pedro-snchez-out-as-pm-of-spain-by-january-31-2027": {
+    "p_no": 0.46,
+    "cluster": "spain-investiture-2027",
+    "rho_within": 0.0,
+    "cluster_frac": 0.0,
+    "rationale": "2026-11-30 high-effort executor, price-blind fair (hunt_iteration.md): P(investiture/announced removal by 31 Jan ET)=0.54 (range 0.42-0.68). 2026 PP-Vox regional base rate 80-122 days vs 63-day window; caretaker explicitly excluded; ~3% UMA dispute tail from Sanchez's PSOE resignation headlines. Independent of all other holdings (no Spain exposure).",
+    "invalidation": "PP-Vox deal announced before 24 Dec, OR King's consultations <=30 Dec AND investiture debate date <=20 Jan announced -> fair NO <0.15, exit."
   }
 }
