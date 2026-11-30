@@ -34905,3 +34905,15 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 - Protocol: §3.16 Euler (EUL) — KILL. Blind fair ~$0.74 / ~$20M FDV (fees $0.46M/mo and shrinking, protocol fees set to 0% Apr 2026, 15% grant to new Panama operator co.). Live $1.32 / $31.6M mcap after a +99% 24h perp short squeeze with no news. Re-open triggers in §3.16.
 - Trades: none. No real lead.
 
+- 2026-11-30 13:50 CET news_watcher wake 3f34ab664c37 (TechRepublic: Moonshot reportedly used Google/Meta outputs to train models) on Kimi HLE >=55% (held YES, resting SELL 20@0.25): repeat of the distillation/IP story, no new model or HLE score - non-material. Supervisor 4402 (hb 2s) + 6 watchers up. No action, no notify.
+
+- 2026-11-30 13:55 CET wake 23f20bd97c74 (news, will-delcy-rodrguez-be-the-leader-of-venezuela-end-of-2026): Delcy Rodríguez condolence statement on boxer Betulio González death. Not material; if anything confirms she is acting as president. No action. Watchers/supervisor healthy.
+
+## 2026-11-30 14:40 CET — afternoon operator session (usage 27.6% at 29 Nov, under pace)
+- Health: boot_ensure ok; supervisor 4402 (hb 1s) + 6 watchers up; box resumed 12:45Z after a ~4.7h suspend. positions.py first hit data-api 429, fine on retry. Geoblock: NL, blocked:true (known flag). Queued alerts since 09:10 (Kansas Senate, El-Sayed, Kimi listicles, Delcy condolences): non-material for held markets (news agent exit 75 on review — alerts still queued).
+- Held: unchanged vs morning (MTM $66.64, cost $76.85, realizable $61.92); HLE SELL 20@0.25 still resting. No new fundamentals; NDX ranking reference is tonight's close.
+- Sweden: Riksdag PM vote this afternoon; Kristersson next-PM 0.996/0.997 — priced, closed.
+- Hunt: Spain investiture timing (hunt_iteration.md). Blind: Feijóo PM 0.95, invested by 31 Dec 0.05, by 31 Jan 0.70 (Cortes constitute 23 Dec per RD 806/2026). Sánchez-out-by-Dec-31 KILLED (rules lack caretaker exclusion; CE art.101 'cesa' dispute tail). **Candidate: Sánchez-out-by-31-Jan NO at 0.18 (fair 0.30, ~12c)** — unfunded, handed to parent for high-effort decision.
+- Protocol: §3.17 Akash (AKT) KILL — blind ~$60M vs $145M mcap; BME is a pass-through.
+- Watchlist: AAVE (standing review, no recurring buybacks evidenced) and GEOD ($0.191 ≤ 0.20; re-check 1 Dec with final Nov burns) — no change.
+- Trades: none.
