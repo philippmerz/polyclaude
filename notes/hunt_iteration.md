@@ -647,3 +647,40 @@ Funding: pUSD ~$3.13 → bridge ~$50 from WBTC via the official Polymarket bridg
 - Rice futures: KILL — no Polymarket venue and no legal crypto venue for us; Kalshi is read-only.
 - New-listing sniping: KILL for takers (Jul 2026 study: stub mids, takers lost). Maker-seat on new listings untested.
 - LA-6 / R House 170–174 bracket: WATCH. Trigger: LA SOS early-vote party composition (early voting 28 Nov–5 Dec); runoff 12 Dec.
+
+### H5 AUDIT (skeptic pass, 30 Nov ~22:50 CET, high-effort executor) — verdict: HOLDS, but smaller than claimed
+Scripts: research/2026-11-30-niche-hunt/audit_*.py (+ audit_rows_nolook.json, audit_blind_mods*.json, audit_books_ah.json, audit_legs.json).
+- **Lookahead (touch filter):** the Yahoo hourly bar *starting* at ≤t covers up to t+1h, so it could drop snapshots that touch in the next hour (YES winners → biased toward NO). Re-ran with completed bars only (bar start ≤ t−1h): 1,213 → 1,214 snapshots in [0.50,0.90), result unchanged. **No material lookahead.** Stocks: 00/12 UTC snapshots fall outside RTH, so hourly bars there are always complete.
+- **Resolution source:** crypto = Binance 1m candle High/Low (ET window); stocks = Pyth 1m candles, RTH only (Yahoo hourly is RTH by default → good match), ≥/≤ inclusive. Labels use Polymarket's own resolved outcomePrices, so a Yahoo/Binance mismatch can only mis-drop or mis-keep a snapshot; an already-touched market trades ~0.99 and falls outside [0.50,0.90) anyway. Not a source of inflated NO wins.
+- **Price snapshots:** prices-history 12h points can be stale mids on thin books → the trade-print check is the real test. Trade-level result is robust to the ≥3-print selection filter (≥1 print: 581 mkts, taker +34.1%, CI90 +24/+44; ≥3: +32.1%). Maker +48–50% ignores adverse selection; don't bank it.
+- **Fees:** the backtest charged 0.10·min(p,1−p)+1c; the real curve is rate·p(1−p) with rate 0.05 (stocks) / 0.01 (crypto) → the backtest is **conservative** on fees.
+- **Effective N:** 454 "events" are just 67 independent weeks (96 end dates). Week-clustered bootstrap: +23.5% (CI90 +14.6/+31.9); week-equal-weighted +20.8%; 61% of weeks positive. Still significant, but N_eff ≈ 67, not 454.
+- **Subset of the proposed legs:** equities weekly +21.5% (CI90 +2.2/+44.1, only 18 weeks); eq weekly up/down each n≈45 with CIs straddling 0; equities overall +31.9% (CI +13.7/+49). **ETH/crypto-weekly-down is NOT significant** (ETH +10%, CI −7/+29; crypto wk down +11%, CI −15/+36), and ETH 1600 today ≈ Deribit-implied touch (4 Dec 1600P IV 67% → touch ≈0.77 vs PM ~0.75) → **ETH leg dropped** (same lesson as the 21 Nov BTC/Deribit kill). COIN/MSTR were never in the backtest sample (out-of-sample tickers).
+- **Fair map was too aggressive:** `0.04 + 0.70·model` under-predicts hits for model ∈[0.3,0.6] by 8–17pp (e.g. model 0.45–0.60: map 0.41 vs realized 0.49). Refit on the same rows: **fairYES = −0.027 + 0.682·p + 0.174·model** (p = YES mid; week-bootstrap CI ≈ ±0.03). The market price carries most of the information; the edge is a ~0.8× shrink of p, not the RV model. That cut the per-leg edges from the proposal's +7…+25c to **+7…+12c at the ask**.
+- **Selection / regime:** the [0.50,0.90) band was picked after looking. The calibration shortfall is smooth across 0.5–0.7 and 0.7–0.9 (not a cliff), but the late-2026 subsample is much stronger (+44%) than the early one (+13%), which smells like regime (a low-realized-vol tape vs sticky retail YES) as much as structure. I apply a **50% haircut to the overpricing** for live fair.
+- **Corrected edge estimate:** population ≈ +12–15% net per $ as a taker after the haircut (the raw +23.6% is the upper anchor); maker entries at bid+1c add a few cents, minus unmodelled adverse selection. That clears the ~10% bar, but thinly → **measured first tranche (~$27), not the $50 basket**.
+- Tail: full-loss per leg; a vol spike can make both sides of a name touch (META H+L). Sized ~$4/leg.
+- AAPL LOW 352: Monday's Yahoo RTH low was 352.13 (13c away), and Pyth history now needs auth, so I can't verify that no Pyth 1m wick hit 352.00 → **skipped** (unverifiable official source).
+
+### H5 live tranche 1 (30 Nov ~22:55 CET) — fair from Yahoo extended-hours spot (21:51Z), backtest tau convention (cal days×5/7 = 2.83)
+Haircut fair NO = 1 − [p − 0.5·(p − fairYES)]; resting post-only NO bids at best_bid+1c only where the haircut edge is ≥5c.
+
+| leg (Pyth RTH 1m, week ends Fri 4 Dec 16:00 ET) | AH spot | model | YES mid p | refit fair YES | haircut fair NO | NO bid/ask | posted NO bid | haircut edge | shares / $ | order id |
+|---|---|---|---|---|---|---|---|---|---|---|
+| HOOD HIGH 72.50 | 70.45 | 0.724 | 0.695 | 0.573 | 0.366 | .28/.33 | 0.29 | +7.6c | 13 / 3.77 | 0x4a5352f4…ff43c |
+| MSFT LOW 480 | 485.78 | 0.766 | 0.740 | 0.611 | 0.325 | .23/.29 | 0.24 | +8.5c | 16 / 3.84 | 0x467b6775…d0f1 |
+| COIN LOW 100 | 104.77 | 0.549 | 0.610 | 0.485 | 0.453 | .36/.42 | 0.37 | +8.3c | 10 / 3.70 | 0xf632939d…e1d7 |
+| META LOW 620 | 633.70 | 0.668 | 0.650 | 0.533 | 0.409 | .32/.38 | 0.33 | +7.9c | 12 / 3.96 | 0x25481025…bc29 |
+| META HIGH 650 | 633.70 | 0.618 | 0.610 | 0.497 | 0.447 | .36/.42 | 0.37 | +7.7c | 10 / 3.70 | 0xb657059c…ea56 |
+| PLTR HIGH 177 | 170.83 | 0.635 | 0.540 | 0.452 | 0.504 | .39/.53 | 0.40 | +10.4c | 10 / 4.00 | 0xcf1b7733…0bcc |
+| MSTR HIGH 85 | 81.48 | 0.657 | 0.695 | 0.561 | 0.372 | .25/.36 | 0.26 | +11.2c | 15 / 3.90 | 0xecadedf8…32ac |
+
+All 7 are GTC post-only (maker, $0 fee), status LIVE, 0 matched at ~22:55 CET; $26.87 committed. Skipped: AAPL LOW 352 (13c from Monday low, Pyth unverifiable), ETH dip 1600 (≈ Deribit fair; crypto-down subset NS).
+Gate: polyclaude_enter `--edge-haircut 0.04` (the default 0.10 is calibrated for instance/catalyst priors; this is a population-calibrated rule whose fair already carries a 50% gap haircut ≈ 6pp, so total pessimism vs the raw refit is ~10pp). Priors in portfolio_kelly_priors.json, cluster `pm-touch-ladder-wk-2026-12-04` (cap 30%).
+Cross-check that came free: the new "from November 30" siblings price META ≥640 YES ≈0.505 and PLTR ≥174 YES ≈0.505, *below* our META ≥650 (0.61) and PLTR ≥177 (0.54). They only count touches after creation, but forward touch probability must be monotone in strike, so either the old near-strikes are rich (our thesis) or the new ones are stale. Watch it; it's not proof.
+
+**OPERATOR INSTRUCTIONS (H5 tranche 1, until Fri 4 Dec 22:00 CET):**
+1. At or after the US open (Tue 1 Dec 15:30 CET), and at every operator session: pull live spot (Yahoo 1m/RTH) and recompute model (20d RV, tau = cal days to Fri 21:00Z × 5/7), then fairYES = −0.027 + 0.682·p + 0.174·model and haircut fair NO = 1 − (p − 0.5·(p − fairYES)), with p = live YES mid.
+2. For an unfilled bid: **cancel** (GTC cancel is fine; this is not a FAK) if haircut fair NO − bid < 0.05, or if the strike has printed in RTH. Reprice only on fresh underwriting with the same formula, and never above (fair NO − 0.05). Cancel every unfilled bid by Fri 4 Dec 21:00 CET.
+3. Filled legs: hold to resolution (Pyth RTH 1m). Fill-exit rule: rest a SELL a few cents above the fill only if YES later collapses so the exit locks in ≥+50% of max payoff. A touch is terminal (YES), so there is no stop: losses are capped at cost.
+4. Tranche 2 (up to ~$25 more) only after tranche 1 is reviewed. Size by week (one cluster), not by leg. Next week's ladders: same rule, maker-first. Track realized vs fair in this file.

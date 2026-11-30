@@ -1,6 +1,9 @@
 {
   "_comment": "Curated news keywords for held/ordered markets. 'match' = case-insensitive substrings of the market or event slug. 'keywords' fire a wake; 'exclude' vetoes a match when present anywhere in headline+summary. Phrases are matched with word boundaries.",
   "aliases": [
+    {"match": ["will-hood-reach-72-50-by-november-30-2026", "will-msft-dip-to-480-by-november-30-2026", "will-coin-dip-to-100-by-november-30-2026", "will-meta-dip-to-620-by-november-30-2026", "will-meta-reach-650-by-november-30-2026", "will-pltr-reach-177-by-november-30-2026", "will-mstr-reach-85-by-november-30-2026"],
+     "keywords": ["Robinhood", "HOOD stock", "Microsoft stock", "MSFT", "Coinbase", "COIN stock", "Meta Platforms", "Meta stock", "Palantir", "PLTR", "MicroStrategy", "Strategy Inc", "MSTR", "Saylor", "trading halt", "stock split", "S&P 500 inclusion"],
+     "exclude": []},
     {"match": ["pedro-snchez-out-as-pm-of-spain", "sanchez-out-as-pm-of-spain"],
      "keywords": ["Feijóo investidura", "investidura de Feijóo", "Feijóo investiture", "Feijoo investiture", "acuerdo PP Vox", "pacto PP Vox", "PP-Vox deal", "PP and Vox agree", "Abascal Feijóo", "ronda de consultas", "consultas del Rey", "Felipe VI consultas", "Feijóo sworn in", "Feijóo presidente", "Sánchez dimite", "Sánchez resigns", "Sanchez resigns"],
      "exclude": []},
