@@ -21,6 +21,7 @@
      "exclude": []},
     {"match": ["trump-out-as-president"],
      "keywords": ["Trump impeach", "impeachment of Trump", "Trump impeached", "Trump resigns", "Trump resignation", "25th Amendment", "Trump hospitalized", "Trump health", "Trump dies", "Trump dead", "Vance sworn in", "acting president"],
-     "exclude": []}
+     "exclude": []},
+    {"match": ["will-anthropic-be-added-to-the-nasdaq-100-by-december-31-2026", "will-anthropic-be-added-to-the-nasdaq-100-by-december-18-2026"], "keywords": ["Nasdaq-100", "Nasdaq 100", "NDX", "QQQ", "fast entry", "reconstitution", "Anthropic index", "ANT index"]}
   ]
 }

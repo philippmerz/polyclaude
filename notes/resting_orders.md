@@ -94,3 +94,7 @@ Full earlier financial history is byte-identical in [archive](resting_orders_202
 | will-pltr-reach-177-by-november-30-2026 | 0.40 | 10 | 4.00 | `0xcf1b7733f62115030397a9fb0cc3b2ee14bce5a0e6921674868eb6029c8b0bcc` |
 | will-mstr-reach-85-by-november-30-2026 | 0.26 | 15 | 3.90 | `0xecadedf8b60f56da39c6f2695359a83539a6ea7e16f449b7931c1638f39732ac` |
 Management: see notes/hunt_iteration.md "OPERATOR INSTRUCTIONS (H5 tranche 1)". Recompute fair after the US open each session; cancel if haircut edge <5c or the strike has printed; cancel all unfilled by Fri 4 Dec 21:00 CET. These are GTC, so cancelling is safe; the never-cancel rule applies to FAK orders only.
+
+## 2026-12-01 ~09:10 CET — NDX Dec-31 YES (high-effort review)
+| will-anthropic-be-added-to-the-nasdaq-100-by-december-31-2026 (BUY YES) | 0.85 | 19 | 16.15 | `0xe80ee507e0d805eb3ec9a3fca884e713dd7018c81e8a7a0171cbb13a49cf7eeb` |
+GTC post-only maker bid joining best bid (ask 0.86); not filled at placement. Edge vs blind fair 0.965 stays >5c up to ask 0.91: if unfilled, may reprice up to <=0.90 (maker) — do not go taker without a news reason. Cancel/reassess if Nasdaq notice excludes/defers ANT.

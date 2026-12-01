@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-11-28",
+  "updated": "2026-12-01",
   "comment": "Project-only crypto review triggers. Off-chain stocks and personal-brokerage monitoring were retired 2026-10-06. The previous mixed watchlist is retained in notes/longterm_watchlist_archive_2026-10-06.md and Git history. A price trigger requests fresh thesis, lawful route, exact instrument identity, net-cost and portfolio-risk review; it never authorizes an automatic entry. Project positions must fit the less-than-one-year horizon and January 2027 evaluation.",
   "triggers": [
     {
@@ -29,12 +29,12 @@
       "ticker": "GEOD",
       "type": "crypto",
       "coingecko_id": "geodnet",
-      "entry_max": 0.2,
+      "entry_max": 0.165,
       "horizon": "1y",
       "route": "polyclaude",
-      "rationale": "2026-11-26 protocol_research §7: $5 starter on Polygon (Kyber route USDC->GEOD 0xAC0F66379A6d7801D7726d5a943356A172549Adb) ONLY after the 2026-11-28 Blockworks cliff (15.94M GEOD, 12.5M team) has passed, AND DefiLlama geodnet Nov-2026 holders revenue >= $0.70M, AND Polygon pool liquidity >= $250k, AND cost (gas+slippage) <= 3%. Not an auto-entry; re-underwrite at trigger.",
+      "rationale": "2026-11-26 protocol_research §7: $5 starter on Polygon (Kyber route USDC->GEOD 0xAC0F66379A6d7801D7726d5a943356A172549Adb) ONLY after the 2026-11-28 Blockworks cliff (15.94M GEOD, 12.5M team) has passed, AND DefiLlama geodnet Nov-2026 holders revenue >= $0.70M, AND Polygon pool liquidity >= $250k, AND cost (gas+slippage) <= 3%. Not an auto-entry; re-underwrite at trigger. | 2026-12-01 review: all 4 conditions met (cliff passed, team 12.5M not moved; DefiLlama Nov holders rev $0.767M final; QuickSwap pool $398k; Kyber $5 cost ~0.5%) at $0.194, but blind fair re-valued to ~$0.163 (~$125M, 11-14x forward holder cash ~$9.5-10.5M; §3.3 multiple had used gross revenue). entry_max lowered 0.20 -> 0.165 (= fair). Standing risk: team wallet ~245M GEOD unlocked.",
       "added": "2026-11-26",
-      "updated": "2026-11-26"
+      "updated": "2026-12-01"
     },
     {
       "ticker": "VVV",
