@@ -711,3 +711,33 @@ Caveats: weekly rank = views (hours ÷ runtime), daily rank = Netflix in-app dai
 - **Action:** COIN L100 bid cancelled; tranche 2 suspended. Re-run H5 with fills simulated only when the YES price crosses our NO-implied level, and only as taker at Monday open if the edge survives.
 - **Next idea to research:** Nasdaq-100 annual reconstitution (announcement after the 11 Dec close, effective 21 Dec) is mechanical: rank by full market cap at the 30 Nov close. Check whether Polymarket/other legal venues list adds/deletes markets other than Anthropic and price them against a ranking computed from public 30 Nov closes; the outcome is mostly decided already, so any mispricing is near-arbitrage.
 
+
+## 2026-12-01 20:05–20:45 CET — Hunt round after the touch-ladder loss (executor, t89u). Data: research/2026-12-01-ndx-recon/, research/2026-12-01-la-runoffs/
+Binding lessons applied: blind fair written before each book (files blind_fairs.*), taker-at-ask execution only for the candidate (no resting-fill assumption), effective sample = events.
+
+### J1. Nasdaq-100 annual recon markets → only the Anthropic ladder exists → no new trade
+- Universe: gamma public-search on 10+ queries ("Nasdaq-100", "added to Nasdaq", "reconstitution", "QQQ", …) + 500-market scan → the only NDX add/remove event is "When will Anthropic be added to the Nasdaq-100" (Dec 11/18/31). No other adds/removals listed; S&P/SpaceX/Anthropic-S&P are different events (S&P Q4 killed earlier).
+- Blind (20:06): Dec-11 YES .007, Dec-18 YES .02, Dec-31 YES .965. Books 20:07: Dec-11 YES .011/.178 (NO ask .989 = fair), Dec-18 YES .02/.16 (our 14 NO consistent), Dec-31 YES .86/.96 — a new .86 bid sits ahead of our 19@.85 (0 matched, verified via clob_v2 orders); ask lifted to .96. Positions consistent (Dec-18 NO + Dec-31 YES = "effective Dec 19–31"), no duplication. Optional: re-peg to 18@.87 post-only (edge 9.5c; fills only on a dump → keep the invalidation list).
+
+### J2. Louisiana Dec-12 runoffs + House seat count (low-attention election with an official data feed) → **CANDIDATE**
+- Data: LA SOS precinct results (voterportal blob API: `<yyyymmdd>/csv/ByPrecinct_<raceId>.csv`, LA-6 70200, LA-5 70199, Senate 67997), Nov-3 post-election turnout by precinct×party×race, early-vote stats by precinct with CD column (Nov full and Dec through 30 Nov, 2 days).
+- Model (model.py): weighted precinct regression of Nov R share on voter composition (wR² .94/.97), applied as Δcomposition per precinct. LA-6 Dec early electorate: W69.7/B27.0, D35.9/R46.6 vs Nov early W65.3/B30.7, D38.9/R41.6 → +6.0pt R index vs Nov early; LA-5 control +0.7pt. Diff-in-diff ≈ +5pt R share in LA-6 (2 days, 12k votes; EBR mail ballots not yet logged → treat as weak).
+- Bases: LA-6 House-R-combined 58.1% two-party, Senate (Letlow) 51.2% in-district; LA-5 63.1% / 57.4%. LA Senate statewide margin only R+1.77.
+- BLIND (20:11): LA-6 margin N(+15, 9) → P(R) .94; LA-5 N(+21, 9) → P(D) .02; R seats 175–179 = P(both LA R) (MN-1 recount: Johnson +324, P(R) .02) ≈ **0.93**.
+- Books (20:12, after): LA-6 winner R .944/.961 (fair); LA-5 winner R .94/.966 (fair); **175–179 YES .823/.86** (170–174 .114/.162). Market-implied from siblings: P(both) ≥ .952+.953−1 = .905 (Fréchet), ≈ .91–.92 with positive correlation. So the bracket trades 5–7c below both my fair and its own sibling markets.
+- Why mispriced (structural): thin rewards-MM book on a stale "after the midterms" event; today's flow was a hedger (5.3k sh LA-6 R bought @.93, 1.2k sh 170–174 YES bought @.107, 175–179 printed down to .825). Flow, not information: LA-5/LA-6 winner books didn't move.
+- Execution: taker at the ask is immediate (no resting-fill adverse selection); taker fee 5% rate (~0.6–0.7c/sh). Depth 20:17: 58@.859, 39@.868, 62@.874.
+- **Proposed:** BUY YES "Republicans 175–179 House seats" token 81649189411099947262758341221951617655575173544237775804802989731500776078540, FAK/limit 0.868, 17 sh (~$14.6, ≈10% of account; one-off event, ≥5c vs blind fair). Net edge ≈ .926 − .866 ≈ 6c (4.5c vs sibling-implied). Max loss = stake if R loses either LA seat.
+- Invalidation: LA-6 or LA-5 winner R book < .90; LA SOS early-vote LA-6 composition swings D of Nov early (D-reg share > 39%); a credible public poll with D within 5; any certification/caucus anomaly. Exit: hold to resolution (LA certification ~late Dec) or sell if bid ≥ .93 before 12 Dec.
+- WATCH: LA-6 margin low brackets (R 0–4 / 4–8 NO at .89/.86, edge 3–4c now; 7–9c if the early-vote shift holds). Re-run model.py on the final early-vote file (posted Mon 7 Dec), first tranche ≤ $7.
+
+### J3. House popular-vote margin (Clerk-resolved) → KILL
+- Blind (stale trackers D+14.05–14.10): P(D 14–16) .58. Book .937/.957. Then found Cook (Wikipedia 30 Nov) D 67,110,284 / R 50,261,946 ≈ D+14.14; fusion-line and dilution effects roughly cancel; LA runoff votes −0.1pt worst case → revised fair ~.93 on new data (not on price). Market right; my blind input was stale. KILL.
+
+### J4. Closest Senate / Governor race → KILL
+- MS certified Colom +8,031 (0.83pt) vs LA 1.77, OH 5.16, KS 5.39. Blind MS .985 vs book .992/.996. Gov: Kansas .992/.996. Already pinned.
+
+### J5. Speaker after midterms → KILL (Jeffries .979/.987 vs fair ~.975).
+
+### Takeaways
+- The edge is in *aggregate brackets whose components trade elsewhere* (seat counts vs district winners), not in the headline markets. Next: scan every open count/bracket event whose outcome is a deterministic function of other open PM markets (seat counts, "how many X by date", combined parlays) and price it from the components' books.

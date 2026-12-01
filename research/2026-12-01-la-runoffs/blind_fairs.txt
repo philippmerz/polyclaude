@@ -1,0 +1,28 @@
+BLIND FAIRS written 2026-12-01 20:11  CET — before pulling any LA-5/LA-6/House-seat book or price this session (H1a notes 30 Nov saw House-seat top-of-book only).
+== LA-06 Miguez v Banks: margin(R−D, two-way pts) ~ N(15,9)
+   R 28+          0.074
+   R 24-28        0.084
+   R 20-24        0.131
+   R 16-20        0.167
+   R 12-16        0.175
+   R 8-12         0.151
+   R 4-8          0.108
+   R 0-4          0.063
+   D 0-4          0.030
+   D 4+           0.017
+   LA-06 P(R win) normal 0.952 -> fat-tail blind fair 0.94
+== LA-05 Firment v Moore: margin(R−D, two-way pts) ~ N(21,9)
+   R 32+          0.111
+   R 28-32        0.108
+   R 24-28        0.151
+   R 20-24        0.175
+   R 16-20        0.167
+   R 12-16        0.131
+   R 8-12         0.084
+   R 4-8          0.045
+   R 0-4          0.020
+   D wins         0.010
+   LA-05 P(D) normal 0.010 -> fair 0.02
+House R seats: 173 called + LA5(P .98) + LA6(P .94) + MN1(P .02); P(both LA R)≈0.93 (correlated) → 175-179 ≈ 0.93, 170-174 ≈ 0.07
+BLIND popular-vote (20:3x CET, before book): Clerk margin ~ D+14.05 ±0.15 (trackers 14.06-14.10 Nov 22-28; Clerk dilution/LA runoff/fusion/cert adjustments ambiguous). P(D 14-16)=0.58, P(D 12-14)=0.41, other 0.01.
+BLIND closest-senate (20:4x CET, before book): MS certified 0.83 (Colom 480,153 / Hyde-Smith 472,122 / total 972,744; certified per exa 1 Dec); LA Letlow-Davis 1.77 (SOS official 746,466/720,516); OH 5.16; KS 5.39; others resolved NO. Fair MS 0.985, LA 0.012, other 0.003.
