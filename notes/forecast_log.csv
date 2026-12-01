@@ -25,3 +25,5 @@ logged_utc,who,market_slug,outcome,our_prob,market_price,action,edge_type,resolu
 2026-12-01T19:06Z,Investor,will-anthropic-be-added-to-the-nasdaq-100-by-december-11-2026,YES,0.007,0.011,KILL,index-calendar,Nasdaq notice,,,"NO ask .989 ~ fair"
 2026-12-01T19:06Z,Investor,will-anthropic-be-added-to-the-nasdaq-100-by-december-18-2026,YES,0.02,0.02,HOLD NO 14,index-calendar,Nasdaq notice,,,"book .02/.16; held NO consistent"
 2026-12-01T19:06Z,Investor,will-anthropic-be-added-to-the-nasdaq-100-by-december-31-2026,YES,0.965,0.86,HOLD BID 19@.85 (outbid by .86; optional re-peg .87),index-calendar,Nasdaq notice,,,"ask now .96 (5 sh); no taker edge"
+2026-12-01T19:40Z,Investor,ca-15-house-margin-of-victory-2026,Democrat 55-60% YES,0.90,0.93,KILL,official-count,CA SOS / San Mateo certified SoV,,,"margin 59.911 final count; not blind (saw book); rounding 80.0/20.0 dispute risk; -3c"
+2026-12-01T19:40Z,Investor,2026-midterms-house-turnout,115-120m YES,0.95,0.938,KILL,cross-venue,Clerk of House,,,"Kalshi 115-119.99 .95/.96; ~+1c only; not blind"

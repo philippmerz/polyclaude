@@ -749,3 +749,34 @@ Binding lessons applied: blind fair written before each book (files blind_fairs.
 - Structure: buying LA-6 R + LA-5 R legs is NOT equivalent (pays per seat, not AND; 2 legs cost ~1.93 for payoff 0/1/2). The cheapest way to own "R wins both" is 175–179 YES at .859 (fee .05·p·(1−p)=0.61c → .865 all-in).
 - Edge: vs own fair 0.895 → **+3.0c (< 5c bar)**; vs PM-sibling-implied ~.92–.93 → 5–6c; vs Kalshi-implied ~.90 → 3.5c. Fails the own-fair bar; the PM siblings look rich vs Kalshi rather than the bracket being cheap.
 - Re-open if: own fair ≥ .92 on new data (e.g. final LA-6 early-vote file Mon 7 Dec keeps the ≥+5pt R composition shift with EBR mail logged) AND ask ≤ .865; or ask ≤ .84 with fair unchanged. Then taker FAK ≤17 sh, funded ~$15 via official bridge.
+
+## 2026-12-01 20:15–20:45 CET — Aggregate / implied-market scanner (J3), after the 175–179 PASS
+
+Scope: does any open Polymarket count, bracket or aggregate market follow mechanically from other open PM markets (or read-only Kalshi), with a gap of ≥5c after fees that a taker can hit? Code is in research/2026-12-01-aggregate-scanner/. Raw gamma dump of 16,826 active events is in /tmp/events_slim.jsonl, outside the repo; rebuild it with fetch.py, which uses keyset paging and gzip.
+
+Coverage and results (all gamma top-of-book unless noted; every flag re-checked on the CLOB book):
+- **Date ladders within an event** (scan.py: P(by d1) ≤ P(by d2), uses the question's own date, missing year inferred): clean. The Eritrea "by Oct 31" leg is an expired-date artefact. The Tabi/Printr FDV ladders are off by only 1–2c.
+- **Strict-template threshold ladders** (scan.py: same question with one number changed) and **"N+" / ↑↓ ladders** (plusladder.py, 359 ladders): one flag, the Claude Opus token-price ladder, at 0.6c.
+- **NegRisk sums:** no NO-basket with Σbids > 1 + fees by more than 1c. YES-basket: world-cup-2030 final location is 1.4c off, not taken.
+- **Non-negRisk exclusive bracket sets** (nonneg.py): nothing ≥5c.
+- **Duplicates across events** (dup.py: same question and endDate): 0.
+- **Sports implication chains** (implic.py: champion ⊂ conference ⊂ round ⊂ playoffs; division ⊂ postseason; UCL top-8 ⊂ R16; league title ⊂ UCL place): every gap under 0.3c. The Paris FC→PSG flag was a fuzzy-match false positive.
+- **Crypto implications** (crypto_impl.py: nested touch windows, above⇒reach, above ladders, not-above⇒dip; BTC/ETH/SOL/XRP, 483 markets): 2 flags at 0.1–0.2c.
+- **Election leftovers, district margin brackets.**
+  - ca_margins.py checks every CA district against the official CA SOS API.
+  - margin_screen.py checks every US margin event against the callthemap/civicAPI aggregate. That aggregate is **unreliable**. TN-01 shows −30.7 vs 37.9 on exa/official tallies; KS-02 shows −6.17 vs 5.85; NH-02 shows 20.00 vs a certified 20.44. In every check the market's favourite bracket matched the official count. All of the aggregate's "cheap correct bracket" flags (KS-02, NV-02, OH-14, OH-01, TN-01) are data errors. Killed.
+  - The many no-bid asks at .3–.9 on wrong brackets are a seller spraying YES asks, not information.
+  - **CA-15 (only real flag).**
+    - Official count: Mullin 197,187 vs Hoelter 49,434, total 246,621, margin **59.911**. SOS ReportingTime is 1 Dec 11:20 CET; the 10:17 timestamp seen earlier is now superseded.
+    - San Mateo County shows 0 unprocessed ballots, only 40 ballots processed in the Nov 30 report, and certifies on 3 Dec.
+    - Rules: computed from valid votes; a value exactly on a boundary goes to the higher bracket; source is the state's official results "or an overwhelming consensus of credible reporting".
+    - Risks: a count shift of about 220 net votes in certification, and the headline display 80.0% / 20.0% = "60.0" being read as the 60-65 bracket. NOT blind: I had seen .59/.93 before writing the fair.
+    - Fair for 55-60 YES = **0.90** (range .86–.95). CLOB ask is .93 for 49 shares, plus 0.3c fee → .933 → **−3c (even at .95 only +1.7c)**. KILL.
+    - Nothing to do on the 60-65 side at .42 either: P ≈ .10.
+  - CA-10 (39.64), CA-30 (55.27) and the IL governor race (25.00, exactly on the boundary): the correct bracket's ask is .99+, or both neighbours are ~.99. No edge.
+- **Turnout:** the House 115-120m bracket is .651/.938 against Kalshi .95/.96 and the Kalshi fine strikes (≥119.3M at .51/.67). Gap about 1c. KILL.
+- **Kalshi cross-venue** (kalshi_cross.md, all 12k open events paged): turnout, popular-vote margin D 14-16 and LA-6 winner are all within about 1c. R-seat strikes (≥174, ≥178) are not rules-equivalent to PM 175-179 but are consistent with our 0.895.
+- **Sports season totals and standings vs per-game markets:** not built. There is no mechanical link: season win totals need a judgmental per-game model, which is not arbitrage under rule 6. Left out on purpose.
+- **LA-6 watch:** 2026_1212_ParishStats.xlsx is unchanged since the model run (Last-Modified 1 Dec 10:14 CET, byte-identical). The trigger for 175-179 still stands: fair ≥ .92 with ask ≤ .865, or ask ≤ .84. Re-run research/2026-12-01-la-runoffs/model.py on each new file, Dec 2–4, with the main run after the final file on Mon 7 Dec.
+
+Verdict: **kill list. No candidate.** The mechanical-arbitrage surface on PM is clean to about 1c at top of book. The only residual pricing gaps are in resolution-interpretation risk (CA-15), and our edge bar does not cover that. Lesson: thin, wide books in resolved-count markets reflect resolution or boundary risk, not stale prices. Always pull the official tally rather than an aggregator before trusting a "cheap correct bracket".
