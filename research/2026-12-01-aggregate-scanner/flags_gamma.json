@@ -1,0 +1,42 @@
+[
+ {
+  "kind": "date-ladder",
+  "gap": 0.07,
+  "event": "eritrea-invades-ethiopia-byptptpt",
+  "title": "Eritrea invades Ethiopia by...?",
+  "vol": 125920.73431299998,
+  "detail": "2026-12-31 bid 0.13 > 2027-10-31 ask 0.06: buy YES 'Eritrea invades Ethiopia by October 31?' + NO 'Eritrea invades Ethiopia by December 31?'"
+ },
+ {
+  "kind": "threshold-ladder",
+  "gap": 0.0172,
+  "event": "tabi-fdv-above-one-day-after-launch",
+  "title": "Tabi FDV above ___ one day after launch?",
+  "vol": 62626.10446700001,
+  "detail": "up: hard 'Tabi FDV above $500M one day after launch?' bid 0.05 > easy 'Tabi FDV above $250M one day after launch?' ask 0.032"
+ },
+ {
+  "kind": "negrisk-YES-basket(needs exhaustive)",
+  "gap": 0.0142,
+  "event": "world-cup-2030-location-of-final-20260805200159829",
+  "title": "World Cup 2030: Location of Final",
+  "vol": 359015.850487,
+  "detail": "sum asks+fees 0.986 over 5"
+ },
+ {
+  "kind": "threshold-ladder",
+  "gap": 0.0132,
+  "event": "tabi-fdv-above-one-day-after-launch",
+  "title": "Tabi FDV above ___ one day after launch?",
+  "vol": 62626.10446700001,
+  "detail": "up: hard 'Tabi FDV above $500M one day after launch?' bid 0.05 > easy 'Tabi FDV above $100M one day after launch?' ask 0.036"
+ },
+ {
+  "kind": "threshold-ladder",
+  "gap": 0.011,
+  "event": "printr-fdv-above-one-day-after-launch",
+  "title": "Printr FDV above ___ one day after launch?",
+  "vol": 236395.185269,
+  "detail": "up: hard 'Printr FDV above $800M one day after launch?' bid 0.061 > easy 'Printr FDV above $500M one day after launch?' ask 0.049"
+ }
+]
