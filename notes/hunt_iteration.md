@@ -741,3 +741,11 @@ Binding lessons applied: blind fair written before each book (files blind_fairs.
 
 ### Takeaways
 - The edge is in *aggregate brackets whose components trade elsewhere* (seat counts vs district winners), not in the headline markets. Next: scan every open count/bracket event whose outcome is a deterministic function of other open PM markets (seat counts, "how many X by date", combined parlays) and price it from the components' books.
+
+### J2 decision (decider, 1 Dec ~20:40 CET) → **PASS (no trade, no funding)**
+- Verified (NBC/AP 24 Nov, Ballotpedia, workingfigures/AP 28 Nov, MPR/KSTP 30 Nov–1 Dec): R 173 / D 259 / 0 ind; only uncalled MN-1 (Johnson D +324 pre-recount, +323 after day 1, ~16–18% recounted; Canvassing Board certifies Tue 8 Dec), LA-5 (Firment R v Moore D) and LA-6 (Miguez R v Banks D) runoffs Sat 12 Dec. Rules: party-of-election, runoff decides seat, ind-caucus clause irrelevant (0 ind); sources = state authorities / Congress / consensus reporting. YES iff ≥2 of {LA5 R, LA6 R, MN1 R} (R ∈ {175,176}); NO on 170–174 is the exact complement.
+- Decider fair (research/2026-12-01-la-runoffs/decider_blind_fair.md, written before re-pulling books; NOT fully blind — had seen finder 0.926, books, Kalshi LA-6 0.919): LA-6 R .91, LA-5 R .955, P(both D) .03 → **0.895** (range .87–.92).
+- Books 20:40: 175–179 YES .822/.859 (58), .868, .874; 170–174 NO ask .885 (worse). LA-6 R .944/.961, LA-5 R .941/.964, MN-1 R .013/.019. Kalshi LA-6 Miguez .919 (▼2.1) — cross-venue sibling is lower than PM's.
+- Structure: buying LA-6 R + LA-5 R legs is NOT equivalent (pays per seat, not AND; 2 legs cost ~1.93 for payoff 0/1/2). The cheapest way to own "R wins both" is 175–179 YES at .859 (fee .05·p·(1−p)=0.61c → .865 all-in).
+- Edge: vs own fair 0.895 → **+3.0c (< 5c bar)**; vs PM-sibling-implied ~.92–.93 → 5–6c; vs Kalshi-implied ~.90 → 3.5c. Fails the own-fair bar; the PM siblings look rich vs Kalshi rather than the bracket being cheap.
+- Re-open if: own fair ≥ .92 on new data (e.g. final LA-6 early-vote file Mon 7 Dec keeps the ≥+5pt R composition shift with EBR mail logged) AND ask ≤ .865; or ask ≤ .84 with fair unchanged. Then taker FAK ≤17 sh, funded ~$15 via official bridge.
