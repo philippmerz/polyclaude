@@ -35088,3 +35088,11 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 - **Protocol §3.23 ether.fi (ETHFI):** blind fair ~$0.15 (≈$150M; card spend ~4× y/y but cashback ≈90% of card revenue, HoldersRevenue $0 since Apr) vs $0.42 / $421M → **KILL (for now)**; re-look if holders rev ≥$1M/mo ×2 and price ≤$0.25.
 - Watchlist hits: AAVE $86.79 (≤$105; DefiLlama holders rev $0 → buyback gate unmet; fair ~$85 → no). VVV $20.39 (≤$22; Nov burn $1.18M ≥ $0.9M gate met; blind fair ~$17 unchanged → no). Neither auto-buys.
 - Trades: none. No orders placed/cancelled.
+
+## 2026-12-03 ~14:30 CET — RSA-2048 NO entry (executor)
+- **Trade:** BUY NO 8 sh @ 0.79 (taker FAK via polyclaude_enter.py --execute, limit ≤0.80), cost $6.32 + ~0.83c/sh fee; order 0x72b6bacaec6921a86771d0188ebf9dc6e6f02d973d197c92316df0fee14d3fa7, status matched. Geoblock re-checked immediately before: country NL. No duplicate position/orders.
+- **Market:** "Will the RSA-2048 challenge number be factored by December 31, 2027?" (will-rsa-2048-be-factored-by-december-31-2027). Resolves YES only on publicly released, independently verifiable full prime factors of the challenge number; claims without factors do not count.
+- **Thesis:** record is RSA-896 (GPU GNFS, no algorithmic gain); RSA-2048 ~1e9x RSA-1024; Shor needs ~1M qubits. Panic premium after Anthropic lattice papers / NSA 2 Dec advisory / unverified 28 Nov "lab cracked RSA-2048" rumour (BSI reviewing; no claimant/factors/method).
+- **Fair:** my fair YES 4.5% → NO ≈ 0.955 (range .94–.97); colleague blind NO ~0.95. Book at decision: NO bid .78 / ask .79×360, .80×1605. Edge ≈ +15.7pp after fee (≥4c, ≤ fair−4c=.915).
+- **Invalidation:** asymptotically faster factoring method; RSA-1024 far below ~$30M; <100k-qubit estimate with matching 2027 hardware; BSI/NSA/CIRG confirming an RSA break; named lab/claimant with a credible demo.
+- **Exit plan:** take profit at NO ≥ 0.93; otherwise hold to resolution (13-month lock). Cluster rsa-factoring-2027 added to portfolio_kelly_priors.json.
