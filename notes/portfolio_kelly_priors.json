@@ -2430,5 +2430,15 @@
     "cluster_frac": 0.0,
     "rationale": "2026-12-03 executor: public verifiable factors of RSA-2048 challenge number required (claims w/o factors excluded). Fair YES 4.5% (hidden-lab-break rumour tail ~1.5%, new algo/quantum by 2027 ~1.5%, rumour uncertainty ~1.5%). Record RSA-896 via GPU GNFS, no algorithmic gain; ~1e9x harder than RSA-1024; Shor needs ~1M qubits.",
     "invalidation": "Credible sub-exponential/asymptotically faster factoring method; RSA-1024 far below ~$30M; <100k-qubit estimate with matching 2027 hardware; BSI/NSA/CIRG confirming an RSA break. Exit: take profit NO>=0.93."
+  },
+  "no-change-in-bank-of-japans-interest-rates-after-the-december-2026-meeting-20260918": {
+    "p_yes": 0.085,
+    "p_no": 0.915,
+    "p_yes_stress": 0.05,
+    "cluster": "boj-dec-2026-decision",
+    "rho_within": 0.0,
+    "cluster_frac": 0.0,
+    "rationale": "2026-12-04 executor M2: blind fair hold 0.085 written before book. TONA OIS +23.4bp -> hold 6.4-7% (MogWatch/BlueGamma/rateprobability), 3M TONA futures hold ~16% (CondorEdge); Bloomberg 1 Dec sources 'high chance' of hike. PM hold ask .024 = more extreme than OIS. Independent of all held positions (no other rates/Japan exposure).",
+    "invalidation": "Second sources report (Nikkei/Bloomberg/Reuters) confirming hike within days of meeting AND OIS >=98% -> fair <=.03, hold; Ueda/Himino signalling pause -> fair up. Resolves 18 Dec on BoJ statement."
   }
 }

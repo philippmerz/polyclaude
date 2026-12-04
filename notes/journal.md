@@ -35118,3 +35118,24 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 - Hunt (hunt_iteration M1): Nasdaq-100 recon add/drop → dead end (PM only has ANT ladder; Kalshi only index-level). ANT ladder blind fairs Dec11 0.00 / Dec18 0.01 / Dec31 0.985 / Jun30 0.995 vs books .011/.014, .003/.006, .963/.996, .957/.998 → no ≥4c edge. Stale resting BUY 19@0.85 Dec-31 left alone.
 - Protocol §3.24 Pump.fun (PUMP): blind fair ~$0.0015 vs ~$0.0026 → KILL at price; re-look ≤$0.0016. AAVE $88.54 / VVV $21.75 hits: no buy.
 - Trades: none.
+- 2026-12-04 12:04 CET news_watcher wake 1de341e4b348 on will-meta-dip-to-620 (held META L620 NO; keyword match 'Coinbase'): CoinDesk - Ark buys Coinbase/Circle in slump. Unrelated to META price path; not material. Supervisor 1916 (hb 0s) + 6 watchers up. No action, no notify.
+- 2026-12-04 12:05 CET news_watcher wake 93fff3bf91b9 (Hedgeweek: Anthropic IPO lifts XN/D1/Coatue as stock heads for Nasdaq 100) on NDX-by-Dec-18 (held NO): another rehash of the confirmed 3 Dec Nasdaq release (effective pre-open Mon 21 Dec), already handled 08:15 - supports Dec-18 NO; hold. Supervisor 1916 (hb 2s) + 6 watchers up. No action, no notify.
+- 2026-12-04 12:06 CET news_watcher wake 84a360c1a97e (El Estímulo: '11 meses sin Maduro, pero la transición va en cámara lenta') on Delcy-Rodríguez-leader-end-2026 (held YES): opinion piece saying the transition is moving slowly. That supports the status quo, with no change of leader. Book .06/.07, unchanged. Not material. Supervisor 1916 (hb 6s) + 6 watchers up. No action, no notify.
+- 2026-12-04 13:12 CET news_watcher wake 31f2c435aea5 (PRESS Insider: 'Anthropic to join Nasdaq 100 after rapid post-IPO ascent') on NDX-by-Dec-18 (held NO): another rehash of the confirmed 3 Dec Nasdaq release (effective pre-open Mon 21 Dec), already handled 08:15. It supports the Dec-18 NO, so hold. Supervisor 1916 (hb 3s) + 6 watchers up. No action, no notify.
+- 2026-12-04 13:39 CET news_watcher wake 205c18475d0d on Delcy-Rodríguez-leader-end-2026 (held YES; France 24: Edmundo González returns to Venezuela after 2+ years in exile in Spain; repeat of 49cf5beb24cf). Already assessed: opposition return under the interim government, no transfer of office. Book .06/.07, unchanged. Not material. Supervisor 1916 (hb 19s) + 6 watchers up. No action, no notify.
+
+### 2026-12-04 ~14:00 CET — afternoon operator session (research half, executor)
+- Health: ok (checked at session start: supervisor + 6 watchers up; geoblock NL; usage on pace). Re-checked geoblock at 14:05 CET before the trade: country NL, blocked:true (known frontend flag, CLOB OK, no VPN).
+- **META L620 NO (12 sh @.33)** held into today's resolution (Fri 4 Dec, 16:00 ET). Premarket ~623–627; no regular-session low ≤620 yet (RTH opens 15:30 CET, and only RTH Pyth 1-min lows count). Hold, no change.
+- Other holds unchanged (positions.py 13:04Z: open cost $100.13, MTM $91.08, realizable ~$84.39). Kimi HLE SELL 20@.25 still resting. No orders cancelled.
+- **Hunt M2 (NEW): non-Fed central-bank December ladders vs OIS** (hunt_iteration.md M2). Blind fairs came first; RBA, SNB and BoC were excluded because of price leaks.
+  - BoJ: hold blind .085 vs PM ask .024. PM's hike buckets sum to ~97.6%, against OIS ~93% and 3M TONA futures ~84%. → **TRADED**.
+  - ECB: no change .065 vs .028 (3.7c) → pass.
+  - BoE: no change .29 vs .23. PM's 77.5% hike sits inside the OIS range of 75–84%, so my "edge" is only my own shading → pass, recheck after UK CPI on 16 Dec.
+- **TRADE: BUY "No change in BoJ rates after Dec-2026 meeting" YES, 165 sh for $3.96 (avg 0.024)**. Taker FAK via polyclaude_enter.py --execute (limit .03, edge haircut .03, half-Kelly $3.71, manual $4). Order 0x899eaca77387f5e1293e28b2314b7a53ba4233c64e24abff3eb720e0ed790cfb matched, tx 0xf51163012836a34c5016cf021f9a75cd67a1da37db47f2f9e1c0168c2e1080af. No prior BoJ position or order.
+  - Thesis: PM is more confident about a 18 Dec BoJ hike than the deep rates market. The hold is worth OIS-implied 6–7% (my blind .085) vs .024 paid.
+  - Invalidation: a second sources story plus OIS ≥98% → fair ≤.03, hold the dust. If Ueda or Himino signal a pause → take profit ≥.15.
+  - Max loss $3.96 (3.3% of bankroll). Pays $165 on a hold. Hold to resolution (thin exit book). Cluster `boj-dec-2026-decision` added to portfolio_kelly_priors.json.
+- **Protocol §3.25 Chainlink (LINK):** blind fair ~$3 ($2–4; not fully blind, ~$9 leak disclosed; GMX was dropped because its forum leaked the price) vs $8.50 (mcap $6.5B / FDV $8.5B).
+  - Reserve buys are ~$59M/yr and flat y/y, while ~75M LINK/yr of Labs releases go to Binance. That is ~111× holder cash.
+  - → **KILL (for now)**. Re-look if Reserve inflow ≥$15M/month ×2, if the releases are locked, or if price ≤$3.5. No crypto buy, no lead.
