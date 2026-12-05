@@ -40,12 +40,12 @@
       "ticker": "VVV",
       "type": "crypto",
       "coingecko_id": "venice-token",
-      "entry_max": 22.0,
+      "entry_max": 17.5,
       "horizon": "1y",
       "route": "polyclaude",
-      "rationale": "2026-11-26 protocol_research §7: $6 starter on Base (VVV 0xacfE6019Ed1A7Dc6f7B508C02d1b04ec88cC21bf, Kyber/Aerodrome) if price <= $22 (~-20% vs 27.8 decision mark) with DefiLlama 'venice' monthly burn >= $0.9M and no move routing value to equity. Skipped at 27.8 on 2026-11-26: +20% 7d listing/Hayes momentum, token captures ~1%/yr of mcap in burns. Not an auto-entry.",
+      "rationale": "2026-11-26 protocol_research §7: $6 starter on Base (VVV 0xacfE6019Ed1A7Dc6f7B508C02d1b04ec88cC21bf, Kyber/Aerodrome) if price <= $22 (~-20% vs 27.8 decision mark) with DefiLlama 'venice' monthly burn >= $0.9M and no move routing value to equity. Skipped at 27.8 on 2026-11-26: +20% 7d listing/Hayes momentum, token captures ~1%/yr of mcap in burns. Not an auto-entry. | 2026-12-05 re-underwrite (protocol_research §3.2b): trigger at $22 hit but blind fair $17.5 < price $21.86 -> no buy; gate re-armed at <= $17.5 (blind fair) with burns >= $0.9M/month.",
       "added": "2026-11-26",
-      "updated": "2026-11-26"
+      "updated": "2026-12-05"
     },
     {
       "ticker": "SYRUP",
@@ -73,12 +73,12 @@
       "ticker": "JUP",
       "type": "crypto",
       "coingecko_id": "jupiter-exchange-solana",
-      "entry_max": 0.18,
+      "entry_max": 0.125,
       "horizon": "1y",
       "route": "polyclaude",
-      "rationale": "2026-11-28 protocol_research §3.9: REVIEW trigger, not an automatic buy. Spot $0.241 (mcap $800M, ~16x holder rev $4.2M/30d). Entry <= $0.18 (~12x) ONLY IF Solana aggregator share >= 55% (DefiLlama) AND holder revenue >= $4M/month. Kill: share < 45% or team emissions re-opened.",
+      "rationale": "2026-11-28 protocol_research §3.9: REVIEW trigger, not an automatic buy. Spot $0.241 (mcap $800M, ~16x holder rev $4.2M/30d). Entry <= $0.18 (~12x) ONLY IF Solana aggregator share >= 55% (DefiLlama) AND holder revenue >= $4M/month. Kill: share < 45% or team emissions re-opened. | 2026-12-05 re-underwrite (§3.9b): $4M/month holder-revenue gate was passed only by a Nov 10-16 one-off; blind fair $0.125 < price $0.1716 -> no buy; gate re-armed at <= $0.125 with ex-spike holder revenue >= $2.0M/month.",
       "added": "2026-11-28",
-      "updated": "2026-11-28"
+      "updated": "2026-12-05"
     }
   ]
 }

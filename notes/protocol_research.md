@@ -509,3 +509,33 @@ Leak disclosure: two search snippets quoted weekly burns in USD (365k CAKE ≈ $
 **Accrual:** governance moved to 75% of net fees to buyback + staking rewards (buyback of ~$ small); but token-reaching cash at current run-rate ≈ $2.5M/yr (30d x 12) ⇒ trivial. Unlock overhang from the 5-year schedule (investors/team) continues; supply is inflationary vs buybacks.
 **Blind valuation:** a dead-ish exchange with a recognisable brand, a US-regulatory-aware governance structure, and $58M TVL. Cash-flow value at 15x $2.5M = $38M; option value of a revival (Cosmos/US perps relaunch, dYdX Unlimited, Telegram-style distribution) ~+$20M; subtract overhang. **Blind fair FDV ~$40M (range $25–80M)**; I would not own it at an FDV above ~$80M, and there is no cash-flow reason to own it at any price today (revival bet only).
 **Synthetix (SNX, side check):** DefiLlama fees 30d $4k, 1y $34k, holders rev ~0 → product effectively inert; KILL on fundamentals without needing a price.
+
+## 2026-12-05 ~14:00 CET — Saturday-afternoon session: VVV + JUP trigger re-underwrites (BLIND sections written BEFORE pulling price/mcap/book)
+Disclosure: the task prompt stated the trigger prices (VVV $21.85, JUP $0.1716) before I started. Fair values below were built only from DefiLlama/third-party fundamentals pulled first, and are not revised after the price pull.
+
+### 3.2b Venice (VVV) re-underwrite — BLIND (14:08 CET, fundamentals only)
+- Burns (DefiLlama `venice` holders revenue = USD value of VVV bought/burned), monthly: Jul $0.45M, Aug $0.70M, Sep $0.83M, Oct $1.06M, Nov $1.18M; 30d $1.21M (≥$0.9M gate ✓). Growth is decelerating (+12% m/m Oct→Nov vs ~+25% earlier). Dec buyback expected Dec 8 ($418–623k).
+- Equity routing: no news of any move of value to equity; 21Shares factsheet (Dec 2) states token has "no equity or governance rights" — structural risk unchanged, not a new event.
+- Emissions 2M VVV/yr (~167k/month) vs burns (Nov ≈ 33% of emissions per VeniceStats/ownyourmind). Still net dilutive; the dilution goes to stakers (~71% of mcap staked), so a staker is roughly supply-neutral, a non-staker is diluted ~4%/yr.
+- Circulating ~48.9M (Bankless, Nov 9), total 81.3M.
+- Blind valuation: holder-cash ≈ $14M/yr now; ≈ $22–25M forward-12m if burns keep growing ~3%/month (slowing). Add DIEM/staking utility (credits stream) as an option. A growth-consumer-AI token with 100%-discretionary capture deserves ~35x forward holder cash = ~$0.85B mcap (range $0.6–1.3B) → **blind fair ≈ $17.5/VVV (range $12–27)** on 48.9M circ.
+- Invalidation: monthly burns <$0.7M for 2 months; any equity-routing; OpenRouter-attributed tokens −40%.
+
+### 3.9b Jupiter (JUP) re-underwrite — BLIND (14:15 CET, fundamentals only)
+- Aggregator share (DefiLlama Solana aggregators, 30d volume): Jupiter 62.6% ($10.85B of $17.3B), DFlow 22.2% (−27% m/m), OKX 7.3%, Titan 4.7% (+95% m/m). 7d share 64.3%. Share gate ≥55% ✓, kill <45% not close.
+- Holder revenue (DefiLlama `jupiter`, monthly, $M): Mar 2.94, Apr 2.09, May 2.85, Jun 2.81, Jul 1.94, Aug 2.38, Sep 2.36, Oct 1.67, Nov 4.31. **Nov is spike-driven**: Nov 10–16 alone = ~$3.0M (daily $0.2–0.8M vs a $0.03–0.08M baseline). Ex-spike Nov ≈ $1.4M. The ≥$4M/month gate is therefore passed only by a one-off; the §3.9 "$4.2M/30d" input I used on 2026-11-28 was already spike-contaminated (that is a correction to my own earlier note).
+- Normalized holder cash ≈ $25–30M/yr, trend flat-to-down since Jan (Jan 5.8 → Oct 1.7). Dec 2–4 prints 0 = DefiLlama lag, not zero.
+- Overhang: ~3.5B team/treasury JUP can be re-released by vote (emissions paused since Feb 2026, no scheduled unlock). No news of reopening seen (checked search below).
+- Blind valuation: $28M × ~14x (cash-returning, share leader, but flat revenue and discretionary overhang) = ~$0.39B mcap; on ~3.3B circ → **blind fair ≈ $0.12–0.13/JUP (range $0.09–0.19)**.
+- Invalidation: share <45%, emissions vote, or normalized holder revenue <$1.2M/month.
+
+### VVV and JUP — PRICE pulled AFTER the blind fairs above (CoinGecko 14:35 CET; fairs NOT revised)
+| | Blind fair | Price | Premium to fair | mcap / FDV | Normalized holder cash | Verdict |
+|---|---|---|---|---|---|---|
+| VVV | $17.5 ($12–27) | $21.86 (24h −3%, 7d −19.6%) | **+25%** | $1.08B / $1.78B (49.39M circ, 81.3M total; 70% of mcap staked per DefiLlama) | $14.5M/yr (30d burns $1.21M); ~75x trailing, ~48x forward $22.5M | **NO BUY** — gate (burn ≥$0.9M, no equity routing) met, but price is above blind fair and the token still captures ~1.3%/yr of mcap in burns vs 4% emissions. |
+| JUP | $0.125 ($0.09–0.19) | $0.1716 (24h −24.8%, 7d −29%) | **+37%** | $570M / $1.18B (3.32B circ, 6.86B total) | ~$28M/yr normalized (T12M $36M) → 20x norm., 15.8x T12M | **NO BUY** — literal gates pass (share 62.6% ≥55%, 30d holder rev $4.17M ≥$4M) but the revenue pass is a Nov 10–16 one-off (~$3M); ex-spike run-rate is $1.4–2.4M/month. No emissions reopened (DefiLlama unlocks: none scheduled; Net-Zero #35 still in force). Litterbox: 198.8M JUP held (~$34M), **not burned** (discretionary; 0 verified burns 30d), 24h inflow only $238k. |
+- Why not "cheap after a −25% day": both moves are beta to a market-wide liquidation flush (BTC −20% in 24h to ~$41.6k; F&G 2–8; trigger was the 2 Dec NSA PQC advisory + Nasdaq −2.4%, chips −6%). A 20–30% 7d drop moved price toward, not through, fair. Falling-knife risk is explicit; 1–4 week crypto time-series momentum is a headwind.
+- Comparables: HYPE (~$13.2B mcap) is ~15x its buyback cash with growth; JUP at 16–20x with flat revenue is not cheaper on a quality-adjusted basis; VVV at ~48–75x holder cash is a growth/utility premium (DIEM credit sink, staking), not a cash multiple.
+- Funding reality: the whole account is ~$134 (bankroll.py $124.13 + HYPE $9.38 + HL USDC $0.70, WBTC is now 0). There is no BTC core left: the "trim" source would be HYPE ($9.4, the only liquid non-ETH, non-gas holding) or ETH $9.76 which is the Arbitrum gas reserve. A ≤5% starter is $6.7 — that is 70% of the entire HYPE position, so a VVV/JUP buy would be an outright HYPE→VVV/JUP swap, concentrating, not a "trim".
+- Re-armed gates (edited in `watchlist_triggers.json`): **VVV ≤ $17.5** (= blind fair) with burns ≥$0.9M/month; **JUP ≤ $0.125** with ex-spike holder revenue ≥$2.0M/month (check the DefiLlama daily series; exclude any month where one week is >40% of the total). Re-underwrite blind again on a hit.
+- Correction to §3.9 (28 Nov): the "$4.2M/30d holder revenue → 16x" input was spike-contaminated; normalized multiple was ~28x on the then price, not 16x. §3.9's "fairly priced" call should have read "expensive at $0.24".
