@@ -65,6 +65,12 @@ def _autoload_env() -> None:
 
 _autoload_env()
 
+try:  # route polymarket.com through POLYCLAUDE_PROXY when configured
+    import pm_net as _pm_net
+    _pm_net.install()
+except Exception:  # never break a script because of the optional proxy
+    pass
+
 
 def path(env_var: str) -> Path:
     """Return Path(os.environ[env_var]) or raise with a clear hint."""

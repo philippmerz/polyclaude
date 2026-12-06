@@ -83,6 +83,9 @@ fine. Check `strategy/01_lessons.md` for the reasoning.
 - Public repo: no secret values, no secret paths, no raw tokens. Mechanics are
   in `strategy/02_operations.md`.
 - Telegram and emergency exit follow `strategy/02_operations.md`.
+- Geoblock: the pre-order check is `.venv/bin/python scripts/pm_net.py` (via the NL
+  proxy, the same path orders use; see `scripts/README.md`). Orders fail closed
+  unless it reads NL. Never route through any non-NL exit.
 
 Research serves positions and instruments the project can lawfully access
 on-chain, and still passes the horizon and the identity, cost, risk, and

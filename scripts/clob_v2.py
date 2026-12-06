@@ -40,6 +40,7 @@ from eth_account.messages import encode_typed_data
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _paths as _secrets
+import pm_net
 from entry_review_gate import EntryReviewGateError, require_new_buy_allowed
 
 _secrets.install_scrubbing_excepthook()
@@ -283,6 +284,7 @@ def post_order(signed_order: dict, *, order_type: str = "GTC", post_only: bool =
     """POST a signed v2 order and resolve async trade IDs when possible."""
     if signed_order.get("side") == SIDE_BUY or str(signed_order.get("side") or "").upper() == "BUY":
         require_new_buy_allowed(str(signed_order.get("tokenId") or ""))
+    pm_net.require_nl()  # fail closed: same network path as the order POST below
     address, _ = _load_wallet()
     creds = _load_creds()
     body = {
