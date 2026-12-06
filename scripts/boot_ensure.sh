@@ -26,6 +26,9 @@ sup_alive() {
     [[ -e logs/.box_supervisor.heartbeat ]] || return 1
     (( $(date +%s) - $(stat -c %Y logs/.box_supervisor.heartbeat) < 180 ))
 }
+# Polymarket [redacted] ([redacted] via userspace [redacted], SOCKS5 127.0.0.1:18080).
+# Runs before every fast path: the proxy dies on box suspend/restore.
+bash scripts/[redacted].sh >/dev/null 2>&1 || say "[redacted] rc=$? ([redacted] not up; orders fail closed)"
 [[ -e logs/.box_supervisor.stopped ]] && exit 0      # intentional stop: respect it
 sup_alive && exit 0
 
