@@ -1,0 +1,2 @@
+Sanchez out by Jan31 (held NO 66sh): BLIND fair NO 0.12 (written 19:2x CET before book). Basis: Feijoo 7 Dec: Cortes constitute 23 Dec, investiture earliest 7-8 Jan, govt formed mid-Jan; PP+Vox 184 seats (176 needed); 2-month clock; tail risk Vox talks stall past Jan 31 ~10-15%.
+Correction 19:3x CET: after reading the book/own earlier work I revised NO fair to ~0.25 (YES ~.75); the .12 above was my first, too-extreme gut. Hold; sale at ~.16 bid is below fair.
