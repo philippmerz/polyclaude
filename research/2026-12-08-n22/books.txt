@@ -1,0 +1,11 @@
+== billboard-hot-100-1-song-week-of-december-19 vol24 1608 liq 2787
+  Choosin' Texas - Ella Langley            bid [(0.001, 398.0)] ask [(0.04, 51.0), (0.05, 40.0)] feesEnabled=True negRisk=True
+  Boston - Stella Lefty                    bid [(0.001, 300.7)] ask [(0.049, 51.0), (0.05, 40.0)] feesEnabled=True negRisk=True
+  Dracula - Tame Impala & JENNIE           bid [(0.001, 317.0)] ask [(0.04, 51.0), (0.081, 40.0)] feesEnabled=True negRisk=True
+  Housewife - Tate McRae                   bid [(0.001, 308.0)] ask [(0.05, 91.0), (0.078, 40.0)] feesEnabled=True negRisk=True
+  Stupid Song - Olivia Rodrigo             bid [(0.001, 408.0)] ask [(0.05, 91.0), (0.078, 40.0)] feesEnabled=True negRisk=True
+  All I Want For Christmas Is You - Mariah bid [(0.92, 59.56), (0.918, 22.0)] ask [(0.989, 307.99), (0.99, 20.0)] feesEnabled=True negRisk=True
+  Last Christmas - Wham!                   bid [(0.002, 300.0), (0.001, 430.0)] ask [(0.04, 71.0), (0.082, 40.0)] feesEnabled=True negRisk=True
+  Rockin' Around The Christmas Tree - Bren bid [(0.001, 417.0)] ask [(0.05, 51.0), (0.078, 40.0)] feesEnabled=True negRisk=True
+  Jingle Bell Rock - Bobby Helms           bid [(0.002, 300.0), (0.001, 430.0)] ask [(0.04, 71.0), (0.082, 40.0)] feesEnabled=True negRisk=True
+  Other                                    bid [] ask [] feesEnabled=True negRisk=True
