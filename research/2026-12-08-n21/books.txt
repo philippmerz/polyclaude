@@ -1,0 +1,28 @@
+== donald-trump-of-truth-social-posts-december-1-december-8-2026 vol24 40240 liq 17792
+  100-119                                  bid [(0.829, 12.02), (0.824, 5.73)] ask [(0.846, 116.0), (0.848, 5.41)] feesEnabled=True negRisk=True
+  120-139                                  bid [(0.109, 20.0), (0.108, 164.56)] ask [(0.145, 18.16), (0.147, 200.0)] feesEnabled=True negRisk=True
+  140-159                                  bid [(0.011, 367.0), (0.01, 2000.0)] ask [(0.017, 59.72), (0.022, 53.78)] feesEnabled=True negRisk=True
+  160-179                                  bid [(0.003, 66.0), (0.002, 312.0)] ask [(0.007, 71.05), (0.008, 20.0)] feesEnabled=True negRisk=True
+  180-199                                  bid [(0.007, 9.54), (0.005, 40.0)] ask [(0.012, 53.85), (0.013, 196.08)] feesEnabled=True negRisk=True
+  200+                                     bid [(0.007, 2375.41), (0.005, 12.87)] ask [(0.012, 56.39), (0.016, 7.13)] feesEnabled=True negRisk=True
+== donald-trump-of-truth-social-posts-december-4-december-11-2026 vol24 14095 liq 31461
+  60-79                                    bid [(0.002, 75.0), (0.001, 394.0)] ask [(0.005, 44.08), (0.007, 20.0)] feesEnabled=True negRisk=True
+  80-99                                    bid [(0.19, 394.32), (0.18, 150.0)] ask [(0.21, 70.0), (0.22, 265.0)] feesEnabled=True negRisk=True
+  100-119                                  bid [(0.34, 345.0), (0.33, 420.0)] ask [(0.36, 393.28), (0.37, 504.0)] feesEnabled=True negRisk=True
+  120-139                                  bid [(0.2, 551.99), (0.19, 159.0)] ask [(0.22, 297.41), (0.23, 159.64)] feesEnabled=True negRisk=True
+  140-159                                  bid [(0.082, 12.19), (0.079, 50.0)] ask [(0.099, 13.76), (0.1, 50.0)] feesEnabled=True negRisk=True
+  160-179                                  bid [(0.045, 50.64), (0.039, 65.86)] ask [(0.059, 23.0), (0.061, 70.0)] feesEnabled=True negRisk=True
+  180-199                                  bid [(0.015, 63.56), (0.013, 135.0)] ask [(0.025, 110.61), (0.031, 5.0)] feesEnabled=True negRisk=True
+  200+                                     bid [(0.028, 7.0), (0.027, 53.53)] ask [(0.056, 210.54), (0.125, 10.75)] feesEnabled=True negRisk=True
+== donald-trump-of-truth-social-posts-december-8-december-15-2026 vol24 5776 liq 30321
+  <20                                      bid [(0.004, 50.0), (0.003, 325.0)] ask [(0.007, 156.4), (0.008, 20.0)] feesEnabled=True negRisk=True
+  20-39                                    bid [(0.024, 8.0), (0.023, 95.7)] ask [(0.036, 196.83), (0.038, 62.58)] feesEnabled=True negRisk=True
+  40-59                                    bid [(0.07, 270.48), (0.06, 234.27)] ask [(0.1, 186.63), (0.11, 304.44)] feesEnabled=True negRisk=True
+  60-79                                    bid [(0.22, 931.51), (0.21, 278.9)] ask [(0.26, 801.48), (0.27, 370.63)] feesEnabled=True negRisk=True
+  80-99                                    bid [(0.21, 1385.05), (0.2, 324.77)] ask [(0.24, 1190.2), (0.25, 300.15)] feesEnabled=True negRisk=True
+  100-119                                  bid [(0.14, 955.88), (0.13, 440.88)] ask [(0.17, 300.0), (0.18, 365.27)] feesEnabled=True negRisk=True
+  120-139                                  bid [(0.08, 346.76), (0.07, 468.28)] ask [(0.11, 163.63), (0.12, 367.31)] feesEnabled=True negRisk=True
+  140-159                                  bid [(0.045, 22.22), (0.044, 222.75)] ask [(0.061, 196.11), (0.062, 60.43)] feesEnabled=True negRisk=True
+  160-179                                  bid [(0.032, 95.95), (0.031, 18.51)] ask [(0.038, 100.0), (0.04, 65.99)] feesEnabled=True negRisk=True
+  180-199                                  bid [(0.022, 9.0), (0.021, 180.0)] ask [(0.027, 21.86), (0.147, 10.0)] feesEnabled=True negRisk=True
+  200+                                     bid [(0.036, 93.74), (0.034, 33.92)] ask [(0.045, 8.81), (0.046, 52.63)] feesEnabled=True negRisk=True
