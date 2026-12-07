@@ -1,0 +1,12 @@
+== what-will-howard-lutnick-say-during-his-senate-hearing vol24 1290 liq 1364
+  Trump (10+ times)                        bid [(0.65, 74.0), (0.21, 9.52)] ask [(0.75, 540.0), (0.76, 20.0)] feesEnabled=True negRisk=False
+  Chip (10+ times)                         bid [(0.66, 60.0), (0.65, 70.0)] ask [(0.78, 80.0), (0.85, 140.0)] feesEnabled=True negRisk=False
+  Megaspeed                                bid [(0.81, 320.0), (0.8, 7.0)] ask [(0.87, 270.0), (0.93, 6.0)] feesEnabled=True negRisk=False
+  Xi / Jinping                             bid [(0.09, 35.19), (0.08, 5.0)] ask [(0.98, 15.21), (0.99, 27.42)] feesEnabled=True negRisk=False
+  Taiwan                                   bid [(0.06, 5.0), (0.04, 20.27)] ask [(0.9, 20.0), (0.97, 5.0)] feesEnabled=True negRisk=False
+  Smuggling / Smuggled                     bid [(0.79, 20.1), (0.32, 70.0)] ask [(0.91, 40.1), (0.92, 21.2)] feesEnabled=True negRisk=False
+  Biden                                    bid [(0.08, 5.0), (0.04, 15.68)] ask [(0.88, 15.68), (0.99, 27.43)] feesEnabled=True negRisk=False
+  Tariff                                   bid [(0.04, 5.0), (0.03, 189.0)] ask [(0.94, 20.0), (0.95, 5.0)] feesEnabled=True negRisk=False
+  Rubio / Bessent                          bid [(0.1, 10.0), (0.08, 25.92)] ask [(0.86, 30.94), (0.99, 27.43)] feesEnabled=True negRisk=False
+  I Don't Recall / I Do Not Recall         bid [(0.03, 20.0), (0.02, 13.71)] ask [(0.88, 90.0), (0.99, 27.44)] feesEnabled=True negRisk=False
+  Spy / Affair                             bid [(0.02, 10.83), (0.01, 473.0)] ask [(0.77, 70.0), (0.99, 27.44)] feesEnabled=True negRisk=False
