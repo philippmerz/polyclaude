@@ -1107,3 +1107,5 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 - Resolution-source API (xtracker) block bootstrap: every bracket within ±5c of the book except 6–7c raw on Dec1–8 100–119 and Dec8–15 200+, which fail the haircut. `research/2026-12-08-n21/`.
 ### O23. Billboard Hot 100 #1 (chart dated 19 Dec) → KILL
 - Blind Brenda .25 (Spotify lead) vs ask .05 looked like +20c, but the Dec-12 chart has Mariah #1 (29.5M streams, 23.5M radio impressions) with Brenda only #4, so Spotify misleads. Revised Brenda .03. Market Mariah .92/.99 is right. `research/2026-12-08-n22/`.
+### O24. NITROUS first-week units (HDD) → **CANDIDATE (small): 160k+ YES** (memo `research/2026-12-08-n23/MEMO_nitrous_160k_yes.md`)
+- HDD projection 160–170k → fair .80 (Kalshi snippet ~.87 seen before the fair; disclosed). PM 160k+ ask .68 for 15 sh → +11.8c, robust ✓ by 2c → ≤$3. Also 200k+ NO .90 vs .998 (+9.6c, fails the haircut mechanically). B200 #1 fairly priced.
