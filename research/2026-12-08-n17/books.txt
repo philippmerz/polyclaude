@@ -1,0 +1,11 @@
+== what-will-obama-say-during-his-democracy-forum-keynote vol24 203 liq 4625
+  Trump                                    bid [(0.28, 93.96), (0.24, 299.17)] ask [(0.43, 20.0), (0.44, 20.66)] feesEnabled=True negRisk=False
+  Let Me Be Clear                          bid [(0.33, 24.0), (0.32, 28.74)] ask [(0.8, 36.57), (0.81, 261.71)] feesEnabled=True negRisk=False
+  Biden                                    bid [(0.16, 46.25), (0.03, 1572.0)] ask [(0.25, 80.0), (0.48, 80.0)] feesEnabled=True negRisk=False
+  Socialist / Socialism                    bid [(0.016, 186.01), (0.015, 266.39)] ask [(0.113, 135.16), (0.114, 280.0)] feesEnabled=True negRisk=False
+  Artificial                               bid [(0.4, 9.26), (0.3, 60.0)] ask [(0.5, 6.2), (0.65, 26.0)] feesEnabled=True negRisk=False
+  Billionaire                              bid [(0.08, 36.0), (0.07, 336.08)] ask [(0.26, 39.99), (0.27, 10.0)] feesEnabled=True negRisk=False
+  Obamacare / Medicare                     bid [(0.12, 13.0), (0.11, 23.09)] ask [(0.4, 5.9), (0.71, 4.95)] feesEnabled=True negRisk=False
+  Michelle                                 bid [(0.66, 424.0), (0.65, 204.3)] ask [(0.68, 328.0), (0.69, 104.5)] feesEnabled=True negRisk=False
+  Affordability                            bid [(0.19, 5.0), (0.16, 61.84)] ask [(0.53, 19.99), (0.55, 85.79)] feesEnabled=True negRisk=False
+  Dignity                                  bid [(0.71, 210.0), (0.7, 80.0)] ask [(0.73, 214.0), (0.74, 38.39)] feesEnabled=True negRisk=False
