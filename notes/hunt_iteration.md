@@ -1116,3 +1116,5 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 - Blind fair suggested Dean NO and Feliciano NO. Six seasons of Billboard final-week charts show Dean firmly top 10 (7–8) and Feliciano at 11 → revised fair matches the book. `research/2026-12-08-n25/`
 ### O27. Canaletto pair at Sotheby's, 9 Dec (premium-inclusive brackets, guaranteed lot) → NO TRADE
 - Sold price = 1.22·H + 0.09, so a hammer at the low estimate lands in £4–5m. Fair .43 vs ask .37 (6c, fails the haircut); the rest is a wide market-maker shell. `research/2026-12-08-n26/`
+### O28. Serbia presidential election 27 Dec, Saičić vote share (SNS boycott) → NO TRADE / WATCH
+- Fair centre ~72% (<70 .38). Book is a new empty shell (bids ≤.25, asks ≥.41). Revisit once it fills. `research/2026-12-08-n27/`

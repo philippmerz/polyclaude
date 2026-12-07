@@ -1,0 +1,8 @@
+== serbia-presidential-election-first-round-radomir-saicic-vote-share-higher-strikes vol24 47 liq 1722
+  <70%                                     bid [(0.25, 5.0), (0.23, 5.0)] ask [(0.6, 36.0), (0.61, 20.0)] feesEnabled=True negRisk=True
+  70-75%                                   bid [(0.06, 21.0), (0.05, 386.9)] ask [(0.53, 21.0), (0.54, 20.0)] feesEnabled=True negRisk=True
+  75-80%                                   bid [(0.08, 21.0), (0.07, 324.9)] ask [(0.66, 52.0), (0.67, 333.5)] feesEnabled=True negRisk=True
+  80-85%                                   bid [(0.22, 26.7), (0.15, 166.54)] ask [(0.56, 35.0), (0.57, 30.0)] feesEnabled=True negRisk=True
+  85-90%                                   bid [(0.06, 21.0), (0.05, 1490.7)] ask [(0.54, 25.0), (0.55, 45.0)] feesEnabled=True negRisk=True
+  90-95%                                   bid [(0.028, 21.0), (0.027, 418.63)] ask [(0.41, 12.0), (0.419, 20.0)] feesEnabled=True negRisk=True
+  95%+                                     bid [(0.016, 650.0), (0.015, 271.0)] ask [(0.073, 47.0), (0.314, 11.0)] feesEnabled=True negRisk=True
