@@ -6,7 +6,7 @@ Status: CANDIDATE, not placed (executor rule: no new positions). Same strategy b
 
 ## Blind fair → book → revision
 1. Blind (judgment, no corpus): YES .85.
-2. Book ~00:36 CET 8 Dec: YES .65/.75; YES bids 74 @ .65 then 9.5 @ .21 → NO buyable ~.35 for up to 74 shares.
+2. Book ~00:31 CET 8 Dec: YES .65/.75; YES bids 74 @ .65 then 9.5 @ .21 → NO buyable ~.35 for up to 74 shares.
 3. Corpus (Rev, Lutnick-only speech): Trump said 6 / 5 / 1 / 6 times in four Senate hearings (Jan 2025 confirmation, Jun 2025 approps, Feb 2026 approps/Epstein, Apr 2026 approps), 4.6k–8.8k Lutnick words each. Never ≥10. My blind .85 was badly wrong; revised YES .25.
 
 ## Edge
