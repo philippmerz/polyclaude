@@ -1,5 +1,5 @@
 # Decision memo: PM "Over 4 coins launched in 2026 end the year in the top 100?" NO (C1i)
-Executor overnight hunt, written ~00:30 CET 8 Dec 2026. **Status: BORDERLINE. Clears the raw 4c bar, FAILS the tail-robust bar. No entry at .94** unless the trigger below fires. Nothing bought.
+Executor overnight hunt, written ~00:13 CET 8 Dec 2026. **Status: BORDERLINE. Clears the raw 4c bar, FAILS the tail-robust bar. No entry at .94** unless the trigger below fires. Nothing bought.
 
 ## Market
 - Event 139659 `how-many-coins-launched-in-2026-end-the-year-in-the-top-100`, market id 1091092, slug `over-4-coins-launched-in-2026-end-the-year-in-the-top-100`. Ends 2027-01-01 05:00 UTC (06:00 CET); observation is 31 Dec 23:59 ET.
@@ -23,9 +23,9 @@ Executor overnight hunt, written ~00:30 CET 8 Dec 2026. **Status: BORDERLINE. Cl
 - YES needs ≥ 5:
   - Strict reading: 3 more qualifying entrants in 23 days. None is within 1.8×, and you'd need ~3 December TGEs at ≥ $480M mcap. P ≈ 0.2%.
   - Lenient reading (tokenized funds/migrations count; I put P(lenient) ≈ 15%): the count is 3 and needs 2 more of SAFO/MGLO/AERO/new TGEs to roughly double. P ≈ 8% given lenient.
-  - **P(YES) ≈ 0.2% + 0.15×8% ≈ 1.4%, so fair NO ≈ .986.** The first blind number (.995) ignored the lenient-reading path; I revised it down when I re-read the rules at ~00:25 CET, before any re-pricing.
+  - **P(YES) ≈ 0.2% + 0.15×8% ≈ 1.4%, so fair NO ≈ .986.** The first blind number (.995) ignored the lenient-reading path; I revised it down when I re-read the rules at ~00:12 CET, before any re-pricing.
 
-## Price / liquidity (CLOB, ~00:13 CET)
+## Price / liquidity (CLOB, ~00:10 CET)
 - NO asks: .94 × 100, .96 × 200, .98 × 510. YES bids: .06 × 100, .04 × 200.
 - Fee ~0.06c/share, so the effective cost is ~.9406 for the first 100 shares.
 - Raw edge = .986 − .9406 = **4.5c** (clears the raw 4c bar). With tail-mult 3 (the house gate): p_yes 4.2%, robust fair .958, so the **robust edge is 1.7c (FAILS)**. At the original .995 fair the gate said 4.4c robust; that's no longer my number.
