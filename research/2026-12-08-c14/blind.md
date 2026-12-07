@@ -7,7 +7,7 @@ Hunch: a pair or hedge that receives the extreme funding (e.g. long BRENT perp /
 BLIND prior: NOT free. Funding mostly compensates an expected oracle move: futures roll in backwardation for oil, the KRX open gap for SKHX, BVIV decay. Expected net ≈ 0 ± 20% APR.
 Bar: backtested pair return (price + funding) > +30% APR with weekly t > 2.5 over ≥ 60d, the same sign in both halves, and enough OI/depth for a $6 ticket.
 
-## Result (~00:53 CET): 120d of hourly HL funding + 1h candles
+## Result (~00:48 CET): 120d of hourly HL funding + 1h candles
 | Position | Funding | Return incl. funding | t | Halves |
 |---|---|---|---|---|
 | Long xyz:BRENTOIL (funding only) | mean −35.7% APR, persistent; long receives 31.8% | — | 2.65 | — |

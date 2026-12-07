@@ -1,0 +1,27 @@
+will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959 
+start 2026-02-05T14:48:05.205Z end 2027-01-01T05:00:00Z id 1339768 vol 6353983.029262 feesEnabled True
+This market will immediately resolve to "Yes" if any Binance 1 minute candle for Bitcoin (BTC/USDT) between November 24, 2025, 14:00 and December 31, 2026, 23:59 in the ET timezone has a final "Low" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to "No."
+
+The resolution source for this market is Binance, specifically the BTC/USDT "Low" prices available at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on "1m" for one-minute candles selected on the top bar.
+
+Please note that the outcome of this market depends solely on the price data from the Binance BTC/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.
+
+
+ PM side 0 asks [('0.369', '1033.57'), ('0.37', '90'), ('0.377', '16'), ('0.378', '5'), ('0.379', '19.99')]
+ PM side 1 asks [('0.632', '6708.36'), ('0.633', '6660'), ('0.634', '100'), ('0.635', '100'), ('0.636', '105')]
+will-hyperliquid-dip-to-50-by-december-31-2026-from-june-8-456 
+start 2026-06-08T05:21:18.148Z end 2027-01-01T05:00:00Z id 2468323 vol 78350.046342 feesEnabled True
+This market will resolve to "Yes" if any Binance 1 minute candle for Hyperliquid (HYPE/USDT) between the creation of this market through 11:59 PM ET on the last day of the year specified in the title has a final “Low” price equal to or lower than the price specified in the title. Otherwise, this market will resolve to "No". Price action before this market's creation will not be considered.
+
+The resolution source for this market is Binance, specifically the HYPE/USDT “Low” prices available at https://www.binance.com/en/futures/HYPEUSDT, with the chart settings on "1m" for one-minute candles selected on the top bar.
+
+Please note that the outcome of this market depends solely on the price data from the Binance HYPE/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.
+
+ PM side 0 asks [('0.55', '50'), ('0.6', '43.58'), ('0.61', '90'), ('0.62', '160'), ('0.65', '50')]
+ PM side 1 asks [('0.49', '40'), ('0.5', '41.86'), ('0.51', '25.1'), ('0.55', '11.93'), ('0.56', '1141.68')]
+60043 perp:HYPE|priceDescription:HYPE-USDC perp mark|seconds:3|target:50|time:20270101-0000
+  HL side 0 bids [('0.63349', '120.0'), ('0.63347', '11.0'), ('0.63228', '800.0'), ('0.63227', '100.0')] asks [('0.63895', '12.0'), ('0.63945', '800.0'), ('0.63946', '23.0'), ('0.64063', '50.0')]
+  HL side 1 bids [('0.36105', '12.0'), ('0.36055', '800.0'), ('0.36054', '23.0'), ('0.35937', '50.0')] asks [('0.36651', '120.0'), ('0.36653', '11.0'), ('0.36772', '800.0'), ('0.36773', '100.0')]
+59652 perp:BTC|priceDescription:BTC-USDC perp mark|seconds:3|target:40000|time:20270101-0000
+  HL side 0 bids [('0.4545', '800.0'), ('0.45377', '800.0'), ('0.45156', '800.0'), ('0.44631', '800.0')] asks [('0.4644', '800.0'), ('0.46516', '800.0'), ('0.46718', '800.0'), ('0.47136', '800.0')]
+  HL side 1 bids [('0.5356', '800.0'), ('0.53484', '800.0'), ('0.53282', '800.0'), ('0.52864', '800.0')] asks [('0.5455', '800.0'), ('0.54623', '800.0'), ('0.54844', '800.0'), ('0.55369', '800.0')]
