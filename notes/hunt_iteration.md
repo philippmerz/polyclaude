@@ -1118,3 +1118,4 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 - Sold price = 1.22·H + 0.09, so a hammer at the low estimate lands in £4–5m. Fair .43 vs ask .37 (6c, fails the haircut); the rest is a wide market-maker shell. `research/2026-12-08-n26/`
 ### O28. Serbia presidential election 27 Dec, Saičić vote share (SNS boycott) → NO TRADE / WATCH
 - Fair centre ~72% (<70 .38). Book is a new empty shell (bids ≤.25, asks ≥.41). Revisit once it fills. `research/2026-12-08-n27/`
+- **C14 HIP-3 extreme funding as carry** (xyz:BRENTOIL −88% APR snapshot, SKHX −115%, …): 120d backtest. Brent funding is persistently −36% APR, but the long-Brent/short-CL pair returns +24% APR at t 1.1 with H2 negative. The SKHX spike isn't persistent. KILL; WATCH the Brent/CL pair to mid-Feb (`research/2026-12-08-c14/blind.md`).
