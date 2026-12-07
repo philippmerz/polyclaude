@@ -1,4 +1,4 @@
-# C6: holders-revenue screen of protocols NOT yet in protocol_research.md. Blind fairs written ~00:20 CET 8 Dec, before any price lookup.
+# C6: holders-revenue screen of protocols NOT yet in protocol_research.md. Blind fairs written ~00:10 CET 8 Dec, before any price lookup.
 Screen: DefiLlama dailyHoldersRevenue, 30d ≥ $0.3M, not yet seen. Picked USUAL (revenue is rising) and FLIP (rising volume, FLIP 2.1 pending). Supplies come from CG supply fields only; no price was printed.
 
 ## FLIP (Chainflip)
@@ -12,7 +12,7 @@ Screen: DefiLlama dailyHoldersRevenue, 30d ≥ $0.3M, not yet seen. Picked USUAL
 - Holders revenue: Nov $0.28M; first week of Dec $0.33M (probably a lumpy weekly payout). Run-rate ~$3.4M/yr; total protocol revenue ~$11M/yr.
 - Fair = holders revenue / (required 15% + 25% dilution) = $8.5M. Add treasury optionality of ~$4M, giving ~$12M, which is **$0.006/USUAL** (range .003–.015).
 
-## Reveal (~00:27 CET): CoinGecko simple price
+## Reveal (~00:11 CET): CoinGecko simple price
 - **FLIP $0.172** (mcap $14.8M, 24h volume $55k). Blind fair $0.64. The gap is explained by the **21 Nov 2026 vault exploit**: $12M stolen and the network in Safe Mode. December revenue is $0. Incident Report Part 3 (7 Dec) says relaunch work runs another ~2 weeks or more, and the plan for socialising the $12M loss is still unpublished. That loss is ~80% of mcap; if it's covered by minting FLIP, supply could double. The trailing revenue in my blind fair is stale, which is a methodology miss: I screened on 30d revenue without a check for incidents.
   - Post-hack fair: P(relaunch by Q1) ~.7 × revenue at ~40% of before × 8 = ~$18M. Minus the loss-recovery dilution, that gives **$0.10–0.25**. Price sits inside that range.
   - Not tradable either way: there's no HL perp, and only thin Ethereum DEX liquidity. **KILL / WATCH.** Trigger: the loss-recovery plan says no FLIP mint (losses covered by the Labs treasury) AND swaps relaunch with daily volume ≥ $5M. Then re-run the fair from 2026-Q3 revenue × .6.

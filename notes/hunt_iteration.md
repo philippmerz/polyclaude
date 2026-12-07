@@ -1045,7 +1045,7 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 - Warsh Jun/Jul/Sep/Oct: Inflation 19/28/18/20, Job 10/4/7/10, AI 6/4/2/2, Geopolitical 0/0/3/4, President 1/0/2/0, Family fight 3/4/0/1, Volatility 0/0/0/1, Gas 0/0/0/1, Dollar 0/2/0/0, Japan 0/0/0/1.
 - Book 00:07 CET vs fair: **AI YES ask .73 vs .85 (+11.8c, robust .75 > .73 ✓)**; Volatility NO .63 vs .70–.75 (fails haircut at .70); Geopolitical NO .32 vs .42 (fails); Inflation20+ .51 vs .55; others within 3–8c.
 
-## 2026-12-08 00:03–00:35 CET — overnight hunt C1h–C6 (executor; blind fairs before prices)
+## 2026-12-08 00:03–00:14 CET — overnight hunt C1h–C6 (executor; blind fairs before prices)
 - **C1h HL OI flipped in 2026** (DefiLlama OI): HL Perps $5.01B vs trade[XYZ] $3.75B. Fair YES .04, NO ask .972. KILL.
 - **C1i "Over 4 coins launched in 2026 end the year in top 100" NO**: strict count 2 (BTW #47, Pearl #85). Lenient count 3 if tokenized funds count (EURSAFO #36). Fair NO .986 vs ask .94 (100 shares). Raw edge 4.5c; robust (tail×3) 1.7c. **BORDERLINE, no entry.** Memo `research/2026-12-08-c5/MEMO_over4_coins_2026_top100_NO.md`. Re-open if PM clarifies that funds are excluded, or NO ask ≤ .915. The ladder is stale (non-monotone, $776 liquidity).
 - **C2 HL deeply negative funding → long squeeze**: 90 coins × 150d, weekly samples with no overlap. <−100% APR: net −3.8%/wk (n=9). Beta-adjusted, every funding bucket is within ±1%/wk, t < 1. KILL (`research/2026-12-08-c2/verdict.md`).
