@@ -1003,3 +1003,20 @@ Data: research/2026-12-06-n2/ (Gamma event JSON with prices stripped via jq, Are
 - **What isn't:** the one big-conviction trade of the month (Sánchez NO, 15% ticket, blind NO .46 vs ask .19) is the day's whole loss. My 30 Nov critique said a >25pt gap vs a liquid book should have halved the size; I sized the cap anyway. Today's Feijóo timeline (investiture 7–8 Jan) says the market's .83 YES was closer to right than my 3 regional Vox base rates. Longshot YES legs remain ~$27 cost → ~$7 mark. 26% drawdown vs contributed capital; hunts yield "fair within 5c" results.
 - **What's missing:** pre-committed exit rules for thesis trades when the primary-source calendar moves against me (I wrote invalidations but only on triggers, not on the market's drift/news); a calibration log by side; a timing market to cross-check Spain (none exists on PM).
 - **New idea (research next):** a "calendar-news-consistency" check: for each held date-window position, list the 3 dated procedural events that must happen and refresh them from primary press each session (Spain: 23 Dec Cortes, consultations, debate date). Also Dec 18–19 BoJ: our no-change YES is .005 — confirm it's dead and check whether any hike-NO hedge is moot.
+
+## 2026-12-08 overnight deep hunt (executor, 23:47 CET 7 Dec →). Access map: `research/2026-12-08-access/access_map.md`
+
+### O1. Hyperliquid HIP-4 outcome markets (new venue: 331 outcomes vs 8 in Aug) — mechanical price-blind fairs → NO TRADE, one WATCH
+- Hunch: HIP-4 is new and deployer-run (Outcome/"out", "skew"); long-dated touch/binary books may be quoted off a lazy vol, so a spot+vol fair could beat them.
+- Blind fairs (`research/2026-12-08-n1/blind_fair.py`, written 23:50 CET before any outcome book): lognormal from HL perp marks; vol = Deribit DVOL (BTC 77, ETH 82) or 14d realized. Touch = exact GBM barrier (first draft used a 2×-terminal shortcut that overstated down-touches; bug found via MC check and fixed before any decision — disclosed).
+- Book (`books_0000.json`, 23:51 CET): BTC/ETH/HYPE binaries and touches within 0–4c of fair (BTC touches imply ~70% vol vs DVOL 77). HYPE "edges" vanished once vol was taken from daily (73–81%) not hourly (117%, microstructure-inflated). Short-dated binaries: 30–60c spreads, nothing to take.
+- **CL touch-by-1-Jan ladder:** MC with the 7–11 Dec F7→G7 oracle roll (−$0.94 drift), Globex hours, 25 Dec closure (`cl_touch_mc.py/.out`). Book ATM-ish strikes imply ~29% vol vs OVX 41, 30d realized 38%, 60d 43%, 14d open-hours 35%. **$85 touch: ask .457 vs fair .533 (σ35) / .595 (σ41)** → 7.6–13.8c edge, but fair(σ35) − 10c = .433 < .457 → **fails the flat 10c haircut.** $87.5: ask .341 vs .337–.411 (no). WATCH: buy $85-touch YES only at ≤ .43 (or if a fresh OVX/realized read pushes the σ floor ≥ .40).
+- Verdict: NO TRADE (near-miss on CL $85 touch).
+
+### O2. HL HIP-4 sports/FOMC legs vs Polymarket consensus → DEAD END
+- 98 legs (UCL/UEL MD6 1X2, EPL/UCL/NFL/NBA winners, FOMC Dec): fair = PM mid written to `research/2026-12-08-n2/fairs_pm.json` (23:56 CET) before HL books. HL books are within ±1.3c of PM on every leg (`xvenue_books.json`): an MM replicates PM onto HL. No gap ≥4c.
+
+### O3. US November CPI (10 Dec 14:30 CET) → KILL
+- Blind fair (`research/2026-12-08-n3/cpi_blind_fair.md`, 00:20 CET): headline m/m centered 0.0 (Cleveland nowcast −0.06 + recent low-bias), core 0.24 sd .085.
+- Books (PM + Kalshi info feed, 00:25 CET): headline −0.2 .27 / −0.1 .38 / 0.0 .26 / 0.1 .04; Kalshi (~200k contracts/leg) identical. Core ≥0.3 PM .46 / Kalshi .485 vs blind .455; YoY 3.7 .44 vs blind .45; core YoY 2.9 .425 vs .45 → no edge.
+- Headline divergence traced to new fundamentals, not a mispricing: Bloomberg median −0.1, Wells Fargo −0.2, gasoline −11.4% NSA Oct→Nov (when gas fell ≥8% CPI fell 18/21 times). My blind 0.0 used the stale U.S. Bank 0.0. Revised fair ≈ market. No trade.
