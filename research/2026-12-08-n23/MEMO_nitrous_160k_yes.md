@@ -7,7 +7,7 @@ Event nitrous-first-week-album-sales, leg "160k+". YES if Hits Daily Double's HI
 ## Fair → book (order preserved; see nitrous_fair.md)
 - Contamination disclosed: a Kalshi snippet (>160K ≈ 85–89c) was seen before the fair.
 - Fair from HDD's 7 Dec projection (160–170k, #1) with N(166k, 7k): P(≥160k) = .80. OCTANE did 162k in January.
-- Book ~00:43 CET 8 Dec: 160k+ .57/.68, only 15 shares at .68, then .89.
+- Book ~00:42 CET 8 Dec: 160k+ .57/.68, only 15 shares at .68, then .89.
 
 ## Edge
 .80 − .68 − ~.002 fee ≈ +11.8c; robust (−10c) .70 > .68 ✓ (thin 2c margin). Kalshi's more liquid market at ~.85–.89 says the PM ask is stale rather than informed.
