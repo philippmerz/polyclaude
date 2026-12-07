@@ -1,0 +1,8 @@
+# C4 — Hyperliquid outcome "priceTouch by 2027-01-01" markets (BTC 40k–75k, HYPE 50–80) vs Deribit/realized vol. ~00:04–00:06 CET 8 Dec
+Hunch: HL outcome markets are new and thin; retail YES lottery demand might overprice touches vs a Deribit-anchored barrier model.
+Blind fairs (blind_fair.json, written before reading any HL outcome price): BTC from the Deribit 25DEC26/29JAN27 smile, driftless barrier; HYPE from 30d HOURLY realized vol x1.1 (=117%).
+Books (HL l2Book #<outcome>0): BTC legs within 1–3c of the Deribit fair (e.g. 55k .378/.415 vs .407; 60k .178/.188 vs .174) -> efficient.
+HYPE: 70 YES .441/.447 vs blind .537; 75 .282/.288 vs .397; 80 .220/.223 vs .288 (market looked 6–11c CHEAP); 50 .617/.623 vs .616; 55 .857/.870 vs .853.
+Post-price audit (methodology, not price): (1) martingale drift (-σ²/2) lowers upside touches 1–6c; (2) hourly RV overstates daily RV (HYPE daily RV 30/60/90/180d = 81/73/72/76%, EWMA 83%); (3) HYPE/BTC hourly-RV ratio 1.34 x BTC 24d ATM IV ~70% -> HYPE-equivalent IV ~94%. Market-implied HYPE vol: upside ~93–102%, downside ~110–117% (put skew). At 94% ATM the upside legs are fair to ±3c; a 50/70 NO strangle is +12c at 90% vol but +3c at 100% -> all edge is in the vol assumption.
+Empirical 24d touch frequencies (HL 1h bars May–Dec 2026, overlapping) run far below market for BTC too (BTC 55k .13 vs Deribit-fair .38), so calm-regime history is biased low and can't be used as a fair.
+**Verdict: KILL — efficient within model error. No memo.** Note for later: HL outcome markets are a venue to watch (800-share levels, BTC tracks Deribit); trading them needs the NL route extended beyond polymarket.com (HL ToS bars US persons).

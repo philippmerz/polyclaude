@@ -1,0 +1,912 @@
+[
+{
+"rank": 1,
+"id": "bitcoin",
+"symbol": "btc",
+"mcap": 963207923040,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 2,
+"id": "ethereum",
+"symbol": "eth",
+"mcap": 178237724325,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 3,
+"id": "tether",
+"symbol": "usdt",
+"mcap": 172597245226,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 4,
+"id": "usd-coin",
+"symbol": "usdc",
+"mcap": 69197327769,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 5,
+"id": "binancecoin",
+"symbol": "bnb",
+"mcap": 59402582341,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 6,
+"id": "ripple",
+"symbol": "xrp",
+"mcap": 50328873413,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 7,
+"id": "solana",
+"symbol": "sol",
+"mcap": 35234859742,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 8,
+"id": "figure-heloc",
+"symbol": "figr_heloc",
+"mcap": 28289652046,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 9,
+"id": "tron",
+"symbol": "trx",
+"mcap": 25329632205,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 10,
+"id": "hyperliquid",
+"symbol": "hype",
+"mcap": 13808134470,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 11,
+"id": "zcash",
+"symbol": "zec",
+"mcap": 12851577128,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 12,
+"id": "leo-token",
+"symbol": "leo",
+"mcap": 8270760378,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 13,
+"id": "dogecoin",
+"symbol": "doge",
+"mcap": 7697350897,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 14,
+"id": "usds",
+"symbol": "usds",
+"mcap": 7224814896,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 15,
+"id": "monero",
+"symbol": "xmr",
+"mcap": 5983609405,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 16,
+"id": "whitebit",
+"symbol": "wbt",
+"mcap": 5898111785,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 17,
+"id": "chainlink",
+"symbol": "link",
+"mcap": 5728737004,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 18,
+"id": "cardano",
+"symbol": "ada",
+"mcap": 4899826164,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 19,
+"id": "ethena-usde",
+"symbol": "usde",
+"mcap": 4572228369,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 20,
+"id": "stellar",
+"symbol": "xlm",
+"mcap": 4479619645,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 21,
+"id": "dai",
+"symbol": "dai",
+"mcap": 4214245116,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 22,
+"id": "near",
+"symbol": "near",
+"mcap": 3837648733,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 23,
+"id": "bitcoin-cash",
+"symbol": "bch",
+"mcap": 3765748326,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 24,
+"id": "tether-gold",
+"symbol": "xaut",
+"mcap": 3037314627,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 25,
+"id": "canton-network",
+"symbol": "cc",
+"mcap": 2819867197,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 26,
+"id": "ripple-usd",
+"symbol": "rlusd",
+"mcap": 2785706988,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 27,
+"id": "litecoin",
+"symbol": "ltc",
+"mcap": 2736697866,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 28,
+"id": "avalanche-2",
+"symbol": "avax",
+"mcap": 2522147980,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 29,
+"id": "global-dollar",
+"symbol": "usdg",
+"mcap": 2497607819,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 30,
+"id": "sui",
+"symbol": "sui",
+"mcap": 2459553449,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 31,
+"id": "uniswap",
+"symbol": "uni",
+"mcap": 2390264820,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 32,
+"id": "ondo-us-dollar-yield",
+"symbol": "usdy",
+"mcap": 2365427001,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 33,
+"id": "the-open-network",
+"symbol": "gram",
+"mcap": 2307238848,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 34,
+"id": "paypal-usd",
+"symbol": "pyusd",
+"mcap": 2259749380,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 35,
+"id": "hashnote-usyc",
+"symbol": "usyc",
+"mcap": 2233589397,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 36,
+"id": "spiko-amundi-overnight-swap-fund-eur",
+"symbol": "eursafo",
+"mcap": 2208497724,
+"first_cg_price_365d_window": "2026-04-15"
+},
+{
+"rank": 37,
+"id": "hedera-hashgraph",
+"symbol": "hbar",
+"mcap": 2184122847,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 38,
+"id": "usd1-wlfi",
+"symbol": "usd1",
+"mcap": 2124992967,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 39,
+"id": "shiba-inu",
+"symbol": "shib",
+"mcap": 1953498337,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 40,
+"id": "crypto-com-chain",
+"symbol": "cro",
+"mcap": 1827042411,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 41,
+"id": "blackrock-usd-institutional-digital-liquidity-fund",
+"symbol": "buidl",
+"mcap": 1810802547,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 42,
+"id": "bittensor",
+"symbol": "tao",
+"mcap": 1803663746,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 43,
+"id": "quant-network",
+"symbol": "qnt",
+"mcap": 1727242491,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 44,
+"id": "pax-gold",
+"symbol": "paxg",
+"mcap": 1680830364,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 45,
+"id": "united-stables",
+"symbol": "u",
+"mcap": 1611874601,
+"first_cg_price_365d_window": "2025-12-18"
+},
+{
+"rank": 46,
+"id": "okb",
+"symbol": "okb",
+"mcap": 1599236902,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 47,
+"id": "bitway",
+"symbol": "btw",
+"mcap": 1577536475,
+"first_cg_price_365d_window": "2026-03-03"
+},
+{
+"rank": 48,
+"id": "pepe",
+"symbol": "pepe",
+"mcap": 1530631240,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 49,
+"id": "memecore",
+"symbol": "m",
+"mcap": 1487281068,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 50,
+"id": "open-usd",
+"symbol": "ousd",
+"mcap": 1477213382,
+"first_cg_price_365d_window": "2026-09-30"
+},
+{
+"rank": 51,
+"id": "falcon-finance",
+"symbol": "usdf",
+"mcap": 1464177785,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 52,
+"id": "usdd",
+"symbol": "usdd",
+"mcap": 1364268305,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 53,
+"id": "rain",
+"symbol": "rain",
+"mcap": 1320613174,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 54,
+"id": "aave",
+"symbol": "aave",
+"mcap": 1319317228,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 55,
+"id": "bfusd",
+"symbol": "bfusd",
+"mcap": 1318967223,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 56,
+"id": "ethena",
+"symbol": "ena",
+"mcap": 1217621375,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 57,
+"id": "venice-token",
+"symbol": "vvv",
+"mcap": 1199155534,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 58,
+"id": "just",
+"symbol": "jst",
+"mcap": 1158307216,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 59,
+"id": "htx-dao",
+"symbol": "htx",
+"mcap": 1141542193,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 60,
+"id": "ondo-finance",
+"symbol": "ondo",
+"mcap": 1104586556,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 61,
+"id": "pieverse",
+"symbol": "pieverse",
+"mcap": 1104225706,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 62,
+"id": "sky",
+"symbol": "sky",
+"mcap": 1046539696,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 63,
+"id": "algorand",
+"symbol": "algo",
+"mcap": 1017413185,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 64,
+"id": "aster-2",
+"symbol": "aster",
+"mcap": 1003791432,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 65,
+"id": "usdgo",
+"symbol": "usdgo",
+"mcap": 963777799,
+"first_cg_price_365d_window": "2026-03-05"
+},
+{
+"rank": 66,
+"id": "internet-computer",
+"symbol": "icp",
+"mcap": 916357112,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 67,
+"id": "morpho",
+"symbol": "morpho",
+"mcap": 912242716,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 68,
+"id": "bitget-token",
+"symbol": "bgb",
+"mcap": 910243196,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 69,
+"id": "polkadot",
+"symbol": "dot",
+"mcap": 909829581,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 70,
+"id": "mantle",
+"symbol": "mnt",
+"mcap": 874374791,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 71,
+"id": "pump-fun",
+"symbol": "pump",
+"mcap": 816618623,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 72,
+"id": "superstate-short-duration-us-government-securities-fund-ustb",
+"symbol": "ustb",
+"mcap": 792581159,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 73,
+"id": "worldcoin-wld",
+"symbol": "wld",
+"mcap": 779905941,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 74,
+"id": "gho",
+"symbol": "gho",
+"mcap": 763792156,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 75,
+"id": "ethereum-classic",
+"symbol": "etc",
+"mcap": 758773630,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 76,
+"id": "midnight-3",
+"symbol": "night",
+"mcap": 757724109,
+"first_cg_price_365d_window": "2025-12-09"
+},
+{
+"rank": 77,
+"id": "gatechain-token",
+"symbol": "gt",
+"mcap": 745573897,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 78,
+"id": "arbitrum",
+"symbol": "arb",
+"mcap": 743823890,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 79,
+"id": "kaspa",
+"symbol": "kas",
+"mcap": 739189266,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 80,
+"id": "jupiter-exchange-solana",
+"symbol": "jup",
+"mcap": 665421571,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 81,
+"id": "kucoin-shares",
+"symbol": "kcs",
+"mcap": 662570982,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 82,
+"id": "polygon-ecosystem-token",
+"symbol": "pol",
+"mcap": 651464594,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 83,
+"id": "janus-henderson-anemoy-aaa-clo-fund",
+"symbol": "jaaa",
+"mcap": 613469270,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 84,
+"id": "render-token",
+"symbol": "render",
+"mcap": 604095283,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 85,
+"id": "pearl-2",
+"symbol": "pearl",
+"mcap": 586297702,
+"first_cg_price_365d_window": "2026-06-22"
+},
+{
+"rank": 86,
+"id": "cosmos",
+"symbol": "atom",
+"mcap": 566049874,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 87,
+"id": "pi-network",
+"symbol": "pi",
+"mcap": 562977428,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 88,
+"id": "beldex",
+"symbol": "bdx",
+"mcap": 553631407,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 89,
+"id": "nexo",
+"symbol": "nexo",
+"mcap": 542437124,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 90,
+"id": "usual-usd",
+"symbol": "usd0",
+"mcap": 535098903,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 91,
+"id": "injective-protocol",
+"symbol": "inj",
+"mcap": 534922872,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 92,
+"id": "euro-coin",
+"symbol": "eurc",
+"mcap": 510022152,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 93,
+"id": "true-usd",
+"symbol": "tusd",
+"mcap": 494194921,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 94,
+"id": "xdce-crowd-sale",
+"symbol": "xdc",
+"mcap": 490761240,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 95,
+"id": "bianrensheng",
+"symbol": "\u5e01\u5b89\u4eba\u751f",
+"mcap": 487494940,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 96,
+"id": "eutbl",
+"symbol": "eutbl",
+"mcap": 484305246,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 97,
+"id": "lighter",
+"symbol": "lit",
+"mcap": 477179030,
+"first_cg_price_365d_window": "2025-12-30"
+},
+{
+"rank": 98,
+"id": "layerzero",
+"symbol": "zro",
+"mcap": 439739869,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 99,
+"id": "starknet",
+"symbol": "strk",
+"mcap": 420426461,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 100,
+"id": "pancakeswap-token",
+"symbol": "cake",
+"mcap": 419805167,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 101,
+"id": "blockstack",
+"symbol": "stx",
+"mcap": 404764461,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 102,
+"id": "sofiusd",
+"symbol": "sofid",
+"mcap": 403829742,
+"first_cg_price_365d_window": "2026-07-01"
+},
+{
+"rank": 103,
+"id": "dash",
+"symbol": "dash",
+"mcap": 382377066,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 104,
+"id": "ether-fi",
+"symbol": "ethfi",
+"mcap": 365890907,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 105,
+"id": "derive",
+"symbol": "drv",
+"mcap": 360785863,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 106,
+"id": "flare-networks",
+"symbol": "flr",
+"mcap": 356322165,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 107,
+"id": "vechain",
+"symbol": "vet",
+"mcap": 348729667,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 108,
+"id": "filecoin",
+"symbol": "fil",
+"mcap": 346608033,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 109,
+"id": "hash-2",
+"symbol": "hash",
+"mcap": 336582850,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 110,
+"id": "kinesis-gold",
+"symbol": "kau",
+"mcap": 327247636,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 111,
+"id": "pyth-network",
+"symbol": "pyth",
+"mcap": 321073529,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 112,
+"id": "raydium",
+"symbol": "ray",
+"mcap": 319079927,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 113,
+"id": "aptos",
+"symbol": "apt",
+"mcap": 318446202,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 114,
+"id": "ylds",
+"symbol": "ylds",
+"mcap": 312840089,
+"first_cg_price_365d_window": "2025-12-10"
+},
+{
+"rank": 115,
+"id": "re-protocol-reusd",
+"symbol": "reusd",
+"mcap": 308620612,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 116,
+"id": "ousg",
+"symbol": "ousg",
+"mcap": 308499996,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 117,
+"id": "ape-and-pepe",
+"symbol": "apepe",
+"mcap": 301495568,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 118,
+"id": "stable-2",
+"symbol": "stable",
+"mcap": 296802840,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 119,
+"id": "bittorrent",
+"symbol": "btt",
+"mcap": 290151355,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 120,
+"id": "bitcoin-cash-sv",
+"symbol": "bsv",
+"mcap": 276316899,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 121,
+"id": "safo",
+"symbol": "safo",
+"mcap": 267470559,
+"first_cg_price_365d_window": "2026-04-15"
+},
+{
+"rank": 122,
+"id": "first-digital-usd",
+"symbol": "fdusd",
+"mcap": 255384969,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 123,
+"id": "apxusd",
+"symbol": "apxusd",
+"mcap": 251536987,
+"first_cg_price_365d_window": "2026-03-02"
+},
+{
+"rank": 124,
+"id": "celestia",
+"symbol": "tia",
+"mcap": 249901801,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 125,
+"id": "aero",
+"symbol": "aero",
+"mcap": 248458526,
+"first_cg_price_365d_window": "2026-10-23"
+},
+{
+"rank": 126,
+"id": "onyc",
+"symbol": "onyc",
+"mcap": 247642105,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 127,
+"id": "sun-token",
+"symbol": "sun",
+"mcap": 246680125,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 128,
+"id": "midas-fasanara-global-open",
+"symbol": "mglo",
+"mcap": 242260320,
+"first_cg_price_365d_window": "2026-07-17"
+},
+{
+"rank": 129,
+"id": "spx6900",
+"symbol": "spx",
+"mcap": 237256457,
+"first_cg_price_365d_window": "2025-12-08"
+},
+{
+"rank": 130,
+"id": "official-trump",
+"symbol": "trump",
+"mcap": 229700244,
+"first_cg_price_365d_window": "2025-12-08"
+}
+]
