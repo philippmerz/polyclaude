@@ -1083,7 +1083,7 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 - Corpus: 2023/2024 forum keynotes (obama.org) + Obama-only segments of 3 Oct-2026 C-SPAN rallies (fudgie mirror). Billionaire 1/0 forums, 2/2/3 rallies (recurring "AI… not just a few billionaires" line); LMBC 0 in all 5 (~27k words).
 - Book ~00:27 CET: Billionaire ask .26 vs fair .55 (+28c, robust ✓); LMBC YES bid .33 → NO .67 vs .92 (+24c, robust ✓). Michelle/Trump/Dignity/Affordability within the haircut. Blind fair (forums only) written before the book; rally corpus added after and disclosed.
 
-## 2026-12-08 00:15–00:55 CET — overnight hunt C7–C9 (executor; blind before data/prices)
+## 2026-12-08 00:15–00:30 CET — overnight hunt C7–C9 (executor; blind before data/prices)
 - **C7 cliff-unlock short event study**: 220 cliffs ≥ 2% of supply on 109 HL tokens. 2025: +19.4% short net (t_month 5.0). **2026: −5.3% (t_month −2.2)**; shorts are crowded and funding cost doubled to −3.9%. Unstable sign, and 2025 is mostly alt beta. KILL (`research/2026-12-08-c7/blind.md`).
 - **C8 short new HL perp listings for 30d**: 59 listings. Close-to-close net +17%/event (median +30%, hit rate 81%), but with liquidation on intrawindow highs: 1x return on margin +10%, t=1.2, 12 of 59 liquidated (HEMI +837%, AVNT +572%). Fails t > 2.5. KILL; re-test Q2 2027 with a hedge and stop (`research/2026-12-08-c8/blind.md`).
 - **C9a Zcash "Orchard confirmed exploited by 31 Dec"**: Ironwood turnstile is live, 91% migrated, 310k ZEC left. Fair YES .015, NO ask .962, edge 2.3c. KILL.

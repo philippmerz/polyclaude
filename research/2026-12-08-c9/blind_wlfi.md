@@ -1,4 +1,4 @@
-# C9b WLFI / USD1 major-exchange delisting: blind (~00:37 CET 8 Dec, before prices)
+# C9b WLFI / USD1 major-exchange delisting: blind (~00:22 CET 8 Dec, before prices)
 Facts:
 - WLFI crashed −52% on 28 Nov (to ~$0.017), and Korean quotes now put it near 9.8 KRW.
 - Justin Sun called for delistings; no major exchange has acted. CoinEx (Dec 2025) and HTX (Jun 2026) are minor/hostile venues, not on the list.
@@ -8,7 +8,7 @@ BLIND:
 - WLFI any-major delist by 31 Dec: P(YES) .04. By 31 Mar: .13.
 - USD1 any-major delist by 31 Dec: .025. By 31 Mar: .08.
 - Per exchange by 31 Mar: Upbit .07, Bithumb .07, Binance .02, Coinbase .03, OKX .03, Kraken .03, Bybit .03.
-Books (~00:40 CET), with edge vs blind fair:
+Books (~00:24 CET), with edge vs blind fair:
 | Market | NO ask | Fair NO | Edge |
 |---|---|---|---|
 | any-major WLFI by 31 Dec | .95 | .96 | 1c |
