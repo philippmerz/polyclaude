@@ -1121,3 +1121,15 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 - **C14 HIP-3 extreme funding as carry** (xyz:BRENTOIL −88% APR snapshot, SKHX −115%, …): 120d backtest. Brent funding is persistently −36% APR, but the long-Brent/short-CL pair returns +24% APR at t 1.1 with H2 negative. The SKHX spike isn't persistent. KILL; WATCH the Brent/CL pair to mid-Feb (`research/2026-12-08-c14/blind.md`).
 ### O29. Saga governor, 20 Dec → NO TRADE (Sánchez)
 - Blind .95 for the incumbent vs book .66. News: conservative split, LDP free vote, challenger backed by Ishin, Sanseito and Hoshu. Revised fair ~.73 → fails the haircut. `research/2026-12-08-n28/`
+
+### C15. Same-event touch-by-year-end, Polymarket ladder vs HL HIP-4 priceTouch (cross-venue) → CANDIDATE (hedged pair), 00:53 CET 8 Dec
+- **Hunch:** the two venues have separate user bases. PM's post-crash 2026 ladder is quoted by retail and NO whales; HL's deployer MM quotes its own vol. Same-event legs can diverge more than fees.
+- **Overlap:** only 2 legs exist on both venues: BTC 40k and HYPE 50 (`research/2026-12-08-c15/xvenue.py/.json`).
+- **BTC 40k:** PM YES ask .369 ×1,034 vs HL YES .4545/.4644 (NO ask .5455 ×800).
+  - Blind fair .44 (C4 Deribit smile), so HL is fair and PM is cheap.
+  - Pair PM YES + HL NO = .918 with fees: **8.2c locked**.
+  - All rule mismatches but one favor the pair: Binance spot wick vs HL median mark, HL's 3-second rule, PM's +5h window. The loss case is P ≲ 1%.
+  - **Robust ~7c. Memo:** `research/2026-12-08-c15/MEMO_btc40k_touch_xvenue_arb.md`. Size 7 pairs (~$6.4), EV +$0.57. The PM-only gate SKIPs the directional leg, as expected.
+- **HYPE 50:** pair .9165, lock ~7.9c, but the Binance futures basis is unverified. WATCH.
+- **Watchlist sweep 00:50 CET (`notes/watchlist_triggers.json`):** UNI 3.92 (trigger 3.25), GEOD .179 (.165), VVV 23.9 (17.5), SYRUP .068 (.05), PENDLE .93 (.80), JUP .200 (.125), GRASS .274 (.14). No new trigger fired.
+  - AAVE 85.1 is below its 105 review trigger, but that one is already known: the price is at the ~$85 fair, so there's no edge.

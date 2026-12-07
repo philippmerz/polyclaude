@@ -614,3 +614,9 @@ Blind fair from trailing holders revenue was $0.64; price $0.172 (mcap $14.8M). 
 
 ### 3.33 Usual (USUAL): KILL (2026-12-08 ~00:11 CET)
 30% of revenue goes to USUALx; emissions are 1.35M/day (~25%/yr of 1.98B circulating) until Jun 2028. Holders revenue ~$3.4M/yr. Blind fair $0.006 vs price $0.00984 (1.6× rich). HL perp funding +11% APR to shorts, OI $1.06M, vol 84%. Short edge ~3%/month vs 24% monthly vol: not robust. KILL.
+
+### 3.34 Venue note (C15, 8 Dec 2026): HL HIP-4 priceTouch vs Polymarket year-end ladders
+- The same event is quoted on two venues. On 8 Dec 00:52 CET, HL's BTC 40k touch (.455/.464) sat at the Deribit fair, and PM was 8c cheaper (.369).
+- **Fees:** HL outcome fees are ~0.14% on close/settle (deployerFeeScale 1). PM fee ~0.23c.
+- **Rule deltas:** PM uses Binance 1m Low (wicks) and a window ending 04:59 UTC. HL uses its perp mark with a 3s rule, ending 00:00 UTC.
+- **Re-scan whenever HL lists new touch strikes** (`research/2026-12-08-c15/xvenue.py`).
