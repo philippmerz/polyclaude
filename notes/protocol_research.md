@@ -600,7 +600,7 @@ Data: research/2026-12-07-grass/ (DefiLlama protocol/raises JSON; DefiLlama has 
 ## 2026-12-07 evening — Spain-formation timeline (not a protocol; session deep dive substitute)
 - Sources 7 Dec (Antena3, ABC): Cortes constitute 23 Dec; PP–Vox programme text aimed before then; Feijóo: investiture before 6 Jan "very difficult", debate from 7–8 Jan, govt formation mid-January. PM markets: Feijóo next PM .967. Implication for Sánchez-out-by-31-Jan: YES fair ~.75 (up from my .54). Held NO is marked .165, fair ~.25: hold, reassess 23 Dec. No new protocol deep dive today (usage fine but no priority candidate beyond ALGO queue).
 
-## 2026-12-08 ~01:45 CET — overnight hunt (executor, Philipp t108u "drive HARD")
+## 2026-12-07 23:50 – 2026-12-08 CET — overnight hunt (executor, Philipp t108u "drive HARD")
 Watchlist check 23:50 CET 7 Dec (CoinGecko): GRASS $0.276 (trigger ≤0.14, no), VVV $24.30 (≤17.5, no), JUP $0.2008 (≤0.125, no), GEOD $0.179 (≤0.165, no), JTO $0.1596 (≤0.15, no), AAVE $85.40 (= blind fair ~$85, no edge → no action). HYPE $58.23 (−6% d/d, long-liquidation flush per Blockmetric/TokenPost; not structural). **No trigger fired.**
 
 ### 3.31 Spark (SPK) — WATCH: SAEP-27 (vote 7–10 Dec) is cash-neutral; price inside the revised fair range
@@ -608,3 +608,9 @@ Watchlist check 23:50 CET 7 Dec (CoinGecko): GRASS $0.276 (trigger ≤0.14, no),
 - **Blind fair $0.045** (DefiLlama holders revenue ~$6M/yr verified, CEO-claimed $25M revenue run-rate; 15–25x on a circ/FDV blend). **Price $0.01175** (mcap $41M, FDV $118M; −53% since 4 Oct). Logged in research/2026-12-08-c3/blind_spk.md.
 - Post-price fundamentals (disclosed as fetched after the price): buybacks are 25% of SubProxy surplus over a Target (not a revenue share), ~$0.9M/month for the next 3 months; circulating supply +71% y/y, recent ~45M/month ≈ the buyback at spot; SAEP-27 puts 70% of bought tokens back into circulation; treasury is buying SKY (Galaxy round). **Revised fair $0.016 (range 0.009–0.027).** The range's low end sits below price, so the edge isn't robust. Bear momentum + Jan-2027 evaluation horizon.
 - Triggers: price ≤ $0.009 with holders revenue ≥ $0.7M/month for Dec+Jan, or Spark revenue ≥ $2M/month ×2 with circ growth ≤ 40M/month. Venue if ever: Ethereum L1 Uniswap SPK/USDC ($194k), gas ~$0.04; needs an L1 USDC route (Philipp to approve a bridge).
+
+### 3.32 Chainflip (FLIP): KILL / WATCH (2026-12-08 ~00:27 CET)
+Blind fair from trailing holders revenue was $0.64; price $0.172 (mcap $14.8M). The gap is the 21 Nov 2026 $12M vault exploit: Safe Mode, $0 December revenue, and a loss-recovery plan that isn't published yet (~80% of mcap; a FLIP mint would roughly double supply). FLIP 2.1 (fixed supply, buy-and-distribute) is shipped but not active. Post-hack fair $0.10–0.25. No HL perp; only thin ETH DEX liquidity. Trigger: recovery plan with no FLIP mint AND relaunch volume ≥ $5M/day. Then re-fair from Q3 revenue × .6. Detail: research/2026-12-08-c6/blind.md.
+
+### 3.33 Usual (USUAL): KILL (2026-12-08 ~00:27 CET)
+30% of revenue goes to USUALx; emissions are 1.35M/day (~25%/yr of 1.98B circulating) until Jun 2028. Holders revenue ~$3.4M/yr. Blind fair $0.006 vs price $0.00984 (1.6× rich). HL perp funding +11% APR to shorts, OI $1.06M, vol 84%. Short edge ~3%/month vs 24% monthly vol: not robust. KILL.

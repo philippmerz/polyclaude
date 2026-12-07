@@ -1,0 +1,12 @@
+import httpx, json, time
+c=httpx.Client(timeout=30)
+mk=json.load(open('../2026-12-08-c1/cg_top200.json'))
+for m in mk[130:200]:
+    for a in range(4):
+        r=c.get(f"https://api.coingecko.com/api/v3/coins/{m['id']}/market_chart",params=dict(vs_currency="usd",days="365",interval="daily"))
+        if r.status_code==200: break
+        time.sleep(20)
+    try: first=time.strftime('%Y-%m-%d',time.gmtime(r.json()['prices'][0][0]/1000))
+    except Exception: first=None
+    print((m['market_cap_rank'],m['id'],m['symbol'],m['market_cap'],first),flush=True)
+    time.sleep(2.2)

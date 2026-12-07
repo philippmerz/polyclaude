@@ -1,4 +1,4 @@
-# C3 — Spark (SPK) SAEP-27 vote (7–10 Dec): buyback -> 70% staker distribution / 30% burn + one-time burn of 203.8M treasury SPK. BLIND (01:45 CET 8 Dec)
+# C3 — Spark (SPK) SAEP-27 vote (7–10 Dec): buyback -> 70% staker distribution / 30% burn + one-time burn of 203.8M treasury SPK. BLIND (~23:59 CET 7 Dec)
 Hunch: a dated governance vote that converts a "treasury-recycled" buyback into real holder cash flow; narrative lag until the vote passes.
 Facts: DefiLlama Spark revenue 1y $6.71M, Nov-26 $1.37M; holders revenue (buybacks) Mar–Nov 2026 $0.3–0.9M/month (~$6M/yr). CEO claims ~$25M annualised revenue (3-month run-rate; includes Liquidity Layer/FX layer) [unverified].
 Proposal says "next buyback 2.68M USDS" for ~27.95M SPK of Nov purchases (implies a ~$0.096 90-day TWAP — this is a price leak, disclosed; fair below is from cash flows).
@@ -7,7 +7,7 @@ Economics of SAEP-27: total cash to the token is UNCHANGED (distribution ≈ bur
 Blind valuation: holder cash $6M (verified) to $25M (claimed) -> central $12M/yr; 15–25x -> $180–300M. Per token: FDV basis $0.018–0.030, circ basis $0.051–0.086. **Blind fair ≈ $0.045 (range 0.025–0.07).**
 Edge bar for a long: price ≤ $0.035 (≥25% below fair) with the vote passed.
 
-## PRICE (CoinGecko 01:50 CET): $0.01175, mcap $41.2M, FDV $117.5M, 24h vol $5.2M; -53% since 4 Oct ($0.0251). Uniswap L1 pools: SPK/USDC $194k, SPK/USDS $61k; L1 gas 0.16 gwei (~$0.04/swap).
+## PRICE (CoinGecko ~00:00 CET 8 Dec): $0.01175, mcap $41.2M, FDV $117.5M, 24h vol $5.2M; -53% since 4 Oct ($0.0251). Uniswap L1 pools: SPK/USDC $194k, SPK/USDS $61k; L1 gas 0.16 gwei (~$0.04/swap).
 Blind fair $0.045 vs price $0.0118 (price = 26% of blind fair).
 ## Post-price fundamentals (fetched AFTER the price; anchoring risk disclosed)
 1. Buyback sizing (Spark docs): monthly, 25% of SubProxy USDS above a Target Value (100% above 200% of target), executed vs a 90-day TWAP -> treasury-surplus driven, not a fixed revenue share. SAEP-27 "2.68M USDS" = next ~3 months (~$0.9M/month, ~$10.7M/yr); DefiLlama verified Mar–Nov avg $0.5M/month (~$6M/yr).
