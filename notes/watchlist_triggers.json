@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-01",
+  "updated": "2026-12-07",
   "comment": "Project-only crypto review triggers. Off-chain stocks and personal-brokerage monitoring were retired 2026-10-06. The previous mixed watchlist is retained in notes/longterm_watchlist_archive_2026-10-06.md and Git history. A price trigger requests fresh thesis, lawful route, exact instrument identity, net-cost and portfolio-risk review; it never authorizes an automatic entry. Project positions must fit the less-than-one-year horizon and January 2027 evaluation.",
   "triggers": [
     {
@@ -79,6 +79,17 @@
       "rationale": "2026-11-28 protocol_research §3.9: REVIEW trigger, not an automatic buy. Spot $0.241 (mcap $800M, ~16x holder rev $4.2M/30d). Entry <= $0.18 (~12x) ONLY IF Solana aggregator share >= 55% (DefiLlama) AND holder revenue >= $4M/month. Kill: share < 45% or team emissions re-opened. | 2026-12-05 re-underwrite (§3.9b): $4M/month holder-revenue gate was passed only by a Nov 10-16 one-off; blind fair $0.125 < price $0.1716 -> no buy; gate re-armed at <= $0.125 with ex-spike holder revenue >= $2.0M/month.",
       "added": "2026-11-28",
       "updated": "2026-12-05"
+    },
+    {
+      "ticker": "GRASS",
+      "type": "crypto",
+      "coingecko_id": "grass",
+      "entry_max": 0.14,
+      "horizon": "1y",
+      "route": "polyclaude",
+      "rationale": "2026-12-07 protocol_research §3.29: REVIEW trigger, not an automatic buy. Blind fair $0.20/token (FDV ~$200M, range $0.13-0.32) written before price; spot $0.2647 (mcap $194M, FDV $264M, -47% 30d) on 12-07 = 1.32x fair -> WATCH. Real non-crypto AI-lab revenue (FY25 ~$17M; H1-26 $14.5M reported / $11.35M cash-traced per Regen AUP; FY26 guide $65-75M unconfirmed) but token has no mechanical capture (discretionary ~$0.35M buybacks, revenue-share reportedly declined, node rewards in USDC), ~10.2M/month unlocks to ~Oct-2028. On hit: re-underwrite blind; <=5% of account (~$6) on Solana ONLY IF (a) verified H2-2026 revenue >= $25M (or Q3 >= $12M) AND (b) recurring revenue-funded GRASS buyback/burn or staker revenue share >= 10% of revenue is live AND (c) lawful Solana route with all-in cost <= 3% (SPL mint not yet verified; confirm exact mint from Grass official docs). CONVICTION review regardless of price <= $0.32 if (b) announced AND verified H2 revenue >= $40M. Kill: FY26 revenue < $35M or no H2 disclosure by end-Feb 2027; scraping/copyright suit naming Grass entities; Foundation sales above unlock pace.",
+      "added": "2026-12-07",
+      "updated": "2026-12-07"
     }
   ]
 }
