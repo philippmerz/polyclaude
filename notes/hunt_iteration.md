@@ -1091,3 +1091,7 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 - Watchlist re-check 00:16 CET: GRASS .274, VVV 24.1, JUP .200, GEOD .179, JTO .159, AAVE 85.7 (at fair). **No trigger.**
 ### O19. Lutnick Senate Banking hearing (17 Dec) mentions → **CANDIDATE: "Trump (10+ times)" NO** (memo `research/2026-12-08-n18/MEMO_lutnick_trump10_no.md`)
 - Blind (judgment) Trump10+ .85 → book .65/.75 → Rev corpus of 4 Lutnick Senate hearings: Trump 6/5/1/6 (never ≥10) → fair .25. NO at .35 = +39c, robust ✓ (74 sh at the .65 bid). Other legs within the haircut or judgment-only.
+### O20. Top AI lab by OpenRouter share, week 7–13 Dec → KILL
+- From rankings page data (top-20 models through 6 Dec): DeepSeek 36.7%, "typesafe" 28.5% (would be "Other"). Fair DeepSeek .85 vs book .93/.99. No edge. `research/2026-12-08-n19/`.
+### O21. Single-stock "above $K on Dec 11" ladders vs listed options → KILL
+- Nasdaq public Dec-11 option chains → smoothed-smile digitals for NVDA/TSLA/META/MU/AAPL/MSFT/AMZN/GOOGL (104 strikes). PM books sit within fair ± spread; max ≈2.5c, below the 5% fee curve and the 4c bar. These ladders are quoted off the options market. `research/2026-12-08-n20/`.
