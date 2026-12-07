@@ -1056,3 +1056,14 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
   - USUAL blind $0.006 vs $0.0098 (rich). A short on HL (funding +11% APR) has edge/vol ~0.12. KILL.
   - Lesson: check for hacks/halts before using trailing revenue.
 - Sub-bar note: a year-end NO-carry basket of data-resolvable markets yields ~1.5–2.5% in 3 weeks. Not a strategy at this bankroll.
+
+## 2026-12-08 ~00:05–00:16 CET — overnight deep hunt O7–O10 (executor; blind fair file written before every book read)
+### O7. US Nov tornado count (NCEI prelim) → KILL (efficient)
+- SPC filtered reports for Nov: 18 (`research/2026-12-08-n7/spc_nov_filtered.txt`). 10–24 bracket fair .95 vs ask .989. No edge.
+### O8. US Nov average egg price (BLS) → KILL (Sánchez rule)
+- Blind center $2.28 (wholesale crash) vs market ~2.36; Oct BLS 2.320 went UP while wholesale fell, which contradicts my premise. A 40-pt gap on the favoured bracket → missing info. `research/2026-12-08-n7/eggs_fair.md`.
+### O9. Sarawak state election (12 Dec) GPS seat count → NO TRADE
+- Blind: 77–79 .47 / 80+ .345. Book: 77–79 .28/.37, 80+ .15/.27, 74–76 .17/.36 (liq $11k, $40/24h).
+- Revision on new seat-level fundamentals (Pending won by 540 in 2021, Tanjong Batu by 23 votes, Batu Lintang 4-way, Pelagus "50:50", Ngemah incumbent running as an independent; ~10 live seats) puts expected GPS losses at ≈5 → fair 74–76 .36 / 77–79 .46 / 80+ .12. 77–79 +9c raw, robust .36 < .37 → fails haircut. `research/2026-12-08-n8/sarawak_fair.md`.
+### O10. Fed dissent count, 9 Dec → NO TRADE
+- Blind P(0) .40 vs PM .64/.68 (liq $39k). Kalshi per-person bids imply P(0) ≈ .64, consistent with PM. 26-pt gap → Sánchez rule. Post-book: Waller "plans to support at least a quarter-point hike"; the hike-vs-hold dissenters (Hammack/Logan/Kashkari) are satisfied by a hike (Sep hike: 0 dissents). Revised P(0) .55 → NO-on-0 robust .35 < .36. `research/2026-12-08-n9/fed_dissent_fair.md`.
