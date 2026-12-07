@@ -1103,3 +1103,5 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
   - Volmex BVIV/EVIV crash-time glitch prints (BVIV hourly 39.79; EVIV 1-min 53.02 at 4 Dec 23:45 UTC) make the "dip to" legs resolution-ambiguous. KILL.
   - Everything else is ≤ 3c (USDT 200B NO 3c, PYUSD/USDTb depeg NO 2.7c, PumpSwap 2.8c). KILL.
 - **C9b correction**: the Upbit-WLFI gate run earlier passed P(YES) as `--my-p`. Re-run correctly: robust 6.8c, NEED_REVIEW. Upgraded to a lower-confidence CANDIDATE; memo `research/2026-12-08-c9/MEMO_upbit_wlfi_delist_NO.md` (recommends half size at most).
+### O22. Trump Truth Social weekly post counts → KILL (efficient)
+- Resolution-source API (xtracker) block bootstrap: every bracket within ±5c of the book except 6–7c raw on Dec1–8 100–119 and Dec8–15 200+, which fail the haircut. `research/2026-12-08-n21/`.
