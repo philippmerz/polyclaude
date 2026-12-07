@@ -1,0 +1,8 @@
+== university-of-michigan-consumer-sentiment-december-2026 vol24 54 liq 8551
+  <44.0                                    bid [(0.007, 143.97), (0.006, 250.0)] ask [(0.049, 6.02), (0.05, 42.62)] feesEnabled=True negRisk=True
+  44.0 to 46.9                             bid [(0.004, 72.12), (0.003, 60.2)] ask [(0.023, 33.92), (0.034, 77.87)] feesEnabled=True negRisk=True
+  47.0 to 49.9                             bid [(0.004, 150.0), (0.003, 272.2)] ask [(0.027, 0.76), (0.071, 40.0)] feesEnabled=True negRisk=True
+  50.0 to 52.9                             bid [(0.006, 150.0), (0.005, 75.0)] ask [(0.044, 20.0), (0.051, 30.0)] feesEnabled=True negRisk=True
+  53.0 to 55.9                             bid [(0.54, 285.53), (0.53, 170.0)] ask [(0.58, 341.56), (0.59, 150.0)] feesEnabled=True negRisk=True
+  56.0 to 58.9                             bid [(0.383, 80.0), (0.379, 21.95)] ask [(0.428, 231.77), (0.429, 55.0)] feesEnabled=True negRisk=True
+  59.0+                                    bid [(0.004, 57.56), (0.003, 235.58)] ask [(0.016, 199.99), (0.02, 5.42)] feesEnabled=True negRisk=True
