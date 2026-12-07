@@ -1112,3 +1112,5 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 ### O25. UMich Dec final ICS (prelim 55.7, 0.3 below the bracket edge) → NO TRADE
 - Fair 53–55.9 .64 / 56–58.9 .32 (revision ~N(−0.4,1.4), from memory). Book .54/.58 and .383/.428 → 6c raw, fails the haircut. `research/2026-12-08-n24/`
 - **C12 PM price-touch ladders (35 events, 316 legs; 2026 + December)**: mechanical GBM touch fairs before books, then a fat-tail check. Near-money legs are fair. The cheap-looking NO on deep crash legs (ETH ≤ 1000/800, XRP .40, AVAX 3, ENA .04, PUMP .001; NO .83–.95) is fair against the empirical post-crash alt tails (P .03–.19). KILL. Caught a "done-leg" error: the rolling `-from-<date>` re-listings need each market's own start (`research/2026-12-08-c12/blind.md`).
+### O26. Christmas songs in the Hot 100 top 10, chart of 2 Jan 2027 (second-tier list) → KILL
+- Blind fair suggested Dean NO and Feliciano NO. Six seasons of Billboard final-week charts show Dean firmly top 10 (7–8) and Feliciano at 11 → revised fair matches the book. `research/2026-12-08-n25/`
