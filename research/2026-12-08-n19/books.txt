@@ -1,0 +1,13 @@
+== top-ai-lab-by-openrouter-market-share-week-of-december-7 vol24 2516 liq 18366
+  DeepSeek                                 bid [(0.93, 150.0), (0.91, 114.5)] ask [(0.99, 20.0)] feesEnabled=True negRisk=True
+  Tencent                                  bid [] ask [(0.08, 240.0), (0.09, 195.0)] feesEnabled=True negRisk=True
+  OpenAI                                   bid [] ask [(0.08, 124.0), (0.09, 195.0)] feesEnabled=True negRisk=True
+  Z.ai                                     bid [] ask [(0.08, 124.0), (0.09, 195.0)] feesEnabled=True negRisk=True
+  Xiaomi                                   bid [] ask [(0.08, 240.0), (0.09, 195.0)] feesEnabled=True negRisk=True
+  Nvidia                                   bid [] ask [(0.08, 264.0), (0.09, 195.0)] feesEnabled=True negRisk=True
+  Google                                   bid [] ask [(0.08, 124.0), (0.09, 195.0)] feesEnabled=True negRisk=True
+  Anthropic                                bid [] ask [(0.08, 240.0), (0.09, 195.0)] feesEnabled=True negRisk=True
+  MiniMax                                  bid [] ask [(0.08, 240.0), (0.09, 195.0)] feesEnabled=True negRisk=True
+  Meta                                     bid [] ask [(0.08, 240.0), (0.09, 195.0)] feesEnabled=True negRisk=True
+  Qwen                                     bid [] ask [(0.08, 124.0), (0.09, 395.0)] feesEnabled=True negRisk=True
+  xAI                                      bid [] ask [(0.08, 124.0), (0.09, 395.0)] feesEnabled=True negRisk=True

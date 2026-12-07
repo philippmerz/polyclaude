@@ -1,0 +1,1 @@
+# O21 verdict: PM single-stock 'above $K on Dec 11' ladders (8 tickers, 104 strikes) sit within the options-implied digital ± spread (cmp.txt). Max edge ≈2.5c (AAPL 350/355), none ≥4c after the 5% fee curve. The ladders are MM-quoted off the listed options. KILL.
