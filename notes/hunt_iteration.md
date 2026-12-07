@@ -1067,3 +1067,15 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 - Revision on new seat-level fundamentals (Pending won by 540 in 2021, Tanjong Batu by 23 votes, Batu Lintang 4-way, Pelagus "50:50", Ngemah incumbent running as an independent; ~10 live seats) puts expected GPS losses at ≈5 → fair 74–76 .36 / 77–79 .46 / 80+ .12. 77–79 +9c raw, robust .36 < .37 → fails haircut. `research/2026-12-08-n8/sarawak_fair.md`.
 ### O10. Fed dissent count, 9 Dec → NO TRADE
 - Blind P(0) .40 vs PM .64/.68 (liq $39k). Kalshi per-person bids imply P(0) ≈ .64, consistent with PM. 26-pt gap → Sánchez rule. Post-book: Waller "plans to support at least a quarter-point hike"; the hike-vs-hold dissenters (Hammack/Logan/Kashkari) are satisfied by a hike (Sep hike: 0 dissents). Revised P(0) .55 → NO-on-0 robust .35 < .36. `research/2026-12-08-n9/fed_dissent_fair.md`.
+### O11. Avengers: Doomsday opening weekend → KILL (Sánchez rule)
+- Blind (tracking: BOT $404M pin, presales $400–425M, Deadline $300M+): median $395M → 400m+ .46. Book 400m+ .83/.85 (liq $127k). 38-pt gap on a liquid book. `research/2026-12-08-n10/`.
+### O12. Dominica GE winner (16 Dec) → KILL
+- Blind DLP .93 / UWP .065 (UWP fields 16 of 21). Book DLP .971/.982, UWP .01/.028 → 3.7c raw, fails. `research/2026-12-08-n11/`.
+### O13. Earnings "beat consensus" markets → KILL (backtest falsified)
+- 1,630 closed PM earnings markets: calibrated at T-24h (.736 realized vs .712 priced). Serial beaters priced <.80 at T-48/72h beat only 56–60% (−5c/−10c after costs). ADBE .62 is explained: PM strike $6.46 vs guidance $6.30–6.35 / consensus $6.33. Lesson: compare strike to current consensus. `research/2026-12-08-n12/`.
+### O14. #1 Spotify US song, week labelled 11 Dec → KILL (efficient)
+- kworb daily: Brenda Lee leads by 561k (11%) after 3/7 days → fair .965; book .94/.98. `research/2026-12-08-n13/`.
+### O15. LA-05 / LA-06 House runoff margins (12 Dec) → NO TRADE (model-mean dependent)
+- Primary party totals: LA-05 R+26.2, LA-06 R+16.2 (two-way). Early vote (Spoonbill): LA-05 Black share 35→37%; LA-06 EBR R returned faster than D. Revised LA-05 24–28 ≈ .23 vs ask .13–.14; LA-06 16–20 ≈ .26–.30 vs .19 (20 sh). Both fail the haircut once the mean moves 2 pts. `research/2026-12-08-n14/`.
+### O16. G20 Miami attendance → KILL (Sánchez: market has confirmations for Sheinbaum/Nawrocki/MBS). `research/2026-12-08-n15/`.
+### O17. Netflix weekly top-10 (8 markets) → KILL: books at .95–.99 by T-1 and the market beat my public daily-rank model badly (global #2 movie Grinch .93 vs my .04). `research/2026-12-08-n16/`.

@@ -1,0 +1,8 @@
+# O13 Earnings "beat consensus EPS" markets — KILL (backtest falsified the hunch)
+Hunch: thin PM earnings markets underprice serial beaters (ADBE/AVGO/MU historically beat; current books ADBE .58/.62, AVGO .54/.71, MU .60/.91, LULU .21/.47 vs my blind .95/.92/.85/.80 in eps_blind.json, written before the books).
+Backtest (bt_pull.py, bt_hist*.py, bt_an.py; 1,630 closed PM earnings markets, Sep 2025–Dec 2026, prices-history mids):
+- Overall calibration at T-24h is good: beat rate .736 vs mean price .712; buckets within ±2c except .3–.5 (+7.7c, n=174, ~2σ).
+- "All prior PM quarters beat" and p24<.8, buying at p24+3c: +3.9c ± 4.3c/share (n=102) → not significant.
+- Direct test of the current setup: serial beaters (all prior beats, prior p24 avg ≥.88) priced <.80 at T-72h/T-48h beat only 60%/56% vs mean price .62/.63 → −5c/−10c after 3c costs. A low price on a serial beater carries real information (a raised consensus/strike, guidance risk).
+ADBE's own history: p24 .93–.94 in each of the last 4 quarters, all beats; this quarter it has traded .52–.62 on $10k volume for 5 days → the market knows something about this strike (6.46). Not tradeable on my prior. KILL.
+Root cause found (post-book): the PM strike $6.46 is NOT current consensus. Adobe guided FQ4 non-GAAP EPS $6.30–6.35, consensus ~$6.33 (MarketBeat/AlphaStreet). Needs ≥$6.47 = ≥12c above guidance top; recent Adobe beats vs guide-top were roughly +4..+13c (my recollection, ~2 of 5 at ≥+11c) → fair ≈ .45–.6. Market .60 is fine. Lesson: always compare the PM strike with the current consensus/guidance; "strike as of market creation" can drift.

@@ -1,0 +1,63 @@
+== what-will-be-the-top-us-netflix-movie-this-week-december-8 vol24 305 liq 14379
+  In a Holidaze                            bid [] ask [(0.008, 10.0), (0.009, 307.86)] feesEnabled=True negRisk=True
+  Spider-Man: Brand New Day                bid [] ask [(0.001, 171.67), (0.009, 40.0)] feesEnabled=True negRisk=True
+  The Super Mario Galaxy Movie             bid [(0.994, 23.81), (0.991, 30.51)] ask [(0.998, 20.0), (0.999, 130.0)] feesEnabled=True negRisk=True
+  Steps                                    bid [] ask [(0.001, 171.67), (0.009, 40.0)] feesEnabled=True negRisk=True
+  Dr. Seuss' The Grinch                    bid [] ask [(0.019, 40.0), (0.02, 152.0)] feesEnabled=True negRisk=True
+  The Mosquito Bowl                        bid [] ask [(0.006, 74.29), (0.018, 40.0)] feesEnabled=True negRisk=True
+  All for Christmas                        bid [] ask [(0.001, 33.86), (0.003, 83.0)] feesEnabled=True negRisk=True
+  Guarding Stars                           bid [] ask [(0.009, 40.0), (0.01, 27.59)] feesEnabled=True negRisk=True
+  The Hunchback, Soul of Paris             bid [] ask [(0.006, 138.28), (0.018, 40.0)] feesEnabled=True negRisk=True
+  Dancing With a Murderer                  bid [] ask [(0.009, 40.0), (0.01, 25.95)] feesEnabled=True negRisk=True
+  The Gallerist                            bid [] ask [(0.001, 161.66), (0.009, 40.0)] feesEnabled=True negRisk=True
+== what-will-be-the-2-us-netflix-movie-this-week-december-8 vol24 2601 liq 9338
+  In a Holidaze                            bid [(0.982, 5.0), (0.981, 30.83)] ask [(0.995, 12.0), (0.998, 500.0)] feesEnabled=True negRisk=True
+  Spider-Man: Brand New Day                bid [] ask [(0.01, 23.9), (0.019, 10.0)] feesEnabled=True negRisk=True
+  The Super Mario Galaxy Movie             bid [] ask [(0.011, 46.07), (0.029, 40.0)] feesEnabled=True negRisk=True
+  Steps                                    bid [] ask [(0.01, 42.96), (0.029, 40.0)] feesEnabled=True negRisk=True
+  The Mosquito Bowl                        bid [] ask [(0.019, 20.0), (0.028, 40.0)] feesEnabled=True negRisk=True
+  All for Christmas                        bid [] ask [(0.018, 10.0), (0.019, 20.0)] feesEnabled=True negRisk=True
+  Guarding Stars                           bid [] ask [(0.018, 43.92), (0.029, 30.0)] feesEnabled=True negRisk=True
+  The Hunchback, Soul of Paris             bid [] ask [(0.017, 23.9), (0.029, 40.0)] feesEnabled=True negRisk=True
+  Dancing With a Murderer                  bid [] ask [(0.019, 30.0), (0.02, 73.92)] feesEnabled=True negRisk=True
+  The Gallerist                            bid [] ask [(0.018, 28.9), (0.02, 56.98)] feesEnabled=True negRisk=True
+== what-will-be-the-top-us-netflix-show-this-week-december-8 vol24 538 liq 5632
+  The Hunting Wives: Season 2              bid [(0.971, 20.0), (0.97, 10.31)] ask [(0.994, 6.46), (0.995, 20.0)] feesEnabled=True negRisk=True
+  From: Season 2                           bid [] ask [(0.02, 5.0), (0.032, 40.0)] feesEnabled=True negRisk=True
+== what-will-be-the-2-us-netflix-show-this-week-december-8 vol24 723 liq 8777
+  Pride and Prejudice: Limited Series      bid [] ask [(0.001, 46.02), (0.031, 25.0)] feesEnabled=True negRisk=True
+  Trinity: Season 1                        bid [(0.962, 31.44), (0.959, 31.51)] ask [] feesEnabled=True negRisk=True
+  Salish's 12 Games of Christmas: Season 1 bid [] ask [(0.001, 41.01), (0.031, 25.0)] feesEnabled=True negRisk=True
+  The Trials of Karen Read: Season 1       bid [] ask [(0.026, 98.01), (0.031, 25.0)] feesEnabled=True negRisk=True
+  2 Broke Girls: Season 1                  bid [] ask [(0.001, 110.06), (0.044, 40.0)] feesEnabled=True negRisk=True
+  Selling Sunset: Season 10                bid [] ask [(0.001, 63.01), (0.038, 40.0)] feesEnabled=True negRisk=True
+  From: Season 1                           bid [] ask [(0.045, 40.0), (0.046, 31.0)] feesEnabled=True negRisk=True
+  From: Season 2                           bid [] ask [(0.048, 31.0), (0.049, 40.0)] feesEnabled=True negRisk=True
+  Collect & Praise: Season 1               bid [] ask [(0.001, 98.03), (0.021, 50.0)] feesEnabled=True negRisk=True
+== what-will-be-the-top-global-netflix-movie-this-week-december-8 vol24 1506 liq 7405
+  In a Holidaze                            bid [(0.987, 15.41), (0.981, 0.58)] ask [(0.999, 130.0)] feesEnabled=True negRisk=True
+  The Super Mario Galaxy Movie             bid [] ask [(0.001, 298.78), (0.049, 40.0)] feesEnabled=True negRisk=True
+  Steps                                    bid [] ask [(0.019, 10.0), (0.02, 14.61)] feesEnabled=True negRisk=True
+  Dr. Seuss' The Grinch                    bid [] ask [(0.03, 10.0), (0.031, 63.3)] feesEnabled=True negRisk=True
+  The Mosquito Bowl                        bid [] ask [(0.001, 261.79), (0.047, 40.0)] feesEnabled=True negRisk=True
+  All for Christmas                        bid [] ask [(0.001, 299.79), (0.03, 10.0)] feesEnabled=True negRisk=True
+  Guarding Stars                           bid [] ask [(0.047, 40.0), (0.048, 35.73)] feesEnabled=True negRisk=True
+  The Hunchback, Soul of Paris             bid [] ask [(0.001, 215.29), (0.049, 40.0)] feesEnabled=True negRisk=True
+  Dancing With a Murderer                  bid [] ask [(0.001, 298.78), (0.049, 40.0)] feesEnabled=True negRisk=True
+  The Gallerist                            bid [] ask [(0.001, 298.78), (0.049, 40.0)] feesEnabled=True negRisk=True
+== what-will-be-the-2-global-netflix-movie-this-week-december-8 vol24 2647 liq 12330
+  In a Holidaze                            bid [] ask [(0.05, 411.84), (0.061, 15.41)] feesEnabled=True negRisk=True
+  Spider-Man: Brand New Day                bid [] ask [(0.031, 65.39), (0.032, 60.0)] feesEnabled=True negRisk=True
+  The Super Mario Galaxy Movie             bid [(0.012, 20.0), (0.01, 100.0)] ask [(0.077, 30.0), (0.079, 30.0)] feesEnabled=True negRisk=True
+  Steps                                    bid [] ask [(0.017, 343.8), (0.064, 25.0)] feesEnabled=True negRisk=True
+  Dr. Seuss' The Grinch                    bid [(0.918, 90.0), (0.917, 33.47)] ask [(0.953, 0.02), (0.97, 26.56)] feesEnabled=True negRisk=True
+  All for Christmas                        bid [] ask [(0.001, 314.78), (0.021, 50.0)] feesEnabled=True negRisk=True
+  Guarding Stars                           bid [] ask [(0.026, 393.8), (0.027, 90.0)] feesEnabled=True negRisk=True
+  Dancing With a Murderer                  bid [] ask [(0.05, 347.8), (0.071, 40.0)] feesEnabled=True negRisk=True
+  The Gallerist                            bid [] ask [(0.05, 357.8), (0.071, 40.0)] feesEnabled=True negRisk=True
+== what-will-be-the-top-global-netflix-show-this-week-december-8 vol24 10 liq 6178
+  Trinity: Season 1                        bid [(0.951, 61.18), (0.95, 108.0)] ask [(0.998, 90.0), (0.999, 130.0)] feesEnabled=True negRisk=True
+  From: Season 1                           bid [] ask [(0.041, 69.45), (0.046, 10.0)] feesEnabled=True negRisk=True
+== what-will-be-the-2-global-netflix-show-this-week-december-8 vol24 1215 liq 2603
+  Pride and Prejudice: Limited Series      bid [(0.95, 10.0), (0.801, 25.0)] ask [(0.985, 40.0), (0.99, 20.0)] feesEnabled=True negRisk=True
+  The Hunting Wives: Season 2              bid [(0.01, 0.05), (0.001, 130.0)] ask [(0.028, 50.0), (0.029, 10.0)] feesEnabled=True negRisk=True
