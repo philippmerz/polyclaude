@@ -4,7 +4,7 @@ BLIND prior: excess return vs BTC from T−30 to T+3 is −4% ± 4% per event. H
 Bar: mean short return net of funding and fees > +5% per event, with t > 2.5 (events clustered by date), and the same sign in the 2026 subsample. Otherwise KILL.
 Data: DefiLlama free emissions datasets (defillama-datasets.llama.fi/emissions/<slug>), CoinGecko 365d prices, HL fundingHistory.
 
-## Result (~00:52 CET): study.py 0.02, 220 cliff events ≥ 2% of unlocked supply, 109 HL-listed tokens, Jan 2025 – Nov 2026
+## Result (~00:28 CET): study.py 0.02, 220 cliff events ≥ 2% of unlocked supply, 109 HL-listed tokens, Jan 2025 – Nov 2026
 | Sample | n | Short net, T−30 → T+3 | t_month |
 |---|---|---|---|
 | ALL | 220 | +15.1% | 3.3 |
