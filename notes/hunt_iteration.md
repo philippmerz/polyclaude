@@ -1032,3 +1032,15 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 - **C1f "FDV above X one day after launch" ladders** (rule: NO if no launch by 31 Dec → YES ≤ P(launch)): OpenSea/MetaMask/Felix/Pacifica/Ostium NO asks .975–.998. Already arbitraged. **KILL.**
 - **C1g crypto IPOs** (Kraken Q2-27 target, Consensys/OKX no public S-1; US IPO needs a public S-1 ≥15 days pre-roadshow): Kraken legs NO .981–.993, OKX NO .986, Consensys NO .993; Clarity Act signed 2026 NO .981 vs .99. **KILL.**
 - **Takeaway:** the PM crypto catalogue is efficient to 1–3c in the near-certain zone. Sub-bar observation for Philipp: a "year-end NO-carry basket" (S&P YES .97, gold NO .97, MSTR-bankruptcy NO .978, Kraken $16B NO .986, …) yields ~1.5–2.5% in 3 weeks (~30–45% annualised) with small correlated tail risk. That beats idle USDC but doesn't meet the 4c bar, so I'm not proposing it.
+
+### O4. Swiss Federal Council by-election (Assembly vote Wed 9 Dec) → NO TRADE
+- PRICE-CONTAMINATED: a search snippet showed PM ~70/22 before my fair. Fair (`research/2026-12-08-n4/swiss_fc_fair.md`): Chiesa .72 / Aeschi .15 / non-ticket Romand .10 / other .03. Book 01:00 CET: Chiesa .62/.776 (wide), Aeschi .19/.25, Schnegg .013, Amaudruz .012. On reflection non-ticket wins are 0 of ~12 elections since 2008 and the SVP exclusion clause deters them, so .03–.05 for Romands is fine → market roughly right. Aeschi NO .81 vs fair .85 = 4c → fails haircut.
+
+### O5. BTC difficulty adjustment at block 979,776 (≈11 Dec) → KILL (book too thin/wide)
+- Mechanical fair (`research/2026-12-08-n5/diff_mc.py`, block timestamps from mempool.space, before book): 1448/2016 blocks at 640s; last 144–288 blocks 645–647s (hashrate easing with BTC ~$48k). Down>7% .30 (.25–.37), Down 3–7% .69, rest ~0.
+- Book: Down>7% .01/.39, Down 3–7% .57/.89, liq $871 → no taker edge; a maker bid (e.g. Down 3–7% at .58–.60) is the only angle and the size is trivial.
+
+### O6. Warsh 9 Dec press-conference mention market → **CANDIDATE: "AI / Artificial Intelligence" YES** (memo `research/2026-12-08-n6/MEMO_warsh_AI_yes.md`)
+- Fed transcripts for all 7 2026 pressers in `research/2026-12-08-n6/tx/`; chair-only counts via `count2.py` (first parser `count.py` mis-attributed segments: caught by context check before deciding).
+- Warsh Jun/Jul/Sep/Oct: Inflation 19/28/18/20, Job 10/4/7/10, AI 6/4/2/2, Geopolitical 0/0/3/4, President 1/0/2/0, Family fight 3/4/0/1, Volatility 0/0/0/1, Gas 0/0/0/1, Dollar 0/2/0/0, Japan 0/0/0/1.
+- Book 01:25 CET vs fair: **AI YES ask .73 vs .85 (+11.8c, robust .75 > .73 ✓)**; Volatility NO .63 vs .70–.75 (fails haircut at .70); Geopolitical NO .32 vs .42 (fails); Inflation20+ .51 vs .55; others within 3–8c.
