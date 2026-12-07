@@ -1,0 +1,10 @@
+# O19 Lutnick Senate Banking hearing (17 Dec, under oath) mentions — blind fair before book
+Facts (CNBC/WaPo/Reuters 2–6 Dec): public hearing on why Commerce didn't restrict Nvidia AI-chip exports or blacklist Megaspeed (Singapore data-center firm accused of diverting chips to China); Cantwell asked for a joint Banking+Commerce hearing; bipartisan scrutiny. Lutnick style: says "President Trump" constantly; blames the prior administration.
+No transcript corpus of 2026 Lutnick hearings collected (time-boxed); fairs are judgmental.
+Fair YES: Trump (10+) .85 | Chip (10+) .90 | Megaspeed .65 | Xi/Jinping .40 | Taiwan .50 | Smuggling/Smuggled .80 | Biden .65 | Tariff .60 | Rubio/Bessent .35 | I Don't Recall/I Do Not Recall .35 | Spy/Affair .25
+
+## Book (read after fair, ~00:36 CET 8 Dec; books.txt; new market, liq $1.4k): Trump10+ .65/.75 | Chip10+ .66/.78 | Megaspeed .81/.87 | Xi .09/.98 | Taiwan .06/.90 | Smuggling .79/.91 | Biden .08/.88 | Tariff .04/.94 | Rubio/Bessent .10/.86 | I don't recall .03/.88 | Spy/Affair .02/.77.
+## Post-book corpus (new fundamentals, disclosed): Lutnick-only text of 4 Senate hearings on Rev (rev_count.py): confirmation 30 Jan 2025 (8.8k words), approps 9 Jun 2025 (8.8k), approps/Epstein 10 Feb 2026 (6.2k), approps 23 Apr 2026 (4.6k).
+"Trump" counts 6 / 5 / 1 / 6 — never ≥10 even at 8.8k words (avg 0.63 per 1,000 Lutnick words). Chips 8/7/0/11. Biden 0/4/1/0. Tariff 24/15/3/6. Taiwan 1/0/0/0. Xi 0/0/0/2. Smuggl* 0 everywhere. "I don't recall" 0/0/1/0. Spy/Affair 0.
+Revised fair: Trump10+ .25 (a 3-h joint hearing with ~12k Lutnick words → ~7.6 expected, overdispersed; the Nvidia-China sales were the President's call so he may cite "President Trump" more) | Chip10+ .85 | Megaspeed .70 | Smuggling .60 | Biden .45 | Tariff .70 | Taiwan .30 | Xi .30 | I don't recall .30 | Spy/Affair .10.
+Verdict: **Trump10+ NO at .35 (YES bid .65 ×74) vs fair NO .75 → +40c, robust .65 > .35 ✓ → memo.** Chip10+ YES .78 vs .85 (+7c, robust ✗). Smuggling NO .21 vs .40 (+19c, robust .30 ✓ but judgment-only on a topic word; skip). Megaspeed NO .19 vs .30 (robust ✗).

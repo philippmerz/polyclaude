@@ -1089,3 +1089,5 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 - **C9a Zcash "Orchard confirmed exploited by 31 Dec"**: Ironwood turnstile is live, 91% migrated, 310k ZEC left. Fair YES .015, NO ask .962, edge 2.3c. KILL.
 - **C9b WLFI/USD1 major-exchange delisting**: Upbit has issued no 유의 designation. Fairs WLFI-any Dec .04 / Mar .13. Most legs are within 1–3c. **Upbit-by-Mar NO .72 vs fair .89 (17c raw)**, but tail×3 robust is negative and the gate says SKIP. KILL; WATCH for a 유의 designation (`research/2026-12-08-c9/blind_wlfi.md`).
 - Watchlist re-check 00:16 CET: GRASS .274, VVV 24.1, JUP .200, GEOD .179, JTO .159, AAVE 85.7 (at fair). **No trigger.**
+### O19. Lutnick Senate Banking hearing (17 Dec) mentions → **CANDIDATE: "Trump (10+ times)" NO** (memo `research/2026-12-08-n18/MEMO_lutnick_trump10_no.md`)
+- Blind (judgment) Trump10+ .85 → book .65/.75 → Rev corpus of 4 Lutnick Senate hearings: Trump 6/5/1/6 (never ≥10) → fair .25. NO at .35 = +39c, robust ✓ (74 sh at the .65 bid). Other legs within the haircut or judgment-only.
