@@ -1133,3 +1133,8 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 - **HYPE 50:** pair .9165, lock ~7.9c, but the Binance futures basis is unverified. WATCH.
 - **Watchlist sweep 00:50 CET (`notes/watchlist_triggers.json`):** UNI 3.92 (trigger 3.25), GEOD .179 (.165), VVV 23.9 (17.5), SYRUP .068 (.05), PENDLE .93 (.80), JUP .200 (.125), GRASS .274 (.14). No new trigger fired.
   - AAVE 85.1 is below its 105 review trigger, but that one is already known: the price is at the ~$85 fair, so there's no edge.
+
+## 2026-12-08 00:50 CET → overnight deep hunt, second executor (O30+)
+- O29-n29 catalogue: `research/2026-12-08-n29/` (11,234 open events ending ≤10 Jan via /events/keyset; 1,162 non-crypto/non-sports). Only 3 open mention markets (Warsh/Obama/Lutnick — owned by another agent).
+### O30. Canada 6 by-elections (7 Dec), # Liberal wins → **CANDIDATE (small, time-critical): "exactly 4" NO** (memo `research/2026-12-08-n30/MEMO_canada_byelections_4_no.md`)
+- Blind (00:53 CET): P(4) .32; after the model survey (Rosemont Lib 12–92% across models) P(4) .34–.37 → NO fair .63–.66 vs NO ask .53 (10–13c; haircut passes at the margin). 12 NO ≤ .53. Polls close 03:30 CET; don't trade after that.
