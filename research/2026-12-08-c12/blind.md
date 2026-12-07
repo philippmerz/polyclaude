@@ -1,6 +1,6 @@
 # C12 PM price-touch ladders (2026 + December), blind fairs in fairs.json (written 00:41 CET before any book). GBM continuous touch, σ = 85/15 blend of max/min(30d,90d) HL daily realized vol; band σ×0.75 and σ×1.3; 'done' = touched since event start per HL daily candles. Bar: YES p_lo − ask ≥ 4c, or NO (1−p_hi) − ask ≥ 4c; done legs: YES ask ≤ .95 (UMA carry, needs a source check).
 
-## Result (~00:52 CET)
+## Result (~00:46 CET)
 - 316 legs priced (books.json).
 - **Methodology error caught:** my "done" flag used the event start, but many legs are rolling re-listings (`-from-june-8`, `-from-december-5`, …). recheck.py re-ran each against its own market start on Binance 1h data: none of the 36 flagged legs is actually done. Near-money legs re-priced with the same GBM (post-book, mechanical; disclosed) are all within the σ band. No edge.
 - Deep-OTM crash legs looked rich under GBM: ETH 1000/900/800, XRP .40, AVAX 3, ENA .04, PUMP .001 had NO asks .83–.95 vs GBM robust 4–6c.
