@@ -1,5 +1,5 @@
 # DECISION MEMO (candidate, NOT executed) — Warsh Dec presser "AI / Artificial Intelligence" YES
-Prepared 01:40 CET 8 Dec 2026 by the overnight hunt executor. New position → needs a high-effort decision by the operator session.
+Prepared 00:08 CET 8 Dec 2026 by the overnight hunt executor. New position → needs a high-effort decision by the operator session.
 
 ## Market
 - Event `what-will-kevin-warsh-say-during-december-press-conference`, leg "AI / Artificial Intelligence" (conditionId 0x0151fa6906…). Presser Wed 9 Dec 2026 14:30 ET = 20:30 CET (intro statement + Q&A both count).
@@ -11,7 +11,7 @@ Prepared 01:40 CET 8 Dec 2026 by the overnight hunt executor. New position → n
 - Dec context: AI boom framed as main driver of capex and some inflation (Oct Q&A), Nov payrolls −6k (AI-and-jobs question likely), hike meeting.
 - **Fair 0.85** (Laplace on 4/4 = .83; bumped for topic salience). Pessimistic .75.
 
-## Book (CLOB 01:25 CET)
+## Book (CLOB 00:07 CET)
 - YES bid .71×460 / ask **.73×281**, .74×62. Size ≤ 5% of account (~$6.4 at whole account ≈ $128) → **8 shares @ .73 = $5.84** fills entirely at the top level.
 
 ## Economics
