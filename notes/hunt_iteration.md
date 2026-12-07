@@ -1119,3 +1119,5 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 ### O28. Serbia presidential election 27 Dec, Saičić vote share (SNS boycott) → NO TRADE / WATCH
 - Fair centre ~72% (<70 .38). Book is a new empty shell (bids ≤.25, asks ≥.41). Revisit once it fills. `research/2026-12-08-n27/`
 - **C14 HIP-3 extreme funding as carry** (xyz:BRENTOIL −88% APR snapshot, SKHX −115%, …): 120d backtest. Brent funding is persistently −36% APR, but the long-Brent/short-CL pair returns +24% APR at t 1.1 with H2 negative. The SKHX spike isn't persistent. KILL; WATCH the Brent/CL pair to mid-Feb (`research/2026-12-08-c14/blind.md`).
+### O29. Saga governor, 20 Dec → NO TRADE (Sánchez)
+- Blind .95 for the incumbent vs book .66. News: conservative split, LDP free vote, challenger backed by Ishin, Sanseito and Hoshu. Revised fair ~.73 → fails the haircut. `research/2026-12-08-n28/`

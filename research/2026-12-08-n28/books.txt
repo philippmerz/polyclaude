@@ -1,0 +1,4 @@
+== saga-gubernatorial-election-winner-2026 vol24 22 liq 1743
+  Yoshinori Yamaguchi                      bid [(0.63, 142.4), (0.59, 5.0)] ask [(0.66, 304.5), (0.67, 600.0)] feesEnabled=True negRisk=True
+  Yukari Yoshida                           bid [(0.34, 423.71), (0.33, 232.49)] ask [(0.36, 392.0), (0.37, 369.2)] feesEnabled=True negRisk=True
+  Other                                    bid [] ask [] feesEnabled=True negRisk=True
