@@ -1,0 +1,25 @@
+== avengers-doomsday-opening-weekend-box-office vol24 31323 liq 126746
+  <260m                                    bid [] ask [(0.001, 856.31), (0.002, 516.76)] feesEnabled=True negRisk=True
+  260m-300m                                bid [] ask [(0.001, 997.51), (0.002, 546.76)] feesEnabled=True negRisk=True
+  300m-340m                                bid [(0.008, 224.0), (0.007, 2702.34)] ask [(0.012, 320.0), (0.014, 58.33)] feesEnabled=True negRisk=True
+  340m-360m                                bid [(0.028, 1079.43), (0.022, 300.0)] ask [(0.029, 19.42), (0.03, 138.78)] feesEnabled=True negRisk=True
+  360m-400m                                bid [(0.11, 670.0), (0.1, 2241.0)] ask [(0.13, 628.32), (0.14, 1239.19)] feesEnabled=True negRisk=True
+  400m+                                    bid [(0.83, 1230.0), (0.82, 3621.95)] ask [(0.85, 595.56), (0.86, 1579.95)] feesEnabled=True negRisk=True
+== avengers-doomsday-opening-weekend-box-office-higher-brackets vol24 4271 liq 24190
+  <400m                                    bid [(0.13, 681.44), (0.12, 1395.0)] ask [(0.15, 245.01), (0.16, 100.0)] feesEnabled=True negRisk=True
+  400m-415m                                bid [(0.08, 51.0), (0.07, 747.87)] ask [(0.09, 58.0), (0.1, 211.79)] feesEnabled=True negRisk=True
+  415m-430m                                bid [(0.12, 709.08), (0.11, 1182.65)] ask [(0.17, 75.49), (0.25, 857.0)] feesEnabled=True negRisk=True
+  430m-445m                                bid [(0.09, 22.0), (0.08, 1133.25)] ask [(0.22, 18.0), (0.23, 90.0)] feesEnabled=True negRisk=True
+  445m-460m                                bid [(0.09, 784.95), (0.08, 867.99)] ask [(0.13, 963.87), (0.14, 780.0)] feesEnabled=True negRisk=True
+  460m-475m                                bid [(0.09, 557.77), (0.08, 597.0)] ask [(0.12, 1002.89), (0.13, 557.0)] feesEnabled=True negRisk=True
+  475m-490m                                bid [(0.102, 16.04), (0.1, 70.0)] ask [(0.124, 150.0), (0.125, 40.0)] feesEnabled=True negRisk=True
+  490m-505m                                bid [(0.021, 7.0), (0.02, 125.0)] ask [(0.079, 84.02), (0.08, 1025.0)] feesEnabled=True negRisk=True
+  505m+                                    bid [(0.152, 568.77), (0.151, 61.99)] ask [(0.199, 25.0), (0.2, 300.6)] feesEnabled=True negRisk=True
+== dune-part-three-avengers-doomsday-combined-opening-weekend-box-office vol24 395 liq 5897
+  <400m                                    bid [(0.013, 11.0), (0.012, 241.0)] ask [(0.05, 61.0), (0.059, 21.46)] feesEnabled=True negRisk=True
+  400m-450m                                bid [(0.06, 124.67), (0.05, 20.0)] ask [(0.08, 181.22), (0.09, 20.0)] feesEnabled=True negRisk=True
+  450m-500m                                bid [(0.03, 5.0), (0.02, 450.99)] ask [(0.41, 12.0), (0.42, 40.0)] feesEnabled=True negRisk=True
+  500m-550m                                bid [(0.21, 39.19), (0.2, 200.0)] ask [(0.36, 12.16), (0.41, 23.88)] feesEnabled=True negRisk=True
+  550m-600m                                bid [(0.16, 12.0), (0.15, 80.0)] ask [(0.59, 25.0), (0.6, 49.0)] feesEnabled=True negRisk=True
+  600m-650m                                bid [(0.052, 30.0), (0.05, 49.99)] ask [(0.387, 12.85), (0.388, 25.0)] feesEnabled=True negRisk=True
+  650m+                                    bid [(0.051, 30.0), (0.05, 20.0)] ask [(0.09, 20.01), (0.108, 20.0)] feesEnabled=True negRisk=True
