@@ -1,0 +1,105 @@
+===== Will USDC hit 50% of USDT market cap by ___? | will-usdc-hit-50-of-usdt-market-cap-by-december-31 | end 2027-01-01
+This market will immediately resolve to "Yes" if the USDC marketcap is equal to or greater than 50% of USDT marketcap on any day by December 31, 2025. Otherwise, this market will resolve to "No."  This market will resolve based on CoinGecko's "historical data" section for each coin, currently available at https://www.coingecko.com/en/coins/usd-coin/historical_data#panel and https://www.coingecko.com/en/coins/tether/historical_data#panel respectively, specifically the daily "Market Cap" data.  The daily market cap data for any given date will be considered finalized once data for the following calendar day is published on CoinGecko’s “Historical Data” page for both USDC and USDT.  This market will resolve based on the specified CoinGecko chart, not according to other sources or spot markets.
+  - Will USDC hit 50% of USDT market cap by December 31, 2026?
+===== Will USDT market cap hit $200B by ___? | will-usdt-market-cap-hit-by-december-31 | end 2027-01-01
+This market will immediately resolve to "Yes" if the USDT marketcap is equal to or greater than the value specified in the title on any day by December 31, 2025. Otherwise, this market will resolve to "No."  This market will resolve based on CoinGecko's "historical data" section for USDT, currently available at https://www.coingecko.com/en/coins/tether/historical_data#panel respectively, specifically the daily "Market Cap" data.  The daily market cap data for any given date will be considered finalized once data for the following calendar day is published on CoinGecko’s “Historical Data” page.  This market will resolve based on the specified CoinGecko chart, not according to other sources or spot markets.
+  - Will USDT market cap hit $200B before 2027?
+===== Will El Salvador hold $1b+ of BTC by...?  | will-el-salvador-hold-1b-of-btc-by-by | end 2027-01-01
+This market will resolve to “Yes” if the bitcoin holding officially owned by the Republic of the El Salvador government reaches or surpasses a value of $1b at any point by September 30, 2025, 11:59 PM ET. Otherwise, this market will resolve to “No”.  The primary resolutions source for this market will be the ARKHAM INTEL tracker (see: https://intel.arkm.com/explorer/entity/el-salvador). Any temporary glitches or errors in the tracker will not be considered. If the tracker becomes permanently unavailable another credible source may be used. Official announcements form the government of El Salvador confirming their bitcoin holdings have reached or surpassed $1b in value will also qualify.  
+  - Will El Salvador hold $1b+ of BTC by December 31, 2026?
+===== Will RWAs hit $50B by ___? | will-rwas-hit-50b-by-december-31 | end 2027-01-01
+This market will resolve to “Yes” if the “Total RWA Value” shown on rwa.xyz is equal to or greater than $50B on any day by December 31, 2025. Otherwise, it will resolve to “No.”  The resolution source is the “Total RWA Value” chart set to “1m”, available at: https://app.rwa.xyz/  A data point on the rwa.xyz chart is considered finalized once the data point for the following day is published.  If rwa.xyz becomes permanently unavailable, the market will resolve based on other credible and publicly verifiable sources.
+  - Will RWAs hit $50B by December 31, 2026?
+===== What will Based prediction market revenue hit before 2027? | what-will-based-prediction-market-revenue-hit-before-2027 | end 2027-01-01
+This market will resolve to “Yes” if Based’s cumulative Polymarket revenue is equal to or greater than the value specified in the title by December 31, 2026 ET. Otherwise, the market will resolve to “No”.  The resolution source for this market is the Based revenue bar chart available at https://dune.com/datadashboards/based-statistics, using the “Cumulative Revenue” value displayed when hovering over the daily data point.  This market will resolve as soon as the cumulative revenue shown on the dashboard is equal to or greater than the value specified in the title, or once the value for Dec 31, 2026 is finalized and no earlier value has met or exceeded that threshold.  If the resolution source becomes permanently unavailable, the market will resolve based on on-chain data, Based official communication, or other reliable crypto sources.
+  - Will Based Polymarket revenue hit $1M before 2027?
+  - Will Based Polymarket revenue hit $2M before 2027?
+  - Will Based Polymarket revenue hit $3M before 2027?
+  - Will Based Polymarket revenue hit $4M before 2027?
+  - Will Based Polymarket revenue hit $5M before 2027?
+===== What will the average monthly Ethereum gas price hit before 2027? | what-will-the-average-monthly-ethereum-gas-price-hit-before-2027 | end 2027-01-01
+This market will resolve to “Yes” if the average monthly Ethereum gas price is equal to or greater than the value specified in the title by December 31, 2026 ET. Otherwise, the market will resolve to “No”.  The resolution source for this market is the dashboard available at https://dune.com/nibty/eth-gas-prices, using the “mean_gas” value displayed in the “Gas Prices Monthly Average” tab.  This market will resolve as soon as a finalized average monthly gas price shown on the dashboard is equal to or greater than the value specified in the title, or once the value for December 2026 is finalized and no earlier finalized monthly value has met or exceeded that threshold.  A monthly value will be considered finalized once the next monthly data point is published.  If the resolution source becomes permanently unavailable, the market will resolve based on other reliable crypto data sources.
+  - Will the average monthly Ethereum gas price hit 5 Gwei before 2027?
+  - Will the average monthly Ethereum gas price hit 10 Gwei before 2027?
+  - Will the average monthly Ethereum gas price hit 15 Gwei before 2027?
+  - Will the average monthly Ethereum gas price hit 20 Gwei before 2027?
+  - Will the average monthly Ethereum gas price hit 25 Gwei before 2027?
+  - Will the average monthly Ethereum gas price hit 40 Gwei before 2027?
+===== Stablecoins depeg before 2027? | stablecoins-depeg-before-2027 | end 2027-01-01
+Stablecoins depeg before 2027?
+  - USDC depeg by December 31?
+  - USDE depeg by December 31?
+  - USDS depeg by December 31?
+  - DAI depeg by December 31?
+  - USD1 depeg by December 31?
+  - PYUSD depeg by December 31?
+  - USDTb depeg by December 31?
+  - USD0 depeg by December 31?
+  - GHO depeg by December 31?
+===== Will Bitcoin Dominance hit 70% before 2027? | will-bitcoin-dominance-hit-70-before-2027 | end 2027-01-01
+This market will immediately resolve to "Yes" if any TradingView 1 minute candle for BTC.D between Sept 5, 2025, 15:30 and December 31, 2026, 23:59 in the ET timezone has a final "High" value of 70.00% or higher. Otherwise, this market will resolve to "No."  The resolution source for this market is TradingView, specifically the BTC.D "High" percentage currently available at https://www.tradingview.com/chart/?symbol=CRYPTOCAP%3ABTC.D with “1m” and “Candles” selected on the top bar.  Please note that this market is about the percentage according to TradingView BTC.D, not according to other sources or spot markets.
+  - Will Bitcoin Dominance hit 70% before 2027?
+===== Will stablecoins hit $500B before 2027? | will-stablecoins-hit-500b-before-2027 | end 2027-01-01
+This market will resolve to “Yes” if the total stablecoin market cap shown on DefiLlama is equal to or greater than $500B on any day by December 31, 2026. Otherwise, it will resolve to “No.”  The resolution source is DefiLlama’s Total Stablecoins page, available at: https://defillama.com/stablecoins  A data point on the DefiLlama chart is considered finalized once the data point for the following day is published.  If the DefiLlama page becomes permanently unavailable, the market will resolve based on other credible and publicly verifiable sources.
+  - Will stablecoins hit $500B before 2027?
+===== How much will Coinbase token sales raise in 2026? | how-much-will-coinbase-token-sales-raise-in-2026 | end 2027-01-01
+This market will resolve to “Yes” if the total amount raised by Coinbase token sales in 2026 exceeds the number specified in the title. Otherwise, it will resolve to “No.”  The resolution source will be official information published by Coinbase, the respective Coinbase token sale pages, or official communications from projects raising on Coinbase.
+  - Over $200M raised on Coinbase in 2026?
+  - Over $400M raised on Coinbase in 2026?
+  - Over $600M raised on Coinbase in 2026?
+  - Over $800M raised on Coinbase in 2026?
+  - Over $1B raised on Coinbase in 2026?
+===== Will USD-denominated stablecoin market share fall below 99% in 2026? | will-usd-denominated-stablecoin-market-share-fall-below-99-in-2026 | end 2027-01-01
+This market will resolve to “Yes” if the USD-denominated stablecoin supply falls below 99% of total stablecoin supply at any point in 2026. Otherwise, it will resolve to “No.”  The resolution source is Artemis (https://www.artemis.ai/sectors/stablecoins/by-token), using the "Supply by Currency Peg" chart under the "By Token" tab. The USD percentage shown when hovering over a monthly data point will be used.  A monthly data point will be considered finalized once the following month’s data point is published.  If the resolution source becomes permanently unavailable, the market will resolve based on other reliable crypto data sources.
+  - Will USD-denominated stablecoin market share fall below 99% in 2026?
+===== What will Hyperliquid HIP-3 open interest reach in 2026? | what-will-hyperliquid-hip-3-open-interest-reach-2026 | end 2027-01-02
+This market will resolve to “Yes” if Hyperliquid HIP-3 open interest is equal to or greater than the amount specified in the title at any point in 2026. Otherwise, it will resolve to “No.”  The resolution source is Artemis Analytics, using the Hyperliquid page available at: https://classic.artemis.ai/asset/Hyperliquid?tab=hip_3  The value used will be the “Total” open interest shown when hovering over a daily bar in the “HIP-3 DEXs by Open Interest” chart.  A daily value is considered finalized once the following day’s data point is published.  If the resolution source becomes permanently unavailable, the market will resolve based on other reliable public data sources.
+  - Will Hyperliquid HIP-3 open interest hit $5B in 2026?
+  - Will Hyperliquid HIP-3 open interest hit $6B in 2026?
+  - Will Hyperliquid HIP-3 open interest hit $7B in 2026?
+  - Will Hyperliquid HIP-3 open interest hit $8B in 2026?
+  - Will Hyperliquid HIP-3 open interest hit $9B in 2026?
+  - Will Hyperliquid HIP-3 open interest hit $10B in 2026?
+===== What will the Bitcoin Volatility Index hit in 2026? | what-will-the-bitcoin-volatility-index-hit-in-2026 | end 2027-01-01
+What will the Bitcoin Volatility Index hit in 2026?
+  - Will the Bitcoin Volatility Index dip to 30 in 2026?
+===== Will Bitcoin kimchi premium hit 8% in 2026? | will-bitcoin-kimchi-premium-hit-8-in-2026 | end 2027-01-01
+This market will resolve to “Yes” if the Bitcoin Korea Premium Index reaches 8 or higher at any point between the creation of this market and December 31, 2026. Otherwise, it will resolve to “No.”  The resolution source will be CryptoQuant, specifically the Korea Premium Index chart available at: https://cryptoquant.com/asset/btc/chart/market-data/korea-premium-index  Daily values shown on the chart will be used. Daily data will be considered finalized once the following day’s data point is published.  If the primary resolution source becomes permanently unavailable, the market will resolve based on a consensus of other credible crypto data sources tracking the Korea (Kimchi) premium.
+  - Will Bitcoin kimchi premium hit 8% in 2026?
+===== Will United Stables hit $3B in 2026? | will-united-stables-hit-4b-in-2026 | end 2027-01-01
+This market will resolve to “Yes” if the United Stablecoin market cap shown on DefiLlama is equal to or greater than $3B on any day by December 31, 2026. Otherwise, it will resolve to “No.”  The resolution source is DefiLlama’s United Stablecoin page, available at: https://defillama.com/stablecoin/united-stables  A data point on the DefiLlama "Total circ" chart is considered finalized once the data point for the following day is published.  If the DefiLlama page becomes permanently unavailable, the market will resolve based on other credible and publicly verifiable sources.
+  - Will United Stables hit $3B in 2026?
+===== What value will Total Crypto Market Cap hit in 2026? | what-value-will-total-crypto-market-cap-hit-in-2026-20260721191725233 | end 2027-01-01
+This market will resolve to "Yes" if the total cryptocurrency market capitalization reaches a value equal to or beyond (above for ↑ High values, below for ↓ Low values) the listed value on any date from the creation of this market through December 31, 2026. Otherwise, this market will resolve to "No".  The resolution source for this market is CoinGecko, specifically the "Market Cap" figure shown when mousing over a given date on the "Total Crypto Market Cap" chart available at https://www.coingecko.com/en/charts. A data point on the CoinGecko chart is considered finalized once the data point for the following day is published.  Please note that this market depends solely on the CoinGecko "Total Crypto Market Cap" chart. Data from other sources, indices, aggregators, or exchanges will not be considered for the resolution of this market.
+  - Will Total Crypto Market Cap hit 4T in 2026?
+  - Will Total Crypto Market Cap hit 3.75T in 2026?
+  - Will Total Crypto Market Cap hit 3.5T in 2026?
+  - Will Total Crypto Market Cap hit 3.25T in 2026?
+  - Will Total Crypto Market Cap dip to 1.5T in 2026?
+===== Will fomo fees hit ___ in 2026? | will-fomo-fees-hit-in-2026 | end 2027-01-01
+This market will resolve to "Yes" if fomo Wallet's finalized cumulative fees reported by DefiLlama are equal to or greater than the listed value as of any date between the creation of this market and December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to "No".  Cumulative fees as of a given date are the "Fees" value shown when hovering over that date on the fees chart with "C" (Cumulative) selected; the "Cumulative Fees" value displayed under Key Metrics additionally includes the current, unfinalized date.  A daily datapoint must be finalized before it is considered for this market (namely, once the next day's datapoint is published, the previous one is finalized).  This market will resolve as soon as a qualifying figure is finalized, or once all relevant data through December 31, 2026 has been finalized without the listed value having been met. If any data remains unpubl
+  - Will fomo fees hit $100M in 2026?
+  - Will fomo fees hit $150M in 2026?
+===== Will PumpSwap monthly volume hit ___ in 2026? | will-pumpswap-monthly-volume-hit-in-2026 | end 2027-01-01
+This market will resolve to "Yes" if any finalized monthly PumpSwap DEX volume datapoint reported by DefiLlama is equal to or greater than the listed value for any calendar month of 2026 ending after the creation of this market. Otherwise, this market will resolve to "No".  The volume value used for resolution is the "DEX Volume" figure shown when hovering over a monthly bar of the volume chart, with the chart set to monthly ("M") granularity; bars correspond to calendar months (UTC).  A monthly datapoint must be finalized before it is considered for this market (namely, once the next month's bar is published, the previous one is finalized).  This market will resolve as soon as a qualifying figure is finalized, or once the December 2026 bar is finalized without the listed value having been met. If any data remains unpublished or unfinalized 2 calendar days (ET) after December 31, 2026 — 
+  - Will PumpSwap monthly volume hit $20B in 2026?
+  - Will PumpSwap monthly volume hit $25B in 2026?
+  - Will PumpSwap monthly volume hit $30B in 2026?
+  - Will PumpSwap monthly volume hit $35B in 2026?
+===== Will the Aave USDC yield hit ___ in 2026? | will-the-aave-usdc-yield-hit-in-2026 | end 2027-01-01
+This market will resolve to "Yes" if any finalized daily supply APY datapoint for the Aave V3 USDC pool reported by DefiLlama is equal to or greater than the listed value for any date between the creation of this market and December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to "No".  The APY value used for resolution is the "Daily" series displayed on the Supply APY chart, as shown by the "Total APY" figure when hovering over a datapoint. The pool referenced in this market is the USDC pool on Aave V3 on Ethereum mainnet, as identified by the resolution source URL below.  A daily datapoint must be finalized before it is considered for this market (namely, once the next day's datapoint is published, the previous one is finalized).  This market will resolve as soon as a qualifying figure is finalized, or once the datapoint for December 31, 2026 is finalized without the list
+  - Will the Aave V3 USDC supply APY hit 10% in 2026?
+===== How high will Bitcoin's fee share get in December? | how-high-will-bitcoins-fee-share-get-in-december-2026 | end 2027-01-01
+This market will immediately resolve to "Yes" if the "Fees / Total block income (%)" value displayed for any day during the specified month on the Bitbo Fees Percent of Reward chart is equal to or greater than the listed percentage. Otherwise, this market will resolve to "No".  The value for a day is read by mousing over that day on the chart.  A daily datapoint is considered finalized once the datapoint for the following day is published. At that point, the prior day's value is considered finalized. Only finalized daily datapoints will be considered for the resolution of this market.  This market will resolve as soon as a finalized datapoint meets the listed percentage, or once the datapoint for the final day of the specified month is finalized. If any daily datapoint for the specified month remains unpublished 2 calendar days (ET) after the end of the month, this market will resolve ba
+  - Will Bitcoin transaction fees hit 3% of miner revenue on any day in December?
+===== What will the Bitcoin Implied Volatility Index hit by December 31? | what-will-the-bitcoin-implied-volatility-index-hit-by-december-31-2026 | end 2027-01-01
+This market will immediately resolve to "Yes" if any Volmex 1-minute candle for the Bitcoin Volmex Implied Volatility 30 Day Index (BVIV) between the creation of this market and the specified date, 11:59 PM ET, has a final "High" or "Low" value equal to or beyond (above for ↑ High values, below for ↓ Low values) the listed value. Otherwise, this market will resolve to "No".  If the Bitcoin Volmex Implied Volatility 30 Day Index chart becomes unavailable or Volmex discontinues the index, this market will remain open for up to 2 calendar days (ET) after the specified date; if data remains unavailable at that point, this market will resolve based on the data published up to that point. No substitute index or data provider will be used.  The resolution source for this market is Volmex, specifically the Bitcoin Volmex Implied Volatility 30 Day Index "High" and "Low" values available at https:
+  - Will the Bitcoin Volatility Index dip to 45 by December 31?
+  - Will the Bitcoin Volatility Index dip to 40 by December 31?
+  - Will the Bitcoin Volatility Index dip to 35 by December 31?
+===== What will the Ethereum Implied Volatility Index hit by December 31? | what-will-the-ethereum-implied-volatility-index-hit-by-december-31-2026 | end 2027-01-01
+This market will immediately resolve to "Yes" if any Volmex 1-minute candle for the Ethereum Volmex Implied Volatility 30 Day Index (EVIV) between the creation of this market and the specified date, 11:59 PM ET, has a final "High" or "Low" value equal to or beyond (above for ↑ High values, below for ↓ Low values) the listed value. Otherwise, this market will resolve to "No".  If the Ethereum Volmex Implied Volatility 30 Day Index chart becomes unavailable or Volmex discontinues the index, this market will remain open for up to 2 calendar days (ET) after the specified date; if data remains unavailable at that point, this market will resolve based on the data published up to that point. No substitute index or data provider will be used.  The resolution source for this market is Volmex, specifically the Ethereum Volmex Implied Volatility 30 Day Index "High" and "Low" values available at htt
+  - Will the Ethereum Volatility Index dip to 60 by December 31?
+  - Will the Ethereum Volatility Index dip to 55 by December 31?
+  - Will the Ethereum Volatility Index dip to 50 by December 31?
+  - Will the Ethereum Volatility Index dip to 45 by December 31?

@@ -23,3 +23,5 @@ Books (~00:24 CET), with edge vs blind fair:
 - WATCH triggers:
   - Upbit/Bithumb designates WLFI 유의종목 (investment warning): YES fair jumps to ~.6, so don't be short NO.
   - Upbit NO ask ≤ .65 with no designation: re-run the gate with p .10.
+
+**CORRECTION 00:40 CET:** the gate run above passed P(YES) as `--my-p` with `--side NO`. The correct run (`--my-p .89`) passes the flat 10c haircut (robust 6.8c) and returns NEED_REVIEW (cluster). Upgraded to a lower-confidence CANDIDATE. Memo: MEMO_upbit_wlfi_delist_NO.md.
