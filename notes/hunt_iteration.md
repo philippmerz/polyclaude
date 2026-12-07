@@ -1095,3 +1095,11 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 - From rankings page data (top-20 models through 6 Dec): DeepSeek 36.7%, "typesafe" 28.5% (would be "Other"). Fair DeepSeek .85 vs book .93/.99. No edge. `research/2026-12-08-n19/`.
 ### O21. Single-stock "above $K on Dec 11" ladders vs listed options → KILL
 - Nasdaq public Dec-11 option chains → smoothed-smile digitals for NVDA/TSLA/META/MU/AAPL/MSFT/AMZN/GOOGL (104 strikes). PM books sit within fair ± spread; max ≈2.5c, below the 5% fee curve and the 4c bar. These ladders are quoted off the options market. `research/2026-12-08-n20/`.
+
+## 2026-12-08 00:30–00:41 CET — overnight hunt C10–C11 (executor)
+- **C10 MegaETH airdrop by 31 Dec**: MEGA TGE was Apr 2026; the Jun-30 sibling resolved NO; Terminal rewards were paid in USDm. Fair YES .04, NO ask .982, so the market is more bearish than me. KILL.
+- **C11 data-resolvable year-end crypto markets** (24 markets, blind fairs from DefiLlama / Deribit DVOL / Volmex / CG / CMC / mempool before books): `research/2026-12-08-c10/blind_data_markets.md`.
+  - **CANDIDATE: Total Crypto Mcap dip to 1.5T in 2026, NO .545 × 20 vs fair .75.** The total includes ~$283B of stables, so the non-stable part must fall −18% in 24 days. The CG low so far ≈ 1.58T. Robust edge 10c; gate NEED_REVIEW (cluster). Memo `research/2026-12-08-c10/MEMO_total_mcap_dip_1p5T_NO.md`.
+  - Volmex BVIV/EVIV crash-time glitch prints (BVIV hourly 39.79; EVIV 1-min 53.02 at 4 Dec 23:45 UTC) make the "dip to" legs resolution-ambiguous. KILL.
+  - Everything else is ≤ 3c (USDT 200B NO 3c, PYUSD/USDTb depeg NO 2.7c, PumpSwap 2.8c). KILL.
+- **C9b correction**: the Upbit-WLFI gate run earlier passed P(YES) as `--my-p`. Re-run correctly: robust 6.8c, NEED_REVIEW. Upgraded to a lower-confidence CANDIDATE; memo `research/2026-12-08-c9/MEMO_upbit_wlfi_delist_NO.md` (recommends half size at most).

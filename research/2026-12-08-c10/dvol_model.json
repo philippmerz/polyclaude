@@ -1,0 +1,36 @@
+{
+ "BTC": {
+  "n_days": 2085,
+  "start": "2021-03-24",
+  "last": 77.52,
+  "mu_level": 56.2,
+  "halflife_d": 50.0,
+  "resid_sd": 0.0493,
+  "P_dip_45": 0.054,
+  "P_dip_40": 0.0156,
+  "P_dip_35": 0.0035,
+  "P_dip_30": 0.0005,
+  "analog_n": 4,
+  "analog_P_45": 0.0,
+  "analog_P_40": 0.0,
+  "analog_P_35": 0.0,
+  "analog_P_30": 0.0
+ },
+ "ETH": {
+  "n_days": 2085,
+  "start": "2021-03-24",
+  "last": 81.78,
+  "mu_level": 69.4,
+  "halflife_d": 56.3,
+  "resid_sd": 0.0454,
+  "P_dip_60": 0.2366,
+  "P_dip_55": 0.1076,
+  "P_dip_50": 0.0407,
+  "P_dip_45": 0.0124,
+  "analog_n": 2,
+  "analog_P_60": 0.0,
+  "analog_P_55": 0.0,
+  "analog_P_50": 0.0,
+  "analog_P_45": 0.0
+ }
+}
