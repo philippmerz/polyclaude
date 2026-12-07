@@ -1017,11 +1017,11 @@ Data: research/2026-12-06-n2/ (Gamma event JSON with prices stripped via jq, Are
 - 98 legs (UCL/UEL MD6 1X2, EPL/UCL/NFL/NBA winners, FOMC Dec): fair = PM mid written to `research/2026-12-08-n2/fairs_pm.json` (23:56 CET) before HL books. HL books are within ±1.3c of PM on every leg (`xvenue_books.json`): an MM replicates PM onto HL. No gap ≥4c.
 
 ### O3. US November CPI (10 Dec 14:30 CET) → KILL
-- Blind fair (`research/2026-12-08-n3/cpi_blind_fair.md`, 00:20 CET): headline m/m centered 0.0 (Cleveland nowcast −0.06 + recent low-bias), core 0.24 sd .085.
-- Books (PM + Kalshi info feed, 00:25 CET): headline −0.2 .27 / −0.1 .38 / 0.0 .26 / 0.1 .04; Kalshi (~200k contracts/leg) identical. Core ≥0.3 PM .46 / Kalshi .485 vs blind .455; YoY 3.7 .44 vs blind .45; core YoY 2.9 .425 vs .45 → no edge.
+- Blind fair (`research/2026-12-08-n3/cpi_blind_fair.md`, 23:58 CET): headline m/m centered 0.0 (Cleveland nowcast −0.06 + recent low-bias), core 0.24 sd .085.
+- Books (PM + Kalshi info feed, 23:59 CET): headline −0.2 .27 / −0.1 .38 / 0.0 .26 / 0.1 .04; Kalshi (~200k contracts/leg) identical. Core ≥0.3 PM .46 / Kalshi .485 vs blind .455; YoY 3.7 .44 vs blind .45; core YoY 2.9 .425 vs .45 → no edge.
 - Headline divergence traced to new fundamentals, not a mispricing: Bloomberg median −0.1, Wells Fargo −0.2, gasoline −11.4% NSA Oct→Nov (when gas fell ≥8% CPI fell 18/21 times). My blind 0.0 used the stale U.S. Bank 0.0. Revised fair ≈ market. No trade.
 
-## 2026-12-08 00:00–02:20 CET — overnight hunt C1: Polymarket crypto-tag catalogue ending ≤ 5 Jan 2027 (2,100 events), blind fairs in research/2026-12-08-c1/blind_log.md
+## 2026-12-07 23:50 – 2026-12-08 00:03 CET — overnight hunt C1: Polymarket crypto-tag catalogue ending ≤ 5 Jan 2027 (2,100 events), blind fairs in research/2026-12-08-c1/blind_log.md
 Method: pulled identity/rules only (no prices), wrote fairs from primary data, then pulled CLOB books. Edge bar 4c after costs.
 - **C1a BTC difficulty @979,776 (ends 14 Dec):** mempool.space 72% through epoch, recent 645–649s blocks → MC fair Down>7% .36 / Down 3–7% .63 / 0–3% .01. Book: Down>7% YES ask .41, Down 3–7% NO ask .45, YES ask .89; $80–170 depth. **KILL** (no side ≥4c; spreads 30–50c).
 - **C1b BTC best month 2026:** Dec needs a close > $74,488 (+55% in 24d) → Aug YES fair .988 vs ask .996. **KILL.**
@@ -1034,7 +1034,7 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 - **Takeaway:** the PM crypto catalogue is efficient to 1–3c in the near-certain zone. Sub-bar observation for Philipp: a "year-end NO-carry basket" (S&P YES .97, gold NO .97, MSTR-bankruptcy NO .978, Kraken $16B NO .986, …) yields ~1.5–2.5% in 3 weeks (~30–45% annualised) with small correlated tail risk. That beats idle USDC but doesn't meet the 4c bar, so I'm not proposing it.
 
 ### O4. Swiss Federal Council by-election (Assembly vote Wed 9 Dec) → NO TRADE
-- PRICE-CONTAMINATED: a search snippet showed PM ~70/22 before my fair. Fair (`research/2026-12-08-n4/swiss_fc_fair.md`): Chiesa .72 / Aeschi .15 / non-ticket Romand .10 / other .03. Book 01:00 CET: Chiesa .62/.776 (wide), Aeschi .19/.25, Schnegg .013, Amaudruz .012. On reflection non-ticket wins are 0 of ~12 elections since 2008 and the SVP exclusion clause deters them, so .03–.05 for Romands is fine → market roughly right. Aeschi NO .81 vs fair .85 = 4c → fails haircut.
+- PRICE-CONTAMINATED: a search snippet showed PM ~70/22 before my fair. Fair (`research/2026-12-08-n4/swiss_fc_fair.md`): Chiesa .72 / Aeschi .15 / non-ticket Romand .10 / other .03. Book 00:04 CET: Chiesa .62/.776 (wide), Aeschi .19/.25, Schnegg .013, Amaudruz .012. On reflection non-ticket wins are 0 of ~12 elections since 2008 and the SVP exclusion clause deters them, so .03–.05 for Romands is fine → market roughly right. Aeschi NO .81 vs fair .85 = 4c → fails haircut.
 
 ### O5. BTC difficulty adjustment at block 979,776 (≈11 Dec) → KILL (book too thin/wide)
 - Mechanical fair (`research/2026-12-08-n5/diff_mc.py`, block timestamps from mempool.space, before book): 1448/2016 blocks at 640s; last 144–288 blocks 645–647s (hashrate easing with BTC ~$48k). Down>7% .30 (.25–.37), Down 3–7% .69, rest ~0.
@@ -1043,4 +1043,4 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 ### O6. Warsh 9 Dec press-conference mention market → **CANDIDATE: "AI / Artificial Intelligence" YES** (memo `research/2026-12-08-n6/MEMO_warsh_AI_yes.md`)
 - Fed transcripts for all 7 2026 pressers in `research/2026-12-08-n6/tx/`; chair-only counts via `count2.py` (first parser `count.py` mis-attributed segments: caught by context check before deciding).
 - Warsh Jun/Jul/Sep/Oct: Inflation 19/28/18/20, Job 10/4/7/10, AI 6/4/2/2, Geopolitical 0/0/3/4, President 1/0/2/0, Family fight 3/4/0/1, Volatility 0/0/0/1, Gas 0/0/0/1, Dollar 0/2/0/0, Japan 0/0/0/1.
-- Book 01:25 CET vs fair: **AI YES ask .73 vs .85 (+11.8c, robust .75 > .73 ✓)**; Volatility NO .63 vs .70–.75 (fails haircut at .70); Geopolitical NO .32 vs .42 (fails); Inflation20+ .51 vs .55; others within 3–8c.
+- Book 00:07 CET vs fair: **AI YES ask .73 vs .85 (+11.8c, robust .75 > .73 ✓)**; Volatility NO .63 vs .70–.75 (fails haircut at .70); Geopolitical NO .32 vs .42 (fails); Inflation20+ .51 vs .55; others within 3–8c.

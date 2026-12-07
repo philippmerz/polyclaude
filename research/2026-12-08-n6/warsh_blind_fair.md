@@ -1,4 +1,4 @@
-# O6 — "What will Kevin Warsh say during December press conference" (9 Dec 2026, 20:30 CET). BLIND fair, 01:15 CET 8 Dec, before any book.
+# O6 — "What will Kevin Warsh say during December press conference" (9 Dec 2026, 20:30 CET). BLIND fair, 00:07 CET 8 Dec, before any book.
 Base: chair-only counts in the 4 Warsh pressers (Jun/Jul/Sep/Oct 2026; Fed PDFs in tx/, `count.py`), Powell Jan–Apr for context. Plural/possessive forms counted per PM Mentions rules.
 | Term | Jun | Jul | Sep | Oct | hits | Context Dec | Fair YES |
 |---|---|---|---|---|---|---|---|

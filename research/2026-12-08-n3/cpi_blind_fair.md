@@ -1,4 +1,4 @@
-# N3 — US November CPI (release Thu 10 Dec 2026 14:30 CET). BLIND fair, written 00:20 CET 8 Dec BEFORE any PM/Kalshi CPI book or price.
+# N3 — US November CPI (release Thu 10 Dec 2026 14:30 CET). BLIND fair, written 23:58 CET 7 Dec BEFORE any PM/Kalshi CPI book or price.
 
 Inputs (fundamentals only): Cleveland Fed nowcast (7 Dec) headline −0.06% m/m, core +0.21%; U.S. Bank consensus headline 0.0% m/m (3.7% y/y), core +0.2% m/m (2.9% y/y); Bloomberg survey core 0.2%.
 Recent core prints: Aug .29, Sep .33, Oct .30 (nowcast ~.20–.21 each time; core nowcast ≈ constant, low information). Headline nowcast missed low by ~0.1 in Sep and Oct.
