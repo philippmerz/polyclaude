@@ -22,3 +22,8 @@ pm_net: exit 0, NL (via proxy) at 22:30 and immediately before each order.
 ## 3. Lutnick 17 Dec "Trump 10+" NO — SKIP
 - Fair NO .85 (YES .15) from my own Rev recount: Lutnick said Trump 5/5/1/4 times in four Senate hearings (decide/lut_count.py). Memo revised fair NO .75.
 - Book 22:35: NO ask .87 (7.4), .89 (72) → negative edge. Market already moved from .35 to .87. YES side .80 ask → no. No order. Re-open: NO ask ≤ .78.
+
+## 5. Crypto candidates (c-memos) — all SKIP
+- **Total crypto mcap dip to 1.5T in 2026, NO** — blind fair NO .71 (blind_crypto_mcap_1p5T.md; CG total $1.751T, CMC intraday low $1.566T on 5 Dec ≈ CG 1.59T, DVOL 75). Book: NO ask .63 (51), next .898. Edge 7.8c after fee, robust (.61) negative → gate SKIP. Maker NO bids on a price-path market fill on dips (adverse) → not used. Re-open: NO ask ≤ .58 with CG total ≥ $1.75T.
+- **Upbit delists WLFI by 31 Mar 2027, NO** — blind fair NO .86 (blind_wlfi_upbit.md). Book: NO ask .79 (6.1 sh) then .90. Edge 7c, robust −3c → SKIP. Kill/re-price on an Upbit 유의종목 designation or Dolomite liquidation (~$0.0063 vs spot $0.0073).
+- **BTC 40k PM YES + HL HIP-4 NO pair** — pair cost now ≈ .9725 (lock 2.7c) vs 8.2c at memo time; HIP-4 order path unpatched; HL collateral ~$10 → SKIP (blind_btc40k_pair.md).
