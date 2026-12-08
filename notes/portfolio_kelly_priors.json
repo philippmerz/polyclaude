@@ -2440,5 +2440,16 @@
     "cluster_frac": 0.0,
     "rationale": "2026-12-04 executor M2: blind fair hold 0.085 written before book. TONA OIS +23.4bp -> hold 6.4-7% (MogWatch/BlueGamma/rateprobability), 3M TONA futures hold ~16% (CondorEdge); Bloomberg 1 Dec sources 'high chance' of hike. PM hold ask .024 = more extreme than OIS. Independent of all held positions (no other rates/Japan exposure).",
     "invalidation": "Second sources report (Nikkei/Bloomberg/Reuters) confirming hike within days of meeting AND OIS >=98% -> fair <=.03, hold; Ueda/Himino signalling pause -> fair up. Resolves 18 Dec on BoJ statement."
+  },
+  "will-nitrous-first-week-sales-be-at-least-160k": {
+    "p_yes": 0.6,
+    "p_no": 0.4,
+    "cluster": "nitrous-first-week-dec26",
+    "rho_within": 0.0,
+    "cluster_frac": 0.0,
+    "verified": "2026-12-08",
+    "criteria_read": "2026-12-08",
+    "rationale": "Decide 2026-12-08 22:50 CET: resolves on HDD HITS Top 50 Activity. HDD 7 Dec projection 160-170k (mid 165k). HDD Activity runs ~3% below Luminate (OCTANE HDD 156,899 vs Billboard 162k); HDD under-projected OCTANE midweek (135k -> 157k final). Kalshi Luminate >165K ~.57 maps to HDD 160k. Fair YES .60 (robust .50). Independent of all holdings.",
+    "invalidation": "HDD midweek/Top 20 update for NITROUS < 155k -> exit; >=165k -> hold."
   }
 }

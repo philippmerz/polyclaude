@@ -1,0 +1,15 @@
+===== AI will-warsh-say-ai-during-december-press-conference fees True {'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.25} negRisk False tick 0.01 min 5 end 2026-12-09T19:35:00Z
+  YES bids [('0.71', '390'), ('0.7', '214.74'), ('0.68', '20'), ('0.67', '20')] asks [('0.74', '167'), ('0.75', '20'), ('0.76', '346.66'), ('0.77', '20')]
+  NO bids [('0.26', '167'), ('0.25', '20'), ('0.24', '346.66'), ('0.23', '20')] asks [('0.29', '390'), ('0.3', '214.74'), ('0.32', '20'), ('0.33', '20')]
+===== Trump (10 will-howard-lutnick-say-trump-10-times-during-his-senate-hearing fees True {'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.25} negRisk False tick 0.01 min 5 end 2026-12-18T04:59:00Z
+  YES bids [('0.65', '74'), ('0.21', '9.52'), ('0.06', '10'), ('0.03', '7.4')] asks [('0.75', '540'), ('0.76', '47'), ('0.97', '5'), ('0.98', '8.97')]
+  NO bids [('0.25', '540'), ('0.24', '47'), ('0.03', '5'), ('0.02', '8.97')] asks [('0.35', '74'), ('0.79', '9.52'), ('0.94', '10'), ('0.97', '7.4')]
+===== 160k will-nitrous-first-week-sales-be-at-least-160k fees True {'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.25} negRisk False tick 0.01 min 5 end 2026-12-11T00:00:00Z
+  YES bids [('0.56', '16'), ('0.55', '15'), ('0.53', '30'), ('0.35', '55')] asks [('0.66', '9'), ('0.94', '5.31'), ('0.95', '8.1'), ('0.96', '10')]
+  NO bids [('0.34', '9'), ('0.06', '5.31'), ('0.05', '8.1'), ('0.04', '10')] asks [('0.44', '16'), ('0.45', '15'), ('0.47', '30'), ('0.65', '55')]
+===== Bill will-obama-say-billionaire-during-his-democracy-forum-keynote fees True {'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.25} negRisk False tick 0.01 min 5 end 2026-12-12T04:59:00Z
+  YES bids [('0.08', '36'), ('0.07', '336.08'), ('0.04', '148'), ('0.02', '7.5')] asks [('0.26', '39.99'), ('0.27', '10'), ('0.31', '20'), ('0.33', '5')]
+  NO bids [('0.74', '39.99'), ('0.73', '10'), ('0.69', '20'), ('0.67', '5')] asks [('0.92', '36'), ('0.93', '336.08'), ('0.96', '148'), ('0.98', '7.5')]
+===== LMBC will-obama-say-let-me-be-clear-during-his-democracy-forum-keynote fees True {'exponent': 1, 'rate': 0.01, 'takerOnly': True, 'rebateRate': 0.25} negRisk False tick 0.01 min 5 end 2026-12-12T04:59:00Z
+  YES bids [('0.33', '24'), ('0.32', '28.74'), ('0.3', '100'), ('0.29', '63.71')] asks [('0.8', '36.57'), ('0.81', '261.71'), ('0.83', '134'), ('0.96', '100')]
+  NO bids [('0.2', '36.57'), ('0.19', '261.71'), ('0.17', '134'), ('0.04', '100')] asks [('0.67', '24'), ('0.68', '28.74'), ('0.7', '100'), ('0.71', '63.71')]
