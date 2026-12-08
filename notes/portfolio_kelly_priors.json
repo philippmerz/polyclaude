@@ -2451,5 +2451,25 @@
     "criteria_read": "2026-12-08",
     "rationale": "Decide 2026-12-08 22:50 CET: resolves on HDD HITS Top 50 Activity. HDD 7 Dec projection 160-170k (mid 165k). HDD Activity runs ~3% below Luminate (OCTANE HDD 156,899 vs Billboard 162k); HDD under-projected OCTANE midweek (135k -> 157k final). Kalshi Luminate >165K ~.57 maps to HDD 160k. Fair YES .60 (robust .50). Independent of all holdings.",
     "invalidation": "HDD midweek/Top 20 update for NITROUS < 155k -> exit; >=165k -> hold."
+  },
+  "will-obama-say-let-me-be-clear-during-his-democracy-forum-keynote": {
+    "p_yes": 0.09,
+    "p_no": 0.91,
+    "cluster": "obama-df-keynote-2026",
+    "rho_within": 0.3,
+    "cluster_frac": 0.0,
+    "verified": "2026-12-08",
+    "criteria_read": "2026-12-08",
+    "rationale": "Decide 2026-12-08 blind fair: exact phrase 0/5 recent Obama speeches (~27.6k words, DF 2023/2024 + 3 Oct-2026 rallies). Cancellation -> NO. Fair NO .91 (robust .86)."
+  },
+  "will-obama-say-billionaire-during-his-democracy-forum-keynote": {
+    "p_yes": 0.42,
+    "p_no": 0.58,
+    "cluster": "obama-df-keynote-2026",
+    "rho_within": 0.3,
+    "cluster_frac": 0.0,
+    "verified": "2026-12-08",
+    "criteria_read": "2026-12-08",
+    "rationale": "Decide 2026-12-08 blind fair: billionaire(s) DF2023 1, DF2024 0, Oct-2026 rallies 2/2/3; 2026 forum theme trust (nonpartisan) but AI/platform-oligarchy riff current. Cancellation -> NO. Fair YES .42 (robust .35)."
   }
 }

@@ -98,3 +98,10 @@ Management: see notes/hunt_iteration.md "OPERATOR INSTRUCTIONS (H5 tranche 1)". 
 ## 2026-12-01 ~09:10 CET — NDX Dec-31 YES (high-effort review)
 | will-anthropic-be-added-to-the-nasdaq-100-by-december-31-2026 (BUY YES) | 0.85 | 19 | 16.15 | `0xe80ee507e0d805eb3ec9a3fca884e713dd7018c81e8a7a0171cbb13a49cf7eeb` |
 GTC post-only maker bid joining best bid (ask 0.86); not filled at placement. Edge vs blind fair 0.965 stays >5c up to ask 0.91: if unfilled, may reprice up to <=0.90 (maker) — do not go taker without a news reason. Cancel/reassess if Nasdaq notice excludes/defers ANT.
+
+## 2026-12-08 ~22:55 CET — Obama Democracy Forum keynote (Fri 11 Dec 12:00–13:30 CT) maker bids (high-effort decide run)
+| market slug | side/bid | shares | $ | order id |
+|---|---|---|---|---|
+| will-obama-say-let-me-be-clear-during-his-democracy-forum-keynote | BUY NO 0.80 | 5 | 4.00 | `0xbeaa90688c0fb301f7b5bc06000f6a97e8dc82d3c7a90d2be15d3a70cda947bc` |
+| will-obama-say-billionaire-during-his-democracy-forum-keynote | BUY YES 0.30 | 5 | 1.50 | `0xf08c1151b84edc53e652270a9c4f37a0f5ed48f289c0d4568e9045b57964aa16` |
+GTC post-only; blind fairs NO .91 / YES .42 (research/2026-12-08-decide/blind_obama.md). Cancel both if the keynote is cancelled/rescheduled, or if prepared remarks/excerpts are released that change either fair (excerpt with "billionaire" → cancel the YES bid is unnecessary, raise is not allowed without re-review). Cancel unfilled bids by 11 Dec 18:00 CET (before the speech) — GTC cancel is safe; never cancel FAK/FOK.
