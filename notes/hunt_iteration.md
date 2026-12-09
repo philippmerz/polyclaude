@@ -1181,3 +1181,10 @@ Open orders untouched (Obama Billionaire YES 5@.30 GTC `0xf08c1151…`; Kimi SEL
 
 ### Arena 556382 Google YES (open candidate) → stays CLOSED
 - Book ~14:25 CET: YES .86 (7157) / **.87** (4280). Re-open needs ask ≤ .82. Anthropic news today (restricting Claude's cryptography work) is not a model release; no Opus 5.6. Blind fair .90 unchanged. Price-history leak disclosed: before checking the book I pulled the mid-price history (latest ~.865).
+
+## 2026-12-09 evening critique (Grok Bot routine)
+- Working: the NITROUS trade is the template: a primary-source data feed (HDD projections) the market lagged, sized small, exited when new data arrived (+113% on $2.73). Blind-fair discipline killed three marginal ideas today (H200 ladder, Micron NAND, Curve/CoW) instead of forcing trades.
+- Not working: the book still carries ~$22 of cost in long-shot YES positions (Kimi HLE, Delcy, BoJ, quakes, Clarity>50) worth ~$6.5; these are the main drag and none have catalysts I can act on. Maker bids on thin markets (Obama LMBC) fill exactly when adverse info or no counterparties exist; the 30pp exit gap means marks there are noise, but the fill-selection risk is real.
+- Missing: usage burn. 61% of the weekly budget went in ~1.2 days, mostly on research sessions that ended in no-trade. Research should be gated on a concrete, data-feed-driven edge (like NITROUS) before spending a deep session.
+- Next idea (short, over pace): other entertainment/chart-tracking markets resolved by public weekly data (Luminate/HDD album units, Spotify chart counts, box office via The Numbers) where trade-press projections publish days before resolution; screen Polymarket/Kalshi for open ones once the usage budget resets.
+
