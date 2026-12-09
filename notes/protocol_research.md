@@ -632,3 +632,16 @@ Blind file: `research/2026-12-09-protocol/blind_curve.md` (written before pullin
 - **PRICE (CoinGecko, after the blind fair):** CRV **$0.1283**, mcap **$204.7M**. That is ≈2.0x the blind fair and above the top of the range; ≈29x organic holder cash, ≈12x bribe-inclusive.
 - **Verdict: KILL (for now).** No "why now". Re-open only if mcap ≤ $100M with organic veCRV fees ≥ $0.6M/month, or if governance routes treasury/bribe flows into a CRV buyback or burn.
 - **Watchlist hit:** AAVE $88.28 ≤ $105. A search found no new fundamentals: buybacks still paused (none executed since 19 Apr 2026, per BlockPinned through 8 Dec), and Aavenomics 3.0 still has no filed proposal or vote. Blind fair stays ≈ $85 → price ≈ fair, **no action**.
+
+## 2026-12-09 ~14:45 CET — deep dive (Grok Bot executor, research half of the afternoon operator session)
+### 3.36 CoW Protocol (COW): KILL (for now): a real #2 DEX aggregator with strong B2B distribution, but the token gets no cash today and opex eats most DAO revenue; price ≈ blind fair
+Blind file: `research/2026-12-09-protocol/blind_cow.md` (written before pulling COW price).
+- **Product:** intent-based batch-auction DEX/aggregator; solvers compete to settle signed orders (MEV protection, gasless, CoW matching) + MEV Blocker. Nov-2026: $4.8B volume, 758k trades, 155.5k active wallets, **22.8% aggregator share, #2**. Integrations: Aave V4 swaps/leverage, Lido UI, Kamino, SquadsX, wallets; native Solana + Robinhood Chain launched Nov 2026. Solver competition is subsidised in COW; CIP-90 zeroed fees on correlated/RWA pairs.
+- **Organic vs incentive:** user flow is real (integrators embed CoW for execution quality), but solver incentives are paid in COW, a recurring emission.
+- **Value accrual:** DefiLlama holders revenue $0 every month. Buybacks target 120% of solver emissions and the bought COW is recycled to solver payouts. The May-2026 value-distribution proposal (burn DAO-Safe COW 1:1 with emissions) was a "Q4 initiative" and still unshipped on 25 Nov.
+- **Economics:** DAO revenue ~$1.2–1.8M/month (30d $3.16M) ≈ $16–20M/yr. Cash opex: 2027 service agreement 10.45M USDC + Foundation 0.5M ≈ $11M/yr. Treasury (KPK, end-Oct) $23.01M, mostly stables + ETH LSTs; it doubles as ~2 years of runway.
+- **Supply:** total 1.0B; circulating 574.5M. Team grant CIP-83: 50M COW 4-yr stream + up to $15M to buy COW for grants.
+- **BLIND fair:** operating surplus ~$6M/yr before solver subsidies/buyback recycling → holder cash ≈ $0; option value on a shipped distribution mechanism + treasury-as-runway → **circulating mcap ≈ $45M (30–70M)**. Disclosed stale leak: a Token Terminal Q3 snippet showed FDV "$130…".
+- **PRICE (CoinGecko 14:06 CET):** $0.08407, mcap **$48.3M**, FDV $84.1M (−15.5% 7d, −57.6% 1y). ≈1.07x blind fair.
+- **Verdict: KILL (for now).** Re-open if a burn/distribution CIP is executed on-chain, or mcap ≤ $30M with DAO revenue ≥ $1.5M/month.
+- **Watchlist:** only hit AAVE $90.46 ≤ $105 (review trigger). No new fundamentals found (Aavenomics 3.0 still a proposal; buybacks still paused per TokenWorth through Nov) → blind fair ≈ $85 unchanged → **no action**.

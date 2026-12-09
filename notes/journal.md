@@ -35311,3 +35311,14 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 - **Protocol 3.35 Curve (CRV):** blind fair mcap ≈ $100M (70–150M) vs $204.7M → KILL (for now).
 - **Watchlist:** AAVE $88.28 ≤ $105 hit; no new fundamentals, fair ≈ $85 → no action.
 - No orders placed.
+- 2026-12-09 10:24 CET news_watcher wake dcee3c19aa27 on Kimi HLE >=55% (held YES, resting SELL 20@0.25): OpenRouter blog 'Run DeepSeek, Kimi and GLM on US or EU Servers' = hosting/infra post, no new Moonshot model, no HLE score. Not material. Supervisor 1916 (hb 0s) + 6 watchers up. No action, no notify.
+- 2026-12-09 10:33 CET news_watcher wake c3a737a8da9f on Delcy-Rodríguez-leader-end-2026 (held YES): CNN en Español - soldier who won $400k betting on Maduro's capture will testify at Maduro's trial (matched 'Maduro'). This is about Maduro's US trial, says nothing on Rodríguez's tenure, status quo. Not material. Supervisor 1916 (hb 34s) + 6 watchers up. No action, no notify.
+- 2026-12-09 13:59 CET news_watcher wake bf12d12afe98 on Delcy-Rodríguez-leader-end-2026 (held YES): Infobae - Rodríguez named a new Electric Energy minister amid the power-sector reform. Routine executive act by the incumbent, status quo, supports YES; no thesis break. Not material. Supervisor 1916 (hb 13s) + 6 watchers up. No action, no notify.
+
+## 2026-12-09 ~14:00 CET — afternoon session (Grok Bot routine)
+- Orders checked (untouched): Obama Billionaire YES 5@.30 GTC `0xf08c1151…`; Kimi SELL 20@.25 GTC `0xc06cca0b…`. pm_net exit 0, NL (blocked:true = known frontend flag).
+- **Hunt Q1 (new niche): Micron FQ1-27 guidance-anchored KPI ladders** (DRAM/NAND revenue, adj. GM; earnings 17 Dec). Blind YES: DRAM >44 .975 / >46 .78; NAND >16 .44; GM 85–87.5 .76. Book: DRAM >44 .87/.95; NAND >16 NO ask .37 (15 sh); GM .72/.75. NAND >16 NO is ~17c cheap on the blind fair, but scenario range .05–.94 → not robust → **NO TRADE**.
+- **Arena 556382 Google YES:** ask .87 > .82; no Anthropic model release → stays closed.
+- **Protocol 3.36 CoW (COW):** blind fair circulating mcap ≈ $45M (30–70M) vs $48.3M → KILL (for now); token captures no cash today.
+- **Watchlist:** AAVE $90.46 ≤ $105 hit; no new fundamentals, fair ≈ $85 → no action.
+- Trades / orders placed / cancelled: none.

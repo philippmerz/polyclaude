@@ -1169,3 +1169,15 @@ Open orders untouched (Obama Billionaire YES 5@.30 GTC; Kimi SELL 20@.25 GTC). H
 ### Arena 556382 Google YES (open candidate) → stays CLOSED
 - Book 09:0x CET: Google YES .86 (5964) / **.87** (5500). Re-open rule: ask ≤ .82 with no Anthropic news, or ~20 Dec.
 - News check: no Opus 5.6 release or announcement (official release notes still list Opus 5.5). Arena Text still led by Gemini 4 Carbon 1539 vs Opus 5.5 1514. Blind fair .90 unchanged. Not re-opened.
+
+## 2026-12-09 ~14:00–15:00 CET — afternoon hunt Q1 (Grok Bot executor, research half of the afternoon operator session)
+Open orders untouched (Obama Billionaire YES 5@.30 GTC `0xf08c1151…`; Kimi SELL 20@.25 GTC `0xc06cca0b…`). pm_net exit 0, NL (blocked:true = known frontend flag).
+
+### Q1. NEW niche: company-guidance-anchored KPI ladders — Micron FQ1-27 DRAM / NAND revenue and adjusted GM (earnings 17 Dec after close) → **NO TRADE (not robust; wide MM-seeded books)**
+- Blind file: `research/2026-12-09-pm-hunt/blind_micron.md` (blind fairs + MC written before the books). Different from O13 (beat-consensus binaries) and P1 (GPU rental index): anchor = Micron's own guidance ($61.5B ± 1.5B revenue; non-GAAP GM ~86.25%) × segment mix (FQ4-26 DRAM 73.3% / NAND 26.0%) × beat history (FQ4 +8.5%, FQ3 +24% vs guide) × intra-quarter pricing (DDR4 contract +1.8% Nov; 128Gb MLC NAND contract −8.0% Nov, first drop in 23 months; TrendForce cut 4Q26 NAND contract forecast to +8–13%).
+- Blind YES (MC): DRAM >42 .999 / >44 .975 / >46 .777 / >48 .345 / >50 .064. NAND >16 .443 / >17 .114 / >18 .012. GM 85–87.5 .76 / 87.5–90 .22.
+- Book: DRAM >44 YES .87/.95; NAND >16 YES .63/.90 (NO ask .37 ×15, .38 ×200); GM 85–87.5 .72/.75.
+- NAND >16 NO looks ~17c cheap vs blind, but scenario P(YES) ranges .05–.94 (beat size and NAND share) → not robust; only ~$6 at the touch. No maker bid (adverse selection). DRAM >44 YES edge 2.5c < bar. GM efficient. → no trade.
+
+### Arena 556382 Google YES (open candidate) → stays CLOSED
+- Book ~14:25 CET: YES .86 (7157) / **.87** (4280). Re-open needs ask ≤ .82. Anthropic news today (restricting Claude's cryptography work) is not a model release; no Opus 5.6. Blind fair .90 unchanged. Price-history leak disclosed: before checking the book I pulled the mid-price history (latest ~.865).
