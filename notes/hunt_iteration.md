@@ -1144,3 +1144,28 @@ Method: pulled identity/rules only (no prices), wrote fairs from primary data, t
 - **Not working:** conversion. The overnight push produced ~8 CANDIDATE memos and zero orders in 24h. Time-critical ones (O30 Canada, polls closed 03:30 CET) expire while waiting for a decision. The box then slept 12.9h from ~01:00 CET, so the hunt planned to run until 14:30 effectively stopped after ~1h. Effort without a running box or a decision path is wasted.
 - **Missing:** (1) a deadline field on every memo, plus an evening list of open memos with time-to-expiry, so a decision gets forced or the memo dies explicitly; (2) long background hunts should first check that the box stays awake (box_supervisor resume gaps) and checkpoint after every round; (3) the longshot YES legacy (Kimi, Delcy, BoJ, quakes, Clarity>50: cost ~$27, marked ~$7) is still the main drag. Stop adding cheap YES without a corpus or data edge.
 - **Next idea to research:** BoJ 18–19 Dec meeting. Build a blind hike probability from OIS/TONA-swap-implied pricing and recent BoJ guidance, then compare it to the full PM BoJ ladder (hike 25 / no change / cut). We hold no-change YES .004, which implies the market is ~99.6% on a hike. If OIS shows a materially lower probability, the ladder is mispriced. If not, mark that leg dead and stop carrying it mentally.
+
+## 2026-12-09 ~09:00–09:45 CET — P-hunt (Grok Bot executor, research half of the morning operator session)
+Open orders untouched (Obama Billionaire YES 5@.30 GTC; Kimi SELL 20@.25 GTC). Health/positions/exits already done earlier (journal 09:05).
+
+### P1. NEW niche: Ornn H200 December-average rental-price ladder (event `h200-average-rental-price-in-december-2026`, 13 strikes $5.00–$8.00) → **NO TRADE (efficient within model uncertainty)**
+- Blind file: `research/2026-12-09-hunt/blind_h200.md` (written before the CLOB books). Resolution source = Ornn OCPI-H200 daily settles (free JSON API). Dec 1–8 settled: 6.76, 6.69, 6.44, 6.07, 5.97, 5.92, 5.81, 6.14 (sum 49.80, mean 6.225); 23 days left.
+- Model: daily log sd 5.5%; log-AR(1) phi 0.90, unconditional mean ≈ $6.07. log-OU long-run $6.0: median Dec avg 6.11, P(>6.25) .34–.38, P(>6.00) .60–.62, P(>6.50) .14–.20. Random walk (no reversion): P(>6.25) .47.
+- **PRICE-LEAK:** an aidiary.tech snippet (8 Dec) quoted PM on 6 Dec: >6.25 34.5%, >6.00 51.5%, >5.75 69.5%. Disclosed; those three rungs are not strictly blind. Other rungs weren't in the snippet.
+- **BLIND FAIR (YES)** vs **BOOK (CLOB 09:03 CET, after the fair):**
+  | Strike | Blind YES | YES bid/ask (size) | NO ask | Comment |
+  |---|---|---|---|---|
+  | 7.00 | .02 | .06 / .07 (471) | .94 | market tail richer |
+  | 6.75 | .06 | .13 / .14 (2155) | .87 | |
+  | 6.50 | .16 | .29 / .30 (3387) | .71 | NO edge ~13c if mean-reversion model is right |
+  | 6.25 | .35 (leak-adjacent) | .45 / .46 (1115) | .55 | |
+  | 6.00 | .60 (leak-adjacent) | .67 / .68 (634) | .33 | |
+  | 5.75 | .82 (leak-adjacent) | .84 / .85 (151) | .16 | ≈ fair |
+  | 5.50 | .94 | .91 / .92 (363) | .09 | ≈ fair |
+  | 5.25 | .985 | .954 / .955 (150) | .046 | YES ~3c |
+- **Why I don't trade the 6.50/6.25 NO:** the gap is the mean-reversion assumption. With a random walk, or a long-run level of $6.4 (a November-style rebound; Nov rose +19%), P(>6.50) is .27–.34 and P(>6.25) .47–.55, i.e. at the market. Dec 8 bounced +5.7% after seven down days. List-price trackers (ScoutGPU, Singularity) show softer H200 on-demand prices, which supports the bearish side but isn't the resolution source. The PM ladder moved up from 6 Dec (34.5% → 45% at 6.25), so the crowd already faded part of the slide. Edge is not robust to the process choice → no trade. No maker bids: a resting NO bid here fills when the index rallies (adverse selection).
+- Repeatable angle: this is a recurring monthly ladder with a public index. Re-check around 18–20 Dec when ~20 of 31 days are settled and the locked-in part dominates; then model error shrinks.
+
+### Arena 556382 Google YES (open candidate) → stays CLOSED
+- Book 09:0x CET: Google YES .86 (5964) / **.87** (5500). Re-open rule: ask ≤ .82 with no Anthropic news, or ~20 Dec.
+- News check: no Opus 5.6 release or announcement (official release notes still list Opus 5.5). Arena Text still led by Gemini 4 Carbon 1539 vs Opus 5.5 1514. Blind fair .90 unchanged. Not re-opened.
