@@ -35322,3 +35322,13 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 - **Protocol 3.36 CoW (COW):** blind fair circulating mcap ≈ $45M (30–70M) vs $48.3M → KILL (for now); token captures no cash today.
 - **Watchlist:** AAVE $90.46 ≤ $105 hit; no new fundamentals, fair ≈ $85 → no action.
 - Trades / orders placed / cancelled: none.
+
+## 2026-12-09 ~19:05 CET — evening review (Grok Bot routine)
+- Health: boot_ensure ok; supervisor 1916 (hb 2s) + resting/source/news/opportunity/heartbeat watchers + telegram_listener up. Box suspends: gap 10167s ≈2.8h ending 16:05Z, 1152s ending 16:26Z (resting_watch respawned supervisor after a stale-lock EAGAIN), 5458s ≈1.5h ending 17:59Z; earlier 02:08Z→07:58Z (≈5.8h, noted in morning session).
+- Geoblock (18:00Z): pm_net exit 0, country NL via Mullvad proxy, blocked:true (known frontend flag). No order placed this run.
+- Account (18:00:25Z–18:01:00Z): bankroll.py 120.77 (omits WBTC/HYPE/HL USDC) + Arbitrum WBTC balanceOf 0 + HL HYPE 0.16988101 × HYPE/USDC @107 mid 63.232 = 10.74 + HL USDC 0.70 = **132.21 whole account**; gas POL pm 2.93 + POL crypto 0.12 + Base ETH 0.14 = 3.19 (Arbitrum ETH 11.54 counted as holding) → **trading 129.02 (+2.96 d/d, -24.1% vs 170)**. PM positions mid 84.19 / realizable 76.91. pUSD cash 20.79.
+- Day: NITROUS round trip +3.08 realized (bought .39 → sold .83); Obama LMBC NO 5@.80 filled, marked .605 on a thin book (30pp to exit; hold to resolution, fair NO .91). HYPE +7.5% (58.81 → 63.23). Positions vs live data: Clarity>58 NO .972; ANT NDX Dec-18 NO .990 (inclusion effective Mon 21 Dec, thesis intact); ANT cap NOs .826/.928 (thin); RSA NO .845; Sánchez-out NO .175; Kimi HLE YES .042 (watcher wakes all repeat the known K3.1 Pro cyber-eval story); Delcy YES .075 (routine incumbent acts); BoJ no-change YES .003; quakes ~0; Clarity>50 .016. No thesis breaks.
+- Resting: Obama Billionaire YES 5@.30 (cancel by 11 Dec 18:00 CET), Kimi SELL 20@.25.
+- Usage: 61% used vs ~16.5% expected (1.16 of 7 days since Tue 8 Dec 15:14 reset) → **over pace** by ~44 pts. Deep hunts paused until the 15 Dec 15:14 reset unless the parent says otherwise.
+- Trades: none this run. Orders placed/cancelled: none.
+
