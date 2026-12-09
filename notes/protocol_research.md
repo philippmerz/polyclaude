@@ -620,3 +620,15 @@ Blind fair from trailing holders revenue was $0.64; price $0.172 (mcap $14.8M). 
 - **Fees:** HL outcome fees are ~0.14% on close/settle (deployerFeeScale 1). PM fee ~0.23c.
 - **Rule deltas:** PM uses Binance 1m Low (wicks) and a window ending 04:59 UTC. HL uses its perp mark with a 3s rule, ending 00:00 UTC.
 - **Re-scan whenever HL lists new touch strikes** (`research/2026-12-08-c15/xvenue.py`).
+
+## 2026-12-09 ~09:35 CET — deep dive (Grok Bot executor, research half of the morning operator session)
+### 3.35 Curve (CRV): KILL (for now): a mature stableswap with real but small holder cash, 4%/yr emissions, no buyback; priced ~3x my blind fair
+Blind file: `research/2026-12-09-protocol/blind_curve.md` (written before pulling the CRV price).
+- **Product:** the deepest on-chain venue for like-for-like swaps (stables, LSTs, BTC wrappers). DEX volume 30d $4.77B, 1y $57.4B; TVL ≈ $935M (95% Ethereum). crvUSD supply ≈ $189M; Llamalend V2 lets users borrow against Curve LP positions (tiny so far: 1.07M crvUSD). Stable-swap users come for low slippage, which is a real edge. LP liquidity, though, is partly paid for by CRV emissions and bribes.
+- **Value accrual:** ~50% of pool fees go to LPs; of the protocol share, 90% goes to veCRV and 10% to the DAO treasury. There is no buyback (founder 2026: buybacks from current revenue "won't work"). DefiLlama "holders revenue" includes vote incentives: Nov-2026 veCRV income $1.46M = **$597K protocol fees** + $861K bribes (Curve News, citing DefiLlama). Organic holder cash ≈ $7M/yr; bribe-inclusive ≈ $15–18M/yr, and bribes are partly circular.
+- **Trend (DefiLlama monthly revenue, $M):** Jan-26 3.66 → Jul 1.23 → Oct 1.85 → Nov 1.53. Flat since mid-2026 at ~half the early-2026 level.
+- **Supply:** total 2.441B CRV (on-chain). Emissions 97.2M/yr (Epoch 6) ≈ 4.0%/yr, an immutable schedule that drops 15.9% each August. 842M CRV (34%) locked in veCRV. No cliff unlocks.
+- **BLIND fair:** 10–15x organic $7M = $70–105M; cross-check 6–9x bribe-inclusive $17M = $100–155M → **fair mcap ≈ $100M (70–150M) ≈ $0.041/CRV (0.029–0.061)**.
+- **PRICE (CoinGecko, after the blind fair):** CRV **$0.1283**, mcap **$204.7M**. That is ≈2.0x the blind fair and above the top of the range; ≈29x organic holder cash, ≈12x bribe-inclusive.
+- **Verdict: KILL (for now).** No "why now". Re-open only if mcap ≤ $100M with organic veCRV fees ≥ $0.6M/month, or if governance routes treasury/bribe flows into a CRV buyback or burn.
+- **Watchlist hit:** AAVE $88.28 ≤ $105. A search found no new fundamentals: buybacks still paused (none executed since 19 Apr 2026, per BlockPinned through 8 Dec), and Aavenomics 3.0 still has no filed proposal or vote. Blind fair stays ≈ $85 → price ≈ fair, **no action**.
