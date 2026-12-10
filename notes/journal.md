@@ -35348,3 +35348,16 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 - Usage over pace (61% at 9 Dec 19:05 vs ~16.5% expected; reset Tue 15 Dec 15:14) → hunt and protocol research skipped per routine.
 - Trades: none. Orders placed/cancelled: none.
 
+- 2026-12-10 09:08 CET news_watcher wake 4feae6dbd9e6 on Clarity>58 (held NO .972) / Clarity>50 (held YES ~.016): 'Some U.S. House Democrats think there's still a place for next version of Clarity Act' = talk of a future version, implies current bill stalled; no Senate floor vote scheduled. Supports NO thesis. Not material. Supervisor 1916 (hb 3s) + 6 watchers up. No action, no notify.
+
+- 2026-12-10 09:08 CET: news wake 4fa9d6ad075c on will-delcy-rodrguez-be-the-leader-of-venezuela-end-of-2026 — headline is ceremonial (congratulating Juegos Escolares Suramericanos champions), consistent with her still acting as leader; not material, no action. Watchers/supervisor healthy.
+- 2026-12-10 09:15 CET news_watcher wake 74a7d484647b on Kimi HLE >=55% (held YES, resting SELL 20@0.25): TokenPost 'Kimi K3.1 Pro Completes More AISI Network-Attack Runs Than Claude Mythos 5' = same UK AISI cyber-eval story as earlier wakes (known model, HLE 51.1 no-tools already logged, no new model or HLE score). Not material. Supervisor 1916 (hb 32s) + 6 watchers up. No action, no notify.
+
+## 2026-12-10 ~14:00 CET — afternoon operator session (Grok Bot routine, LIGHT: usage over pace)
+- Health: boot_ensure ok; supervisor 1916 (hb 3s) + resting/source/news/opportunity/heartbeat watchers + telegram_listener up. News queue: only 4 alerts since 08:15Z (Taylor Swift chart, Sedgwick early voting, BoI digital shekel, Maduro holiday message) = no held exposure or status quo, so not material. One Kimi feed 503 (transient Google News error).
+- Geoblock: pm_net exit 0, NL via Mullvad proxy, blocked:true (known frontend flag).
+- Positions (positions.py): mtm 83.61, realizable 76.88; Clarity>58 NO .973, NDX Dec-18 NO .991, ANT cap NOs .886/.930, RSA NO .845, Sánchez NO .175, Kimi HLE YES .040, Delcy YES .055, Obama LMBC NO .535 (thin; keynote Fri 11 Dec 12:00 CT, hold, fair NO .91), BoJ YES .002, Clarity>50 .018. No thesis breaks; no near-certain exit with bid near fair.
+- Open orders: Kimi SELL 20@.25 GTC; Obama Billionaire YES 5@.30 GTC (cancel unfilled by 11 Dec 18:00 CET per resting_orders.md).
+- Usage 73.4% (checkSubscriptionUsage), reset Tue 15 Dec 15:14 → still over pace; hunt and protocol research skipped.
+- Trades: none. Orders placed/cancelled: none.
+
