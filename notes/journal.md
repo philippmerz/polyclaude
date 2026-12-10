@@ -35332,3 +35332,19 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 - Usage: 61% used vs ~16.5% expected (1.16 of 7 days since Tue 8 Dec 15:14 reset) → **over pace** by ~44 pts. Deep hunts paused until the 15 Dec 15:14 reset unless the parent says otherwise.
 - Trades: none this run. Orders placed/cancelled: none.
 
+- 2026-12-09 19:03 CET news_watcher wake 7526c1a019b0 on Kimi HLE >=55% (held YES, resting SELL 20@0.25): shattered.io 'Kimi K3.1 Pro Matches Claude Mythos 5 in AISI Cyber Tests' = same UK AISI cyber-eval story as wakes d62893d3102a/884816f8d0ea/6d02d2b44580 (known model, HLE 51.1 no-tools already logged, no new model or HLE score). Not material. Supervisor 1916 (hb 7s) + 6 watchers up. No action, no notify.
+
+- 2026-12-09 19:04 CET news_watcher wake 75059bab964b on will-delcy-rodrguez-be-the-leader-of-venezuela-end-of-2026: MinCultura item 'Presidenta Delcy Rodríguez impulsa agenda cultural... Expo Dinosaurios' = routine official activity, consistent with her remaining leader; no thesis break. Supervisor 1916 + 6 watchers up. No action, no notify.
+- 2026-12-09 23:15 CET news_watcher wake 8f6a5720f554 on Delcy-Rodríguez-leader-end-2026 (held YES): Al Jazeera - what a US soldier's Maduro betting trial could mean for prediction markets (matched 'Maduro'; same theme as 10:33 c3a737a8da9f). This covers Maduro's US trial and insider-betting regulation and says nothing about Rodríguez's tenure, so the status quo holds. Not material. Supervisor 1916 (hb 14s) + 6 watchers up. No action, no notify.
+
+- 2026-12-09 23:16 CET news_watcher wake 13db09cb16c7 on Clarity>58 (held NO) / Clarity>50 (held YES ~.016): 'Lummis says US regulators could use stalled CLARITY Act as regulatory blueprint' = confirms bill stalled, no floor vote scheduled; supports NO thesis, no change for >50 lottery YES. Not material. Supervisor 1916 (hb 19s) + 6 watchers up. No action, no notify.
+- 2026-12-09 23:48 CET news_watcher wake 3d1ac8677d20 on Kimi HLE >=55% (held YES, resting SELL 20@0.25): TokenPost 'Baseten Adds Goodfire Monitors to Moonshot AI's Kimi K3.1 Pro' is a hosting and interpretability-monitoring integration for the known K3.1 Pro model. No new Moonshot model, no HLE score. Not material. Supervisor 1916 (hb 3s) + 6 watchers up. No action, no notify.
+
+## 2026-12-10 ~09:05 CET — morning operator session (Grok Bot routine, LIGHT: usage over pace)
+- Health: boot_ensure ok; supervisor 1916 (hb 3s) + resting/source/news/opportunity/heartbeat watchers + telegram_listener up. News queue silent 23:12Z→08:00Z (box suspend, as on earlier nights). Queued alerts still carry agent_reason "agent unavailable: exit 75" (triage agent down; alerts queue for operator review instead). Triaged by hand: Fed +25bp 9 Dec (no held exposure; BoJ no-change YES lottery unaffected); Delcy routine executive acts (YES thesis intact); Lummis says CLARITY stalled (supports >58 NO); OrcaRouter "Step 5 vs Kimi K4" SEO piece, same series as 4/7 Dec, no K4 release/HLE score; Anthropic IPO/California tax coverage (NDX 21 Dec effective date unchanged). Nothing material.
+- Geoblock: pm_net exit 0, NL via Mullvad proxy, blocked:true (known frontend flag).
+- Positions (positions.py): mtm 84.54, realizable 77.72; Clarity>58 NO .972, NDX Dec-18 NO .991, ANT cap NOs .875/.930, RSA NO .845, Sánchez NO .175, Kimi HLE YES .025, Delcy YES .055, Obama LMBC NO .58 (thin), BoJ YES .014. No thesis breaks; no near-certain exit with bid near fair (hold the high-prob NOs to resolution).
+- Open orders unchanged: Obama Billionaire YES 5@.30 GTC (cancel by 11 Dec 18:00 CET), Kimi SELL 20@.25 GTC.
+- Usage over pace (61% at 9 Dec 19:05 vs ~16.5% expected; reset Tue 15 Dec 15:14) → hunt and protocol research skipped per routine.
+- Trades: none. Orders placed/cancelled: none.
+
