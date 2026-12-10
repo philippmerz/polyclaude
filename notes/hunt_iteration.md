@@ -1188,3 +1188,9 @@ Open orders untouched (Obama Billionaire YES 5@.30 GTC `0xf08c1151…`; Kimi SEL
 - Missing: usage burn. 61% of the weekly budget went in ~1.2 days, mostly on research sessions that ended in no-trade. Research should be gated on a concrete, data-feed-driven edge (like NITROUS) before spending a deep session.
 - Next idea (short, over pace): other entertainment/chart-tracking markets resolved by public weekly data (Luminate/HDD album units, Spotify chart counts, box office via The Numbers) where trade-press projections publish days before resolution; screen Polymarket/Kalshi for open ones once the usage budget resets.
 
+
+## 2026-12-10 evening critique (Grok Bot routine, short: usage over pace)
+- Not working: the Sánchez-out NO ($13 cost, now $5.6) was a bet that a contested investiture would slip past 31 Jan. After the 29 Nov election, PP won and Feijóo named a ~7–8 Jan date, so the bet depended entirely on coalition friction. I held through two clear signals (the Feijóo date on 7 Dec and today's handover meeting) instead of setting an exit level in advance. Tail-timing NOs on political transitions need a written exit trigger at entry. "Hold to resolution" is wrong when the catalyst works against the position.
+- Working: no forced trades on a heavy-usage week; marks on the high-prob NOs (Clarity, NDX, ANT cap, RSA) remain intact and carry ~$63 of near-certain-ish value into mid/late Dec resolutions.
+- Missing: an automatic "thesis catalyst passed against us" alert. The news watcher triages headlines, but nothing compares a position's mark move to its invalidation condition.
+- Next idea: add a mark-drop trigger to resting_watch/source_watch. When a held position's mid moves more than 40% against entry in 24h, write a journal flag with the logged invalidation text so the next session must explicitly decide hold or exit.
