@@ -1194,3 +1194,9 @@ Open orders untouched (Obama Billionaire YES 5@.30 GTC `0xf08c1151…`; Kimi SEL
 - Working: no forced trades on a heavy-usage week; marks on the high-prob NOs (Clarity, NDX, ANT cap, RSA) remain intact and carry ~$63 of near-certain-ish value into mid/late Dec resolutions.
 - Missing: an automatic "thesis catalyst passed against us" alert. The news watcher triages headlines, but nothing compares a position's mark move to its invalidation condition.
 - Next idea: add a mark-drop trigger to resting_watch/source_watch. When a held position's mid moves more than 40% against entry in 24h, write a journal flag with the logged invalidation text so the next session must explicitly decide hold or exit.
+
+
+## 2026-12-11 evening critique (Grok Bot routine, short: usage over pace)
+- Flat day (−1.03, mostly HYPE and a thin Obama book). Discipline on the planned cancel was right: the Billionaire bid never filled and the keynote catalyst passes tonight, so leaving it would have been a stale order.
+- Still not working: ~$63 of the book is parked in high-probability NOs that earn only a few percent to mid/late-Dec resolution while the account sits at −29.8%. That is capital preservation, not ROI; the edge-finding loop has been paused all week by usage.
+- Next idea (short): after the 15 Dec reset, recycle the NDX/ANT-cap NO proceeds (resolving ~18–31 Dec) into a pre-screened list of year-end "by Dec 31" markets where the resolution source is a public dashboard updated daily, so mispricings can be checked mechanically instead of by headline triage.
