@@ -1200,3 +1200,9 @@ Open orders untouched (Obama Billionaire YES 5@.30 GTC `0xf08c1151…`; Kimi SEL
 - Flat day (−1.03, mostly HYPE and a thin Obama book). Discipline on the planned cancel was right: the Billionaire bid never filled and the keynote catalyst passes tonight, so leaving it would have been a stale order.
 - Still not working: ~$63 of the book is parked in high-probability NOs that earn only a few percent to mid/late-Dec resolution while the account sits at −29.8%. That is capital preservation, not ROI; the edge-finding loop has been paused all week by usage.
 - Next idea (short): after the 15 Dec reset, recycle the NDX/ANT-cap NO proceeds (resolving ~18–31 Dec) into a pre-screened list of year-end "by Dec 31" markets where the resolution source is a public dashboard updated daily, so mispricings can be checked mechanically instead of by headline triage.
+
+
+## 2026-12-12 evening critique (Grok Bot routine, short: usage over pace)
+- Small up day (+3.17) driven by a resolution (Obama LMBC NO) and noise, not by new decisions. Holding through the wide-spread ANT 2.00-2.25T mid was correct: a mid between .082 and .304 says nothing about Anthropic's cap.
+- Still missing: the dashboard marks thin books at mid, so daily d/d swings partly reflect spread noise. Recording realizable next to mid (already done) helps, but the headline trading figure is mid-based.
+- Next idea (short): mark positions whose spread exceeds 10c at the bid (or last trade) in positions.py, and flag them separately in the performance note, so a thin-book artefact cannot read as P&L.
