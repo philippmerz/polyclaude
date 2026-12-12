@@ -12,6 +12,11 @@ PORT="${POLYCLAUDE_VPN_PORT:-18080}"
 listening() { (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null; }
 alive() { local p; p=$(cat "$DIR/wireproxy.pid" 2>/dev/null) && [[ -n "$p" ]] \
     && grep -q wireproxy "/proc/$p/cmdline" 2>/dev/null; }
+# IPv4-pinning SOCKS shim in front of wireproxy (see scripts/socks_pin.py; 12 Dec 2026).
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if ! (exec 3<>/dev/tcp/127.0.0.1/18081) 2>/dev/null; then
+    ( cd "$REPO_DIR" && setsid nohup python3 scripts/socks_pin.py >> logs/socks_pin.log 2>&1 < /dev/null 9>&- 8>&- 7>&- 6>&- & echo $! > logs/socks_pin.pid )
+fi
 if alive && listening; then exit 0; fi
 exec 9>"$DIR/.ensure.lock"; flock -n 9 || exit 0
 alive && listening && exit 0
