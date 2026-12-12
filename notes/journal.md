@@ -35427,3 +35427,11 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 - FIXED network path: Mullvad NL tunnel up (am.i.mullvad.net = NL) but wireproxy's remote hostname resolution failed for polymarket.com / data-api / clob ("host unreachable", SOCKS rep 4) while the same hosts returned 200 when connected by Cloudflare IPv4. ResolveStrategy=ipv4 and DNS=1.1.1.1 in wireproxy.conf did not help (original restored; backup ~/vpn/wireproxy.conf.bak-20261212). Added scripts/socks_pin.py: local socks5h shim on 127.0.0.1:18081 that resolves A via DoH (dns.google) and CONNECTs to wireproxy :18080 by IP (same NL exit, TLS untouched). vpn_ensure.sh now keeps it alive; ~/.polyclaude/env POLYCLAUDE_PROXY -> :18081 (backup env.bak-20261212). Daemons restarted. pm_net exit 0, country NL, blocked:true (known flag).
 - Positions (positions.py ~08:11Z): Clarity>58 NO .973; NDX Dec-18 NO .991; ANT cap NOs .889/.953; RSA NO .855; Kimi HLE YES .043; Sánchez NO .070; Delcy YES .040; BoJ YES .002; quakes .001; Clarity>50 .016; Trump-out NO residual. Open mtm $74.09, realizable $68.32. Obama LMBC no longer in open rows (resolved). No exit trigger hit.
 - Trades: none. Hunt/protocol research skipped (over pace).
+
+## 2026-12-12 ~14:00 CET — midday session (Grok Bot routine, LIGHT: usage over pace)
+- Health: boot_ensure ok; supervisor 13476 (hb 6s) + resting/source/news/opportunity/heartbeat watchers + telegram_listener up; resting_watch managed=4. pm_net exit 0, country NL, blocked:true (known flag).
+- Usage: 79.3% used vs ~58.5% expected (4.1 of 7 days; reset Tue 15 Dec 15:14) → over pace. Hunt/protocol research skipped.
+- News queue: no new alerts since the 08:16Z batch (already reviewed in the morning session).
+- Positions (positions.py ~13:00Z): Clarity>58 NO .973; NDX Dec-18 NO .991; ANT cap NOs .901/.969; RSA NO .855; Kimi HLE YES .025; Sánchez NO .070; Delcy YES .034; BoJ YES .001; quakes .001; Clarity>50 .016; Trump-out NO residual. Open mtm $72.42, realizable $68.47. No exit trigger hit; no thesis break.
+- Trades: none.
+
