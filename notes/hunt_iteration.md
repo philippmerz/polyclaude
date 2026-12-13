@@ -1206,3 +1206,10 @@ Open orders untouched (Obama Billionaire YES 5@.30 GTC `0xf08c1151…`; Kimi SEL
 - Small up day (+3.17) driven by a resolution (Obama LMBC NO) and noise, not by new decisions. Holding through the wide-spread ANT 2.00-2.25T mid was correct: a mid between .082 and .304 says nothing about Anthropic's cap.
 - Still missing: the dashboard marks thin books at mid, so daily d/d swings partly reflect spread noise. Recording realizable next to mid (already done) helps, but the headline trading figure is mid-based.
 - Next idea (short): mark positions whose spread exceeds 10c at the bid (or last trade) in positions.py, and flag them separately in the performance note, so a thin-book artefact cannot read as P&L.
+
+
+## 2026-12-13 evening critique (Grok Bot routine, focused)
+- Flat-positive day (+0.92) again driven by marks (thin ANT-cap book normalising, Delcy noise, HYPE), not decisions. The NDX Dec-18 NO is now fully confirmed by Nasdaq's 11 Dec recon release; ~$63 of near-certain NOs resolve 18-31 Dec.
+- Not working: the session pattern is now 4x/day health+triage with near-zero trading. Each session re-derives the same position checks; the information content per session is low relative to its usage cost. Long-shot YES residue (Kimi, Delcy, BoJ, quakes, Clarity>50, ~$23 cost, ~$5 value) still has no exit discipline.
+- Hunt result: ANT cap ladder looks mispriced on a naive 80%-vol lognormal (1.00-1.25T YES bid .16 vs ~.10), but ANT's realized vol (~100%, post-IPO) makes the edge vanish. Lesson: for single-stock bracket ladders, use realized/implied vol of the actual name, not a generic assumption, before calling a ladder mispriced.
+- Next idea: pull ANT listed-options implied vol (Dec-31/Jan expiry) once options data is reachable; if IV < ~75% the 1.00-1.25T and 750B-1T YES legs become sellable via NO at <=.84/.94 with a mechanical, source-backed fair. Generalise to any PM market-cap ladder on a name with listed options (compare PM bracket prices to the options-implied distribution).
