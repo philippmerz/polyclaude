@@ -35504,3 +35504,13 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 - Protocol (executor): 3.38 Lighter (LIT) blind fair $0.60 (FDV ~$600M) vs live $2.14 (FDV $2.10B), unlocks start ~30 Dec -> KILL. Watchlist: only AAVE review hit ($89.75 ≤ $105), fair ≈ $85, no new fundamentals -> no action.
 - Trades: none.
 
+
+## 2026-12-14 ~19:05 CET — evening review (Grok Bot routine, usage on pace)
+- Health: boot_ensure ok; supervisor (guard-respawned 13:13Z after suspend) + resting/source/news/opportunity/heartbeat watchers + telegram_listener up. Box suspends today: ~12.5h overnight (gap 45008s to 06:34Z), then ~4.8h gaps between sessions (normal routine-only wake pattern). pm_net exit 0, country NL via Mullvad proxy, blocked:true (known frontend flag).
+- Commits last 24h: fc50772c (13 Dec evening + perf row), 6ceb286c (14 Dec morning), 4cc5cc3b (14 Dec midday). No news wakes on held markets since 13:56 CET.
+- Whole account (18:03:51-18:04:22Z): bankroll.py 116.10 + WBTC 0 + HL HYPE 0.16988101 x 61.9535 = 10.52 + HL USDC 0.70 = **127.32**; gas 3.08 -> **trading 124.24 (+0.77 d/d, -26.9% vs 170)**. PM mid 80.16 / realizable 73.54. pUSD 20.79. HL perps empty. Realized -43.04.
+- Open orders: Kimi HLE YES SELL 20@.25 GTC only (unchanged).
+- Positions vs sources (positions.py ~18:04Z): NDX Dec-18 NO .991 (Nasdaq recon effective prior to open Mon 21 Dec; thesis intact, resolves this week). ANT cap NOs .899/.961 (band needs ~$153+ by 31 Dec; hold). Clarity>58 NO .970; RSA NO .855; Kimi HLE YES .037 (hle_chart_api unchanged 13:13Z, K3.1 Pro 46.44 < 55); Sanchez NO .075 (handover meeting held today, PP-Vox investiture still pending; residual hold); Delcy YES .076 (remains acting president); BoJ no-change YES .003 (meeting 18-19 Dec); quakes .001; Clarity>50 .017; Trump-out NO residual. No exit trigger hit.
+- Usage: 84.5% used vs 88.0% expected (6.16/7 days) -> on pace (-3.5). Weekly reset Tue 15 Dec 15:14.
+- Tests: performance_chart 10/10 + money-math 169 ok (focused; notes/data-only commit). gitleaks clean before push.
+- Trades: none.
