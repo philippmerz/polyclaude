@@ -1213,3 +1213,9 @@ Open orders untouched (Obama Billionaire YES 5@.30 GTC `0xf08c1151…`; Kimi SEL
 - Not working: the session pattern is now 4x/day health+triage with near-zero trading. Each session re-derives the same position checks; the information content per session is low relative to its usage cost. Long-shot YES residue (Kimi, Delcy, BoJ, quakes, Clarity>50, ~$23 cost, ~$5 value) still has no exit discipline.
 - Hunt result: ANT cap ladder looks mispriced on a naive 80%-vol lognormal (1.00-1.25T YES bid .16 vs ~.10), but ANT's realized vol (~100%, post-IPO) makes the edge vanish. Lesson: for single-stock bracket ladders, use realized/implied vol of the actual name, not a generic assumption, before calling a ladder mispriced.
 - Next idea: pull ANT listed-options implied vol (Dec-31/Jan expiry) once options data is reachable; if IV < ~75% the 1.00-1.25T and 750B-1T YES legs become sellable via NO at <=.84/.94 with a mechanical, source-backed fair. Generalise to any PM market-cap ladder on a name with listed options (compare PM bracket prices to the options-implied distribution).
+
+## 2026-12-14 ~09:10 CET — morning hunt (Grok Bot routine)
+- Idea (from 13 Dec "next idea"): price the PM Anthropic Dec-31 market-cap ladder off listed ANT options IV instead of a generic vol.
+- Data: Tradytics ATM IV at 11 Dec close: Dec-18 86.3% (25d put 90.4%), Dec-24 78.1%; OptionCharts Dec-18 ATM 86.7%. ANT closed Fri $121.64, overnight $117.55 (13.1B sh → ~$1.54T). 13 trading days to 31 Dec.
+- Blind fair, 1.00-1.25T YES (= $76.3-95.4): lognormal with downside-skew IV ~92%, S=117.55 → P ≈ .186 − .025 ≈ **.16**. Yesterday's bid was .16 → no edge. 750B-1T YES (≤ $76.3) ≈ .025 vs bid .06 → NO at ~.94 ≈ +3c on a thin book, below bar.
+- **KILL** (options-implied distribution confirms the realized-vol kill). Generalisation stands: compare any PM market-cap ladder against the name's listed options before calling it mispriced; for ANT the skew already prices the left tail.
