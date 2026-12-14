@@ -645,3 +645,13 @@ Blind file: `research/2026-12-09-protocol/blind_cow.md` (written before pulling 
 - **PRICE (CoinGecko 14:06 CET):** $0.08407, mcap **$48.3M**, FDV $84.1M (−15.5% 7d, −57.6% 1y). ≈1.07x blind fair.
 - **Verdict: KILL (for now).** Re-open if a burn/distribution CIP is executed on-chain, or mcap ≤ $30M with DAO revenue ≥ $1.5M/month.
 - **Watchlist:** only hit AAVE $90.46 ≤ $105 (review trigger). No new fundamentals found (Aavenomics 3.0 still a proposal; buybacks still paused per TokenWorth through Nov) → blind fair ≈ $85 unchanged → **no action**.
+
+## 2026-12-14 ~09:15 CET — deep dive (Grok Bot routine, morning session)
+### 3.37 Uniswap (UNI): KILL — the fee switch is real and burning, but holder cash flow is ~$75-85M/yr against a $2.4B circ / $3.6B FDV, and fees are falling
+- **Leak disclosure (before the fair):** a DeFiBurn burn-feed row (4.00K UNI = $16.16K, so UNI ≈ $4.04) and "20.78M UNI/yr = 3.43% of circulating" (circ ≈ 606M) appeared in the fundamentals search. Fair below is built from cash flows, not from that number.
+- **Product:** the default on-chain spot DEX (v2/v3/v4 hooks, Unichain, wallet + aggregator routing). DefiLlama: LP fees $905M trailing 1y, but monthly fees fell from $204M (Sep) to $92M (Oct), $53M (Nov), ~$28M MTD Dec (30d $54.6M). Usage is organic (no liquidity mining needed), but volume is cyclical and aggregators commoditise the front end.
+- **Value accrual:** UNIfication fee switch live since 29 Dec 2025: 100M UNI one-time treasury burn plus ongoing protocol-fee burns (15.74M UNI so far). Protocol cut is ~15-18% of LP fees on Ethereum/Base; 3 chains actively burning, 8 slowed/stopped, 38 "potential". DefiLlama holders revenue = revenue: 30d $7.08M (≈$85M/yr), 1y $71M (partial-year ramp). Offsetting dilution: the ~20M UNI/yr Labs growth budget roughly cancels the ~20.8M UNI/yr burn in token-count terms.
+- **Supply:** total 884.2M (after burns); circ ≈ 606M.
+- **BLIND fair:** net holder cash ≈ $80M/yr × ~20x for a category leader with cyclical volume and flat net supply ≈ $1.6B, plus option value for wider fee-switch coverage (v4 pools, more chains; could 1.5-2x revenue) ≈ +$0.6-0.8B → **fair FDV ≈ $2.2-2.4B ≈ $2.5-2.8/UNI (point $2.7)**.
+- **PRICE (Coinpaprika ~08:15Z, pulled after the fair; fair NOT revised):** $4.02, mcap $2.43B, FDV ~$3.55B (−19% 30d, −25% 1y). ≈1.5x blind fair; ~30x circ / ~45x FDV on holder revenue.
+- **Verdict: KILL.** Re-open if UNI ≤ $2.7, or annualized holder revenue ≥ $150M (fee switch extended to v4/more chains) with the Labs emission unchanged.
