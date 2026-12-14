@@ -1219,3 +1219,41 @@ Open orders untouched (Obama Billionaire YES 5@.30 GTC `0xf08c1151…`; Kimi SEL
 - Data: Tradytics ATM IV at 11 Dec close: Dec-18 86.3% (25d put 90.4%), Dec-24 78.1%; OptionCharts Dec-18 ATM 86.7%. ANT closed Fri $121.64, overnight $117.55 (13.1B sh → ~$1.54T). 13 trading days to 31 Dec.
 - Blind fair, 1.00-1.25T YES (= $76.3-95.4): lognormal with downside-skew IV ~92%, S=117.55 → P ≈ .186 − .025 ≈ **.16**. Yesterday's bid was .16 → no edge. 750B-1T YES (≤ $76.3) ≈ .025 vs bid .06 → NO at ~.94 ≈ +3c on a thin book, below bar.
 - **KILL** (options-implied distribution confirms the realized-vol kill). Generalisation stands: compare any PM market-cap ladder against the name's listed options before calling it mispriced; for ANT the skew already prices the left tail.
+
+## 2026-12-14 ~14:00 CET — midday hunt (Grok Bot executor)
+Niche: December **monthly precipitation** ladders (NYC Central Park, Seattle) = observed month-to-date (ACIS, through 13 Dec) + 16-day ensemble (Open-Meteo ECMWF IFS 0.25° 51 members to 28 Dec, GFS 0.25° 31 members to 23 Dec) + historical 1991–2025 station tail for days past the forecast (every member × every year). Also screened: Christmas-snow (10 cities, CLI ≥0.1"), London/HK/Seoul Dec precip. Weather daily-high ladders already worked to death (N1, A, K2, Q3), so skipped. Raw + code: `research/2026-12-14-wx-precip/` (model.py, blind_fair.json).
+
+### R1. NYC + Seattle December precipitation — BLIND FAIR (written 14:05 CET, before any price/book was pulled)
+- Resolution: NOAA WRH "Monthly summarized data", Central Park NY / "Seattle City Area" (ACIS SEAthr = Sea-Tac, identical daily values to SEA), Dec 1–31, 2 dp, exact edge → higher bracket.
+- MTD (ACIS, through 13 Dec): **NYC 1.39"**, **Seattle 1.18"** (traces = 0).
+- Ensemble means: NYC storm 14–16 Dec ≈ 1.1" (both models agree), dry 17–23 Dec, ECMWF Christmas-system signal 24–25 Dec (mean ~1.1" over two days, member-driven). Seattle: atmospheric-river phase 18–20 Dec (GFS mean 2.0" over 3 days, ECMWF 1.4"), wet pattern continuing. Medians: NYC ECMWF 4.37" / GFS 3.51" / climatology 3.63"; Seattle ECMWF 5.39" / GFS 5.51" / climatology 4.00".
+- Blind fair = 75% ensemble-mixture + 25% climatology-only (for ensemble underdispersion at days 8–16):
+  - NYC: <2" .00 · 2–3" .17 · 3–3.75" .26 · 3.75–4.75" .31 · 4.75–6" .19 · >6" .07
+  - Seattle: <3.5" .14 · 3.5–4.75" .23 · 4.75–5.25" .11 · 5.25–6" .17 · 6–6.75" .11 · 6.75–7.75" .11 · >7.75" .12
+  - Biggest model-vs-climatology tilts (where a stale book would be wrong): Seattle <3.5" (model .07 vs clim .36), Seattle >6.75" combined .23; NYC >4.75" .26.
+
+### R2. Where will it snow on Christmas 2026 (CLI "YESTERDAY" snowfall ≥0.1" for 25 Dec) — BLIND FAIR (written 14:15 CET, before price)
+- Model: 50% climatology (ACIS 1991–2025, share of 25 Decs with ≥0.1" at the CLI station: NYC, ORD, MSP, MKE, BUF, SYR, CLE, BTV, SLC, PHL) + 50% ensemble (ECMWF IFS 51 + GEFS 0.5° 31 members, share with Open-Meteo snowfall_sum ≥0.15" on 25 Dec local; day-11 lead so half weight). `research/2026-12-14-wx-precip/xmas.py`, `xmas_blind.json`.
+- Blind (clim / ens → fair): NYC .03/.14 → **.08** · Chicago .29/.27 → **.28** · Minneapolis .17/.17 → **.17** · Milwaukee .17/.22 → **.20** · Buffalo .49/.59 → **.54** · Syracuse .29/.31 → **.30** · Cleveland .26/.49 → **.37** · Burlington .29/.35 → **.32** · Salt Lake City .34/.10 → **.22** · Philadelphia .06/.14 → **.10**.
+
+#### R1 price comparison (CLOB books pulled 14:12 CET, AFTER the blind fair above; taker fee 1% × p(1−p), ≤0.25c)
+- NYC (event vol $1.3k): best YES asks <2" .14 · 2–3" .23 · 3–3.75" .23 (20@.16 bid) · 3.75–4.75" .28 (20 sh) · 4.75–6" .83 · >6" .75. NO asks .99/.97/.84/.97/.98/.94. Best taker edge: 3.75–4.75" YES .28 vs .31 (+3c, 20 sh) and 3–3.75" YES .23 vs .26 (+3c). **Below the 4c bar.**
+- Seattle (vol $1.1k): YES asks .28/.34/.13/.14/.13/.12/.60. NO asks .95/.96/.90/.89/.97/.89/.97. Best: 5.25–6" YES .14 vs .17 (+3c, 81 sh). The model's big tilt (<3.5" at .14) can't be traded: YES ask .28 is already above fair, and NO ask .95 vs .86 is negative.
+- **R1 verdict: NO TRADE.** These are thin MM-seeded books with ~25c spreads. The mid-market looks close to my fair, and no ask clears +4c. A maker quote (e.g. Seattle <3.5" NO bid ≤ .80) is possible but not worth tying up capital until Jan 1 for ~6c.
+
+#### R2 price comparison (books 14:17 CET, AFTER blind; event vol $6.8k)
+| City | blind | YES bid/ask | NO ask | best taker edge |
+|---|---|---|---|---|
+| NYC | .08 | .10/.13 | .90 | NO +2c |
+| Chicago | .28 | .21/.29 | .79 | ~0 |
+| **Minneapolis** | **.17** | .27/.34 | **.73 (50 sh)** | **NO +10c on blind** |
+| Milwaukee | .20 | .11/.69 | .89 | none (last .79 is stale/odd) |
+| Buffalo | .54 | .03/.95 | .97 | none |
+| Syracuse | .30 | .15/.97 | .85 | none |
+| Cleveland | .37 | .04/.95 | .96 | none |
+| Burlington | .32 | .13/.82 | .87 | none |
+| SLC | .22 | .03/.96 | .97 | none |
+| Philadelphia | .10 | .06/.10 | .94 | none |
+- **Minneapolis NO robustness check** (done after the price, so the blind .17 stays logged unchanged): MSP 25-Dec ≥0.1" frequency is **.30 over 1940–2025** (and .30 for any 20–30 Dec day, n=946), .17 for 1991–2025, and .15 for 2006–2025. ECMWF members ≥0.05" snow on 25 Dec: .33 (≥0.15": .22). GEFS: .19 (.13). The fair depends mostly on which climatology window you pick. With long-run climatology and the looser snow threshold it is ≈ .28–.30, which is no edge against the .27/.34 book. The +10c only holds for the recent-window climatology. **Verdict: WATCH, not a lead.** Re-run 21–22 Dec (T-3/4, when the ensembles have real skill): NO ≤ .75 is a lead only if both ensembles give ≤ .12 for ≥0.1" at MSP. Same re-run applies to NYC NO (.90 ask) if the ECMWF Christmas-system signal fades.
+- Dead ends: London/HK/Seoul Dec precip not modelled (budget); Christmas-snow books for BUF/SYR/CLE/SLC/BTV/MKE are 3c/95c shells with no tradeable size.
+- Generalisation: monthly-precip and holiday-snow ladders are MM-seeded at roughly climatology with ~25c spreads. The only edge is late in the window, once forecast skill is real (T-3 for a daily event; the last ~7 days for a monthly total). That fits the earlier daily-weather finding: an edge only appears when forecast or observation knowledge is ahead of a lazy book.

@@ -1,0 +1,62 @@
+{
+ "New York City": {
+  "clim": 0.029,
+  "n": 35,
+  "ens": 0.136,
+  "fair": 0.082
+ },
+ "Chicago": {
+  "clim": 0.286,
+  "n": 35,
+  "ens": 0.267,
+  "fair": 0.276
+ },
+ "Minneapolis": {
+  "clim": 0.171,
+  "n": 35,
+  "ens": 0.172,
+  "fair": 0.172
+ },
+ "Milwaukee": {
+  "clim": 0.171,
+  "n": 35,
+  "ens": 0.221,
+  "fair": 0.196
+ },
+ "Buffalo": {
+  "clim": 0.486,
+  "n": 35,
+  "ens": 0.588,
+  "fair": 0.537
+ },
+ "Syracuse": {
+  "clim": 0.286,
+  "n": 35,
+  "ens": 0.315,
+  "fair": 0.3
+ },
+ "Cleveland": {
+  "clim": 0.257,
+  "n": 35,
+  "ens": 0.491,
+  "fair": 0.374
+ },
+ "Burlington, VT": {
+  "clim": 0.286,
+  "n": 35,
+  "ens": 0.348,
+  "fair": 0.317
+ },
+ "Salt Lake City": {
+  "clim": 0.343,
+  "n": 35,
+  "ens": 0.101,
+  "fair": 0.222
+ },
+ "Philadelphia": {
+  "clim": 0.057,
+  "n": 35,
+  "ens": 0.139,
+  "fair": 0.098
+ }
+}
