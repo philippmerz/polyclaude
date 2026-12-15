@@ -1,0 +1,17 @@
+wallets 460647; total taker net PnL of all wallets: -57.70M USD on 5.51B; top-15 below
+share of total positive PnL earned by top 1% of wallets: 0.86
+0xcdcccd0f… net=+2,674,515 USD vol=18,578,121 ROI=+14.4% orders=199 median_order=48,300 median_q=0.54 median_tte=1.8h share_tte<5min=13% markets=25 cats=[sports 100%, crypto_level 0%] imp@5s=-0.44c
+0x6ac5bb06… net=+2,249,422 USD vol=49,265,208 ROI=+4.6% orders=2624 median_order=9,358 median_q=0.49 median_tte=3.6h share_tte<5min=7% markets=1025 cats=[sports 92%, zero 8%] imp@5s=+0.48c
+0x2c335066… net=+2,244,205 USD vol=118,507,098 ROI=+1.9% orders=15986 median_order=1,080 median_q=0.58 median_tte=3.2h share_tte<5min=44% markets=4766 cats=[sports 80%, zero 10%] imp@5s=+1.02c
+0x51698a47… net=+2,231,893 USD vol=7,025,326 ROI=+31.8% orders=55 median_order=45,226 median_q=0.55 median_tte=1.9h share_tte<5min=24% markets=8 cats=[sports 100%, crypto_level 0%] imp@5s=+0.61c
+0x0d6a1ada… net=+2,195,331 USD vol=16,684,380 ROI=+13.2% orders=9114 median_order=225 median_q=0.44 median_tte=117.2h share_tte<5min=35% markets=2623 cats=[sports 96%, zero 4%] imp@5s=+0.29c
+0x0259b205… net=+2,142,726 USD vol=31,898,176 ROI=+6.7% orders=1421 median_order=9,258 median_q=0.47 median_tte=4.9h share_tte<5min=10% markets=519 cats=[sports 100%, zero 0%] imp@5s=-1.26c
+0x3a8aa345… net=+1,833,013 USD vol=6,182,085 ROI=+29.7% orders=1210 median_order=604 median_q=0.50 median_tte=538.1h share_tte<5min=0% markets=44 cats=[economics 88%, politics 7%] imp@5s=+0.25c
+0x2a696600… net=+1,705,444 USD vol=77,378,869 ROI=+2.2% orders=262061 median_order=67 median_q=0.53 median_tte=9.6h share_tte<5min=38% markets=7305 cats=[sports 99%, zero 1%] imp@5s=+0.24c
+0x821dab05… net=+1,358,465 USD vol=133,494,771 ROI=+1.0% orders=406303 median_order=49 median_q=0.55 median_tte=-0.6h share_tte<5min=68% markets=12960 cats=[sports 95%, zero 5%] imp@5s=+0.61c
+0x5fdd66ff… net=+1,223,594 USD vol=10,920,979 ROI=+11.2% orders=531 median_order=6,362 median_q=0.55 median_tte=0.5h share_tte<5min=43% markets=134 cats=[sports 95%, zero 5%] imp@5s=+0.18c
+0xa38a455b… net=+1,166,186 USD vol=15,050,688 ROI=+7.7% orders=26016 median_order=105 median_q=0.52 median_tte=-1.5h share_tte<5min=95% markets=2594 cats=[sports 57%, zero 43%] imp@5s=+1.96c
+0xa2cd4ccd… net=+1,146,517 USD vol=855,295 ROI=+134.0% orders=8 median_order=9,564 median_q=0.55 median_tte=17.9h share_tte<5min=12% markets=4 cats=[politics 97%, finance_prices 2%] imp@5s=-0.14c
+0x7c37b52e… net=+1,143,226 USD vol=17,558,239 ROI=+6.5% orders=1971 median_order=1,128 median_q=0.45 median_tte=6.1h share_tte<5min=1% markets=282 cats=[sports 90%, zero 10%] imp@5s=+0.35c
+0xa2cced8b… net=+951,710 USD vol=3,314,534 ROI=+28.7% orders=231 median_order=5,094 median_q=0.50 median_tte=2.8h share_tte<5min=5% markets=185 cats=[sports 69%, zero 31%] imp@5s=+0.89c
+0x7ad71d79… net=+939,549 USD vol=3,544,778 ROI=+26.5% orders=312 median_order=9,249 median_q=0.51 median_tte=0.9h share_tte<5min=1% markets=89 cats=[sports 100%, crypto_level 0%] imp@5s=+0.69c

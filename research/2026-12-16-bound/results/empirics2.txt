@@ -1,0 +1,42 @@
+
+== taker@+30s: select cells with event-clustered train mean(winsorised per-$)>=+4%, t>=2, >=30 events
+taker@+30s T0=2026-10-01 cells=8 signals=1609 events=708 perEvent winsor=+2.13%±2.57 raw=+2.25% c/sh=+0.99±1.29
+   by cat: culture:20ev +3.2%; none:9ev +18.8%; sports:626ev +0.4%; weather:53ev +19.3%
+taker@+30s T0=2026-10-15 cells=15 signals=3321 events=956 perEvent winsor=-0.84%±1.87 raw=-1.44% c/sh=-1.22±1.07
+   by cat: crypto_level:42ev +1.5%; culture:8ev -0.5%; none:21ev -6.2%; politics:3ev +26.2%; sports:751ev -1.7%; weather:17ev +42.6%; zero:114ev -2.5%
+taker@+30s T0=2026-11-01 cells=13 signals=346 events=111 perEvent winsor=+9.53%±6.69 raw=+11.80% c/sh=+5.67±2.48
+   by cat: crypto_level:18ev +25.0%; culture:14ev -4.2%; economics:2ev -100.0%; none:4ev -32.6%; politics:47ev +6.9%; weather:20ev +34.3%; zero:6ev -1.8%
+taker@+30s T0=2026-11-15 cells=18 signals=449 events=100 perEvent winsor=+1.72%±6.37 raw=+6.71% c/sh=+2.49±2.25
+   by cat: crypto_level:23ev +0.9%; economics:1ev -100.0%; none:2ev -37.5%; politics:50ev +3.0%; tech:2ev +28.5%; weather:22ev +5.3%
+taker@+30s T0=2026-12-01 cells=14 signals=168 events=61 perEvent winsor=+21.77%±8.52 raw=+27.57% c/sh=+8.55±3.29
+   by cat: crypto_level:28ev +7.6%; none:1ev -19.2%; politics:18ev +5.3%; tech:4ev +36.4%; weather:10ev +89.4%
+   last-fold selected cells (train mean, t, events): crypto_level|q0.20-0.30|>7d +33% t2.1 n65; weather|q0.20-0.30|1-24h +24% t2.7 n260; none|q0.70-0.80|>7d +11% t4.4 n172; none|q0.60-0.70|>7d +11% t2.9 n155; none|q0.50-0.60|>7d +10% t2.3 n140; politics|q0.70-0.80|1-24h +10% t4.0 n248; crypto_level|q0.70-0.80|<1h +9% t3.1 n127; politics|q0.80-0.90|<1h +8% t4.5 n133; politics|q0.70-0.80|<1h +8% t2.3 n97; tech|q0.80-0.90|1-7d +8% t3.0 n54; politics|q0.80-0.90|1-24h +6% t3.9 n321; zero|q0.70-0.80|<1h +5% t2.5 n317; crypto_level|q0.80-0.90|<1h +5% t2.7 n171; politics|q0.90-0.95|<1h +5% t4.9 n155
+taker@+30s POOLED event-fold units n=1936 mean=+1.69% se=1.44
+
+== taker@+600s: select cells with event-clustered train mean(winsorised per-$)>=+4%, t>=2, >=30 events
+taker@+600s T0=2026-10-01 cells=6 signals=108 events=58 perEvent winsor=+11.51%±14.96 raw=+14.98% c/sh=+4.81±4.31
+   by cat: culture:20ev +6.5%; none:8ev +14.1%; weather:30ev +14.2%
+taker@+600s T0=2026-10-15 cells=9 signals=133 events=32 perEvent winsor=+0.97%±7.82 raw=+0.92% c/sh=-0.83±5.56
+   by cat: culture:8ev -1.4%; none:18ev -1.9%; politics:3ev +32.2%; tech:4ev -2.5%
+taker@+600s T0=2026-11-01 cells=8 signals=44 events=25 perEvent winsor=-25.47%±20.45 raw=-25.81% c/sh=-8.64±6.61
+   by cat: economics:2ev -100.0%; none:4ev -35.4%; tech:8ev -6.3%; weather:11ev -22.3%
+taker@+600s T0=2026-11-15 cells=12 signals=325 events=69 perEvent winsor=-5.56%±8.50 raw=-2.03% c/sh=+0.38±2.74
+   by cat: economics:1ev -100.0%; none:1ev +25.0%; politics:49ev +1.8%; tech:2ev +18.2%; weather:16ev -27.1%
+taker@+600s T0=2026-12-01 cells=11 signals=79 events=31 perEvent winsor=+26.58%±19.84 raw=+27.48% c/sh=+10.45±6.04
+   by cat: economics:3ev -100.0%; none:1ev -16.9%; politics:17ev +5.5%; tech:3ev +113.1%; weather:7ev +101.1%
+   last-fold selected cells (train mean, t, events): economics|q0.20-0.30|>7d +43% t2.3 n58; weather|q0.20-0.30|1-7d +27% t2.2 n178; none|q0.70-0.80|>7d +11% t4.0 n165; none|q0.60-0.70|>7d +10% t2.6 n148; none|q0.50-0.60|>7d +10% t2.0 n129; politics|q0.70-0.80|<1h +8% t2.4 n90; tech|q0.80-0.90|1-7d +7% t2.9 n52; politics|q0.70-0.80|1-24h +7% t2.8 n242; politics|q0.80-0.90|<1h +6% t2.8 n123; politics|q0.80-0.90|1-24h +6% t3.6 n318; tech|q0.90-0.95|1-7d +5% t6.4 n48
+taker@+600s POOLED event-fold units n=215 mean=+2.34% se=6.26
+
+== maker@print: select cells with event-clustered train mean(winsorised per-$)>=+4%, t>=2, >=30 events
+maker@print T0=2026-10-01 cells=19 signals=4368 events=1110 perEvent winsor=+4.20%±1.87 raw=+4.51% c/sh=+1.93±0.96
+   by cat: crypto_level:30ev +2.8%; crypto_updown:148ev +5.0%; culture:18ev -6.3%; none:4ev +1.5%; politics:9ev +1.7%; sports:752ev +2.7%; weather:67ev +32.6%; zero:82ev -3.7%
+maker@print T0=2026-10-15 cells=20 signals=6046 events=1347 perEvent winsor=-1.84%±1.66 raw=-1.55% c/sh=-1.03±0.89
+   by cat: crypto_level:35ev +2.7%; crypto_updown:172ev +4.9%; none:24ev -3.7%; politics:13ev +4.2%; sports:968ev -3.9%; weather:20ev +47.4%; zero:116ev -4.1%
+maker@print T0=2026-11-01 cells=20 signals=2135 events=829 perEvent winsor=+2.21%±2.11 raw=+2.92% c/sh=+1.75±1.05
+   by cat: crypto_level:66ev -4.6%; crypto_updown:147ev +4.0%; economics:3ev -100.0%; none:2ev -31.5%; politics:107ev +6.7%; sports:480ev +0.9%; weather:24ev +32.7%
+maker@print T0=2026-11-15 cells=34 signals=5329 events=1397 perEvent winsor=+1.44%±1.25 raw=+1.79% c/sh=+1.25±0.67
+   by cat: crypto_level:81ev -7.8%; crypto_updown:165ev +4.4%; economics:1ev -100.0%; none:6ev +4.2%; politics:54ev +15.5%; sports:1064ev +0.8%; tech:3ev -23.2%; weather:23ev +15.7%
+maker@print T0=2026-12-01 cells=33 signals=3327 events=976 perEvent winsor=+1.13%±1.62 raw=+1.58% c/sh=+0.80±0.80
+   by cat: crypto_level:65ev -24.6%; crypto_updown:140ev +4.3%; economics:5ev -100.0%; none:7ev -2.3%; politics:21ev +2.8%; sports:721ev +2.1%; tech:3ev +20.7%; weather:13ev +54.7%; zero:1ev +300.0%
+   last-fold selected cells (train mean, t, events): weather|q0.70-0.80|1-7d +46% t3.7 n200; economics|q0.70-0.80|>7d +42% t2.2 n63; weather|q0.70-0.80|<1h +36% t2.8 n109; weather|q0.70-0.80|1-24h +33% t3.7 n278; weather|q0.60-0.70|<1h +27% t2.7 n103; zero|q0.70-0.80|1-24h +25% t2.3 n216; zero|q0.70-0.80|>7d +25% t2.0 n145; sports|q0.70-0.80|>7d +22% t4.4 n1165; crypto_level|q0.70-0.80|1-24h +14% t2.4 n423; sports|q0.60-0.70|>7d +14% t4.6 n1940; none|q0.40-0.50|>7d +14% t3.3 n144; none|q0.30-0.40|>7d +14% t3.6 n160; weather|q0.40-0.50|1-7d +13% t2.5 n168; politics|q0.30-0.40|<1h +12% t2.1 n87; politics|q0.20-0.30|<1h +11% t2.9 n95; politics|q0.40-0.50|1-24h +11% t2.3 n193; politics|q0.20-0.30|1-24h +11% t4.1 n264; crypto_level|q0.30-0.40|<1h +10% t2.1 n110; politics|q0.10-0.20|<1h +10% t5.1 n126; none|q0.20-0.30|>7d +9% t3.2 n179; politics|q0.10-0.20|1-24h +9% t5.5 n298; tech|q0.10-0.20|1-7d +8% t2.7 n53; crypto_updown|q0.30-0.40|<1h +7% t4.4 n942; crypto_level|q0.10-0.20|<1h +7% t3.4 n157; crypto_updown|q0.40-0.50|<1h +7% t4.5 n948
+maker@print POOLED event-fold units n=5659 mean=+1.26% se=0.75

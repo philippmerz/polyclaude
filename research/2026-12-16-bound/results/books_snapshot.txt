@@ -1,0 +1,11 @@
+snapshot 2026-12-15T21:36:58.309116+00:00 markets with two-sided books: 317 (of 400 by 24h volume)
+half-spread (USD/share): p10=0.0005 p25=0.001 p50=0.005 p75=0.005 p90=0.0135
+half-spread, mid in (0.1,0.9): p10=0.005 p25=0.005 p50=0.005 p75=0.0095 p90=0.015
+ask depth within 1c of best ask (USD): p10=33.15 p25=235.9 p50=1497 p75=4952 p90=2.1e+04
+within 2c: p10=94.35 p25=695.8 p50=3603 p75=1.003e+04 p90=4.53e+04
+within 5c: p10=228.6 p25=1315 p50=5471 p75=2.181e+04 p90=6.951e+04
+vol24 0e+00-1e+04: n=55 median half-spread=0.0050 median depth1c_usd=686 depth5c_usd=3150
+vol24 1e+04-1e+05: n=62 median half-spread=0.0050 median depth1c_usd=1802 depth5c_usd=5364
+vol24 1e+05-1e+06: n=24 median half-spread=0.0050 median depth1c_usd=3086 depth5c_usd=45777
+rewarded markets in snapshot: 303; rewardsMinSize median=50 shares, p90=200; maxSpread median=4.5c
+orderMinSize median=5 shares
