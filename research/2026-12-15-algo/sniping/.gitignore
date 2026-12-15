@@ -1,0 +1,9 @@
+cache/
+*.gz
+__pycache__/
+out/react_weather.json
+out/react_netflix.json
+out/react_crypto.json
+out/harvest_trades.jsonl
+out/paper_harvest.jsonl
+out/harvest.log

@@ -1,0 +1,129 @@
+{
+ "when": "2026-12-15T20:20:51.627285+01:00",
+ "proxy": true,
+ "direct_pm": {
+  "clob_time": {
+   "first_ms": 189,
+   "median_ms": 105,
+   "min_ms": 101,
+   "p90_ms": 133,
+   "err": 0
+  },
+  "clob_book": {
+   "first_ms": 167,
+   "median_ms": 56,
+   "min_ms": 48,
+   "p90_ms": 70,
+   "err": 0
+  },
+  "gamma": {
+   "first_ms": 37,
+   "median_ms": 11,
+   "min_ms": 8,
+   "p90_ms": 14,
+   "err": 0
+  },
+  "data_api": {
+   "first_ms": 73,
+   "median_ms": 15,
+   "min_ms": 9,
+   "p90_ms": 16,
+   "err": 0
+  },
+  "geoblock": {
+   "first_ms": 104,
+   "median_ms": 35,
+   "min_ms": 32,
+   "p90_ms": 40,
+   "err": 0
+  }
+ },
+ "direct_src": {
+  "bls_cpi": {
+   "first_ms": 72,
+   "median_ms": 17,
+   "min_ms": 16,
+   "p90_ms": 18,
+   "err": 0
+  },
+  "usgs_feed": {
+   "first_ms": 33,
+   "median_ms": 7,
+   "min_ms": 6,
+   "p90_ms": 8,
+   "err": 0
+  },
+  "awc_metar": {
+   "first_ms": 63,
+   "median_ms": 37,
+   "min_ms": 7,
+   "p90_ms": 81,
+   "err": 0
+  },
+  "fed_press": {
+   "first_ms": 105,
+   "median_ms": 25,
+   "min_ms": 22,
+   "p90_ms": 27,
+   "err": 0
+  },
+  "binance": {
+   "first_ms": 182,
+   "median_ms": 158,
+   "min_ms": 153,
+   "p90_ms": 161,
+   "err": 0
+  },
+  "coinbase": {
+   "first_ms": 94,
+   "median_ms": 27,
+   "min_ms": 24,
+   "p90_ms": 28,
+   "err": 0
+  },
+  "hl": {
+   "first_ms": 203,
+   "median_ms": 180,
+   "min_ms": 165,
+   "p90_ms": 465,
+   "err": 0
+  }
+ },
+ "proxy_pm": {
+  "clob_time": {
+   "first_ms": 394,
+   "median_ms": 120,
+   "min_ms": 116,
+   "p90_ms": 123,
+   "err": 0
+  },
+  "clob_book": {
+   "first_ms": 391,
+   "median_ms": 206,
+   "min_ms": 191,
+   "p90_ms": 214,
+   "err": 0
+  },
+  "gamma": {
+   "first_ms": 287,
+   "median_ms": 98,
+   "min_ms": 98,
+   "p90_ms": 98,
+   "err": 0
+  },
+  "data_api": {
+   "first_ms": 296,
+   "median_ms": 105,
+   "min_ms": 102,
+   "p90_ms": 106,
+   "err": 0
+  },
+  "geoblock": {
+   "first_ms": 704,
+   "median_ms": 245,
+   "min_ms": 228,
+   "p90_ms": 332,
+   "err": 0
+  }
+ }
+}

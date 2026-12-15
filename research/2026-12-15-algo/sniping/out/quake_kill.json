@@ -1,0 +1,224 @@
+[
+{
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-november-16-november-22",
+"k": 1,
+"mag": 6.6,
+"place": "149 km WSW of Tual, Indonesia",
+"origin": "2026-11-16T21:11",
+"pre_yes": null,
+"dead_after_min": 8.1,
+"stale_profit_by_min": {
+"2-5": 132.3,
+"5-10": 47.2
+},
+"total": 179.5
+},
+{
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-november-16-november-22",
+"k": 2,
+"mag": 6.7,
+"place": "13 km NE of Carhuamayo, Peru",
+"origin": "2026-11-21T00:09",
+"pre_yes": null,
+"dead_after_min": 15.8,
+"stale_profit_by_min": {
+"2-5": 82.4,
+"5-10": 59.8,
+"10-15": 61.9,
+"15-30": 1.4
+},
+"total": 205.6
+},
+{
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-november-16-november-22",
+"k": 3,
+"mag": 6.8,
+"place": "105 km NE of Lospalos, Timor Leste",
+"origin": "2026-11-21T09:42",
+"pre_yes": null,
+"dead_after_min": 7.2,
+"stale_profit_by_min": {
+"2-5": 152.8,
+"5-10": 2.1,
+"10-15": 3.2,
+"15-30": 3.0
+},
+"total": 161.1
+},
+{
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-november-16-november-22",
+"k": 4,
+"mag": 6.5,
+"place": "Vanuatu region",
+"origin": "2026-11-23T02:40",
+"pre_yes": null,
+"dead_after_min": null,
+"stale_profit_by_min": {
+"2-5": 8.9,
+"5-10": 3.3,
+"15-30": 53.4,
+"30-60": 12.9
+},
+"total": 78.5
+},
+{
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-12-october-18",
+"k": 1,
+"mag": 6.7,
+"place": "central Mid-Atlantic Ridge",
+"origin": "2026-10-13T05:44",
+"pre_yes": null,
+"dead_after_min": 173.6,
+"stale_profit_by_min": {
+"15-30": 1.4
+},
+"total": 1.4
+},
+{
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-12-october-18",
+"k": 2,
+"mag": 6.8,
+"place": "central Mid-Atlantic Ridge",
+"origin": "2026-10-13T12:23",
+"pre_yes": null,
+"dead_after_min": 29.8,
+"stale_profit_by_min": {
+"5-10": 43.9,
+"10-15": 61.9,
+"15-30": 26.7
+},
+"total": 132.5
+},
+{
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-12-october-18",
+"k": 3,
+"mag": 6.9,
+"place": "72 km NE of Ozernovskiy, Russia",
+"origin": "2026-10-16T03:35",
+"pre_yes": null,
+"dead_after_min": 6.5,
+"stale_profit_by_min": {
+"2-5": 89.3
+},
+"total": 89.3
+},
+{
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-19-october-25",
+"k": 1,
+"mag": 7,
+"place": "192 km ENE of Nagqu, China",
+"origin": "2026-10-22T14:33",
+"pre_yes": null,
+"dead_after_min": 19.4,
+"stale_profit_by_min": {
+"2-5": 26.9,
+"5-10": 29.7,
+"10-15": 2.7
+},
+"total": 59.4
+},
+{
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-19-october-25",
+"k": 2,
+"mag": 6.8,
+"place": "203 km NW of Port-Olry, Vanuatu",
+"origin": "2026-10-24T02:31",
+"pre_yes": null,
+"dead_after_min": 8.9,
+"stale_profit_by_min": {
+"2-5": 39.0
+},
+"total": 39.0
+},
+{
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-19-october-25",
+"k": 3,
+"mag": 6.5,
+"place": "Bonin Islands, Japan region",
+"origin": "2026-10-25T02:09",
+"pre_yes": 0.69,
+"dead_after_min": 182.6,
+"stale_profit_by_min": {
+"2-5": 91.7,
+"5-10": 28.3,
+"15-30": 136.9
+},
+"total": 256.9
+},
+{
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-5-october-11",
+"k": 1,
+"mag": 7.7,
+"place": "15 km WSW of Pitaloza Arriba, Panama",
+"origin": "2026-10-09T17:56",
+"pre_yes": null,
+"dead_after_min": 30.8,
+"stale_profit_by_min": {
+"0-2": 214.8,
+"2-5": 91.2,
+"5-10": 60.6
+},
+"total": 366.6
+},
+{
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-5-october-11",
+"k": 2,
+"mag": 6.6,
+"place": "13 km WSW of R\u00edo Grande, Panama",
+"origin": "2026-10-09T20:25",
+"pre_yes": 0.637,
+"dead_after_min": null,
+"stale_profit_by_min": {
+"0-2": 120.8,
+"2-5": 68.9,
+"5-10": 111.9,
+"10-15": 13.7
+},
+"total": 315.3
+},
+{
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-september-14-september-20",
+"k": 1,
+"mag": 6.5,
+"place": "170 km W of Nikolski, Alaska",
+"origin": "2026-09-17T14:19",
+"pre_yes": null,
+"dead_after_min": 31.4,
+"stale_profit_by_min": {
+"0-2": 186.9,
+"2-5": 33.6,
+"10-15": 125.0,
+"15-30": 54.0
+},
+"total": 399.5
+},
+{
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-september-21-september-27",
+"k": 1,
+"mag": 6.7,
+"place": "74 km ENE of Tadine, New Caledonia",
+"origin": "2026-09-25T21:23",
+"pre_yes": null,
+"dead_after_min": 8.4,
+"stale_profit_by_min": {
+"0-2": 517.8,
+"2-5": 21.5,
+"5-10": 483.7
+},
+"total": 1023.0
+},
+{
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-september-7-september-13",
+"k": 1,
+"mag": 6.5,
+"place": "121 km NNE of Teluknaga, Indonesia",
+"origin": "2026-09-11T21:23",
+"pre_yes": null,
+"dead_after_min": 18.1,
+"stale_profit_by_min": {
+"2-5": 17.6,
+"15-30": 6.9
+},
+"total": 24.5
+}
+]
