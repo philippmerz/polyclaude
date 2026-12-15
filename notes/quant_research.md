@@ -1,0 +1,61 @@
+# polyclaude quant research log (living document)
+
+Started 16 Dec 2026, the day of the hard cut. Routines read this file twice a day. Keep the top sections current and short; dated round notes go at the bottom.
+
+## Status in one screen
+
+- **Mode:** research and paper only. The discretionary LLM-trading phase ended on 16 Dec 2026. New Polymarket BUYs are blocked by the `halt` key in `notes/entry_review_gate.json` (enforced in `scripts/entry_review_gate.py`, called by `clob_v2.post_order` on every BUY). Open positions are managed to exit only: sells, resting exit orders, cancels and redemptions.
+- **What a routine should do with this file:** check the paper loggers are alive (see "Running processes"), run the summary scripts, and append any resolved results below. Do not open positions. Do not tune a pre-registered spec after seeing its forward results.
+- **Lifting the halt** for a mechanical strategy needs (1) that strategy meeting its paper criteria below and (2) Philipp's explicit go.
+
+## Verdicts so far (with the number that killed or kept each idea)
+
+| Idea | Verdict | Decisive number | Source |
+|---|---|---|---|
+| Any public-price-only model (vol surfaces, Greeks, regression, small nets on PM prices) | Dead by construction | Max log-growth = I(Y;G|p) + E[KL(r(p)‖p)]. Measured miscalibration ≈ 0.5 millinats/bet vs costs 6–17 millinats/bet | 2026-12-16-bound §1.3–1.4 |
+| Daily crypto "above X" / range markets vs DVOL / RV pricers | Dead | PM beats every pricer on log-loss; apparent gaps were stale snapshots, real fills ~15c worse | 2026-12-15-algo/quant WS1 |
+| Liquidity-reward market making | Dead | −$1.23/day/market after adverse selection; rebates need $200k 30-day maker volume | quant WS3, bound §1.2 |
+| Hyperliquid funding carry | Dead | below the Aave hurdle | quant WS4 |
+| Cross-strike consistency / negRisk sum arb | Dead | 6 events ever < 0.995, all long-dated ≈ 1%/yr | deep negRisk |
+| Copy trading (top-PnL, FDR-significant wallets, consensus) | Dead | m(5 s) 0.25c > a − s/2 0.09c; every rule negative both folds, −$70–240/month at our size | copytrade REPORT, bound §1.1 |
+| BTC 5m/15m candle spot-lag | Dead at our latency | 59 resolved opps −9.5c/sh; the 35 still open after 0.5 s −11.7c/sh (hit 2.9% vs ask 0.141) | deep B, xvenue/candle_summary.out |
+| Pinnacle no-vig vs PM sports | Dead pre-game | best edge after fee +1.13c vs 4–6c needed; 0 of 2,042 snapshots ≥ 2c | deep C (Pinnacle key no longer used) |
+| Weather brackets (any) | Dead | earlier "edge" was a final-volume look-ahead; all-bracket retest flips sign with fill proxy | bound §2.1, deep audit 1 |
+| Deadline / hazard "by date X" YES | Dead | +19c collapsed to +1.7–3.7c (t<1) with a pre-decision fill proxy | deep audit 2 |
+| Near-certain harvesting after deadline | Dead | −1.3%/trade (hit 92.6% vs 93.6% implied) | sniping |
+| ECB/BoE, speech "mention" markets, Netflix Top-10, crypto above-X-at-T sniping | Dead | swept in ~2 s or fully priced before the release | sniping |
+| Directional touch-ladder NO | Regime-dependent | pre-sample Aug 2024–May 2025 pooled −2.8%/$, BTC −15.6% | deep A |
+| Touch ladder + perp delta hedge | Dead | hedge pays back the reversion: 2025 +1.2% [−2.5,+4.8], pre-sample −1.0% | deep A' |
+
+## Candidates
+
+1. **Balanced touch strangle** (NO on an untouched up strike + NO on an untouched down strike, same coin, same week, YES 0.50–0.70). In-sample 2025-06→2026-11 +30.6%/week-cluster CI90 [+20.5, +40.3], one −100% week in 37. Pre-sample +14.6% [−7.3, +36.0], not significant after ×4 Bonferroni. Status: pre-registered forward paper test (spec frozen in `research/2026-12-16-quant/touch_strangle/SPEC.md`, hash in `SPEC.sha256`).
+2. **Quake brackets** (weekly M6.5+ count markets; bracket killed by a new quake before USGS publishes). ≲$10–40/month at our size. Log-only paper process: `research/2026-12-15-algo/sniping/quake_paper.py`.
+3. **SCOTUS opinions** (first informed fills 70–110 s after 10:00 ET; no dominant bot). A few $ per ruling; needs a server.
+4. **Macro releases** (CPI/jobs/PCE at 08:30 ET). Window ~0–5 s, top wallet takes ~78%. ≤$5–20/month if we win fills; needs a NL server.
+
+## Paper criteria before any live money (all must hold)
+
+Common to every strategy: forward paper results only (never in-sample); fills computed by walking the real ask depth recorded at decision time with the 2026 fee formula; the spec unchanged since registration (hash matches); no open data faults; then a first live tranche ≤ 5% of the account with its kill switch, and Philipp's explicit go.
+
+| Strategy | Minimum forward evidence | Pass bar |
+|---|---|---|
+| Touch strangle | ≥ 12 week-clusters with a paper basket | mean ≥ +10%/$ per cluster, week-bootstrap CI90 lower bound > 0, realised touch rate ≤ 0.95 × mean entry YES, ≤ 1 week at −100% |
+| Quake brackets | ≥ 8 qualifying quakes with a logged would-be fill | measured source→decision latency recorded per quake; mean net ≥ +4c/share after fee and a 1c haircut; no magnitude-revision loss unaccounted |
+| SCOTUS | ≥ 3 rulings timed live from an NL host | our decision time < first informed fill in ≥ 2 of 3; net ≥ +4c/share |
+| Macro | ≥ 3 releases polled live from an NL host | source visible ≤ 1 s after 08:30:00 ET and a would-be fill price better than the 5 s print by ≥ 4c |
+
+## Agenda (priority order)
+
+1. Touch strangle: path model and fair price; more coins, monthly vs weekly, strike selection, 2024–25 and equity samples with multiple-testing accounting; is the double-touch week predictable?
+2. Quake sniping: EMSC / GFZ / USGS feed latency and magnitude-revision rates; paper log review.
+3. Structural niche scan: markets too small or odd for the big bots with a slow, machine-readable public resolution path.
+4. SCOTUS and macro timing: only worth more effort if Philipp approves an NL server.
+5. Housekeeping: `_data_api.py` (`market=` → `condition=`), old gitleaks history hits, duplicate Pendle section.
+
+## Running processes (log-only, no orders)
+
+- `research/2026-12-15-algo/sniping/quake_paper.py`, `paper_scanner.py --loop 900` (sniping paper loggers; stop with `pkill -f quake_paper.py; pkill -f paper_scanner.py`).
+- Touch-strangle paper trader: see the 16 Dec round notes below.
+
+## Round notes

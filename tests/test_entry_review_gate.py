@@ -380,3 +380,24 @@ def test_live_gates_rejects_a_leftover_allowlist(tmp_path):
 
     with pytest.raises(gate.EntryReviewGateError, match="allowlist"):
         gate.require_new_buy_allowed(root=tmp_path)
+
+
+def test_halt_blocks_every_new_buy(tmp_path):
+    import json as _json
+    import pytest as _pytest
+    import entry_review_gate as _g
+    (tmp_path / "notes").mkdir()
+    (tmp_path / "notes/entry_review_gate.json").write_text(_json.dumps({
+        "schema": _g.SCHEMA, "review_mode": _g.LIVE_REVIEW_MODE,
+        "halt": {"since": "2026-12-16", "reason": "hard cut"}}))
+    with _pytest.raises(_g.EntryReviewGateError, match="halted"):
+        _g.require_new_buy_allowed("123", root=tmp_path)
+    with _pytest.raises(_g.EntryReviewGateError, match="halted"):
+        _g.require_new_buy_allowed(None, root=tmp_path)
+
+
+def test_repo_policy_is_halted():
+    import pytest as _pytest
+    import entry_review_gate as _g
+    with _pytest.raises(_g.EntryReviewGateError, match="halted"):
+        _g.require_new_buy_allowed("123")
