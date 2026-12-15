@@ -1,0 +1,3 @@
+markets 570 equity 262
+equity/commodity (fee .05): pairs 49 clusters 11 mean +0.434 CI90 [+0.270,+0.591] worst -0.080 p10 -0.055 | all-legs weekly mean +0.518 worst -1.000 p10 -0.394
+crypto (quant cost model, fee .05): pairs 59 clusters 37 mean +0.398 CI90 [+0.279,+0.519] worst -1.000 p10 +0.085 | all-legs weekly mean +0.407 worst -1.000 p10 -0.552

@@ -1,0 +1,9 @@
+opps 95 windows 3
+basis check 1797373800 S0 45327.1 ptb None bp None
+basis check 1797374400 S0 44995.7 ptb 44937.3 bp 13.0
+basis check 1797374700 S0 44948.3 ptb 44889.0 bp 13.2
+lifetime > 0.2/0.5/1/2 s: ['73%', '65%', '53%', '41%']
+still >=$19 at edge after 0.2/0.5/1 s: ['75%', '65%', '60%']
+all resolved 59 hit 0.153 avg ask 0.241 avg fair 0.302 pnl/sh -0.095
+alive05 resolved 35 hit 0.029 avg ask 0.141 avg fair 0.201 pnl/sh -0.117
+opps after >=5bp/10s move: 20 resolved 9
