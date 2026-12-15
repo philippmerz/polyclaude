@@ -1,0 +1,9 @@
+snapshot 2026-12-15T21:41:48.329449+00:00: 60 active negRisk events (>=3 live outcomes) among top-200 events by 24h volume
+sum of best YES asks: min=0.016 p10=1.001 median=1.020; events with sum_ask<1: 5, <0.99: 4
+sum of best YES bids: max=1.007 p90=0.999 median=0.977; events with sum_bid>1: 2, >1.01: 0
+  lowest ask-sum: which-company-has-the-best-ai-model-on-december-15-2026 n=16 sum_ask=0.016 min size at ask=700 sh
+  lowest ask-sum: presidential-election-winner-2028 n=60 sum_ask=0.952 min size at ask=20 sh
+  lowest ask-sum: democratic-presidential-nominee-2028 n=61 sum_ask=0.979 min size at ask=13 sh
+  highest bid-sum: pro-football-2027-champion-20260729185915366 n=26 sum_bid=1.007 min size at bid=0 sh
+  highest bid-sum: nba-2027-champion n=30 sum_bid=1.001 min size at bid=0 sh
+  highest bid-sum: highest-grossing-movie-in-2026 n=19 sum_bid=1.000 min size at bid=0 sh

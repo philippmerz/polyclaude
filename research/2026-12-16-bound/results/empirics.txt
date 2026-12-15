@@ -1,0 +1,90 @@
+orders 19130475 markets 31009 cats ['crypto_level', 'crypto_updown', 'culture', 'economics', 'finance_prices', 'general', 'mentions', 'none', 'politics', 'sports', 'tech', 'weather', 'zero']
+
+[A] zero-sum per category (share-weighted c/share; maker gross = -taker gross before fees)
+crypto_level n=  1232682 usd=   236.5M taker_gross=-0.22 fee=0.09 taker_net=-0.31 maker_gross=+0.22
+crypto_updown n=   637468 usd=    22.3M taker_gross=+0.20 fee=0.28 taker_net=-0.08 maker_gross=-0.20
+culture      n=   927318 usd=   108.1M taker_gross=+0.91 fee=0.07 taker_net=+0.83 maker_gross=-0.91
+economics    n=   313896 usd=   182.1M taker_gross=-0.73 fee=0.07 taker_net=-0.80 maker_gross=+0.73
+finance_prices n=   257217 usd=    39.4M taker_gross=+0.25 fee=0.54 taker_net=-0.30 maker_gross=-0.25
+general      n=     5213 usd=     0.3M taker_gross=+3.42 fee=0.83 taker_net=+2.59 maker_gross=-3.42
+mentions     n=     5891 usd=     1.0M taker_gross=-4.33 fee=0.10 taker_net=-4.43 maker_gross=+4.33
+none         n=   960904 usd=   249.6M taker_gross=-0.59 fee=0.00 taker_net=-0.59 maker_gross=+0.59
+politics     n=  1636440 usd=   366.2M taker_gross=+0.25 fee=0.12 taker_net=+0.13 maker_gross=-0.25
+sports       n= 11496870 usd=  3726.5M taker_gross=+0.25 fee=0.86 taker_net=-0.61 maker_gross=-0.25
+tech         n=   238140 usd=    39.3M taker_gross=+1.35 fee=0.51 taker_net=+0.83 maker_gross=-1.35
+weather      n=   146151 usd=     8.2M taker_gross=-0.83 fee=0.08 taker_net=-0.91 maker_gross=+0.83
+zero         n=  1272285 usd=   531.7M taker_gross=-0.61 fee=0.00 taker_net=-0.61 maker_gross=+0.61
+ALL          n= 19130475 usd=  5511.0M taker_gross=+0.09 fee=0.61 taker_net=-0.52 maker_gross=-0.09
+
+[B] calibration of YES print price, each market weight 1 (spread over its prints)
+p 0.00-0.05: mean p=0.014 realised=0.014 gap=-0.001 KL=0.01 mnats wmkts=4876
+p 0.05-0.10: mean p=0.070 realised=0.056 gap=-0.013 KL=1.48 mnats wmkts=1670
+p 0.10-0.15: mean p=0.123 realised=0.113 gap=-0.010 KL=0.45 mnats wmkts=1380
+p 0.15-0.20: mean p=0.176 realised=0.172 gap=-0.004 KL=0.05 mnats wmkts=1138
+p 0.20-0.25: mean p=0.223 realised=0.223 gap=-0.000 KL=0.00 mnats wmkts=1017
+p 0.25-0.30: mean p=0.271 realised=0.272 gap=+0.001 KL=0.00 mnats wmkts=1226
+p 0.30-0.35: mean p=0.321 realised=0.318 gap=-0.003 KL=0.02 mnats wmkts=1216
+p 0.35-0.40: mean p=0.374 realised=0.372 gap=-0.002 KL=0.01 mnats wmkts=1511
+p 0.40-0.45: mean p=0.423 realised=0.425 gap=+0.001 KL=0.00 mnats wmkts=1574
+p 0.45-0.50: mean p=0.472 realised=0.474 gap=+0.001 KL=0.00 mnats wmkts=2417
+p 0.50-0.55: mean p=0.518 realised=0.522 gap=+0.003 KL=0.02 mnats wmkts=2601
+p 0.55-0.60: mean p=0.570 realised=0.585 gap=+0.015 KL=0.44 mnats wmkts=1604
+p 0.60-0.65: mean p=0.620 realised=0.636 gap=+0.016 KL=0.52 mnats wmkts=1275
+p 0.65-0.70: mean p=0.670 realised=0.688 gap=+0.018 KL=0.77 mnats wmkts=1133
+p 0.70-0.75: mean p=0.720 realised=0.747 gap=+0.026 KL=1.74 mnats wmkts=1000
+p 0.75-0.80: mean p=0.770 realised=0.801 gap=+0.030 KL=2.70 mnats wmkts=918
+p 0.80-0.85: mean p=0.821 realised=0.847 gap=+0.027 KL=2.56 mnats wmkts=876
+p 0.85-0.90: mean p=0.872 realised=0.892 gap=+0.020 KL=1.96 mnats wmkts=873
+p 0.90-0.95: mean p=0.922 realised=0.942 gap=+0.020 KL=2.90 mnats wmkts=1020
+p 0.95-1.00: mean p=0.979 realised=0.977 gap=-0.003 KL=0.16 mnats wmkts=1685
+weighted mean KL = 0.55 millinats per market-bet
+
+[C/D] per-$ return by bought-side price bucket (market-clustered, %): [lo: taker net | maker]
+ALL         [0.00:-8.9|-0.1] [0.05:-8.7|+0.2] [0.10:-11.6|+1.1] [0.20:-12.7|+3.1] [0.30:-14.0|+6.0] [0.40:-8.9|+5.2] [0.50:+4.2|-7.6] [0.60:+5.4|-13.0] [0.70:+3.1|-12.5] [0.80:+0.9|-9.9] [0.90:-0.3|-1.5] [0.95:-0.6|+37.7]
+crypto_level [0.00:+27.5|-1.2] [0.05:+7.3|-0.9] [0.10:-9.8|+1.0] [0.20:-18.1|+5.1] [0.30:-15.8|+7.5] [0.40:-8.9|+6.1] [0.50:+5.9|-8.0] [0.60:+8.3|-17.3] [0.70:+6.3|-21.0] [0.80:+2.2|-16.7] [0.90:-0.9|+7.9] [0.95:-1.8|+54.4]
+crypto_updown [0.00:-29.2|+0.6] [0.05:-25.6|+1.4] [0.10:-18.2|+2.6] [0.20:-13.1|+3.8] [0.30:-14.2|+6.8] [0.40:-10.1|+7.2] [0.50:+4.9|-7.0] [0.60:+7.9|-16.5] [0.70:+4.0|-13.6] [0.80:+1.7|-13.8] [0.90:+1.5|-24.7] [0.95:-0.1|+4.0]
+culture     [0.00:-39.4|+0.5] [0.05:-13.1|+0.5] [0.10:-16.9|+2.2] [0.20:-18.6|+5.5] [0.30:-26.0|+12.7] [0.40:-15.5|+10.9] [0.50:+14.6|-19.4] [0.60:+13.1|-26.9] [0.70:+6.6|-22.0] [0.80:+0.9|-9.3] [0.90:+0.0|-5.7] [0.95:-0.5|+58.5]
+economics   [0.00:+75.6|-4.3] [0.05:+112.9|-9.7] [0.10:+58.1|-10.0] [0.20:+31.4|-10.5] [0.30:+3.9|-2.5] [0.40:-6.3|+4.5] [0.50:+9.4|-12.8] [0.60:+1.9|-4.1] [0.70:-7.8|+23.1] [0.80:-8.6|+49.3] [0.90:-7.9|+97.5] [0.95:-3.2|+317.7]
+finance_prices [0.00:+90.8|-1.9] [0.05:+40.1|-3.5] [0.10:+19.2|-4.5] [0.20:-3.7|-0.7] [0.30:-8.7|+2.3] [0.40:-10.9|+6.0] [0.50:+6.1|-10.7] [0.60:+3.7|-10.4] [0.70:+0.2|-5.4] [0.80:-4.3|+19.4] [0.90:-4.3|+49.1] [0.95:-2.5|+187.6]
+general     
+mentions    [0.95:+0.8|-63.6]
+none        [0.00:-66.0|+1.3] [0.05:-34.7|+2.6] [0.10:-33.1|+5.0] [0.20:-29.2|+9.6] [0.30:-29.9|+16.0] [0.40:-19.3|+14.8] [0.50:+13.0|-16.5] [0.60:+17.6|-34.0] [0.70:+9.3|-28.7] [0.80:+3.1|-23.1] [0.90:+1.8|-27.2] [0.95:+0.4|+50.3]
+politics    [0.00:-51.0|+1.0] [0.05:-31.2|+2.1] [0.10:-19.3|+2.0] [0.20:-14.6|+4.1] [0.30:-17.4|+8.4] [0.40:-9.3|+6.3] [0.50:+12.7|-17.0] [0.60:+9.4|-19.4] [0.70:+4.8|-16.8] [0.80:+1.7|-16.3] [0.90:+1.1|-17.5] [0.95:+0.1|+72.0]
+sports      [0.00:-23.4|+0.2] [0.05:-16.4|+0.8] [0.10:-16.4|+1.8] [0.20:-15.0|+3.5] [0.30:-15.2|+6.2] [0.40:-9.6|+5.0] [0.50:+2.8|-6.9] [0.60:+4.8|-12.8] [0.70:+3.0|-13.2] [0.80:+1.3|-13.3] [0.90:+0.1|-7.7] [0.95:-0.2|-1.0]
+tech        [0.00:+43.5|-1.7] [0.05:+33.2|-3.3] [0.10:+16.5|-4.3] [0.20:+3.7|-2.8] [0.30:+0.7|-2.6] [0.40:-0.6|-2.1] [0.50:+3.9|-7.1] [0.60:-0.2|-3.3] [0.70:-2.8|+4.8] [0.80:-5.0|+22.2] [0.90:-2.6|+29.2] [0.95:-2.3|+269.2]
+weather     [0.00:+355.2|-4.0] [0.05:+149.6|-12.4] [0.10:+52.3|-9.7] [0.20:+18.4|-6.5] [0.30:+0.7|-0.5] [0.40:-6.4|+4.2] [0.50:+0.7|-1.6] [0.60:-1.7|+2.6] [0.70:-8.1|+24.0] [0.80:-10.2|+59.1] [0.90:-10.5|+135.5] [0.95:-4.7|+409.8]
+zero        [0.00:+22.1|-0.8] [0.05:+13.5|-1.0] [0.10:+11.7|-2.2] [0.20:+2.4|-0.7] [0.30:-3.9|+1.9] [0.40:-3.3|+2.7] [0.50:+3.3|-4.2] [0.60:+2.4|-4.5] [0.70:+0.9|-3.5] [0.80:-0.4|+1.6] [0.90:-0.6|+6.9] [0.95:-1.0|+62.1]
+
+[E] walk-forward cell selection; select if train mean>=+4%, t>=2, >=30 markets (market-clustered)
+taker T0=2026-10-01 cells=34 signals=4262 mkts=2042 test mean=+6.28% se=1.93
+taker T0=2026-10-15 cells=47 signals=6312 mkts=3068 test mean=+2.41% se=1.13
+taker T0=2026-11-01 cells=53 signals=4239 mkts=1908 test mean=+2.09% se=1.37
+taker T0=2026-11-15 cells=54 signals=6478 mkts=2294 test mean=+5.41% se=2.15
+taker T0=2026-12-01 cells=59 signals=4048 mkts=1668 test mean=+10.96% se=3.66
+taker POOLED (market-fold units) n=10980 mean=+5.00% se=0.89
+maker T0=2026-10-01 cells=47 signals=5617 mkts=2366 test mean=+24.91% se=5.11
+maker T0=2026-10-15 cells=57 signals=9288 mkts=2987 test mean=+33.74% se=12.91
+maker T0=2026-11-01 cells=59 signals=4464 mkts=2227 test mean=+4.63% se=6.06
+maker T0=2026-11-15 cells=68 signals=7658 mkts=2702 test mean=+1.69% se=3.04
+maker T0=2026-12-01 cells=78 signals=6185 mkts=2097 test mean=+42.47% se=24.67
+maker POOLED (market-fold units) n=12379 mean=+21.30% se=5.46
+
+[F] information decay (c/share, share-weighted): own=d(Y-p0); fol_L=d(Y-fp_L); imp_L=d(fp_L-p0); clv=d(mid(t+h)-p0)
+ALL                n= 19130475 own=+0.09 | L5:fol=-0.13,imp=+0.25 L30:fol=-0.16,imp=+0.27 L120:fol=-0.20,imp=+0.24 L600:fol=-0.23,imp=-0.22 | clv5m=+0.02 clv1h=+0.11
+size <50           n= 11492795 own=+0.11 | L5:fol=-0.02,imp=+0.16 L30:fol=-0.06,imp=+0.17 L120:fol=-0.09,imp=+0.11 L600:fol=-0.12,imp=-0.17 | clv5m=+0.14 clv1h=+0.23
+size 50-500        n=  6067070 own=+0.23 | L5:fol=-0.05,imp=+0.30 L30:fol=-0.09,imp=+0.33 L120:fol=-0.14,imp=+0.28 L600:fol=-0.18,imp=-0.36 | clv5m=+0.12 clv1h=+0.22
+size 500-5k        n=  1418279 own=+0.12 | L5:fol=-0.16,imp=+0.29 L30:fol=-0.20,imp=+0.31 L120:fol=-0.25,imp=+0.28 L600:fol=-0.31,imp=-0.38 | clv5m=+0.05 clv1h=+0.20
+size >5k           n=   152331 own=-0.03 | L5:fol=-0.17,imp=+0.21 L30:fol=-0.20,imp=+0.22 L120:fol=-0.21,imp=+0.22 L600:fol=-0.21,imp=-0.00 | clv5m=-0.09 clv1h=-0.07
+cat crypto_level   n=  1232682 own=-0.22 | L5:fol=-0.08,imp=+0.14 L30:fol=-0.05,imp=+0.13 L120:fol=-0.03,imp=+0.12 L600:fol=+0.12,imp=+0.05 | clv5m=-0.26 clv1h=-0.09
+cat crypto_updown  n=   637468 own=+0.20 | L5:fol=-0.23,imp=+0.35 L30:fol=-0.14,imp=-0.71 L120:fol=-0.08,imp=-4.66 L600:fol=-0.12,imp=-3.31 | clv5m=+0.09 clv1h=+0.22
+cat culture        n=   927318 own=+0.91 | L5:fol=+0.75,imp=+0.39 L30:fol=+0.68,imp=+0.49 L120:fol=+0.68,imp=+0.54 L600:fol=+0.57,imp=+0.60 | clv5m=+0.04 clv1h=+0.32
+cat economics      n=   313896 own=-0.73 | L5:fol=-0.91,imp=+0.12 L30:fol=-0.95,imp=+0.14 L120:fol=-0.97,imp=+0.15 L600:fol=-1.08,imp=+0.16 | clv5m=-0.05 clv1h=-0.00
+cat finance_prices n=   257217 own=+0.25 | L5:fol=-0.27,imp=+0.39 L30:fol=-0.42,imp=+0.52 L120:fol=-0.59,imp=+0.64 L600:fol=-0.41,imp=+0.55 | clv5m=-0.13 clv1h=-0.05
+cat general        n=     5213 own=+3.42 | L5:fol=-0.47,imp=+5.40 L30:fol=-1.69,imp=+6.35 L120:fol=-2.21,imp=+6.48 L600:fol=-0.38,imp=+6.40 | clv5m=+2.20 clv1h=+2.94
+cat mentions       n=     5891 own=-4.33 | L5:fol=-7.04,imp=+0.98 L30:fol=-7.01,imp=+0.74 L120:fol=-8.24,imp=+1.73 L600:fol=-4.81,imp=-1.83 | clv5m=-0.69 clv1h=-5.50
+cat none           n=   960904 own=-0.59 | L5:fol=-0.73,imp=+0.23 L30:fol=-0.75,imp=+0.28 L120:fol=-0.77,imp=+0.33 L600:fol=-0.81,imp=+0.34 | clv5m=-0.28 clv1h=-0.20
+cat politics       n=  1636440 own=+0.25 | L5:fol=+0.18,imp=+0.26 L30:fol=+0.14,imp=+0.31 L120:fol=+0.14,imp=+0.36 L600:fol=+0.19,imp=+0.40 | clv5m=-0.06 clv1h=+0.10
+cat sports         n= 11496870 own=+0.25 | L5:fol=-0.01,imp=+0.26 L30:fol=-0.05,imp=+0.27 L120:fol=-0.08,imp=+0.23 L600:fol=-0.12,imp=-0.41 | clv5m=+0.09 clv1h=+0.20
+cat tech           n=   238140 own=+1.35 | L5:fol=+1.05,imp=+0.71 L30:fol=+0.75,imp=+1.07 L120:fol=+0.56,imp=+1.37 L600:fol=+0.52,imp=+1.24 | clv5m=+0.61 clv1h=+1.16
+cat weather        n=   146151 own=-0.83 | L5:fol=-1.87,imp=+0.89 L30:fol=-1.83,imp=+0.86 L120:fol=-1.97,imp=+0.89 L600:fol=-1.87,imp=+0.65 | clv5m=-0.18 clv1h=-0.00
+cat zero           n=  1272285 own=-0.61 | L5:fol=-0.79,imp=+0.23 L30:fol=-0.83,imp=+0.27 L120:fol=-0.89,imp=+0.28 L600:fol=-0.90,imp=+0.16 | clv5m=-0.11 clv1h=-0.31

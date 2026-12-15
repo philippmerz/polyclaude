@@ -1,0 +1,5 @@
+cache/
+*.log
+__pycache__/
+results/*.csv.gz
+results/weather_full_rows.json
