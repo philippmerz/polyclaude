@@ -1,0 +1,5 @@
+UNHEDGED {'markets': np.int64(308), 'weeks': np.int64(59), 'mean': np.float64(0.313), 'ci90': array([0.177, 0.447]), 'sd': np.float64(0.647), 'worst': np.float64(-1.0), 'p5': np.float64(-1.0), 'pos': np.float64(0.729)}
+HEDGED   {'markets': np.int64(308), 'weeks': np.int64(59), 'mean': np.float64(0.055), 'ci90': array([0.024, 0.085]), 'sd': np.float64(0.144), 'worst': np.float64(-0.209), 'p5': np.float64(-0.187), 'pos': np.float64(0.661)}
+up 170 unh/$ 0.301 hed/$ 0.045
+down 138 unh/$ 0.251 hed/$ 0.033
+mean max hedge notional per share 3.99
