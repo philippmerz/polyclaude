@@ -1,0 +1,11 @@
+data/
+*.parquet
+*.pkl
+*.npz
+__pycache__/
+cache/
+*.jsonl
+*.err
+xvenue/cl.out
+xvenue/sl.out
+negrisk/scan_loop.out
