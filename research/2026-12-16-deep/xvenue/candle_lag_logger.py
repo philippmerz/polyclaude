@@ -134,6 +134,10 @@ async def pm():
         for t,m in list(mkts.items()):
             if m['win_end']<=time.time() and m.get('S0') and (m['slug'],m['side']) not in windows:
                 Se=avg_mid(m['win_end']-60,m['win_end']); windows[(m['slug'],m['side'])]=1
+                try:
+                    ev=httpx.get('https://gamma-api.polymarket.com/events',params={'slug':m['slug']},timeout=10).json()[0]
+                    m['ptb']=(ev.get('eventMetadata') or {}).get('priceToBeat')
+                except Exception: pass
                 with open(OUT+'candle_windows.jsonl','a') as f: f.write(json.dumps(dict(slug=m['slug'],side=m['side'],S0=m['S0'],Send=Se,ptb=m.get('ptb'),win=int((Se>m['S0'])==(m['side']=='Up')) if Se else None))+'\n')
 async def flusher():
     while True:
