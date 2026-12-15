@@ -1,0 +1,3 @@
+2025-06..2026-11 weekly+monthly: pairs 59 clusters 37 mean/cluster +0.306 CI90 [+0.205,+0.403] worst -1.000 p10 +0.044 share>0 0.92
+2024-10..2025-05 monthly (pre-sample): pairs 20 clusters 6 mean/cluster +0.146 CI90 [-0.073,+0.360] worst -0.449 p10 -0.208 share>0 0.83
+pooled: pairs 79 clusters 43 mean/cluster +0.283 CI90 [+0.191,+0.372] worst -1.000 p10 +0.034 share>0 0.91

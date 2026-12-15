@@ -1,0 +1,18 @@
+rows 2174 markets 1007 YES rate 0.238
+                  n      p    yes
+pb                               
+(0.0, 0.05]   916.0  0.015  0.015
+(0.05, 0.15]  454.0  0.089  0.077
+(0.15, 0.3]   253.0  0.210  0.225
+(0.3, 0.5]    171.0  0.394  0.485
+(0.5, 0.7]     82.0  0.609  0.659
+(0.7, 1.0]    298.0  0.907  0.919
+(0.0, 0.05] | first-print: n=470 ev=158 NO pnl -0.48c t=-0.69 per$ -0.5% | worst-1h: n=199 ev=85 NO pnl +0.03c t=+0.05 per$ +0.0%
+(0.05, 0.15] | first-print: n=265 ev=121 NO pnl +0.18c t=+0.10 per$ +0.2% | worst-1h: n=131 ev=70 NO pnl +0.18c t=+0.08 per$ +0.2%
+(0.15, 0.3] | first-print: n=156 ev=98 NO pnl -5.69c t=-1.55 per$ -7.1% | worst-1h: n=69 ev=48 NO pnl -11.97c t=-2.08 per$ -14.4%
+(0.3, 0.5] | first-print: n=115 ev=78 NO pnl -22.17c t=-4.06 per$ -35.3% | worst-1h: n=55 ev=40 NO pnl -31.51c t=-4.07 per$ -47.9%
+(0.5, 0.7] | first-print: n=60 ev=46 NO pnl -7.57c t=-1.18 per$ -17.9% | worst-1h: n=37 ev=30 NO pnl -12.07c t=-1.41 per$ -25.7%
+(0.7, 1.0] | first-print: n=190 ev=92 NO pnl -2.58c t=-1.04 per$ -21.6% | worst-1h: n=98 ev=53 NO pnl -2.40c t=-0.74 per$ -19.2%
+f 0.5 | first-print: n=235 ev=133 NO pnl -5.14c t=-1.66 per$ -6.5% | worst-1h: n=109 ev=66 NO pnl -9.60c t=-1.95 per$ -11.7%
+f 0.75 | first-print: n=170 ev=101 NO pnl -4.94c t=-1.64 per$ -6.0% | worst-1h: n=83 ev=54 NO pnl -7.75c t=-1.65 per$ -9.0%
+f 0.9 | first-print: n=125 ev=84 NO pnl -9.60c t=-2.76 per$ -10.9% | worst-1h: n=61 ev=45 NO pnl -12.11c t=-2.57 per$ -13.6%
