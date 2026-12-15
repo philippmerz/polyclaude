@@ -14,8 +14,12 @@ import json, re, sys, time, datetime as dt
 from zoneinfo import ZoneInfo
 from pathlib import Path
 import httpx
+import os as _os, sys as _sys
+_sys.path.insert(0, '/workspace/polyclaude-live/scripts'); import _paths  # noqa: loads ~/.polyclaude/env
+_PMX = _os.environ['POLYCLAUDE_PROXY']  # Polymarket hosts only via the Mullvad NL route (fails closed if unset)
+_PM_MOUNTS = {'all://polymarket.com': httpx.HTTPTransport(proxy=_PMX), 'all://*.polymarket.com': httpx.HTTPTransport(proxy=_PMX)}
 HERE = Path(__file__).resolve().parent; OUT = HERE / "out" / "paper_harvest.jsonl"
-C = httpx.Client(timeout=20, headers={"User-Agent": "polyclaude-paper/1.0"})
+C = httpx.Client(mounts=_PM_MOUNTS, timeout=20, headers={"User-Agent": "polyclaude-paper/1.0"})
 ET = ZoneInfo("America/New_York"); VMIN = 2000; MIN_AGE = 1800; LO, HI = 0.90, 0.995
 def jl(x): return json.loads(x) if isinstance(x, str) else (x or [])
 def iso(s): return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))

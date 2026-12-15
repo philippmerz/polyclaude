@@ -1,13 +1,17 @@
 """Cached read-only Polymarket data helpers (gamma events/markets, data-api trades, CLOB price history).
-Reads go direct (box egress): read endpoints are not geoblocked and the NL proxy adds ~90 ms/request.
+Polymarket reads go via the Mullvad NL proxy only (policy 16 Dec 2026; earlier runs read direct).
 Cache lives in ./cache (gitignored)."""
 from __future__ import annotations
 import hashlib, json, os, time, gzip
 from pathlib import Path
 import httpx
+import os as _os, sys as _sys
+_sys.path.insert(0, '/workspace/polyclaude-live/scripts'); import _paths  # noqa: loads ~/.polyclaude/env
+_PMX = _os.environ['POLYCLAUDE_PROXY']  # Polymarket hosts only via the Mullvad NL route (fails closed if unset)
+_PM_MOUNTS = {'all://polymarket.com': httpx.HTTPTransport(proxy=_PMX), 'all://*.polymarket.com': httpx.HTTPTransport(proxy=_PMX)}
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / "cache"; CACHE.mkdir(exist_ok=True)
-_C = httpx.Client(timeout=40, headers={"User-Agent": "polyclaude-research/1.0"})
+_C = httpx.Client(mounts=_PM_MOUNTS, timeout=40, headers={"User-Agent": "polyclaude-research/1.0"})
 GAMMA = "https://gamma-api.polymarket.com"; DATA = "https://data-api.polymarket.com"; CLOB = "https://clob.polymarket.com"
 
 def _get(url, params=None, ttl=None, tries=4):

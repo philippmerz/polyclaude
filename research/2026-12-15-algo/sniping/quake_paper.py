@@ -4,10 +4,11 @@ Every POLL seconds: EMSC FDSN + USGS 'all_hour' feed. On first sight of a new qu
 source+id) it logs: source, origin time, magnitude, seconds from origin to our first sight, and a book snapshot
 (best bid/ask + size) for every bracket in the open weekly event. Re-snapshots books at +1,+3,+10,+30 min.
 Output: out/quake_paper.jsonl.  Usage: quake_paper.py [--once]"""
+raise SystemExit("retired 16 Dec 2026: it read Polymarket without the NL proxy; use research/2026-12-16-quant/quake/quake_watch.py")
 import json, sys, time, datetime as dt, httpx
 from pathlib import Path
 OUT = Path(__file__).resolve().parent / "out" / "quake_paper.jsonl"; POLL = 20; MMIN = 6.3
-C = httpx.Client(timeout=15, headers={"User-Agent": "polyclaude-quake-paper/1.0"})
+C = httpx.Client(mounts=_PM_MOUNTS, timeout=15, headers={"User-Agent": "polyclaude-quake-paper/1.0"})
 seen = set(); followups = []
 def log(row):
     row["logged"] = dt.datetime.now(dt.UTC).isoformat()
