@@ -1,0 +1,45 @@
+rows 15552 events 64
+
+== M5.5: rows 6719 events 28 | log-loss market 0.3180 model 0.3583 blend 0.3302
+  gate 0.04: trades 2033 events 28 mean ret/$ per trade -0.305 event-mean -0.161 CI90 [-0.373,+0.070] mean claimed edge 0.129
+  gate 0.08: trades 1169 events 28 mean ret/$ per trade -0.323 event-mean -0.018 CI90 [-0.403,+0.445] mean claimed edge 0.183
+  gate 0.12: trades 736 events 28 mean ret/$ per trade -0.310 event-mean -0.022 CI90 [-0.428,+0.455] mean claimed edge 0.233
+  gate 0.20: trades 331 events 24 mean ret/$ per trade -0.235 event-mean +0.428 CI90 [-0.353,+1.422] mean claimed edge 0.329
+
+== M6.5: rows 8833 events 36 | log-loss market 0.3046 model 0.3253 blend 0.3040
+  gate 0.04: trades 1658 events 36 mean ret/$ per trade +0.155 event-mean +0.213 CI90 [+0.027,+0.401] mean claimed edge 0.162
+  gate 0.08: trades 859 events 34 mean ret/$ per trade +0.139 event-mean +0.373 CI90 [+0.089,+0.708] mean claimed edge 0.259
+  gate 0.12: trades 591 events 28 mean ret/$ per trade +0.103 event-mean +0.334 CI90 [+0.037,+0.645] mean claimed edge 0.333
+  gate 0.20: trades 401 events 23 mean ret/$ per trade +0.027 event-mean +0.583 CI90 [+0.156,+1.029] mean claimed edge 0.419
+
+== (B) killed-bracket reaction (YES price of the bracket a new quake kills)
+M5.5: quakes 48, pre-price median 0.12; USGS first-pub median 16.7 min; first big move median 11.2 min (n moved 48); moved before USGS pub: 24
+   median YES of killed bracket at +5/10/15/20/30/60 min: [np.float64(0.106), np.float64(0.08), np.float64(0.061), np.float64(0.045), np.float64(0.02), np.float64(0.012)]
+                                                               event  k  mag  first_mag  pub_delay  pre  move_min   p5  p10  p20  p60
+  how-many-5pt5-or-above-earthquakes-worldwide-october-19-october-25  7  6.8        7.2     -20.60 0.17      9.12 0.18 0.03 0.03 0.00
+  how-many-5pt5-or-above-earthquakes-worldwide-october-19-october-25  8  6.1        6.3      22.28 0.19     10.63 0.13 0.13 0.06 0.77
+  how-many-5pt5-or-above-earthquakes-worldwide-october-19-october-25 11  5.9        5.9      10.35 0.05      6.50 0.05 0.00 0.00 0.00
+  how-many-5pt5-or-above-earthquakes-worldwide-october-26-november-1  9  5.7        5.7      13.00 0.07      2.58 0.01 0.01 0.01 0.00
+  how-many-5pt5-or-above-earthquakes-worldwide-october-26-november-1 12  6.0        6.0      15.19 0.18      7.46 0.14 0.09 0.04 0.04
+  how-many-5pt5-or-above-earthquakes-worldwide-october-26-november-1 13  6.0        6.0      14.70 0.38      5.80 0.27 0.04 0.04 0.02
+ how-many-5pt5-or-above-earthquakes-worldwide-november-9-november-15  6  5.5        5.5      15.75 0.75   1217.32 0.75 0.74 0.61 0.61
+how-many-5pt5-or-above-earthquakes-worldwide-november-16-november-22  7  6.7        6.9      -0.06 0.07     16.32 0.07 0.04 0.01 0.01
+how-many-5pt5-or-above-earthquakes-worldwide-november-16-november-22  8  6.8        6.8      10.70 0.09      3.03 0.02 0.02 0.01 0.01
+how-many-5pt5-or-above-earthquakes-worldwide-november-16-november-22  9  5.9        5.9      14.78 0.12      0.56 0.06 0.06 0.02 0.01
+how-many-5pt5-or-above-earthquakes-worldwide-november-23-november-29  6  6.7        6.8      -0.02 0.18      3.41 0.18 0.01 0.01 0.01
+how-many-5pt5-or-above-earthquakes-worldwide-november-23-november-29  7  5.5        5.5      18.22 0.22     18.37 0.22 0.22 0.18 0.18
+M6.5: quakes 42, pre-price median 0.62; USGS first-pub median 8.2 min; first big move median 3.4 min (n moved 42); moved before USGS pub: 22
+   median YES of killed bracket at +5/10/15/20/30/60 min: [np.float64(0.305), np.float64(0.14), np.float64(0.037), np.float64(0.021), np.float64(0.011), np.float64(0.01)]
+                                                               event  k  mag  first_mag  pub_delay  pre  move_min   p5  p10  p20  p60
+  how-many-6pt5-or-above-earthquakes-worldwide-october-12-october-18  1  6.8        6.8     -12.94 0.17     29.85 0.17 0.22 0.11 0.01
+  how-many-6pt5-or-above-earthquakes-worldwide-october-12-october-18  2  6.9        6.9      11.62 0.68      2.98 0.06 0.02 0.01 0.01
+  how-many-6pt5-or-above-earthquakes-worldwide-october-19-october-25  0  7.0        7.0      19.18 0.67      4.38 0.20 0.12 0.05 0.00
+  how-many-6pt5-or-above-earthquakes-worldwide-october-19-october-25  1  6.8        7.2     -20.60 0.74      3.62 0.32 0.01 0.00 0.00
+  how-many-6pt5-or-above-earthquakes-worldwide-october-19-october-25  2  6.5        7.0       1.03 0.69      2.16 0.50 0.75 0.06 0.02
+how-many-6pt5-or-above-earthquakes-worldwide-november-16-november-22  0  6.6        6.6      14.48 0.47      3.13 0.19 0.04 0.01 0.01
+how-many-6pt5-or-above-earthquakes-worldwide-november-16-november-22  1  6.7        6.9      -0.06 0.74      2.32 0.18 0.50 0.01 0.04
+how-many-6pt5-or-above-earthquakes-worldwide-november-16-november-22  2  6.8        6.8      10.70 0.77      2.51 0.16 0.05 0.03 0.03
+how-many-6pt5-or-above-earthquakes-worldwide-november-23-november-29  0  6.5        6.5       0.03 0.45     15.75 0.43 0.41 0.35 0.39
+how-many-6pt5-or-above-earthquakes-worldwide-november-23-november-29  1  6.7        6.8      -0.02 0.79      3.41 0.17 0.02 0.02 0.01
+ how-many-6pt5-or-above-earthquakes-worldwide-november-30-december-6  0  7.4        7.5       0.06 0.46      4.48 0.14 0.04 0.01 0.01
+ how-many-6pt5-or-above-earthquakes-worldwide-november-30-december-6  1  6.8        6.8       0.02 0.43      2.95 0.06 0.01 0.02 0.01

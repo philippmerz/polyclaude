@@ -1,0 +1,22 @@
+M6.5: rows 8833, rows with print after latest publication 8735
+  all rows      gate 0.08 slip .02: trades 859 events 34 per-trade +0.139 event-mean +0.373 CI90 [+0.091,+0.703]
+  fresh prints  gate 0.08 slip .02: trades 853 events 34 per-trade +0.143 event-mean +0.368 CI90 [+0.091,+0.699]
+  fresh prints  gate 0.08 slip .04: trades 682 events 30 per-trade +0.014 event-mean +0.186 CI90 [-0.047,+0.421]
+  fresh, first-per-position gate 0.08 slip .04: trades 110 events 30 per-trade +0.383 event-mean +0.444 CI90 [+0.145,+0.777]
+    by side: {'size': {'NO': 59, 'YES': 51}, 'mean': {'NO': 0.577, 'YES': 0.158}}
+  all rows      gate 0.12 slip .02: trades 591 events 28 per-trade +0.103 event-mean +0.334 CI90 [+0.037,+0.641]
+  fresh prints  gate 0.12 slip .02: trades 586 events 28 per-trade +0.109 event-mean +0.327 CI90 [+0.029,+0.636]
+  fresh prints  gate 0.12 slip .04: trades 509 events 25 per-trade -0.026 event-mean +0.294 CI90 [-0.051,+0.649]
+  fresh, first-per-position gate 0.12 slip .04: trades 82 events 25 per-trade +0.478 event-mean +0.515 CI90 [+0.096,+0.965]
+    by side: {'size': {'NO': 45, 'YES': 37}, 'mean': {'NO': 0.797, 'YES': 0.09}}
+M5.5: rows 6719, rows with print after latest publication 5828
+  all rows      gate 0.08 slip .02: trades 1169 events 28 per-trade -0.323 event-mean -0.018 CI90 [-0.406,+0.435]
+  fresh prints  gate 0.08 slip .02: trades 1075 events 28 per-trade -0.343 event-mean -0.033 CI90 [-0.413,+0.415]
+  fresh prints  gate 0.08 slip .04: trades 850 events 28 per-trade -0.412 event-mean -0.122 CI90 [-0.470,+0.270]
+  fresh, first-per-position gate 0.08 slip .04: trades 142 events 28 per-trade +0.085 event-mean +0.366 CI90 [-0.162,+1.021]
+    by side: {'size': {'NO': 70, 'YES': 72}, 'mean': {'NO': 0.17, 'YES': 0.002}}
+  all rows      gate 0.12 slip .02: trades 736 events 28 per-trade -0.310 event-mean -0.022 CI90 [-0.428,+0.443]
+  fresh prints  gate 0.12 slip .02: trades 677 events 28 per-trade -0.312 event-mean -0.009 CI90 [-0.428,+0.479]
+  fresh prints  gate 0.12 slip .04: trades 550 events 27 per-trade -0.424 event-mean -0.011 CI90 [-0.472,+0.541]
+  fresh, first-per-position gate 0.12 slip .04: trades 106 events 27 per-trade +0.018 event-mean +0.191 CI90 [-0.353,+0.875]
+    by side: {'size': {'NO': 53, 'YES': 53}, 'mean': {'NO': 0.184, 'YES': -0.148}}
