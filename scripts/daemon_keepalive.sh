@@ -55,4 +55,5 @@ revive "telegram_listener.py"  "$PY" "${REPO}/scripts/telegram_listener.py" star
 revive "news_watcher.py"       "$PY" "${REPO}/scripts/news_watcher.py" start
 revive "resting_watch.py"      "$PY" "${REPO}/scripts/resting_watch.py" start
 revive "source_watch.py"       "$PY" "${REPO}/scripts/source_watch.py" start
+revive "paper_strangle.py"     "$PY" "${REPO}/scripts/paper_strangle.py" start   # log-only quant paper trader (16 Dec 2026)
 exit 0

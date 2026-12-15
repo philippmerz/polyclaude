@@ -57,3 +57,7 @@ secrets/
 .env.wake
 logs/
 research/2026-11-14-elon-count/posts.json
+
+# quant paper logs (raw, gitignored)
+research/2026-12-16-quant/*/log/
+research/2026-12-16-quant/*/data/

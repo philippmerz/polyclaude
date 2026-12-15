@@ -36,7 +36,7 @@ Started 16 Dec 2026, the day of the hard cut. Routines read this file twice a da
 
 ## Paper criteria before any live money (all must hold)
 
-Common to every strategy: forward paper results only (never in-sample); fills computed by walking the real ask depth recorded at decision time with the 2026 fee formula; the spec unchanged since registration (hash matches); no open data faults; then a first live tranche ≤ 5% of the account with its kill switch, and Philipp's explicit go.
+Common to every strategy: forward paper results only (never in-sample); fills computed by walking the real ask depth recorded at decision time with the 2026 fee formula; the spec unchanged since registration (hash matches); no open data faults; then a first live tranche ≤ 5% of the account (stage 1, to validate fills) with its kill switch, and Philipp's explicit go. Scaling after that follows the scale-up rule below.
 
 | Strategy | Minimum forward evidence | Pass bar |
 |---|---|---|
@@ -44,6 +44,34 @@ Common to every strategy: forward paper results only (never in-sample); fills co
 | Quake brackets | ≥ 8 qualifying quakes with a logged would-be fill | measured source→decision latency recorded per quake; mean net ≥ +4c/share after fee and a 1c haircut; no magnitude-revision loss unaccounted |
 | SCOTUS | ≥ 3 rulings timed live from an NL host | our decision time < first informed fill in ≥ 2 of 3; net ≥ +4c/share |
 | Macro | ≥ 3 releases polled live from an NL host | source visible ≤ 1 s after 08:30:00 ET and a would-be fill price better than the 5 s print by ≥ 4c |
+
+## Scale-up rule (16 Dec addition from Philipp: a winner is not capped at 5%)
+
+The 5% figure applies only to the **first live tranche**, whose job is to validate real fills. A strategy that keeps passing scales up by formula, and a strategy's allocation may reach **50% or more of the account**. The standing limit of **≤ 15% of the account per single bet** never changes, so a large allocation is spread across several bets (more legs, more underlyings, more events, or staggered entries).
+
+Allocation stages (period = the strategy's natural cluster: a week for touch, an event for sniping):
+
+| Stage | Entry condition | Allocation per period |
+|---|---|---|
+| 0 Paper | spec frozen and hashed | 0 (log only) |
+| 1 Validation | paper pass bar met **and** Philipp's go | ≤ 5% of the account |
+| 2 Scale | ≥ N1 live periods with mean live fill within 1c/share of the paper fill model, no execution faults, live return CI not significantly below paper (one-sided p > 0.1) | ¼ × Kelly on the shrunk distribution, capped at 25% |
+| 3 Full | ≥ N2 forward periods (paper + live) with CI90 lower bound > 0, and no kill switch | ½ × Kelly on the shrunk distribution, capped at 50%; above 50% only with Philipp's explicit go |
+
+**Kelly on the shrunk distribution.** Take every forward per-period return R_i (paper and live, never in-sample). Shrink the edge for uncertainty by shifting all R_i down by (mean − lower bound of the period-bootstrap CI80), so the mean becomes its pessimistic estimate and the tail shape is kept, including −100% weeks. f* = argmax_f mean(ln(1 + f·R_i,shrunk)). If the shrunk mean is ≤ 0, f* = 0 and the strategy drops back to stage 1. Recompute after every period.
+
+**Speed limits.** The allocation at most doubles per 4 periods. Halve it after a drawdown of 25% of the strategy's peak capital. The kill switches in each spec override everything. With several strategies live at once, the sum of allocations is capped at 100% of the account, and strategies sharing an underlying (e.g. touch strangle and a crypto sniping rule) count against one combined cap equal to the larger of their own caps.
+
+**Per-candidate parameters.**
+
+| Candidate | Period | N1 (to stage 2) | N2 (to stage 3) | How a big allocation is split under the 15%/bet limit |
+|---|---|---|---|---|
+| Touch strangle | week-cluster | 4 | 26 | each leg is one bet ≤ 15%; spread over BTC/ETH/SOL/XRP weekly and monthly pairs plus equity ladders; a single pair basket stays ≤ 30% (two legs) and a single underlying-week ≤ 30% |
+| Quake brackets | qualifying quake | 5 | 20 | each bracket order is one bet ≤ 15%; one quake per event, so the stage cap per quake is 15% and the allocation is reached across concurrent weekly/monthly count markets |
+| SCOTUS | ruling | 3 | 12 | ≤ 15% per ruling market; split across related markets of the same ruling only if their outcomes are distinct bets |
+| Macro releases | release | 3 | 12 | ≤ 15% per market; split across the release's markets (headline, core, brackets) |
+
+Capacity check at each step-up: the planned bet must fill within the edge bar when walking the recorded book (taker); if depth binds, the allocation stays where it is regardless of Kelly.
 
 ## Agenda (priority order)
 
@@ -56,6 +84,6 @@ Common to every strategy: forward paper results only (never in-sample); fills co
 ## Running processes (log-only, no orders)
 
 - `research/2026-12-15-algo/sniping/quake_paper.py`, `paper_scanner.py --loop 900` (sniping paper loggers; stop with `pkill -f quake_paper.py; pkill -f paper_scanner.py`).
-- Touch-strangle paper trader: see the 16 Dec round notes below.
+- **Touch-strangle paper trader** `scripts/paper_strangle.py start` (wrapper for `research/2026-12-16-quant/touch_strangle/paper_strangle.py`). Revived every 10 min and right after a box resume by `scripts/daemon_keepalive.sh` (run by box_supervisor; boot_ensure restarts the supervisor). Scans every 3h UTC slot from 16 Dec 00:00 UTC; idempotent (each slot once, keyed in `log/slots.jsonl`); slots missed by >90 min are backfilled from trade prints strictly before the slot (separate series). Raw log in `touch_strangle/log/` (gitignored). Summary: `.venv/bin/python research/2026-12-16-quant/touch_strangle/summarize.py`. Stop: `scripts/daemonctl.sh stop paper_strangle.py`. Spec v1 hash 92980103b2ee… (SPEC.sha256); the trader refuses to run if SPEC.md changes.
 
 ## Round notes
