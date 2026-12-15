@@ -10,7 +10,7 @@
 from __future__ import annotations
 import sys, json, os
 import numpy as np, pandas as pd
-from backtest import FOLDS, LAT, ts, load, wallet_table, select, signals, evaluate, fmt
+from backtest import FOLDS, LAT, ts, load, period, wallet_table, select, signals, evaluate, fmt
 from stats import bh, one_sided_p
 from core import DATA
 
@@ -38,21 +38,22 @@ def category_sets(A, min_units=10, k=10):
 
 
 def fresh_size(o, t0, t1, min_cost, fresh_days=3, max_prior=5):
-    x = o[(o['ts'] >= t0) & (o['ts'] < t1) & (o['closed'] < t1) & o['buy']]
+    x = period(o, t0, t1, False); x = x[x['buy']]
     x = x[(x['cost'] >= min_cost) & (x['ts'] - x['first_seen'] <= fresh_days * 86400) & (x['prior_n'] < max_prior)]
     return x.drop_duplicates(['wallet', 'mi', 'd'])
 
 
 def size_flow(o, t0, t1, lo, hi):
-    x = o[(o['ts'] >= t0) & (o['ts'] < t1) & (o['closed'] < t1) & o['buy'] & (o['cost'] >= lo) & (o['cost'] < hi)]
+    x = period(o, t0, t1, False)
+    x = x[x['buy'] & (x['cost'] >= lo) & (x['cost'] < hi)]
     return x.drop_duplicates(['wallet', 'mi', 'd'])
 
 
-def show(name, sig, t0, t1, out, Ls=(None, 5, 30, 120, 600)):
+def show(name, sig, t0, t1, out, Ls=(None, 5, 30, 120, 600), fade=False):
     res = {}
     print(f'-- {name}: signals={len(sig)}')
     for L in Ls:
-        r = evaluate(sig, L, t0, t1); res['own' if L is None else f'L{L}'] = r
+        r = evaluate(sig, L, t0, t1, fade=fade); res['own' if L is None else f'L{L}'] = r
         print(f"   {'own' if L is None else f'L{L}':5s} {fmt(r)}")
     out[name] = res
 
@@ -64,8 +65,8 @@ def main(name='orders.parquet'):
         a, t0, t1 = ts(fs), ts(f0), ts(f1)
         print(f'\n### fold {fs}..{f0} -> {f1}')
         res = allres.setdefault(f0, {})
-        A = o[(o['ts'] >= a) & (o['ts'] < t0) & (o['closed'] < t0)]
-        B = o[(o['ts'] >= t0) & (o['ts'] < t1) & (o['closed'] < t1)]
+        A = period(o, a, t0, True)
+        B = period(o, t0, t1, False)
         W = wallet_table(A); S = select(W)
         for setname in ('eb_top', 'clv_eb_top', 'res_bh10', 'naive_pnl_top'):
             ws = S[setname] if setname != 'eb_top' else set(W[W['units'] >= 10].sort_values('e_post', ascending=False).index[:200])
@@ -75,7 +76,9 @@ def main(name='orders.parquet'):
         show(f'category_skill (pairs={len(cs)})', signals(Bc, set(Bc['wallet'])), t0, t1, res)
         for lab, (u, v) in {'A': (a, t0), 'B': (t0, t1)}.items():
             for mc in (1000, 5000, 20000):
-                show(f'fresh_size>={mc} [{lab}]', fresh_size(o, u, v, mc), u, v, res)
+                fs_ = fresh_size(o, u, v, mc)
+                show(f'fresh_size>={mc} [{lab}]', fs_, u, v, res, Ls=(None, 30, 600))
+                show(f'FADE fresh_size>={mc} [{lab}]', fs_, u, v, res, Ls=(30, 600), fade=True)
         for lo, hi in ((10, 100), (100, 1000), (1000, 10000), (10000, 1e12)):
             show(f'size_flow {lo}-{hi} [B]', size_flow(o, t0, t1, lo, hi), t0, t1, res, Ls=(None, 30, 600))
     json.dump(allres, open(os.path.join(DATA, 'variants_results.json'), 'w'), default=str, indent=1)

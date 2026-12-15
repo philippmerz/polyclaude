@@ -13,6 +13,7 @@ from stats import cluster_t, eb_shrink, bh, one_sided_p, cluster_bootstrap_mean
 
 LAT = [5, 30, 120, 600]
 STAKE = 5.0
+BANKROLL = 77.0   # current Polymarket sleeve; capital-constrained $/month uses this
 DAY = 86400
 
 
@@ -23,7 +24,24 @@ FOLDS = [('2026-08-01', '2026-10-15', '2026-11-15'), ('2026-08-01', '2026-11-15'
 
 
 def load(name='orders.parquet'):
-    return pd.read_parquet(os.path.join(DATA, name))
+    o = pd.read_parquet(os.path.join(DATA, name))
+    from core import load_markets
+    mk = load_markets()
+    end = mk['end'].fillna(mk['closed']).to_numpy()
+    o['end'] = np.minimum(end[o['mi'].to_numpy()], 4e9).astype(np.int64)
+    return o
+
+
+def period(o, a, t0, formation):
+    """Orders placed in [a, t0) on markets whose SCHEDULED end is before t0.
+    Selecting on scheduled end (not actual close) avoids the early-resolution bias: a
+    'by date X' market closes early only when the event happens, so filtering on close
+    time would keep the YES-wins and drop the still-open NOs.  For formation the outcome
+    must also be public before t0 (closed < t0)."""
+    m = (o['ts'] >= a) & (o['ts'] < t0) & (o['end'] < t0)
+    if formation:
+        m &= o['closed'] < t0
+    return o[m]
 
 
 # ---------------------------------------------------------------- formation stats
@@ -97,7 +115,7 @@ def signals(o: pd.DataFrame, wallets: set) -> pd.DataFrame:
     return s.drop_duplicates(['wallet', 'mi', 'd'], keep='first')
 
 
-def evaluate(sig: pd.DataFrame, L: int | None, t0: int, t1: int, fade=False, cmin=0.03, cmax=0.97) -> dict:
+def evaluate(sig: pd.DataFrame, L: int | None, t0: int, t1: int, fade=False, cmin=0.03, cmax=0.97, bench=None) -> dict:
     """Per-$ returns of a $STAKE copy bet held to resolution, entering at the first same-direction
     print >= t+L (L=None: at the leader's own price).  fade=True takes the opposite side, entering
     at the first opposite-direction print (≈ the other side's ask)."""
@@ -120,42 +138,56 @@ def evaluate(sig: pd.DataFrame, L: int | None, t0: int, t1: int, fade=False, cmi
     nd = max(int((t1 - t0) // DAY), 1)
     daily = np.bincount(np.clip(days, 0, nd - 1), weights=r * STAKE, minlength=nd)
     sharpe = daily.mean() / daily.std() * np.sqrt(365) if daily.std() > 0 else np.nan
-    hold = (sig['closed'].to_numpy()[ok] - sig['ts'].to_numpy()[ok]) / DAY
+    hold = (np.minimum(sig['closed'].to_numpy()[ok], sig['end'].to_numpy()[ok] if 'end' in sig else 4e9) - sig['ts'].to_numpy()[ok]) / DAY
+    hold = np.maximum(hold, 1 / 24)
     months = (t1 - t0) / (30 * DAY)
+    # capital-constrained: the bankroll can turn over 30/mean_hold times a month at most
+    turnover_cap = BANKROLL * 30 / max(float(np.mean(hold)), 1 / 24)
+    usd_cap = float(m) * min(ok.sum() * STAKE / months, turnover_cap)
     ps = pnl_ps[ok]
     mps, seps, tps = cluster_t(ps, ev)
+    cb = np.clip((c[ok] * 20).astype(int), 0, 19)
+    if bench is not None:   # excess per-share edge over the copy-everyone baseline at the same price bucket
+        xs = ps - bench[cb]; mx, _, tx = cluster_t(xs, ev)
+    else:
+        mx = tx = np.nan
     return dict(n_sig=len(sig), n=int(ok.sum()), fill=float(ok.mean()), mean_r=float(m), se=float(se), t=float(t),
-                ps=float(mps), ps_t=float(tps), med_r=float(np.median(r)), n_ev=int(len(set(ev))),
+                ps=float(mps), ps_t=float(tps), xs=float(mx), xs_t=float(tx),
+                bucket_ps=np.bincount(cb, weights=ps, minlength=20) / np.maximum(np.bincount(cb, minlength=20), 1), med_r=float(np.median(r)), n_ev=int(len(set(ev))),
                 ci=(float(lo), float(hi)), hit=float((r > 0).mean()), avg_c=float(c[ok].mean()),
                 usd_month=float(r.sum() * STAKE / months), sig_month=float(ok.sum() / months),
                 sharpe=float(sharpe), hold_med_d=float(np.median(hold)),
-                capital=float(np.median(hold) * ok.sum() / ((t1 - t0) / DAY) * STAKE))
+                usd_month_cap=usd_cap, hold_mean_d=float(np.mean(hold)),
+                capital=float(np.mean(hold) * ok.sum() / ((t1 - t0) / DAY) * STAKE))
 
 
 def run_fold(o, fs, f0, f1, verbose=True):
     a, t0, t1 = ts(fs), ts(f0), ts(f1)
-    A = o[(o['ts'] >= a) & (o['ts'] < t0) & (o['closed'] < t0)]
+    A = period(o, a, t0, True)
     # CLV is observable for unresolved markets too, but only once h has elapsed
     W = wallet_table(A)
     S = select(W)
-    B = o[(o['ts'] >= t0) & (o['ts'] < t1) & (o['closed'] < t1)]
+    B = period(o, t0, t1, False)
     out = {'fold': (fs, f0, f1), 'n_wallets_scored': len(W), 'tau_e': W.attrs.get('tau_e'), 'tau_c': W.attrs.get('tau_c'),
            'mu0_e': W.attrs.get('mu0_e'), 'sets': {}}
+    allsig = signals(B, set(B['wallet'].unique()))
+    bench = {k: evaluate(allsig, L, t0, t1).get('bucket_ps') for k, L in [('own', None)] + [(f'L{L}', L) for L in LAT]}
+    out['bench'] = bench
     for name, ws in S.items():
         sig = signals(B, ws)
         res = {'n_wallets': len(ws), 'active_in_B': int(sig['wallet'].nunique()) if len(sig) else 0}
         fade = name.startswith('fade')
-        res['own'] = evaluate(sig, None, t0, t1, fade=fade)
+        res['own'] = evaluate(sig, None, t0, t1, fade=fade, bench=bench['own'])
         for L in LAT:
-            res[f'L{L}'] = evaluate(sig, L, t0, t1, fade=fade)
+            res[f'L{L}'] = evaluate(sig, L, t0, t1, fade=fade, bench=bench[f'L{L}'])
         out['sets'][name] = res
     return out, W, S
 
 
 def fmt(res):
     if not res or res.get('n', 0) < 3: return f"n={res.get('n', 0)}"
-    return (f"n={res['n']:5d} ev={res['n_ev']:4d} fill={res['fill']:.2f} c/sh={res['ps']*100:+5.2f} (t={res['ps_t']:+.2f}) r={res['mean_r']*100:+6.2f}% (t={res['t']:+.2f}, CI {res['ci'][0]*100:+.1f}..{res['ci'][1]*100:+.1f}) "
-            f"hit={res['hit']:.2f} c={res['avg_c']:.2f} $/mo={res['usd_month']:+7.1f} sig/mo={res['sig_month']:.0f} SR={res['sharpe']:+.2f}")
+    return (f"n={res['n']:5d} ev={res['n_ev']:4d} fill={res['fill']:.2f} c/sh={res['ps']*100:+5.2f} (t={res['ps_t']:+.2f}) xs={res.get('xs', float('nan'))*100:+5.2f} (t={res.get('xs_t', float('nan')):+.2f}) r={res['mean_r']*100:+6.2f}% (t={res['t']:+.2f}, CI {res['ci'][0]*100:+.1f}..{res['ci'][1]*100:+.1f}) "
+            f"hit={res['hit']:.2f} c={res['avg_c']:.2f} sig/mo={res['sig_month']:.0f} hold={res['hold_mean_d']:.1f}d $/mo@$77={res['usd_month_cap']:+6.1f} SR={res['sharpe']:+.2f}")
 
 
 if __name__ == '__main__':
@@ -163,6 +195,7 @@ if __name__ == '__main__':
     allres = []
     for fold in FOLDS:
         out, W, S = run_fold(o, *fold)
+        W.to_parquet(os.path.join(DATA, f'wallets_{fold[1]}.parquet'))
         allres.append(out)
         print('\n### fold', fold, 'wallets scored', out['n_wallets_scored'], 'tau_e', out['tau_e'], 'mu0_e', out['mu0_e'], 'tau_c', out['tau_c'])
         for name, res in out['sets'].items():
