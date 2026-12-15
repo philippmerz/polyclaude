@@ -1,6 +1,6 @@
 # How much can a non-LLM automated strategy extract at polyclaude's scale? A bound, a feasibility map, and the frontier (16 Dec 2026)
 
-Written 15–16 Dec 2026, 22:15–00:30 CET. Read-only: no orders were placed. Polymarket traffic went only over the Mullvad NL route (pm_net.py exit 0, NL).
+Written 15 Dec 2026, 22:15–23:05 CET. Read-only: no orders were placed. Polymarket traffic went only over the Mullvad NL route (pm_net.py exit 0, NL).
 All code is in `code/`, all outputs in `results/`. Every number below names its source file, a query in this folder, or a URL.
 
 ## 0. Verdict in one paragraph
