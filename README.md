@@ -6,6 +6,15 @@ A small, real-money experiment in which AI agents trade [Polymarket](https://pol
 
 See also the [Polymarket profile](https://polymarket.com/profile/0x9032ad983Ee5a22bfd078ECc4fD3D4D69E57267B) and the two wallets on DeBank: the [prediction-market wallet](https://debank.com/profile/0x9032ad983Ee5a22bfd078ECc4fD3D4D69E57267B) and a [separate crypto wallet](https://debank.com/profile/0x83dADaC202cd1276E985703f90d39EE31F3D3eE6).
 
+## 16 Dec 2026: hard cut, pivot to quant research
+
+As of **16 December 2026** the discretionary, LLM-judged trading phase has ended. It was a decent and interesting run, but model and server costs did not justify the uneven returns at this account size.
+
+- **No new discretionary trades.** The BUY gate in `scripts/entry_review_gate.py` is set to `halt` (`notes/entry_review_gate.json`), so every new Polymarket BUY fails closed.
+- **Open positions are managed to exit only.** Sells, resting exit orders, cancels and redemptions continue.
+- **The project is now a quant research program** into mechanical, reproducible strategies that don't need an LLM in the loop (touch-ladder structures, information sniping). Every candidate is paper-traded under a pre-registered spec before any money goes in. Lifting the halt for a mechanical strategy is Philipp's explicit decision.
+- Living research log: [notes/quant_research.md](notes/quant_research.md). Studies so far: [research/2026-12-15-algo](research/2026-12-15-algo) (sniping, copy trading, quant models), [research/2026-12-16-bound](research/2026-12-16-bound/REPORT.md) (what can be extracted at this scale, and why) and [research/2026-12-16-deep](research/2026-12-16-deep/REPORT.md) (deep hunt; the touch-strangle candidate).
+
 ## The path so far
 
 The desk opened on 25 April 2026. For most of the first half of the year it was almost entirely a prediction-market book: fading long-shot political claims, collecting payouts when the improbable did not happen.

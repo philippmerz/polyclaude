@@ -227,6 +227,15 @@ def _require_new_buy_allowed(token_id: str | None, root: Path) -> None:
         raise EntryReviewGateError("entry review gate: policy unavailable or malformed") from exc
     if not isinstance(policy, dict) or policy.get("schema") != SCHEMA:
         raise EntryReviewGateError("entry review gate: policy schema or review mode mismatch")
+    halt = policy.get("halt")
+    if halt is not None:
+        # Hard cut (16 Dec 2026): the discretionary phase has ended. Any halt
+        # object blocks every new BUY (adds, reprices, maker, taker, bundle legs).
+        # Sells, cancels and redemptions are outside this gate and stay allowed.
+        reason = halt.get("reason") if isinstance(halt, dict) else None
+        raise EntryReviewGateError(
+            "entry review gate: new BUYs halted"
+            + (f" ({reason})" if isinstance(reason, str) and reason else ""))
     mode = policy.get("review_mode")
     if mode == LIVE_REVIEW_MODE:
         leftover = {"selection", "targets", "minimum_completed_valuations"} & set(policy)
@@ -262,3 +271,4 @@ def require_new_buy_allowed(token_id: str | None = None, *, root: Path = ROOT) -
         raise
     except Exception as exc:
         raise EntryReviewGateError("entry review gate: invalid or unavailable input") from exc
+

@@ -1,5 +1,9 @@
 {
   "schema": "polyclaude.entry_review_gate.v2",
   "review_mode": "live_gates",
-  "scope": "New Polymarket BUY orders, including adds, reprices, maker, taker, and each bundle leg. Live identity, evidence, eligibility, fee, liquidity, uncertainty, collateral, portfolio, and execution gates are the authority. A finished valuation list is not a token allowlist."
+  "scope": "New Polymarket BUY orders, including adds, reprices, maker, taker, and each bundle leg. Live identity, evidence, eligibility, fee, liquidity, uncertainty, collateral, portfolio, and execution gates are the authority. A finished valuation list is not a token allowlist.",
+  "halt": {
+    "since": "2026-12-16",
+    "reason": "hard cut 2026-12-16: discretionary phase ended; open positions are managed to exit only (sells/cancels/redeems allowed). Lifting this needs Philipp's explicit decision; see notes/quant_research.md"
+  }
 }
