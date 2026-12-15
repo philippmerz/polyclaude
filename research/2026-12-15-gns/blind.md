@@ -1,0 +1,7 @@
+# 3.39 Gains Network (GAINS, ex-GNS) — BLIND fair, written 2026-12-15 ~09:10 CET before pulling price/mcap/chart
+Supply (on-chain totalSupply via public RPCs, 15 Dec): Arbitrum 19.313M + Polygon 1.978M + Base 2.318M + MegaETH 0.069M = 23.68M (assumes burn/mint bridging, no double count). Fair launch, no VC/team unlock schedule; max 100M; vaults can MINT GAINS if gToken vaults go under-collateralised.
+Fundamentals (DefiLlama fees/revenue/holdersRevenue, 15 Dec): fees 1y $6.29M, 30d $234k (~$2.8M/yr run-rate), Dec 1-14 $80k (~$2.1M/yr). Protocol revenue 30d $182k. Holders revenue $45k/30d and ~0 since Jul (BB&B set to 0% by "Make Gains Great Again", Jun 2026: revenue -> Growth & Marketing treasury until a 30d TWAP >= $20). Fees were ~$1.0-1.2M/month through 2025 -> -80% y/y.
+Model: token-reaching cash today = $0. Option: DAO re-enables BB&B at ~55% of fees ≈ $1.2M/yr at today's run rate; 10x for a shrinking venue = $12M, x P(resume within ~2y) 0.4 ≈ $5M; + brand/codebase/treasury/fee-discount utility floor ≈ $4-6M.
+**Blind fair: mcap ≈ $10M (range $5-18M) ≈ $0.42/token ($0.21-0.76).**
+Leak disclosure: a WebSearch snippet of gains.trade/staking (undated, content implies early/mid-2025: active burn, 10.84M/yr burn pace) showed "GNS Price $0.86, mcap $21.9M". The docs' $20 Phase-2 threshold also implies spot is far below $20. Neither is a current quote; fair formed from fundamentals above.
+News: Binance delists GNS spot 22 Dec 2026 03:00 UTC (TradingView/Coindar, 14 Dec).

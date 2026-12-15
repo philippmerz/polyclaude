@@ -1,0 +1,6 @@
+price 0.191983 mcap 4621496 fdv 4621496 circ 24072438.0 tot 24072438.0 vol24 837996
+price_change_percentage_24h 19.42499
+price_change_percentage_7d 7.93212
+price_change_percentage_30d -41.94494
+price_change_percentage_1y -85.54557
+ath 12.48 2023-02-16 atl 0.143573 2026-12-08 updated 2026-12-15T07:59:50.000Z
