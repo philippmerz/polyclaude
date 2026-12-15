@@ -1277,3 +1277,11 @@ Screen: Gamma events ending 15 Dec–6 Jan (503 events, titles only, no prices) 
 
 ### Arena 556382 Google YES (open candidate) → stays CLOSED
 - Book 08:59 CET (market 2431412): Google YES bid .88 (159) / **ask .89** (1,764), .90 (1,440). Re-open rule: ask ≤ .82 with no Anthropic news, or ~20 Dec. Ask .89 > .82, so not re-opened (no new Anthropic model news in this session's queue).
+
+## 2026-12-15 ~14:05 CET — afternoon hunt (Grok Bot executor)
+### T1. NEW niche: "Will ground beef hit $X in 2026?" (FRED APU0000703112 via BLS CPI) → KILL (efficient; no ≥4c)
+- Screen: 200 events ending ≤ 10 Jan (titles only). No S&P-500/Russell add markets exist (the 14 Dec "next idea" is a dead end on PM). Files: `research/2026-12-15-pm/`.
+- Mechanics: YES if any 2026 monthly print ≥ threshold. FRED 2026 max 6.923 (Aug); Nov 6.761. Only the Dec print (BLS Dec CPI ~13 Jan 2027) remains; $7 needs +3.5% m/m.
+- **BLIND fair (before book):** $7 YES .03 · $8 .001 · $9/$10 .000.
+- **Book (after blind):** YES bid/ask $7 .01/.18 · $8 .01/.09 · $9 .004/.021 · $10 .005/.039. NO asks ≈ .99/.99/.99/.995 vs fair .97/.999/1.0/1.0 → at most +1c (≈12%/yr on a 4-week lock). Gamma mid .095 for $7 is a stale MM shell; there is no real YES offer at .18-.05 to sell into. KILL. Generalisation: monthly-CPI-average "hit X" ladders sit with resolved-data asymmetry but the NO side is already at 99c.
+- Arena 556382 (event now id 2431412) Google YES 14:05 CET bid .89 / ask .90 > .82 → stays closed.
