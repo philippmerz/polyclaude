@@ -20,6 +20,9 @@ def mid_at(t):
     for tt,m in reversed(hist):
         if tt<=t: return m
     return None
+def avg_mid(a,b):
+    v=[m for t,m in hist if a<=t<=b]
+    return sum(v)/len(v) if v else None
 def side_state(tok,now):
     m=mkts[tok]; b=books.get(tok)
     if not b or mid is None or var is None: return None
@@ -27,8 +30,14 @@ def side_state(tok,now):
     if S0 is None: return None
     tau=m['win_end']-now
     if tau<=0.5: return None
-    sd=math.sqrt(var*tau)
-    pu=Phi(math.log(mid/S0)/sd) if sd>0 else (1.0 if mid>S0 else 0.0)
+    # settle = Chainlink 60 s TWAP at the end vs priceToBeat (TWAP at start): model both on Binance ratios
+    if tau>=60:
+        mu=math.log(mid/S0); v=var*((tau-60)+20.0)
+    else:
+        A=avg_mid(m['win_end']-60,now) or mid
+        mean=((60-tau)*A+tau*mid)/60.0; mu=math.log(mean/S0); v=var*tau**3/(3*3600.0)
+    sd=math.sqrt(max(v,1e-12))
+    pu=Phi(mu/sd)
     fair=pu if m['side']=='Up' else 1-pu
     asks=sorted(b['asks'].items())
     best=asks[0][0] if asks else None
@@ -43,9 +52,9 @@ def check(now):
         if st is None: continue
         is_op=st['dep']>=MINUSD and st['ask'] is not None
         o=opps.get(tok)
-        if is_op and o is None and moved(now):
+        if is_op and o is None:
             o=opps[tok]=dict(tok=tok,slug=mkts[tok]['slug'],side=mkts[tok]['side'],t0=now,fair0=st['fair'],ask0=st['ask'],dep0=st['dep'],tau0=st['tau'],
-                             move10=mid/mid_at(now-10)-1,snaps={},win_end=mkts[tok]['win_end'])
+                             move10=(mid/mid_at(now-10)-1) if mid_at(now-10) else None,move60=(mid/mid_at(now-60)-1) if mid_at(now-60) else None,S0=mkts[tok]['S0'],mid0=mid,snaps={},win_end=mkts[tok]['win_end'])
             for d in (0.2,0.5,1.0,2.0): asyncio.get_event_loop().call_later(d,snap,tok,d,o)
         elif o is not None and not is_op and 't1' not in o:
             o['t1']=now; o['life']=now-o['t0']
@@ -69,7 +78,7 @@ def gamma_markets():
             if not r: continue
             for m in r[0]['markets']:
                 toks=json.loads(m['clobTokenIds']); outs=json.loads(m['outcomes'])
-                for t,o in zip(toks,outs): out[t]=dict(slug=slug,side=o,win_start=s,win_end=s+k)
+                for t,o in zip(toks,outs): out[t]=dict(slug=slug,side=o,win_start=s,win_end=s+k,ptb=(r[0].get('eventMetadata') or {}).get('priceToBeat'))
     return out
 async def binance():
     global mid,var,last_sec,last_sec_mid
@@ -86,7 +95,8 @@ async def binance():
                         var=r*r if var is None else 0.997*var+0.003*r*r      # ~5 min EWMA of 1 s variance (seeded from 2h of 1m bars)
                         last_sec,last_sec_mid=sec,mid
                     for tok,m in mkts.items():
-                        if m.get('S0') is None and now>=m['win_start'] and now<m['win_start']+2: m['S0']=mid
+                        if m.get('S0') is None and now>=m['win_start'] and now<m['win_start']+2 and hist and hist[0][0]<m['win_start']-60:
+                            m['S0']=avg_mid(m['win_start']-60,m['win_start'])
                     check(now)
         except Exception as e:
             print('binance err',repr(e)[:120],file=sys.stderr,flush=True); await asyncio.sleep(2)
@@ -95,7 +105,8 @@ async def pm():
     while True:
         new=gamma_markets()
         for t,m in new.items():
-            if t in mkts: m['S0']=mkts[t].get('S0')
+            if t in mkts:
+                m['S0']=mkts[t].get('S0'); m['ptb']=m.get('ptb') or mkts[t].get('ptb')
         mkts=new; books.clear()
         if not mkts: await asyncio.sleep(10); continue
         nxt=min(m['win_end'] for m in mkts.values() if m['win_end']>time.time())
@@ -122,15 +133,19 @@ async def pm():
         # record window results for windows that ended
         for t,m in list(mkts.items()):
             if m['win_end']<=time.time() and m.get('S0') and (m['slug'],m['side']) not in windows:
-                Se=mid_at(m['win_end']); windows[(m['slug'],m['side'])]=1
-                with open(OUT+'candle_windows.jsonl','a') as f: f.write(json.dumps(dict(slug=m['slug'],side=m['side'],S0=m['S0'],Send=Se,win=int((Se>m['S0'])==(m['side']=='Up')) if Se else None))+'\n')
+                Se=avg_mid(m['win_end']-60,m['win_end']); windows[(m['slug'],m['side'])]=1
+                with open(OUT+'candle_windows.jsonl','a') as f: f.write(json.dumps(dict(slug=m['slug'],side=m['side'],S0=m['S0'],Send=Se,ptb=m.get('ptb'),win=int((Se>m['S0'])==(m['side']=='Up')) if Se else None))+'\n')
 async def flusher():
     while True:
         await asyncio.sleep(15)
         if pending:
             with open(OUT+'candle_opps.jsonl','a') as f:
                 while pending: f.write(json.dumps(pending.pop())+'\n')
-        print(time.strftime('%H:%M:%S'),'mkts',len(mkts),'books',len(books),'var',var,'open',len(opps),file=sys.stderr,flush=True)
+        mx=[]
+        for tok in list(mkts):
+            st=side_state(tok,time.time())
+            if st and st['ask'] is not None: mx.append(round(st['fair']-st['ask'],3))
+        print(time.strftime('%H:%M:%S'),'maxgap',max(mx) if mx else None,'mkts',len(mkts),'books',len(books),'var',var,'open',len(opps),file=sys.stderr,flush=True)
 def init_var():
     global var
     k=httpx.get('https://api.binance.com/api/v3/klines',params={'symbol':'BTCUSDT','interval':'1m','limit':120},timeout=15).json()

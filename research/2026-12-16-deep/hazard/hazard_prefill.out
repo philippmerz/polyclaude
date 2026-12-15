@@ -1,0 +1,10 @@
+slip 0.02 YES band 0.05-0.15: n=454 fam=150 YES pnl -3.31c t=-2.28
+slip 0.02 YES band 0.15-0.3: n=253 fam=119 YES pnl -0.60c t=-0.19
+slip 0.02 YES band 0.25-0.6: n=263 fam=114 YES pnl +3.66c t=+0.74
+slip 0.02 YES band 0.3-0.5: n=163 fam=88 YES pnl +6.76c t=+1.14
+slip 0.02 YES band 0.6-0.9: n=159 fam=82 YES pnl +3.38c t=+0.81
+slip 0.04 YES band 0.05-0.15: n=454 fam=150 YES pnl -5.33c t=-3.66
+slip 0.04 YES band 0.15-0.3: n=253 fam=119 YES pnl -2.61c t=-0.82
+slip 0.04 YES band 0.25-0.6: n=263 fam=114 YES pnl +1.65c t=+0.33
+slip 0.04 YES band 0.3-0.5: n=163 fam=88 YES pnl +4.76c t=+0.80
+slip 0.04 YES band 0.6-0.9: n=159 fam=82 YES pnl +1.39c t=+0.33
