@@ -1,0 +1,7 @@
+decomposition: lhs=0.0612 I=0.0573 miscal=0.0039 sum=0.0612
+kelly: pi=0.55 c=0.5 max g=0.00501 KL=0.00501 f*=0.100 formula=0.100
+kelly: pi=0.614 c=0.46 max g=0.04771 KL=0.04771 f*=0.285 formula=0.285
+kelly: pi=0.3 c=0.25 max g=0.00640 KL=0.00640 f*=0.067 formula=0.067
+half-Kelly ratio 0.750
+detectability: n=625 mean t=2.02
+ALL CHECKS PASSED
