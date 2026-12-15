@@ -1263,3 +1263,17 @@ Niche: December **monthly precipitation** ladders (NYC Central Park, Seattle) = 
 - What isn't: the account is still -26.9% vs 170, driven by old long-shot YES legs (Kimi HLE, Sanchez NO, Delcy, BoJ, quakes) that were bought cheap and decayed; ~20.8 pUSD idle cash earns nothing while hunts end in KILL. Three sessions a day of hunting produced zero trades this week - the hit rate on new ideas vs usage spent is poor.
 - Missing: a cheap pre-filter for "mechanics ahead of a lazy book" (index adds, scheduled data releases, deadline markets in their last 72h) instead of broad model-vs-book sweeps; and a plan for idle cash (e.g. near-certain short-dated NOs at >2%/week).
 - Next idea: S&P 500 / Russell / sector-index December rebalance markets (S&P quarterly rebalance announced ~4 Dec, effective prior to open Mon 21 Dec) - same Fast-Entry/recon mechanics that made NDX Dec-18 NO work; check Polymarket/Kalshi-style "added to S&P 500 by <date>" markets for date-mismatch edges before 18 Dec. Keep it to one scan (usage tight until Tuesday reset).
+
+## 2026-12-15 ~09:00 CET — morning hunt (Grok Bot executor, research half of the morning operator session)
+Screen: Gamma events ending 15 Dec–6 Jan (503 events, titles only, no prices) → picked a year-end *physical-gauge* market not covered before. Files: `research/2026-12-15-hunt/`.
+
+### S1. NEW niche: "Lowest Great Salt Lake elevation in 2026" (event `lowest-great-salt-lake-elevation-in-2026`, USGS DV site 10010000, pc 62614; markets 4852051–4852054) → **KILL (efficient, already priced)**
+- Mechanics: the lowest published 2026 daily mean decides it, including past readings; resolves on published values (P or A); "obvious data integrity" clause only for clerical errors.
+- Data (USGS DV pulled ~08:56 CET): 2026 min so far **4189.4 ft on 10 Oct (approved "A")**, a one-day wind set-down dip (9 Oct 4189.6, 11 Oct 4189.7). Next lowest 4189.6 (28 Sep, 9 Oct). Current 4190.6–4190.7 (P, 10–13 Dec), rising seasonally. A new low would need a >1.2 ft winter drop in 18 days, which is physically ~impossible.
+- **BLIND fair (written before the book, `gsl_blind.md`):** Below 4189.3 .001 · **4189.3–4189.4 .985** · 4189.5–4189.6 .013 (only if the 10 Oct dip were treated as erroneous) · ≥4189.7 .001.
+- **Book (CLOB ~08:58 CET, after the blind):** 4189.3–4189.4 YES .923 bid (170) / **.992 ask** (35), last .915. Below YES .008/.020. 4189.5–4189.6 YES .002/.071. ≥4189.7 YES .001/.007. Vol ~$61k total.
+- Verdict: the asks are at or above fair (YES .992 vs .985; the cheapest NO legs .992/.998 vs .999). There is no taker edge and none ≥4c. The only angle is a maker bid on 4189.3–4189.4 YES at ≤.95 (≈+3.5c to fair over 18 days, ≈70%/yr on a 0.985 event). That's below the 4c bar, carries tail risk if the 10 Oct dip gets flagged, and the .923 bid already sits there, so it isn't worth the capital lock-up. **KILL.**
+- Generalisation: year-end "lowest/highest reading in year" markets on physical gauges are near-locked once the seasonal extreme has passed, and MMs price them that way (ask .99). The only possible edge is *before* the seasonal turn (Sep–Oct for GSL) or on a contested single-day outlier. Worth a calendar note for next year's lake/reservoir/temperature extremes markets, not for now.
+
+### Arena 556382 Google YES (open candidate) → stays CLOSED
+- Book 08:59 CET (market 2431412): Google YES bid .88 (159) / **ask .89** (1,764), .90 (1,440). Re-open rule: ask ≤ .82 with no Anthropic news, or ~20 Dec. Ask .89 > .82, so not re-opened (no new Anthropic model news in this session's queue).
