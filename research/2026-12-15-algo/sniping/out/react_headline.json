@@ -1,0 +1,146 @@
+[
+{
+"slug": "will-the-supreme-court-rule-on-trumps-tarriffs-by",
+"kind": "scotus",
+"t0": "2026-02-20T15:00:00Z",
+"markets": [
+{
+"q": "Will the Supreme Court rule on Trump's tarriffs by January 14?",
+"pre": 0.999,
+"n_post": 0,
+"rate": 0.0,
+"informative": false,
+"t50": null,
+"t90": null,
+"first_correct": null,
+"stale_profit": 0,
+"stale_by_delay": {},
+"stale_cost_by_delay": {},
+"wallets_10s": 0,
+"wallets_60s": 0,
+"top_wallet_share": null,
+"n_wallets": 0
+},
+{
+"q": "Will the Supreme Court rule on Trump's tarriffs by January 31?",
+"pre": 0.9982,
+"n_post": 0,
+"rate": 0.0,
+"informative": false,
+"t50": null,
+"t90": null,
+"first_correct": null,
+"stale_profit": 0,
+"stale_by_delay": {},
+"stale_cost_by_delay": {},
+"wallets_10s": 0,
+"wallets_60s": 0,
+"top_wallet_share": null,
+"n_wallets": 0
+},
+{
+"q": "Will the Supreme Court rule on Trump's tarriffs by February 20?",
+"pre": 0.1609,
+"n_post": 47,
+"rate": 0.0,
+"informative": true,
+"t50": 98,
+"t90": 100,
+"first_correct": 82,
+"stale_profit": 3613.03,
+"stale_by_delay": {
+"60-300": 3613.03
+},
+"stale_cost_by_delay": {
+"60-300": 5163.22
+},
+"wallets_10s": 0,
+"wallets_60s": 0,
+"top_wallet_share": 0.585,
+"n_wallets": 6
+},
+{
+"q": "Will the Supreme Court rule on Trump's tarriffs by February 25?",
+"pre": 0.382,
+"n_post": 27,
+"rate": 0.0,
+"informative": true,
+"t50": 100,
+"t90": 100,
+"first_correct": 100,
+"stale_profit": 1091.84,
+"stale_by_delay": {
+"60-300": 1091.84
+},
+"stale_cost_by_delay": {
+"60-300": 3376.54
+},
+"wallets_10s": 0,
+"wallets_60s": 0,
+"top_wallet_share": 1.0,
+"n_wallets": 1
+},
+{
+"q": "Will the Supreme Court rule on Trump's tarriffs by March 31?",
+"pre": 0.891,
+"n_post": 12,
+"rate": 0.0,
+"informative": true,
+"t50": 120,
+"t90": 122,
+"first_correct": 110,
+"stale_profit": 80.88,
+"stale_by_delay": {
+"60-300": 80.88
+},
+"stale_cost_by_delay": {
+"60-300": 969.12
+},
+"wallets_10s": 0,
+"wallets_60s": 0,
+"top_wallet_share": 0.932,
+"n_wallets": 2
+}
+]
+},
+{
+"slug": "scotus-bars-counting-mail-ballots-after-election-day",
+"kind": "scotus",
+"t0": "2026-06-29T14:00:00Z",
+"markets": [
+{
+"q": "SCOTUS bars counting mail ballots after election day?",
+"pre": 0.2788,
+"n_post": 38,
+"rate": 0.01,
+"informative": true,
+"t50": 82,
+"t90": 106,
+"first_correct": 70,
+"stale_profit": 4000.18,
+"stale_by_delay": {
+"60-300": 4000.18
+},
+"stale_cost_by_delay": {
+"60-300": 19006.64
+},
+"wallets_10s": 0,
+"wallets_60s": 0,
+"top_wallet_share": 0.786,
+"n_wallets": 7
+}
+]
+},
+{
+"slug": "us-tariff-rate-on-china-on-march-31",
+"kind": "scotus_spill",
+"t0": "2026-02-20T15:00:00Z",
+"markets": []
+},
+{
+"slug": "new-10-us-blanket-tariff-goes-into-effect-by-february-28",
+"kind": "scotus_spill",
+"t0": "2026-02-20T15:00:00Z",
+"markets": []
+}
+]

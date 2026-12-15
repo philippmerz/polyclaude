@@ -1,0 +1,153 @@
+[
+{
+"event": "what-will-kevin-warsh-say-during-june-press-conference-20260608181155516",
+"word": "Trend",
+"tj_min_after_start": 42.3,
+"stale": {
+"0-2": 123.29925052048353
+}
+},
+{
+"event": "what-will-kevin-warsh-say-during-july-press-conference-20260720204109027",
+"word": "Inflation 20+ times",
+"tj_min_after_start": 20.0,
+"stale": {
+"0-2": 4.956944444841554,
+"10-30": 1.7704647323226281
+}
+},
+{
+"event": "what-will-kevin-warsh-say-during-july-press-conference-20260720204109027",
+"word": "North Star",
+"tj_min_after_start": 4.3,
+"stale": {}
+},
+{
+"event": "what-will-kevin-warsh-say-during-july-press-conference-20260720204109027",
+"word": "Predecessor",
+"tj_min_after_start": 45.6,
+"stale": {}
+},
+{
+"event": "what-will-kevin-warsh-say-during-july-press-conference-20260720204109027",
+"word": "Bet / Betting",
+"tj_min_after_start": 57.1,
+"stale": {
+"0-2": 51.4927345722157,
+"10-30": 0.25928459217368227,
+"60-300": 0.1516070075088791
+}
+},
+{
+"event": "what-will-kevin-warsh-say-during-july-press-conference-20260720204109027",
+"word": "Restrictive",
+"tj_min_after_start": 27.9,
+"stale": {
+"0-2": 23.28603118169483,
+"2-5": 0.4566610003153335,
+"5-10": 0.057886005840600434
+}
+},
+{
+"event": "what-will-kevin-warsh-say-during-july-press-conference-20260720204109027",
+"word": "Dollar",
+"tj_min_after_start": 8.8,
+"stale": {
+"0-2": 5.928834000000001,
+"2-5": 16.02629177255485
+}
+},
+{
+"event": "what-will-kevin-warsh-say-during-july-press-conference-20260720204109027",
+"word": "Pandemic",
+"tj_min_after_start": 6.5,
+"stale": {
+"0-2": 400.79499169348713
+}
+},
+{
+"event": "what-will-kevin-warsh-say-during-july-press-conference-20260720204109027",
+"word": "Progress",
+"tj_min_after_start": 18.7,
+"stale": {
+"0-2": 5.287314475316608,
+"5-10": 0.07381300074171362,
+"60-300": 0.5978054400000006
+}
+},
+{
+"event": "what-will-kevin-warsh-say-during-september-press-conference-20260909",
+"word": "AI / Artificial Intelligence",
+"tj_min_after_start": 26.8,
+"stale": {
+"0-2": 2.7933420000000027
+}
+},
+{
+"event": "what-will-kevin-warsh-say-during-september-press-conference-20260909",
+"word": "Pressure",
+"tj_min_after_start": 7.5,
+"stale": {}
+},
+{
+"event": "what-will-kevin-warsh-say-during-september-press-conference-20260909",
+"word": "Anchor / Anchored",
+"tj_min_after_start": 6.0,
+"stale": {}
+},
+{
+"event": "what-will-kevin-warsh-say-during-october-press-conference",
+"word": "Inflation 20+ times",
+"tj_min_after_start": 10.2,
+"stale": {
+"0-2": 2.7939250005149794,
+"10-30": 2.1504999999999996
+}
+},
+{
+"event": "what-will-kevin-warsh-say-during-october-press-conference",
+"word": "SI / Super Intelligence",
+"tj_min_after_start": 24.8,
+"stale": {
+"0-2": 9.259999999200009
+}
+},
+{
+"event": "what-will-kevin-warsh-say-during-december-press-conference",
+"word": "Inflation 20+ times",
+"tj_min_after_start": 19.9,
+"stale": {
+"0-2": 7.436250000000001,
+"10-30": 0.7926399999999996,
+"60-300": 5.276386015923491
+}
+},
+{
+"event": "what-will-kevin-warsh-say-during-december-press-conference",
+"word": "Family Fight / Family Feud",
+"tj_min_after_start": 32.7,
+"stale": {
+"0-2": 0.3958384717662399
+}
+},
+{
+"event": "what-will-kevin-warsh-say-during-december-press-conference",
+"word": "Volatility",
+"tj_min_after_start": 8.4,
+"stale": {
+"0-2": 5.722645596297019
+}
+},
+{
+"event": "what-will-kevin-warsh-say-during-december-press-conference",
+"word": "Dollar",
+"tj_min_after_start": 2.0,
+"stale": {}
+},
+{
+"event": "what-will-kevin-warsh-say-during-december-press-conference",
+"word": "Good day",
+"tj_min_after_start": 1.0,
+"stale": {}
+}
+]

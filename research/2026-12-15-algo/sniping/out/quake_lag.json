@@ -1,0 +1,326 @@
+[
+{
+"quake": "25 km SW of Kablalan, Philippines",
+"mag": 7.8,
+"origin": "2026-06-07T23:37:41",
+"usgs_pub_delay_min": 19.3,
+"event": "how-many-6-5-or-above-earthquakes-june-1-june-7",
+"first_move_min": 3,
+"killed_bracket_profit_after_pub": 1048.61
+},
+{
+"quake": "25 km SW of Kablalan, Philippines",
+"mag": 7.8,
+"origin": "2026-06-07T23:37:41",
+"usgs_pub_delay_min": 19.3,
+"event": "how-many-6pt5-or-above-earthquakes-june-8-june-14-20260605212054030",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 110.47
+},
+{
+"quake": "18 km SW of Balangonan, Philippines",
+"mag": 6.5,
+"origin": "2026-06-08T00:55:12",
+"usgs_pub_delay_min": 13.7,
+"event": "how-many-6-5-or-above-earthquakes-june-1-june-7",
+"first_move_min": 4,
+"killed_bracket_profit_after_pub": 184.36
+},
+{
+"quake": "18 km SW of Balangonan, Philippines",
+"mag": 6.5,
+"origin": "2026-06-08T00:55:12",
+"usgs_pub_delay_min": 13.7,
+"event": "how-many-6pt5-or-above-earthquakes-june-8-june-14-20260605212054030",
+"first_move_min": 62,
+"killed_bracket_profit_after_pub": 71.02
+},
+{
+"quake": "40 km SE of Palu, Indonesia",
+"mag": 6.7,
+"origin": "2026-06-16T03:27:44",
+"usgs_pub_delay_min": 13.0,
+"event": "how-many-6pt5-or-above-earthquakes-june-15-june-21-20260612155039384",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 43.3
+},
+{
+"quake": "central Mid-Atlantic Ridge",
+"mag": 6.6,
+"origin": "2026-06-17T18:56:57",
+"usgs_pub_delay_min": -50.0,
+"event": "how-many-6pt5-or-above-earthquakes-june-15-june-21-20260612155039384",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 298.4
+},
+{
+"quake": "141 km ESE of Petropavlovsk-Kamchatsky, Russia",
+"mag": 6.6,
+"origin": "2026-06-19T06:52:32",
+"usgs_pub_delay_min": 26.4,
+"event": "how-many-6pt5-or-above-earthquakes-june-15-june-21-20260612155039384",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 133.5
+},
+{
+"quake": "20 km E of San Felipe, Venezuela",
+"mag": 7.2,
+"origin": "2026-06-24T22:04:31",
+"usgs_pub_delay_min": 2.0,
+"event": "how-many-6pt5-or-above-earthquakes-june-22-june-28-20260619195205322",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 437.12
+},
+{
+"quake": "20 km W of Catia La Mar, Venezuela",
+"mag": 7.5,
+"origin": "2026-06-24T22:05:04",
+"usgs_pub_delay_min": 57.8,
+"event": "how-many-6pt5-or-above-earthquakes-june-22-june-28-20260619195205322",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 36.3
+},
+{
+"quake": "35 km ENE of Noda, Japan",
+"mag": 6.9,
+"origin": "2026-06-24T22:30:12",
+"usgs_pub_delay_min": 15.8,
+"event": "how-many-6pt5-or-above-earthquakes-june-22-june-28-20260619195205322",
+"first_move_min": 0,
+"killed_bracket_profit_after_pub": 84.39
+},
+{
+"quake": "44 km SW of Balangonan, Philippines",
+"mag": 6.5,
+"origin": "2026-06-26T11:34:41",
+"usgs_pub_delay_min": -28.0,
+"event": "how-many-6pt5-or-above-earthquakes-june-22-june-28-20260619195205322",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 232.8
+},
+{
+"quake": "60 km WSW of Puerto Madero, Mexico",
+"mag": 7.3,
+"origin": "2026-07-17T14:48:39",
+"usgs_pub_delay_min": -40.9,
+"event": "how-many-6pt5-or-above-earthquakes-july-14-july-19-20260713182255558",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 749.17
+},
+{
+"quake": "The 2026 Kumamoto Region, Japan Earthquake",
+"mag": 6.8,
+"origin": "2026-07-28T07:27:14",
+"usgs_pub_delay_min": -19.6,
+"event": "how-many-6pt5-or-above-earthquakes-july-27-august-2-20260723165219436",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 1082.79
+},
+{
+"quake": "4 km SSW of San Jos\u00e9 del Palmar, Colombia",
+"mag": 7.4,
+"origin": "2026-08-10T12:34:28",
+"usgs_pub_delay_min": -26.0,
+"event": "how-many-6pt5-or-above-earthquakes-august-10-august-16-20260807135022515",
+"first_move_min": 2,
+"killed_bracket_profit_after_pub": 292.99
+},
+{
+"quake": "66 km NNW of Ende, Indonesia",
+"mag": 7.8,
+"origin": "2026-08-14T21:58:21",
+"usgs_pub_delay_min": 21.9,
+"event": "how-many-6pt5-or-above-earthquakes-august-10-august-16-20260807135022515",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 581.57
+},
+{
+"quake": "9 km WNW of Pematangsiantar, Indonesia",
+"mag": 6.9,
+"origin": "2026-08-15T10:54:51",
+"usgs_pub_delay_min": 18.4,
+"event": "how-many-6pt5-or-above-earthquakes-august-10-august-16-20260807135022515",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 9.34
+},
+{
+"quake": "35 km ENE of Tambo, Peru",
+"mag": 6.7,
+"origin": "2026-08-20T18:00:18",
+"usgs_pub_delay_min": 16.5,
+"event": "how-many-6pt5-or-above-earthquakes-august-17-august-23",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 2.76
+},
+{
+"quake": "121 km NNE of Teluknaga, Indonesia",
+"mag": 6.5,
+"origin": "2026-09-11T21:23:55",
+"usgs_pub_delay_min": 17.9,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-september-7-september-13",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 7.21
+},
+{
+"quake": "170 km W of Nikolski, Alaska",
+"mag": 6.5,
+"origin": "2026-09-17T14:19:52",
+"usgs_pub_delay_min": -10.0,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-september-14-september-20",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 430.45
+},
+{
+"quake": "74 km ENE of Tadine, New Caledonia",
+"mag": 6.7,
+"origin": "2026-09-25T21:23:03",
+"usgs_pub_delay_min": 8.0,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-september-21-september-27",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 44.61
+},
+{
+"quake": "15 km WSW of Pitaloza Arriba, Panama",
+"mag": 7.7,
+"origin": "2026-10-09T17:56:05",
+"usgs_pub_delay_min": 6.3,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-5-october-11",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 1234.28
+},
+{
+"quake": "13 km WSW of R\u00edo Grande, Panama",
+"mag": 6.6,
+"origin": "2026-10-09T20:25:38",
+"usgs_pub_delay_min": -15.0,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-5-october-11",
+"first_move_min": 1,
+"killed_bracket_profit_after_pub": 378.36
+},
+{
+"quake": "central Mid-Atlantic Ridge",
+"mag": 6.7,
+"origin": "2026-10-13T05:44:41",
+"usgs_pub_delay_min": 19.8,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-12-october-18",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 65.36
+},
+{
+"quake": "central Mid-Atlantic Ridge",
+"mag": 6.8,
+"origin": "2026-10-13T12:23:07",
+"usgs_pub_delay_min": -12.9,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-12-october-18",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 133.65
+},
+{
+"quake": "72 km NE of Ozernovskiy, Russia",
+"mag": 6.9,
+"origin": "2026-10-16T03:35:32",
+"usgs_pub_delay_min": 11.6,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-12-october-18",
+"first_move_min": 6,
+"killed_bracket_profit_after_pub": 0.0
+},
+{
+"quake": "192 km ENE of Nagqu, China",
+"mag": 7,
+"origin": "2026-10-22T14:33:40",
+"usgs_pub_delay_min": 19.2,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-19-october-25",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 283.51
+},
+{
+"quake": "203 km NW of Port-Olry, Vanuatu",
+"mag": 6.8,
+"origin": "2026-10-24T02:31:28",
+"usgs_pub_delay_min": -20.6,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-19-october-25",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 702.75
+},
+{
+"quake": "Bonin Islands, Japan region",
+"mag": 6.5,
+"origin": "2026-10-25T02:09:22",
+"usgs_pub_delay_min": 1.0,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-october-19-october-25",
+"first_move_min": 2,
+"killed_bracket_profit_after_pub": 338.33
+},
+{
+"quake": "149 km WSW of Tual, Indonesia",
+"mag": 6.6,
+"origin": "2026-11-16T21:11:20",
+"usgs_pub_delay_min": 14.5,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-november-16-november-22",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 87.79
+},
+{
+"quake": "13 km NE of Carhuamayo, Peru",
+"mag": 6.7,
+"origin": "2026-11-21T00:09:21",
+"usgs_pub_delay_min": -0.1,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-november-16-november-22",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 377.81
+},
+{
+"quake": "105 km NE of Lospalos, Timor Leste",
+"mag": 6.8,
+"origin": "2026-11-21T09:42:09",
+"usgs_pub_delay_min": 10.7,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-november-16-november-22",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 69.08
+},
+{
+"quake": "Vanuatu region",
+"mag": 6.5,
+"origin": "2026-11-23T02:40:58",
+"usgs_pub_delay_min": 0.0,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-november-16-november-22",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 79.16
+},
+{
+"quake": "Vanuatu region",
+"mag": 6.5,
+"origin": "2026-11-23T02:40:58",
+"usgs_pub_delay_min": 0.0,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-november-23-november-29",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 935.73
+},
+{
+"quake": "62 km NNW of Yelizovo, Russia",
+"mag": 6.7,
+"origin": "2026-11-28T13:15:07",
+"usgs_pub_delay_min": -0.0,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-november-23-november-29",
+"first_move_min": 3,
+"killed_bracket_profit_after_pub": 241.08
+},
+{
+"quake": "295 km ESE of Attu Station, Alaska",
+"mag": 7.4,
+"origin": "2026-11-30T03:07:41",
+"usgs_pub_delay_min": 0.1,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-november-30-december-6",
+"first_move_min": 4,
+"killed_bracket_profit_after_pub": 402.21
+},
+{
+"quake": "3 km S of Nueva Palestina, Mexico",
+"mag": 6.8,
+"origin": "2026-11-30T13:35:59",
+"usgs_pub_delay_min": 0.0,
+"event": "how-many-6pt5-or-above-earthquakes-worldwide-november-30-december-6",
+"first_move_min": null,
+"killed_bracket_profit_after_pub": 505.65
+}
+]
