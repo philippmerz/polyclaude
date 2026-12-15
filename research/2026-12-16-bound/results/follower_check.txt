@@ -1,0 +1,8 @@
+culture   negRisk=False orders=   55435 events=   57 follower@5s net, equal-weight per event = -1.91c +- 1.61  | Nov-Dec: -2.48c (ev 39); pre-Nov: -0.67c (ev 36)
+culture   negRisk=True  orders=  735301 events=  246 follower@5s net, equal-weight per event = -0.23c +- 0.48  | Nov-Dec: -1.18c (ev 109); pre-Nov: +0.04c (ev 185)
+politics  negRisk=False orders=  105634 events=  167 follower@5s net, equal-weight per event = +0.22c +- 0.62  | Nov-Dec: -0.46c (ev 85); pre-Nov: +0.39c (ev 145)
+politics  negRisk=True  orders= 1182312 events=  757 follower@5s net, equal-weight per event = +0.69c +- 0.24  | Nov-Dec: +0.62c (ev 542); pre-Nov: +0.18c (ev 735)
+sports    negRisk=False orders= 8031513 events= 8355 follower@5s net, equal-weight per event = -0.72c +- 0.09  | Nov-Dec: -0.78c (ev 3296); pre-Nov: -0.63c (ev 5177)
+sports    negRisk=True  orders= 3091747 events= 1913 follower@5s net, equal-weight per event = +0.09c +- 0.24  | Nov-Dec: -0.30c (ev 810); pre-Nov: +0.31c (ev 1206)
+tech      negRisk=False orders=  104446 events=   89 follower@5s net, equal-weight per event = -2.01c +- 0.76  | Nov-Dec: -1.00c (ev 49); pre-Nov: -3.41c (ev 77)
+tech      negRisk=True  orders=   66683 events=   74 follower@5s net, equal-weight per event = -1.50c +- 0.86  | Nov-Dec: +0.81c (ev 35); pre-Nov: -4.68c (ev 64)
