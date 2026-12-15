@@ -1,0 +1,5 @@
+data_local/
+*.parquet
+*.zip
+__pycache__/
+results/*.jsonl
