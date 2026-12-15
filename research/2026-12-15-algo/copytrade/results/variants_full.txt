@@ -1,0 +1,222 @@
+/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:29: RuntimeWarning: invalid value encountered in multiply
+  psd = np.sqrt(B * se ** 2) if tau2 > 0 else np.zeros_like(se)
+/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:29: RuntimeWarning: invalid value encountered in multiply
+  psd = np.sqrt(B * se ** 2) if tau2 > 0 else np.zeros_like(se)
+/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:29: RuntimeWarning: invalid value encountered in multiply
+  psd = np.sqrt(B * se ** 2) if tau2 > 0 else np.zeros_like(se)
+/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:29: RuntimeWarning: invalid value encountered in multiply
+  psd = np.sqrt(B * se ** 2) if tau2 > 0 else np.zeros_like(se)
+/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:29: RuntimeWarning: invalid value encountered in multiply
+  psd = np.sqrt(B * se ** 2) if tau2 > 0 else np.zeros_like(se)
+/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:25: RuntimeWarning: invalid value encountered in scalar divide
+  mu0 = np.sum(w * m[ok]) / np.sum(w)
+/workspace/copytrade-venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:4270: RuntimeWarning: Degrees of freedom <= 0 for slice
+  return _methods._var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/workspace/copytrade-venv/lib/python3.13/site-packages/numpy/_core/_methods.py:178: RuntimeWarning: invalid value encountered in divide
+  arrmean = um.true_divide(arrmean, div, out=arrmean,
+/workspace/copytrade-venv/lib/python3.13/site-packages/numpy/_core/_methods.py:211: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/workspace/copytrade-venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/workspace/copytrade-venv/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:29: RuntimeWarning: invalid value encountered in multiply
+  psd = np.sqrt(B * se ** 2) if tau2 > 0 else np.zeros_like(se)
+/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:29: RuntimeWarning: invalid value encountered in multiply
+  psd = np.sqrt(B * se ** 2) if tau2 > 0 else np.zeros_like(se)
+
+### fold 2026-08-01..2026-10-15 -> 2026-11-15
+-- consensus2[eb_top200]: signals=840
+   own   n=  779 ev= 523 fill=0.93 c/sh=-0.18 (t=-0.14) xs= +nan (t=+nan) r= -0.75% (t=-0.30, CI -5.6..+4.6) hit=0.71 c=0.70 sig/mo=754 hold=0.4d $/mo@$77= -28.2 SR=-1.09
+   L5    n=  754 ev= 508 fill=0.90 c/sh=-1.17 (t=-0.88) xs= +nan (t=+nan) r= -2.01% (t=-0.79, CI -6.3..+2.8) hit=0.70 c=0.70 sig/mo=730 hold=0.3d $/mo@$77= -73.5 SR=-2.93
+   L30   n=  727 ev= 487 fill=0.87 c/sh=-1.70 (t=-1.24) xs= +nan (t=+nan) r= -2.45% (t=-0.82, CI -7.4..+3.7) hit=0.69 c=0.70 sig/mo=704 hold=0.3d $/mo@$77= -86.2 SR=-2.83
+   L120  n=  667 ev= 444 fill=0.79 c/sh=-2.38 (t=-1.64) xs= +nan (t=+nan) r= -4.00% (t=-1.28, CI -10.2..+2.6) hit=0.67 c=0.69 sig/mo=645 hold=0.4d $/mo@$77=-129.1 SR=-4.56
+   L600  n=  560 ev= 380 fill=0.67 c/sh=-4.84 (t=-2.93) xs= +nan (t=+nan) r= -7.97% (t=-1.88, CI -16.0..+1.0) hit=0.64 c=0.68 sig/mo=542 hold=0.4d $/mo@$77=-216.1 SR=-6.24
+-- consensus2[clv_eb_top]: signals=720
+   own   n=  678 ev= 400 fill=0.94 c/sh=-1.33 (t=-1.14) xs= +nan (t=+nan) r= -3.08% (t=-1.06, CI -8.6..+2.8) hit=0.62 c=0.63 sig/mo=656 hold=0.1d $/mo@$77=-100.9 SR=-3.17
+   L5    n=  652 ev= 389 fill=0.91 c/sh=-3.92 (t=-3.14) xs= +nan (t=+nan) r= -8.23% (t=-2.84, CI -13.2..-2.9) hit=0.61 c=0.65 sig/mo=631 hold=0.1d $/mo@$77=-259.5 SR=-9.25
+   L30   n=  624 ev= 373 fill=0.87 c/sh=-3.36 (t=-2.62) xs= +nan (t=+nan) r= -7.55% (t=-2.06, CI -13.9..+0.1) hit=0.60 c=0.63 sig/mo=604 hold=0.1d $/mo@$77=-227.8 SR=-6.47
+   L120  n=  474 ev= 277 fill=0.66 c/sh=-4.49 (t=-2.83) xs= +nan (t=+nan) r= -8.30% (t=-1.55, CI -17.3..+2.6) hit=0.56 c=0.60 sig/mo=459 hold=0.1d $/mo@$77=-190.3 SR=-4.89
+   L600  n=  300 ev= 157 fill=0.42 c/sh=-7.88 (t=-3.93) xs= +nan (t=+nan) r=-21.19% (t=-3.64, CI -31.2..-7.6) hit=0.53 c=0.60 sig/mo=290 hold=0.1d $/mo@$77=-307.7 SR=-12.27
+-- consensus2[res_bh10]: signals=10253
+   own   n= 8870 ev=3160 fill=0.87 c/sh=-0.26 (t=-0.99) xs= +nan (t=+nan) r= +2.08% (t=+1.94, CI +0.1..+4.2) hit=0.57 c=0.56 sig/mo=8584 hold=0.3d $/mo@$77=+159.5 SR=+5.48
+   L5    n= 8640 ev=3095 fill=0.84 c/sh=-1.13 (t=-4.18) xs= +nan (t=+nan) r= +0.22% (t=+0.19, CI -1.8..+2.7) hit=0.56 c=0.57 sig/mo=8361 hold=0.3d $/mo@$77= +19.9 SR=+0.60
+   L30   n= 8537 ev=3068 fill=0.83 c/sh=-1.21 (t=-4.44) xs= +nan (t=+nan) r= -0.39% (t=-0.34, CI -2.3..+1.9) hit=0.56 c=0.56 sig/mo=8262 hold=0.2d $/mo@$77= -36.5 SR=-1.08
+   L120  n= 8268 ev=2973 fill=0.81 c/sh=-1.27 (t=-4.46) xs= +nan (t=+nan) r= -1.31% (t=-1.19, CI -3.3..+1.1) hit=0.56 c=0.56 sig/mo=8001 hold=0.2d $/mo@$77=-125.2 SR=-3.30
+   L600  n= 7452 ev=2674 fill=0.73 c/sh=-1.09 (t=-3.52) xs= +nan (t=+nan) r= -0.07% (t=-0.05, CI -2.5..+2.5) hit=0.55 c=0.56 sig/mo=7212 hold=0.3d $/mo@$77=  -5.9 SR=-0.19
+-- consensus2[naive_pnl_top]: signals=8663
+   own   n= 8539 ev=2584 fill=0.99 c/sh=+0.32 (t=+1.39) xs= +nan (t=+nan) r= +4.70% (t=+4.13, CI +2.4..+7.2) hit=0.50 c=0.49 sig/mo=8264 hold=0.1d $/mo@$77=+737.1 SR=+14.68
+   L5    n= 8324 ev=2556 fill=0.96 c/sh=-0.63 (t=-2.56) xs= +nan (t=+nan) r= +1.69% (t=+1.54, CI -0.3..+3.7) hit=0.50 c=0.50 sig/mo=8055 hold=0.1d $/mo@$77=+305.5 SR=+5.86
+   L30   n= 8271 ev=2550 fill=0.95 c/sh=-0.77 (t=-3.16) xs= +nan (t=+nan) r= +1.18% (t=+1.10, CI -0.7..+3.4) hit=0.50 c=0.50 sig/mo=8004 hold=0.1d $/mo@$77=+220.4 SR=+4.11
+   L120  n= 8205 ev=2539 fill=0.95 c/sh=-0.81 (t=-3.22) xs= +nan (t=+nan) r= +0.99% (t=+0.92, CI -1.1..+3.0) hit=0.50 c=0.50 sig/mo=7940 hold=0.1d $/mo@$77=+190.1 SR=+3.56
+   L600  n= 7969 ev=2497 fill=0.92 c/sh=-0.82 (t=-3.19) xs= +nan (t=+nan) r= +1.20% (t=+1.06, CI -1.1..+3.4) hit=0.50 c=0.51 sig/mo=7712 hold=0.1d $/mo@$77=+232.5 SR=+4.04
+-- category_skill (pairs=1464): signals=36604
+   own   n=22682 ev=3400 fill=0.62 c/sh=-0.78 (t=-2.29) xs= +nan (t=+nan) r= -0.21% (t=-0.26, CI -1.8..+1.4) hit=0.64 c=0.64 sig/mo=21950 hold=0.6d $/mo@$77=  -7.6 SR=-1.09
+   L5    n=21572 ev=3338 fill=0.59 c/sh=-1.45 (t=-4.10) xs= +nan (t=+nan) r= -2.42% (t=-3.13, CI -3.9..-0.8) hit=0.64 c=0.64 sig/mo=20876 hold=0.5d $/mo@$77=-109.8 SR=-13.59
+   L30   n=20961 ev=3294 fill=0.57 c/sh=-1.51 (t=-4.15) xs= +nan (t=+nan) r= -2.74% (t=-3.47, CI -4.4..-1.2) hit=0.63 c=0.64 sig/mo=20285 hold=0.5d $/mo@$77=-129.2 SR=-13.92
+   L120  n=19846 ev=3232 fill=0.54 c/sh=-1.62 (t=-4.29) xs= +nan (t=+nan) r= -2.96% (t=-3.43, CI -4.5..-1.2) hit=0.62 c=0.63 sig/mo=19206 hold=0.5d $/mo@$77=-140.2 SR=-13.66
+   L600  n=16725 ev=2865 fill=0.46 c/sh=-1.72 (t=-4.02) xs= +nan (t=+nan) r= -2.61% (t=-2.67, CI -4.4..-0.6) hit=0.61 c=0.62 sig/mo=16185 hold=0.5d $/mo@$77=-112.1 SR=-10.55
+-- fresh_size>=1000 [A]: signals=6850
+   own   n= 5648 ev=1669 fill=0.82 c/sh=-4.63 (t=-1.88) xs= +nan (t=+nan) r=-12.31% (t=-2.04, CI -23.3..-2.9) hit=0.55 c=0.58 sig/mo=2259 hold=3.2d $/mo@$77= -87.5 SR=-12.31
+   L30   n= 5335 ev=1604 fill=0.78 c/sh=-4.67 (t=-1.79) xs= +nan (t=+nan) r=-12.58% (t=-1.97, CI -24.8..-2.4) hit=0.54 c=0.58 sig/mo=2134 hold=3.0d $/mo@$77= -96.5 SR=-11.48
+   L600  n= 4998 ev=1516 fill=0.73 c/sh=-4.64 (t=-1.69) xs= +nan (t=+nan) r=-12.35% (t=-1.82, CI -25.8..-2.5) hit=0.53 c=0.57 sig/mo=1999 hold=3.1d $/mo@$77= -92.4 SR=-12.14
+-- FADE fresh_size>=1000 [A]: signals=6850
+   L30   n= 5279 ev=1597 fill=0.77 c/sh=+2.06 (t=+0.76) xs= +nan (t=+nan) r= +1.88% (t=+0.30, CI -9.1..+13.4) hit=0.46 c=0.43 sig/mo=2112 hold=2.9d $/mo@$77= +14.7 SR=+1.78
+   L600  n= 4929 ev=1503 fill=0.72 c/sh=+2.36 (t=+0.83) xs= +nan (t=+nan) r= +1.50% (t=+0.23, CI -10.2..+14.5) hit=0.48 c=0.44 sig/mo=1972 hold=3.0d $/mo@$77= +11.4 SR=+1.19
+-- fresh_size>=5000 [A]: signals=1503
+   own   n= 1253 ev= 591 fill=0.83 c/sh=-4.14 (t=-1.34) xs= +nan (t=+nan) r=-10.22% (t=-1.43, CI -23.5..+1.8) hit=0.57 c=0.61 sig/mo=501 hold=3.3d $/mo@$77= -71.0 SR=-8.34
+   L30   n= 1173 ev= 560 fill=0.78 c/sh=-3.51 (t=-1.05) xs= +nan (t=+nan) r= -9.96% (t=-1.28, CI -23.2..+3.1) hit=0.57 c=0.60 sig/mo=469 hold=3.0d $/mo@$77= -75.7 SR=-7.62
+   L600  n= 1119 ev= 535 fill=0.74 c/sh=-2.54 (t=-0.72) xs= +nan (t=+nan) r= -8.08% (t=-0.98, CI -21.9..+5.7) hit=0.56 c=0.58 sig/mo=448 hold=3.1d $/mo@$77= -60.1 SR=-6.63
+-- FADE fresh_size>=5000 [A]: signals=1503
+   L30   n= 1192 ev= 565 fill=0.79 c/sh=+0.46 (t=+0.14) xs= +nan (t=+nan) r= -3.13% (t=-0.39, CI -19.2..+11.9) hit=0.43 c=0.42 sig/mo=477 hold=3.0d $/mo@$77= -24.1 SR=-1.57
+   L600  n= 1105 ev= 527 fill=0.74 c/sh=+0.74 (t=+0.21) xs= +nan (t=+nan) r= -2.80% (t=-0.34, CI -18.4..+11.1) hit=0.44 c=0.43 sig/mo=442 hold=3.1d $/mo@$77= -20.9 SR=-1.47
+-- fresh_size>=20000 [A]: signals=306
+   own   n=  241 ev= 158 fill=0.79 c/sh=-2.28 (t=-0.65) xs= +nan (t=+nan) r= -6.75% (t=-0.94, CI -18.7..+8.1) hit=0.59 c=0.60 sig/mo=96 hold=2.5d $/mo@$77= -32.5 SR=-2.87
+   L30   n=  230 ev= 151 fill=0.75 c/sh=-1.66 (t=-0.46) xs= +nan (t=+nan) r= -6.10% (t=-0.81, CI -18.8..+9.8) hit=0.58 c=0.59 sig/mo=92 hold=2.1d $/mo@$77= -28.0 SR=-2.42
+   L600  n=  223 ev= 147 fill=0.73 c/sh=-1.20 (t=-0.33) xs= +nan (t=+nan) r= -4.73% (t=-0.60, CI -18.8..+11.4) hit=0.58 c=0.59 sig/mo=89 hold=2.2d $/mo@$77= -21.1 SR=-1.76
+-- FADE fresh_size>=20000 [A]: signals=306
+   L30   n=  242 ev= 161 fill=0.79 c/sh=-1.28 (t=-0.35) xs= +nan (t=+nan) r= -4.86% (t=-0.46, CI -23.9..+17.4) hit=0.41 c=0.42 sig/mo=97 hold=2.2d $/mo@$77= -23.5 SR=-0.95
+   L600  n=  226 ev= 148 fill=0.74 c/sh=-1.39 (t=-0.37) xs= +nan (t=+nan) r= -2.47% (t=-0.21, CI -24.6..+21.8) hit=0.42 c=0.42 sig/mo=90 hold=2.2d $/mo@$77= -11.1 SR=-0.46
+-- fresh_size>=1000 [B]: signals=3526
+   own   n= 3358 ev= 858 fill=0.95 c/sh=-1.94 (t=-0.65) xs= +nan (t=+nan) r= -2.31% (t=-0.29, CI -16.1..+14.5) hit=0.54 c=0.56 sig/mo=3250 hold=1.7d $/mo@$77= -30.7 SR=-1.77
+   L30   n= 3265 ev= 825 fill=0.93 c/sh=-2.00 (t=-0.66) xs= +nan (t=+nan) r= -2.37% (t=-0.29, CI -15.7..+13.3) hit=0.54 c=0.56 sig/mo=3160 hold=1.6d $/mo@$77= -33.4 SR=-1.79
+   L600  n= 3142 ev= 788 fill=0.89 c/sh=-1.99 (t=-0.65) xs= +nan (t=+nan) r= -2.86% (t=-0.35, CI -18.7..+14.0) hit=0.53 c=0.55 sig/mo=3041 hold=1.6d $/mo@$77= -41.1 SR=-2.14
+-- FADE fresh_size>=1000 [B]: signals=3526
+   L30   n= 3209 ev= 824 fill=0.91 c/sh=+0.03 (t=+0.01) xs= +nan (t=+nan) r= -3.87% (t=-0.30, CI -24.9..+18.9) hit=0.46 c=0.45 sig/mo=3105 hold=1.5d $/mo@$77= -57.9 SR=-2.03
+   L600  n= 3099 ev= 780 fill=0.88 c/sh=+0.08 (t=+0.02) xs= +nan (t=+nan) r= -2.72% (t=-0.21, CI -22.8..+20.9) hit=0.47 c=0.46 sig/mo=2999 hold=1.6d $/mo@$77= -39.6 SR=-1.34/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:29: RuntimeWarning: invalid value encountered in multiply
+  psd = np.sqrt(B * se ** 2) if tau2 > 0 else np.zeros_like(se)
+/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:29: RuntimeWarning: invalid value encountered in multiply
+  psd = np.sqrt(B * se ** 2) if tau2 > 0 else np.zeros_like(se)
+/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:29: RuntimeWarning: invalid value encountered in multiply
+  psd = np.sqrt(B * se ** 2) if tau2 > 0 else np.zeros_like(se)
+/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:29: RuntimeWarning: invalid value encountered in multiply
+  psd = np.sqrt(B * se ** 2) if tau2 > 0 else np.zeros_like(se)
+/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:29: RuntimeWarning: invalid value encountered in multiply
+  psd = np.sqrt(B * se ** 2) if tau2 > 0 else np.zeros_like(se)
+/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:29: RuntimeWarning: invalid value encountered in multiply
+  psd = np.sqrt(B * se ** 2) if tau2 > 0 else np.zeros_like(se)
+/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:29: RuntimeWarning: invalid value encountered in multiply
+  psd = np.sqrt(B * se ** 2) if tau2 > 0 else np.zeros_like(se)
+/workspace/polyclaude-live/research/2026-12-15-algo/copytrade/stats.py:29: RuntimeWarning: invalid value encountered in multiply
+  psd = np.sqrt(B * se ** 2) if tau2 > 0 else np.zeros_like(se)
+
+-- fresh_size>=5000 [B]: signals=785
+   own   n=  745 ev= 296 fill=0.95 c/sh=+0.20 (t=+0.06) xs= +nan (t=+nan) r= -0.63% (t=-0.08, CI -14.3..+17.6) hit=0.61 c=0.60 sig/mo=721 hold=2.0d $/mo@$77=  -7.2 SR=-0.40
+   L30   n=  730 ev= 290 fill=0.93 c/sh=-0.04 (t=-0.01) xs= +nan (t=+nan) r= -1.28% (t=-0.16, CI -16.1..+15.2) hit=0.61 c=0.60 sig/mo=706 hold=1.9d $/mo@$77= -15.6 SR=-0.81
+   L600  n=  700 ev= 276 fill=0.89 c/sh=-0.51 (t=-0.14) xs= +nan (t=+nan) r= -2.74% (t=-0.34, CI -15.8..+15.3) hit=0.60 c=0.60 sig/mo=677 hold=1.8d $/mo@$77= -34.6 SR=-1.70
+-- FADE fresh_size>=5000 [B]: signals=785
+   L30   n=  715 ev= 286 fill=0.91 c/sh=-1.64 (t=-0.45) xs= +nan (t=+nan) r=-11.80% (t=-0.76, CI -36.7..+20.7) hit=0.40 c=0.41 sig/mo=692 hold=1.8d $/mo@$77=-155.6 SR=-4.91
+   L600  n=  694 ev= 273 fill=0.88 c/sh=-1.38 (t=-0.38) xs= +nan (t=+nan) r=-13.03% (t=-0.85, CI -37.1..+16.8) hit=0.40 c=0.41 sig/mo=672 hold=1.8d $/mo@$77=-167.7 SR=-5.27
+-- fresh_size>=20000 [B]: signals=162
+   own   n=  152 ev=  77 fill=0.94 c/sh=-0.96 (t=-0.20) xs= +nan (t=+nan) r= -4.88% (t=-0.56, CI -18.3..+13.8) hit=0.63 c=0.64 sig/mo=147 hold=2.4d $/mo@$77= -35.9 SR=-2.43
+   L30   n=  153 ev=  77 fill=0.94 c/sh=-1.43 (t=-0.31) xs= +nan (t=+nan) r= -6.23% (t=-0.74, CI -23.0..+12.4) hit=0.63 c=0.64 sig/mo=148 hold=2.4d $/mo@$77= -46.1 SR=-3.28
+   L600  n=  147 ev=  75 fill=0.91 c/sh=-1.21 (t=-0.25) xs= +nan (t=+nan) r= -5.85% (t=-0.67, CI -21.6..+13.5) hit=0.63 c=0.64 sig/mo=142 hold=2.2d $/mo@$77= -41.6 SR=-3.02
+-- FADE fresh_size>=20000 [B]: signals=162
+   L30   n=  150 ev=  77 fill=0.93 c/sh=-0.25 (t=-0.05) xs= +nan (t=+nan) r=-12.81% (t=-0.61, CI -49.6..+36.4) hit=0.37 c=0.36 sig/mo=145 hold=2.3d $/mo@$77= -93.0 SR=-3.44
+   L600  n=  148 ev=  77 fill=0.91 c/sh=+0.13 (t=+0.03) xs= +nan (t=+nan) r=-13.61% (t=-0.65, CI -51.7..+30.0) hit=0.38 c=0.37 sig/mo=143 hold=2.3d $/mo@$77= -97.4 SR=-3.96
+-- size_flow 10-100 [B]: signals=1068198
+   own   n=979532 ev=4339 fill=0.92 c/sh=-0.87 (t=-3.85) xs= +nan (t=+nan) r= -1.15% (t=-1.39, CI -2.7..+0.6) hit=0.53 c=0.53 sig/mo=947934 hold=0.8d $/mo@$77= -34.6 SR=-5.65
+   L30   n=914827 ev=4254 fill=0.86 c/sh=-1.07 (t=-4.49) xs= +nan (t=+nan) r= -1.93% (t=-2.27, CI -3.7..-0.2) hit=0.53 c=0.53 sig/mo=885316 hold=0.6d $/mo@$77= -79.0 SR=-9.26
+   L600  n=804949 ev=4046 fill=0.75 c/sh=-1.17 (t=-4.49) xs= +nan (t=+nan) r= -2.56% (t=-2.62, CI -4.5..-0.4) hit=0.52 c=0.52 sig/mo=778983 hold=0.6d $/mo@$77=-102.7 SR=-11.64
+-- size_flow 100-1000 [B]: signals=484582
+   own   n=448415 ev=4244 fill=0.93 c/sh=-0.84 (t=-3.10) xs= +nan (t=+nan) r= -1.37% (t=-2.23, CI -2.5..-0.1) hit=0.57 c=0.57 sig/mo=433950 hold=0.6d $/mo@$77= -49.2 SR=-8.64
+   L30   n=427463 ev=4164 fill=0.88 c/sh=-1.09 (t=-3.90) xs= +nan (t=+nan) r= -2.12% (t=-3.36, CI -3.3..-1.1) hit=0.57 c=0.57 sig/mo=413674 hold=0.5d $/mo@$77= -95.2 SR=-13.21
+   L600  n=384681 ev=3874 fill=0.79 c/sh=-1.23 (t=-4.19) xs= +nan (t=+nan) r= -2.85% (t=-3.96, CI -4.2..-1.4) hit=0.55 c=0.56 sig/mo=372272 hold=0.5d $/mo@$77=-127.2 SR=-15.28
+-- size_flow 1000-10000 [B]: signals=116595
+   own   n=105108 ev=3647 fill=0.90 c/sh=-0.67 (t=-1.85) xs= +nan (t=+nan) r= -0.89% (t=-1.73, CI -1.8..+0.2) hit=0.60 c=0.60 sig/mo=101717 hold=0.6d $/mo@$77= -34.6 SR=-5.81
+   L30   n=101596 ev=3518 fill=0.87 c/sh=-1.00 (t=-2.69) xs= +nan (t=+nan) r= -1.68% (t=-3.18, CI -2.7..-0.7) hit=0.60 c=0.60 sig/mo=98319 hold=0.5d $/mo@$77= -74.7 SR=-11.17
+   L600  n=93057 ev=3401 fill=0.80 c/sh=-1.21 (t=-3.10) xs= +nan (t=+nan) r= -2.15% (t=-3.69, CI -3.3..-1.1) hit=0.58 c=0.59 sig/mo=90055 hold=0.5d $/mo@$77= -95.5 SR=-13.77
+-- size_flow 10000-1000000000000.0 [B]: signals=12643
+   own   n=11148 ev=2032 fill=0.88 c/sh=+0.10 (t=+0.17) xs= +nan (t=+nan) r= -0.46% (t=-0.49, CI -2.1..+1.3) hit=0.61 c=0.60 sig/mo=10788 hold=0.5d $/mo@$77= -20.3 SR=-2.25
+   L30   n=10965 ev=2017 fill=0.87 c/sh=-0.36 (t=-0.59) xs= +nan (t=+nan) r= -1.31% (t=-1.39, CI -3.1..+0.6) hit=0.61 c=0.61 sig/mo=10611 hold=0.5d $/mo@$77= -60.8 SR=-6.19
+   L600  n=10407 ev=1944 fill=0.82 c/sh=-0.56 (t=-0.90) xs= +nan (t=+nan) r= -2.07% (t=-2.10, CI -3.8..-0.3) hit=0.60 c=0.60 sig/mo=10071 hold=0.5d $/mo@$77= -97.6 SR=-8.57
+
+### fold 2026-08-01..2026-11-15 -> 2026-12-15
+-- consensus2[eb_top200]: signals=312
+   own   n=  305 ev= 261 fill=0.98 c/sh=-3.25 (t=-1.53) xs= +nan (t=+nan) r= -5.89% (t=-1.61, CI -12.5..+1.6) hit=0.69 c=0.71 sig/mo=305 hold=0.2d $/mo@$77= -89.9 SR=-5.09
+   L5    n=  301 ev= 257 fill=0.96 c/sh=-3.63 (t=-1.69) xs= +nan (t=+nan) r= -6.47% (t=-1.74, CI -13.3..+0.3) hit=0.68 c=0.71 sig/mo=301 hold=0.2d $/mo@$77= -97.3 SR=-5.44
+   L30   n=  301 ev= 257 fill=0.96 c/sh=-2.99 (t=-1.43) xs= +nan (t=+nan) r= -6.21% (t=-1.70, CI -13.4..+0.7) hit=0.69 c=0.71 sig/mo=301 hold=0.2d $/mo@$77= -93.5 SR=-5.24
+   L120  n=  285 ev= 245 fill=0.91 c/sh=-3.45 (t=-1.56) xs= +nan (t=+nan) r= -7.41% (t=-1.91, CI -14.9..+0.5) hit=0.67 c=0.70 sig/mo=285 hold=0.2d $/mo@$77=-105.6 SR=-5.92
+   L600  n=  252 ev= 222 fill=0.81 c/sh=-2.69 (t=-1.13) xs= +nan (t=+nan) r= -6.68% (t=-1.43, CI -15.4..+1.8) hit=0.66 c=0.68 sig/mo=252 hold=0.3d $/mo@$77= -84.2 SR=-4.42
+-- consensus2[clv_eb_top]: signals=175
+   own   n=  170 ev= 129 fill=0.97 c/sh=-1.19 (t=-0.42) xs= +nan (t=+nan) r= -7.33% (t=-1.49, CI -18.1..+2.0) hit=0.68 c=0.69 sig/mo=170 hold=0.1d $/mo@$77= -62.3 SR=-5.12
+   L5    n=  161 ev= 120 fill=0.92 c/sh=-4.07 (t=-1.35) xs= +nan (t=+nan) r= -8.37% (t=-1.36, CI -20.2..+4.1) hit=0.66 c=0.70 sig/mo=161 hold=0.1d $/mo@$77= -67.3 SR=-4.47
+   L30   n=  153 ev= 115 fill=0.87 c/sh=-4.98 (t=-1.59) xs= +nan (t=+nan) r=-11.55% (t=-1.99, CI -22.2..-1.8) hit=0.65 c=0.69 sig/mo=153 hold=0.1d $/mo@$77= -88.4 SR=-6.30
+   L120  n=  135 ev= 100 fill=0.77 c/sh=-6.01 (t=-1.85) xs= +nan (t=+nan) r=-16.74% (t=-2.56, CI -29.3..-2.0) hit=0.60 c=0.65 sig/mo=135 hold=0.1d $/mo@$77=-113.0 SR=-7.53
+   L600  n=   96 ev=  76 fill=0.55 c/sh=-11.56 (t=-2.88) xs= +nan (t=+nan) r=-27.27% (t=-2.92, CI -43.0..-6.9) hit=0.50 c=0.61 sig/mo=96 hold=0.1d $/mo@$77=-130.9 SR=-7.79
+-- consensus2[res_bh10]: signals=7308
+   own   n= 6141 ev=2561 fill=0.84 c/sh=-0.70 (t=-2.22) xs= +nan (t=+nan) r= +2.72% (t=+1.96, CI -0.0..+5.5) hit=0.56 c=0.56 sig/mo=6141 hold=0.4d $/mo@$77=+170.4 SR=+8.41
+   L5    n= 5982 ev=2515 fill=0.82 c/sh=-1.31 (t=-4.09) xs= +nan (t=+nan) r= +0.60% (t=+0.46, CI -1.9..+3.2) hit=0.56 c=0.56 sig/mo=5982 hold=0.3d $/mo@$77= +46.3 SR=+1.94
+   L30   n= 5903 ev=2497 fill=0.81 c/sh=-1.36 (t=-4.25) xs= +nan (t=+nan) r= +0.64% (t=+0.46, CI -2.2..+3.4) hit=0.56 c=0.56 sig/mo=5903 hold=0.3d $/mo@$77= +49.6 SR=+1.75
+   L120  n= 5688 ev=2428 fill=0.78 c/sh=-1.30 (t=-3.92) xs= +nan (t=+nan) r= +0.22% (t=+0.16, CI -2.4..+2.8) hit=0.56 c=0.56 sig/mo=5688 hold=0.3d $/mo@$77= +17.3 SR=+0.70
+   L600  n= 4966 ev=2118 fill=0.68 c/sh=-1.51 (t=-4.06) xs= +nan (t=+nan) r= -0.07% (t=-0.05, CI -3.0..+3.1) hit=0.55 c=0.56 sig/mo=4966 hold=0.3d $/mo@$77=  -5.1 SR=-0.15
+-- consensus2[naive_pnl_top]: signals=3347
+   own   n= 3268 ev=1369 fill=0.98 c/sh=+1.15 (t=+2.17) xs= +nan (t=+nan) r= +5.69% (t=+2.76, CI +1.9..+9.7) hit=0.52 c=0.50 sig/mo=3268 hold=0.1d $/mo@$77=+929.8 SR=+9.31
+   L5    n= 3244 ev=1364 fill=0.97 c/sh=-0.14 (t=-0.27) xs= +nan (t=+nan) r= +2.32% (t=+1.21, CI -1.1..+6.3) hit=0.52 c=0.51 sig/mo=3244 hold=0.1d $/mo@$77=+376.9 SR=+4.42
+   L30   n= 3233 ev=1360 fill=0.97 c/sh=-0.19 (t=-0.35) xs= +nan (t=+nan) r= +3.07% (t=+1.50, CI -0.6..+7.2) hit=0.52 c=0.51 sig/mo=3233 hold=0.1d $/mo@$77=+496.0 SR=+5.26
+   L120  n= 3195 ev=1347 fill=0.95 c/sh=-0.18 (t=-0.33) xs= +nan (t=+nan) r= +3.50% (t=+1.61, CI -0.3..+8.0) hit=0.52 c=0.52 sig/mo=3195 hold=0.1d $/mo@$77=+559.5 SR=+5.56
+   L600  n= 3041 ev=1282 fill=0.91 c/sh=-0.54 (t=-0.98) xs= +nan (t=+nan) r= +1.00% (t=+0.46, CI -3.5..+5.4) hit=0.52 c=0.52 sig/mo=3041 hold=0.1d $/mo@$77=+151.8 SR=+1.47
+-- category_skill (pairs=2440): signals=42172
+   own   n=29275 ev=2955 fill=0.69 c/sh=-1.49 (t=-3.88) xs= +nan (t=+nan) r= -0.47% (t=-0.57, CI -2.0..+0.9) hit=0.62 c=0.62 sig/mo=29275 hold=0.5d $/mo@$77= -19.8 SR=-2.18
+   L5    n=27860 ev=2898 fill=0.66 c/sh=-2.22 (t=-5.77) xs= +nan (t=+nan) r= -2.44% (t=-2.89, CI -4.0..-0.6) hit=0.61 c=0.62 sig/mo=27860 hold=0.4d $/mo@$77=-137.9 SR=-10.04
+   L30   n=27105 ev=2885 fill=0.64 c/sh=-2.32 (t=-5.96) xs= +nan (t=+nan) r= -2.79% (t=-3.26, CI -4.5..-1.2) hit=0.60 c=0.62 sig/mo=27105 hold=0.4d $/mo@$77=-162.0 SR=-10.14
+   L120  n=25643 ev=2850 fill=0.61 c/sh=-2.26 (t=-5.67) xs= +nan (t=+nan) r= -3.03% (t=-3.31, CI -4.9..-1.1) hit=0.60 c=0.61 sig/mo=25643 hold=0.4d $/mo@$77=-175.3 SR=-10.85
+   L600  n=21699 ev=2557 fill=0.51 c/sh=-2.38 (t=-5.34) xs= +nan (t=+nan) r= -2.77% (t=-2.54, CI -4.8..-0.7) hit=0.58 c=0.60 sig/mo=21699 hold=0.4d $/mo@$77=-145.0 SR=-8.31
+-- fresh_size>=1000 [A]: signals=11129
+   own   n= 9671 ev=2596 fill=0.87 c/sh=-3.20 (t=-1.75) xs= +nan (t=+nan) r= -7.31% (t=-1.44, CI -15.8..+2.0) hit=0.55 c=0.57 sig/mo=2737 hold=4.8d $/mo@$77= -35.5 SR=-6.53
+   L30   n= 9163 ev=2490 fill=0.82 c/sh=-3.23 (t=-1.69) xs= +nan (t=+nan) r= -7.47% (t=-1.40, CI -18.7..+2.7) hit=0.54 c=0.57 sig/mo=2593 hold=4.3d $/mo@$77= -40.3 SR=-6.32
+   L600  n= 8635 ev=2356 fill=0.78 c/sh=-3.17 (t=-1.59) xs= +nan (t=+nan) r= -7.36% (t=-1.32, CI -17.5..+2.5) hit=0.53 c=0.56 sig/mo=2444 hold=4.1d $/mo@$77= -41.5 SR=-6.37
+-- FADE fresh_size>=1000 [A]: signals=11129
+   L30   n= 8998 ev=2484 fill=0.81 c/sh=+0.85 (t=+0.43) xs= +nan (t=+nan) r= -0.48% (t=-0.07, CI -12.5..+11.6) hit=0.46 c=0.44 sig/mo=2547 hold=4.0d $/mo@$77=  -2.7 SR=-0.32
+   L600  n= 8495 ev=2333 fill=0.76 c/sh=+1.08 (t=+0.53) xs= +nan (t=+nan) r= -0.16% (t=-0.02, CI -12.7..+11.4) hit=0.47 c=0.45 sig/mo=2404 hold=4.0d $/mo@$77=  -0.9 SR=-0.10
+-- fresh_size>=5000 [A]: signals=2438
+   own   n= 2139 ev= 910 fill=0.88 c/sh=-2.58 (t=-1.10) xs= +nan (t=+nan) r= -6.39% (t=-1.18, CI -16.4..+3.2) hit=0.59 c=0.61 sig/mo=605 hold=4.6d $/mo@$77= -32.2 SR=-4.60
+   L30   n= 2023 ev= 867 fill=0.83 c/sh=-2.13 (t=-0.85) xs= +nan (t=+nan) r= -6.29% (t=-1.08, CI -15.7..+4.7) hit=0.58 c=0.60 sig/mo=573 hold=4.2d $/mo@$77= -34.7 SR=-4.39
+   L600  n= 1922 ev= 825 fill=0.79 c/sh=-1.55 (t=-0.61) xs= +nan (t=+nan) r= -5.44% (t=-0.92, CI -15.9..+5.3) hit=0.58 c=0.59 sig/mo=544 hold=4.0d $/mo@$77= -31.8 SR=-3.79
+-- FADE fresh_size>=5000 [A]: signals=2438
+   L30   n= 2027 ev= 872 fill=0.83 c/sh=-0.58 (t=-0.23) xs= +nan (t=+nan) r= -5.71% (t=-0.70, CI -19.9..+8.8) hit=0.42 c=0.42 sig/mo=574 hold=4.0d $/mo@$77= -32.9 SR=-2.55
+   L600  n= 1905 ev= 816 fill=0.78 c/sh=-0.16 (t=-0.06) xs= +nan (t=+nan) r= -5.81% (t=-0.69, CI -21.4..+9.8) hit=0.43 c=0.42 sig/mo=539 hold=4.0d $/mo@$77= -33.8 SR=-2.52
+-- fresh_size>=20000 [A]: signals=488
+   own   n=  412 ev= 242 fill=0.84 c/sh=-1.50 (t=-0.54) xs= +nan (t=+nan) r= -5.49% (t=-1.02, CI -15.9..+4.7) hit=0.61 c=0.62 sig/mo=117 hold=3.7d $/mo@$77= -32.0 SR=-2.57
+   L30   n=  400 ev= 233 fill=0.82 c/sh=-1.12 (t=-0.40) xs= +nan (t=+nan) r= -5.41% (t=-0.99, CI -15.0..+6.0) hit=0.61 c=0.61 sig/mo=113 hold=3.4d $/mo@$77= -30.6 SR=-2.46
+   L600  n=  385 ev= 227 fill=0.79 c/sh=-0.81 (t=-0.28) xs= +nan (t=+nan) r= -4.48% (t=-0.78, CI -14.9..+7.1) hit=0.61 c=0.61 sig/mo=109 hold=3.2d $/mo@$77= -24.4 SR=-1.93
+-- FADE fresh_size>=20000 [A]: signals=488
+   L30   n=  409 ev= 243 fill=0.84 c/sh=-1.13 (t=-0.40) xs= +nan (t=+nan) r= -8.46% (t=-0.80, CI -27.5..+12.9) hit=0.39 c=0.40 sig/mo=116 hold=3.3d $/mo@$77= -49.0 SR=-1.90
+   L600  n=  388 ev= 230 fill=0.80 c/sh=-1.02 (t=-0.35) xs= +nan (t=+nan) r= -7.11% (t=-0.65, CI -25.5..+18.5) hit=0.40 c=0.40 sig/mo=110 hold=3.0d $/mo@$77= -39.0 SR=-1.59
+-- fresh_size>=1000 [B]: signals=1551
+   own   n= 1395 ev= 699 fill=0.90 c/sh=-0.38 (t=-0.19) xs= +nan (t=+nan) r= -2.30% (t=-0.62, CI -9.6..+4.5) hit=0.57 c=0.56 sig/mo=1395 hold=0.7d $/mo@$77= -79.8 SR=-2.32
+   L30   n= 1364 ev= 683 fill=0.88 c/sh=-0.28 (t=-0.14) xs= +nan (t=+nan) r= -2.42% (t=-0.64, CI -9.5..+4.8) hit=0.56 c=0.56 sig/mo=1364 hold=0.6d $/mo@$77= -97.5 SR=-2.37
+   L600  n= 1307 ev= 659 fill=0.84 c/sh=-0.80 (t=-0.38) xs= +nan (t=+nan) r= -4.17% (t=-1.04, CI -11.8..+3.7) hit=0.55 c=0.55 sig/mo=1307 hold=0.6d $/mo@$77=-163.7 SR=-3.75
+-- FADE fresh_size>=1000 [B]: signals=1551
+   L30   n= 1344 ev= 676 fill=0.87 c/sh=-2.69 (t=-1.39) xs= +nan (t=+nan) r= -6.08% (t=-0.94, CI -17.1..+5.9) hit=0.43 c=0.45 sig/mo=1344 hold=0.5d $/mo@$77=-260.4 SR=-5.20
+   L600  n= 1286 ev= 650 fill=0.83 c/sh=-1.91 (t=-0.94) xs= +nan (t=+nan) r= -3.29% (t=-0.47, CI -15.5..+9.3) hit=0.45 c=0.45 sig/mo=1286 hold=0.6d $/mo@$77=-134.7 SR=-2.76
+-- fresh_size>=5000 [B]: signals=364
+   own   n=  325 ev= 227 fill=0.89 c/sh=+1.46 (t=+0.43) xs= +nan (t=+nan) r= +4.71% (t=+0.70, CI -9.3..+17.2) hit=0.61 c=0.58 sig/mo=325 hold=0.8d $/mo@$77= +76.5 SR=+2.43
+   L30   n=  317 ev= 220 fill=0.87 c/sh=+1.41 (t=+0.41) xs= +nan (t=+nan) r= +2.04% (t=+0.33, CI -10.8..+13.5) hit=0.60 c=0.58 sig/mo=317 hold=0.8d $/mo@$77= +32.3 SR=+1.19
+   L600  n=  308 ev= 215 fill=0.85 c/sh=+0.98 (t=+0.27) xs= +nan (t=+nan) r= +0.11% (t=+0.02, CI -12.7..+11.4) hit=0.60 c=0.58 sig/mo=308 hold=0.7d $/mo@$77=  +1.7 SR=+0.07
+-- FADE fresh_size>=5000 [B]: signals=364
+   L30   n=  308 ev= 215 fill=0.85 c/sh=-4.38 (t=-1.33) xs= +nan (t=+nan) r=-15.08% (t=-1.64, CI -32.5..+4.8) hit=0.40 c=0.43 sig/mo=308 hold=0.7d $/mo@$77=-232.3 SR=-6.53
+   L600  n=  300 ev= 210 fill=0.82 c/sh=-4.02 (t=-1.20) xs= +nan (t=+nan) r=-13.92% (t=-1.39, CI -32.0..+7.1) hit=0.40 c=0.43 sig/mo=300 hold=0.7d $/mo@$77=-208.8 SR=-5.59
+-- fresh_size>=20000 [B]: signals=64
+   own   n=   60 ev=  51 fill=0.94 c/sh=-0.53 (t=-0.09) xs= +nan (t=+nan) r= -3.44% (t=-0.31, CI -25.8..+17.5) hit=0.58 c=0.58 sig/mo=60 hold=0.7d $/mo@$77= -10.3 SR=-0.95
+   L30   n=   60 ev=  52 fill=0.94 c/sh=+0.06 (t=+0.01) xs= +nan (t=+nan) r= -1.85% (t=-0.16, CI -22.2..+18.5) hit=0.60 c=0.59 sig/mo=60 hold=0.4d $/mo@$77=  -5.6 SR=-0.52
+   L600  n=   55 ev=  47 fill=0.86 c/sh=-2.30 (t=-0.35) xs= +nan (t=+nan) r= -3.52% (t=-0.28, CI -27.5..+19.3) hit=0.56 c=0.58 sig/mo=55 hold=0.5d $/mo@$77=  -9.7 SR=-0.85
+-- FADE fresh_size>=20000 [B]: signals=64
+   L30   n=   59 ev=  50 fill=0.92 c/sh=-1.92 (t=-0.33) xs= +nan (t=+nan) r= -9.69% (t=-0.54, CI -40.7..+26.4) hit=0.41 c=0.42 sig/mo=59 hold=0.7d $/mo@$77= -28.6 SR=-1.57
+   L600  n=   54 ev=  46 fill=0.84 c/sh=-0.11 (t=-0.02) xs= +nan (t=+nan) r= -2.80% (t=-0.14, CI -34.0..+38.2) hit=0.43 c=0.42 sig/mo=54 hold=0.7d $/mo@$77=  -7.6 SR=-0.43
+-- size_flow 10-100 [B]: signals=795231
+   own   n=739113 ev=3344 fill=0.93 c/sh=-1.53 (t=-6.55) xs= +nan (t=+nan) r= -0.71% (t=-0.76, CI -2.4..+1.4) hit=0.53 c=0.53 sig/mo=739113 hold=0.5d $/mo@$77= -30.2 SR=-4.44
+   L30   n=696065 ev=3311 fill=0.88 c/sh=-1.71 (t=-7.03) xs= +nan (t=+nan) r= -1.31% (t=-1.34, CI -3.2..+0.8) hit=0.52 c=0.53 sig/mo=696065 hold=0.4d $/mo@$77= -74.0 SR=-7.25
+   L600  n=605395 ev=3158 fill=0.76 c/sh=-1.61 (t=-6.09) xs= +nan (t=+nan) r= -1.31% (t=-1.13, CI -3.4..+1.3) hit=0.52 c=0.52 sig/mo=605395 hold=0.4d $/mo@$77= -70.2 SR=-5.01
+-- size_flow 100-1000 [B]: signals=362406
+   own   n=332981 ev=3309 fill=0.92 c/sh=-1.45 (t=-5.68) xs= +nan (t=+nan) r= -1.01% (t=-1.41, CI -2.2..+0.5) hit=0.57 c=0.57 sig/mo=332981 hold=0.4d $/mo@$77= -55.7 SR=-7.39
+   L30   n=320052 ev=3275 fill=0.88 c/sh=-1.69 (t=-6.47) xs= +nan (t=+nan) r= -1.73% (t=-2.40, CI -3.1..+0.0) hit=0.57 c=0.57 sig/mo=320052 hold=0.3d $/mo@$77=-118.1 SR=-12.13
+   L600  n=286271 ev=3019 fill=0.79 c/sh=-1.68 (t=-6.02) xs= +nan (t=+nan) r= -2.26% (t=-2.66, CI -3.8..-0.5) hit=0.55 c=0.56 sig/mo=286271 hold=0.4d $/mo@$77=-148.6 SR=-9.54
+-- size_flow 1000-10000 [B]: signals=82698
+   own   n=73253 ev=2846 fill=0.89 c/sh=-1.59 (t=-4.75) xs= +nan (t=+nan) r= -1.89% (t=-3.65, CI -3.0..-0.8) hit=0.60 c=0.61 sig/mo=73253 hold=0.3d $/mo@$77=-129.3 SR=-13.78
+   L30   n=71234 ev=2790 fill=0.86 c/sh=-1.87 (t=-5.50) xs= +nan (t=+nan) r= -2.52% (t=-4.84, CI -3.5..-1.5) hit=0.60 c=0.61 sig/mo=71234 hold=0.3d $/mo@$77=-195.0 SR=-17.72
+   L600  n=64581 ev=2692 fill=0.78 c/sh=-1.89 (t=-5.21) xs= +nan (t=+nan) r= -2.77% (t=-4.57, CI -3.9..-1.6) hit=0.58 c=0.58 sig/mo=64581 hold=0.3d $/mo@$77=-210.0 SR=-17.02
+-- size_flow 10000-1000000000000.0 [B]: signals=8552
+   own   n= 7449 ev=1553 fill=0.87 c/sh=-1.07 (t=-1.59) xs= +nan (t=+nan) r= -1.58% (t=-1.27, CI -3.9..+0.8) hit=0.60 c=0.60 sig/mo=7449 hold=0.3d $/mo@$77=-127.1 SR=-4.37
+   L30   n= 7357 ev=1540 fill=0.86 c/sh=-1.28 (t=-1.90) xs= +nan (t=+nan) r= -2.19% (t=-1.77, CI -4.7..+0.4) hit=0.59 c=0.60 sig/mo=7357 hold=0.3d $/mo@$77=-184.8 SR=-5.88
+   L600  n= 6978 ev=1478 fill=0.82 c/sh=-1.28 (t=-1.84) xs= +nan (t=+nan) r= -2.17% (t=-1.64, CI -4.7..+0.3) hit=0.58 c=0.59 sig/mo=6978 hold=0.3d $/mo@$77=-181.8 SR=-5.48
