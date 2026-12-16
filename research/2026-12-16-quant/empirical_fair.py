@@ -78,3 +78,34 @@ for gate in (0.03, 0.06):
     if len(P) < 5: print(f"  gate {gate}: {len(P)} pairs"); continue
     w = P.groupby("wk").ret.mean(); lo, hi = ci(w.values)
     print(f"  gate {gate:.2f}: pairs {len(P)} weeks {len(w)} mean {w.mean():+.3f} CI90 [{lo:+.3f},{hi:+.3f}] worst week {w.min():+.3f} both-touched {np.mean(P.both==2):.3f} | by yr " + " ".join(f"{y}:{P[P.yr==y].ret.mean():+.2f}" for y in sorted(P.yr.unique())))
+
+print("\n== AUDIT: decision at the print time (spot, RV, tau and model all at the moment of the print; no stale-print gap)")
+KL = {}
+for name, s in COIN.items():
+    z = np.load(f"{D}/kllong_{s}.npz"); t = z["t"]; lc = np.log(z["c"])
+    r2 = np.zeros(len(t)); r2[1:] = np.diff(lc) ** 2; r2[1:][np.diff(t) > 300] = 0
+    KL[name] = (t, z["c"], np.concatenate([[0], np.cumsum(r2)]))
+L["pt"] = L["T"] - L.age_s
+def at_print(r):
+    t, c, cs = KL[r.coin]; i = np.searchsorted(t, r.pt) - 1
+    S = c[i]; v = (cs[i + 1] - cs[max(0, i + 1 - 10080)]) / 10080; tau = r.tau_h + r.age_s / 3600
+    return S, v, tau, abs(np.log(r.K / S)) / np.sqrt(v * tau * 60)
+vals = [at_print(r) for _, r in L.iterrows()]
+L["S2"], L["v2"], L["tau2"], L["x2"] = zip(*vals)
+L["wrong"] = np.where(L.down, L.K > L.S2, L.K < L.S2)
+def pemp2(row):
+    tb = TAB[row.coin]; d = int(min(31, max(1, round(row.tau2 / 24)))); j = d - 1
+    ok = tb["st"] + d * 86400 <= row.pt
+    col = (tb["V"] if row.down else tb["U"])[ok, j]; col = col[~np.isnan(col)]
+    x = row.x2 * np.sqrt(row.tau2 / (d * 24))
+    return (col >= x).mean() if len(col) > 200 else np.nan
+L["pemp2"] = [pemp2(r) for _, r in L.iterrows()]
+L = L[~L.wrong & L.pemp2.notna()]
+L.to_pickle(f"{D}/legs_pemp2.pkl")
+print(f"rows {len(L)} | log-loss market {ll(L.p, L.yes):.4f} model {ll(L.pemp2, L.yes):.4f} blend {ll(.5*L.p+.5*L.pemp2, L.yes):.4f}")
+for gate in (0.03, 0.06, 0.10):
+    q = L[(L.p - L.pemp2) - (L.cost - (1 - L.p)) >= gate].sort_values("pt").groupby("mid").first().reset_index()
+    for lab, g in [("all", q), ("up", q[~q.down]), ("down", q[q.down]), ("age<=15m", q[q.age_s <= 900]), ("age>15m", q[q.age_s > 900])]:
+        if len(g) < 5: continue
+        w = g.groupby("wk").apply(lambda x: (1 - x.yes).sum() / x.cost.sum() - 1, include_groups=False); lo, hi = ci(w.values)
+        print(f"  gate {gate:.2f} {lab:8s}: legs {len(g):4d} weeks {len(w):3d} touch {g.yes.mean():.3f} vs p {g.p.mean():.3f} model {g.pemp2.mean():.3f} | week-mean ret/$ {w.mean():+.3f} CI90 [{lo:+.3f},{hi:+.3f}] | per-leg by yr " + " ".join(f"{y}:{g[g.yr==y].ret.mean():+.2f}" for y in sorted(g.yr.unique())))

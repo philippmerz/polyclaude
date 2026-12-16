@@ -30,9 +30,10 @@ Started 16 Dec 2026, the day of the hard cut. Routines read this file twice a da
 ## Candidates
 
 1. **Balanced touch strangle** (NO on an untouched up strike + NO on an untouched down strike, same coin, same week, YES 0.50–0.70). In-sample 2025-06→2026-11 +30.6%/week-cluster CI90 [+20.5, +40.3], one −100% week in 37. Pre-sample +14.6% [−7.3, +36.0], not significant after ×4 Bonferroni. Status: pre-registered forward paper test (spec frozen in `research/2026-12-16-quant/touch_strangle/SPEC.md`, hash in `SPEC.sha256`).
-2. **Quake brackets** (weekly M6.5+ count markets; bracket killed by a new quake before USGS publishes). ≲$10–40/month at our size. Log-only paper process: `research/2026-12-15-algo/sniping/quake_paper.py`.
-3. **SCOTUS opinions** (first informed fills 70–110 s after 10:00 ET; no dominant bot). A few $ per ruling; needs a server.
-4. **Macro releases** (CPI/jobs/PCE at 08:30 ET). Window ~0–5 s, top wallet takes ~78%. ≤$5–20/month if we win fills; needs a NL server.
+2. **Touch-ladder NO, path-model selector** (NO where an empirical Binance path model puts touch >= 10 pts below the mid after cost). In-sample with decision at the print time: gate 0.10, 379 legs / 63 weeks, +21.3%/$ week-mean CI90 [+7.9, +35.4]; per-leg 2025 +20%, 2026 +22%. Red flags: model log-loss worse than market (0.6661 vs 0.6583), fresh-print subset ~0 at looser gates. Status: pre-registered spec v2 (touch_strangle/SPEC_v2_pathmodel.md, hash b793af3c...), scored offline on the v1 candidate log; no extra daemon.
+3. **Quake brackets** (weekly M6.5+ count markets; bracket killed by a new quake before USGS publishes). <= $10-40/month at our size. Log-only latency/book logger: research/2026-12-16-quant/quake/quake_watch.py (scripts/quake_watch.py).
+4. **SCOTUS opinions** (first informed fills 70–110 s after 10:00 ET; no dominant bot). A few $ per ruling; needs a server.
+5. **Macro releases** (CPI/jobs/PCE at 08:30 ET). Window ~0–5 s, top wallet takes ~78%. ≤$5–20/month if we win fills; needs a NL server.
 
 ## Paper criteria before any live money (all must hold)
 
@@ -83,7 +84,14 @@ Capacity check at each step-up: the planned bet must fill within the edge bar wh
 
 ## Running processes (log-only, no orders)
 
-- `research/2026-12-15-algo/sniping/quake_paper.py`, `paper_scanner.py --loop 900` (sniping paper loggers; stop with `pkill -f quake_paper.py; pkill -f paper_scanner.py`).
+- Quake logger scripts/quake_watch.py (EMSC/GFZ/USGS sightings + Polymarket quake books through the NL proxy; log-only). The old quake_paper.py and paper_scanner.py are retired (they called Polymarket directly).
 - **Touch-strangle paper trader** `scripts/paper_strangle.py start` (wrapper for `research/2026-12-16-quant/touch_strangle/paper_strangle.py`). Revived every 10 min and right after a box resume by `scripts/daemon_keepalive.sh` (run by box_supervisor; boot_ensure restarts the supervisor). Scans every 3h UTC slot from 16 Dec 00:00 UTC; idempotent (each slot once, keyed in `log/slots.jsonl`); slots missed by >90 min are backfilled from trade prints strictly before the slot (separate series). Raw log in `touch_strangle/log/` (gitignored). Summary: `.venv/bin/python research/2026-12-16-quant/touch_strangle/summarize.py`. Stop: `scripts/daemonctl.sh stop paper_strangle.py`. Spec v1 hash 92980103b2ee… (SPEC.sha256); the trader refuses to run if SPEC.md changes.
 
 ## Round notes
+
+### 16 Dec 2026, 01:15 CET: stale-print audit of the path-model selector
+- Re-ran the empirical path model with spot, RV, tau and the model all evaluated at the moment of each trade print (results/empirical_fair.out, AUDIT section). The edge shrinks but survives in aggregate: gate 0.06 +16.0%/$ week-mean CI90 [+5.9, +26.6] (was +21.3%); gate 0.10 +21.3% [+7.9, +35.4] (was +39.6%). About half of the earlier number was stale-print gap.
+- Fresh prints only (age <= 15 min): gate 0.03 per-leg 2025 -3%, 2026 +7%; gate 0.06 -3% / -2%, week-mean CI90 [-5.6, +25.3]. Only gate 0.10 stays positive on fresh prints (132 legs, +27% [+9, +46]). Read: most of the edge is touch being overpriced on average in a 71-week sample, not a better model (model log-loss 0.6661 > market 0.6583).
+- Decision: no money. Registered v2 (path-model selector, gate 0.10) as an offline score on the v1 live candidate log; the v1 logger now logs candidates for every slot even after its event already has a pair (pair rule unchanged, spec v1 hash unchanged).
+- Paper status at 01:15 CET: v1 daemon alive, first slot (00:00 UTC) scanning; 0 pairs, 0 settled. First forward verdict needs >= 12 week-clusters (about mid-March 2027).
+
