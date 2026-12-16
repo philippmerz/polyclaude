@@ -1,0 +1,11 @@
+listings (post-launch): 172 range 2023-03-23 2026-10-27
+H= 7 n=172 months=40 short pnl mean -8.8% CI90[-21.6,+2.1] median +5.7%  | price -r -17.2% funding +0.07% | pre-Jun25 -19.1% (n142) post -9.3% (n30) | win 58%
+H=14 n=172 months=40 short pnl mean -7.2% CI90[-19.5,+4.4] median +10.6%  | price -r -15.4% funding +0.10% | pre-Jun25 -15.7% (n142) post -15.0% (n30) | win 60%
+H=30 n=172 months=40 short pnl mean -8.9% CI90[-25.2,+6.1] median +16.1%  | price -r -22.7% funding +0.87% | pre-Jun25 -29.4% (n142) post +12.3% (n30) | win 62%
+worst 5 (30d):
+           c         t0          r      fund        pnl
+176  PANDORA 2024-02-02  18.556462  0.306532 -18.252830
+14      HPOS 2023-05-10   4.561965  0.000000  -4.564865
+452     HEMI 2025-08-29   3.877929  0.002286  -3.878543
+116    kBONK 2023-11-19   3.830318  0.102004  -3.731215
+104     ORDI 2023-11-07   3.072671  0.066518  -3.009053
