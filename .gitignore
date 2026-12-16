@@ -62,3 +62,7 @@ research/2026-11-14-elon-count/posts.json
 research/2026-12-16-quant/*/log/
 research/2026-12-16-quant/*/data/
 research/2026-12-16-quant/data/
+
+# niche round raw data and paper logs
+research/2026-12-17-niche/data/
+research/2026-12-17-niche/oddlot_paper/log/

@@ -1,0 +1,16 @@
+688 asset-weekends; 25 weekends; 31 assets
+stk r_m beta +0.023 (t 0.21) n 638  sd(w) 2.06% sd(y) 2.38%
+stk r_o beta +0.345 (t 0.64) n 638  sd(w) 2.06% sd(y) 5.12%
+idx r_m beta +0.363 (t 2.93) n 50  sd(w) 0.54% sd(y) 0.43%
+idx r_o beta +0.650 (t 1.02) n 50  sd(w) 0.54% sd(y) 1.09%
+strategy: pos=-sign(w) if |w|>k, exit at y; net of 2x(fee+2bp)
+stk r_m k=0.00 n=637 wks=25 mean -0.041% CI90 [-0.405,+0.337]
+stk r_m k=0.01 n=281 wks=25 mean +0.559% CI90 [-0.258,+1.545]
+stk r_m k=0.02 n=148 wks=21 mean +0.723% CI90 [-0.103,+1.677]
+stk r_m k=0.03 n=95 wks=16 mean +1.130% CI90 [-0.139,+2.490]
+stk r_o k=0.00 n=637 wks=25 mean +0.103% CI90 [-0.900,+1.079]
+stk r_o k=0.01 n=281 wks=25 mean +0.859% CI90 [-0.747,+2.455]
+stk r_o k=0.02 n=148 wks=21 mean +1.696% CI90 [-0.297,+3.749]
+stk r_o k=0.03 n=95 wks=16 mean +2.054% CI90 [-0.382,+4.524]
+idx r_m k=0.00 n=50 wks=25 mean -0.177% CI90 [-0.296,-0.051]
+idx r_o k=0.00 n=50 wks=25 mean -0.167% CI90 [-0.514,+0.169]

@@ -1,0 +1,30 @@
+156 xyz assets; 72 hedgeable US common stocks/ADRs: TSLA,NVDA,HOOD,INTC,PLTR,COIN,META,AAPL,MSFT,ORCL,GOOGL,AMZN,AMD,MU,SNDK,MSTR,CRCL,NFLX,COST,LLY,TSM,RIVN,BABA,USAR,CRWV,GME,HIMS,DKNG,LITE,BX,MRVL,RKLB,ZM,EBAY,ARM,ASML,BB,DELL,IBM,AVGO,NOW,NBIS,WDC,NOK,BE,QCOM,AMAT,SKHY,GEV,IREN,NET,CRWD,RDDT,AAOI,MRNA,BMNR,CVX,LRCX,UMC,TWST,GLW,ACN,TTWO,ANT,STX,PANW,SNOW,SMCI,RBLX,WULF,COHR,APP
+k=3 months=11 gross funding 1.29%/mo  net 1.13%/mo  on capital(1.5x) 0.76%/mo  excess over 4% cash 0.42%/mo CI90[0.20,0.66]  (5.1%/yr) | H1 0.27 H2 0.55
+   2026-01-01 ['INTC', 'AMZN', 'MSTR', 'TSLA', 'NFLX']
+   2026-02-01 ['INTC', 'MU', 'MSTR', 'GOOGL', 'PLTR']
+   2026-03-01 ['TSM', 'SNDK', 'NVDA', 'MU', 'BABA']
+   2026-04-01 ['USAR', 'CRCL', 'SNDK', 'MU', 'HOOD']
+   2026-05-01 ['HIMS', 'LLY', 'DKNG', 'COST', 'RIVN']
+   2026-06-01 ['GME', 'ZM', 'EBAY', 'MRVL', 'RKLB']
+   2026-07-01 ['GME', 'NBIS', 'BB', 'ASML', 'ZM']
+   2026-08-01 ['NBIS', 'NOK', 'USAR', 'CRCL', 'SNDK']
+   2026-09-01 ['GEV', 'BE', 'USAR', 'RIVN', 'AVGO']
+   2026-10-01 ['BMNR', 'GEV', 'USAR', 'AAOI', 'LLY']
+   2026-11-01 ['TWST', 'GLW', 'BMNR', 'IREN', 'LRCX']
+k=5 months=11 gross funding 1.15%/mo  net 0.98%/mo  on capital(1.5x) 0.66%/mo  excess over 4% cash 0.32%/mo CI90[0.13,0.53]  (3.9%/yr) | H1 0.24 H2 0.39
+                            gross     net  n     exc
+t                                                   
+2026-01-01 00:00:00+00:00  0.0117  0.0094  5  0.0029
+2026-02-01 00:00:00+00:00  0.0075  0.0061  5  0.0007
+2026-03-01 00:00:00+00:00  0.0046  0.0030  5 -0.0013
+2026-04-01 00:00:00+00:00  0.0036  0.0024  5 -0.0017
+2026-05-01 00:00:00+00:00  0.0237  0.0218  5  0.0112
+2026-06-01 00:00:00+00:00  0.0219  0.0199  5  0.0099
+2026-07-01 00:00:00+00:00  0.0107  0.0096  5  0.0030
+2026-08-01 00:00:00+00:00  0.0077  0.0061  5  0.0007
+2026-09-01 00:00:00+00:00  0.0087  0.0071  5  0.0014
+2026-10-01 00:00:00+00:00  0.0119  0.0105  5  0.0037
+2026-11-01 00:00:00+00:00  0.0142  0.0124  5  0.0049
+k=10 months=11 gross funding 0.96%/mo  net 0.83%/mo  on capital(1.5x) 0.55%/mo  excess over 4% cash 0.22%/mo CI90[0.07,0.38]  (2.6%/yr) | H1 0.13 H2 0.30
+k=all months=11 gross funding 0.69%/mo  net 0.65%/mo  on capital(1.5x) 0.43%/mo  excess over 4% cash 0.10%/mo CI90[0.00,0.20]  (1.2%/yr) | H1 0.05 H2 0.14
+frac of hours at 5.475% baseline (median over names): 0.18

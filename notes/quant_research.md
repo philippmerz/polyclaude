@@ -28,6 +28,13 @@ Started 16 Dec 2026, the day of the hard cut. Routines read this file twice a da
 | **Quake sniping (weekly M6.5+/M5.5+ count brackets)** | **Kill as a money strategy (capacity); logger stays log-only** | Hindsight M6.5 USGS-triggered (decision = first publication + 30 s, median 10.3 min after origin), real NO-buy print fill + 1c + fee: +22.2c/share [CI90 +8.5, +35] over 26 quakes (week-cluster CI [+10, +37]) but raw p(<=+4c) 0.017 -> Bonferroni over 54 variants 0.92, at <= $19/bet capped by print size = ~$143/yr gross, ~$36/yr at 25% uptime vs $96/yr server. M5.5 not significant | quake/snipe_output.txt |
 | Directional touch-ladder NO | Regime-dependent | pre-sample Aug 2024–May 2025 pooled −2.8%/$, BTC −15.6% | deep A |
 | Touch ladder + perp delta hedge | Dead | hedge pays back the reversion: 2025 +1.2% [−2.5,+4.8], pre-sample −1.0% | deep A' |
+| **Odd-lot tender offers (US self-tenders, 99 sh)** | **Survives on edge; capacity-capped; paper logger** | ex-ANEB +5.0%/event CI90 [+2.9,+7.4] (30 events 2008-26, incl. ANEB +12.2%), ~1.5 qualifying/yr, $29-67/event at 99 sh -> ~$1-5/yr at $129, ceiling ~$300-500/yr per owner; 22/33 offers withhold 30% of gross proceeds from non-US holders | 2026-12-17-niche §3 |
+| **HIP-3 equity perp short + stock long at IBKR (carry)** | **Weak survivor, not pursued** | top-5 by prior-month funding: +3.9%/yr over 4% cash CI90 [+1.6,+6.4], 11 months, single bull regime; ~$2.5/yr at 50% of $129 | 2026-12-17-niche §4 |
+| HIP-3 cross-deployer funding spread | Dead | 10 of 12 variants negative net; best +0.75%/wk CI90 [-0.04,+1.53] (one pre-IPO pair); para spreads 20-35 bp eat the funding | 2026-12-17-niche §2 #3 |
+| SKHX vs SKHY (KRX vs ADR perp) carry; Asian HIP-3 carry | Dead | carry +0.35%/wk vs ratio noise sd 3.9%/wk; Asian funding spikes decayed (SKHX +6% APR last 90 d), hedge needs KRX/TSE | 2026-12-17-niche §2 #4-5 |
+| HIP-3 weekend gap | Dead | beta +0.02 (t 0.2), 25 weekends; best of 16 variants CI includes 0 | 2026-12-17-niche §2 #6 |
+| Short new HL listings | Dead | 30d mean -8.9% CI90 [-25,+7] (median +16%, fat right tail) | 2026-12-17-niche §2 #7 |
+| Reverse-split round-up; US CEF/ETF discounts; Betfair; Kalshi | Not available to NL retail | IBKR no round-up, Alpaca fractions; PRIIPs; Betfair left NL 2021; Ksa: prediction markets illegal gambling | 2026-12-17-niche §1 |
 
 ## Candidates
 
@@ -36,6 +43,7 @@ Started 16 Dec 2026, the day of the hard cut. Routines read this file twice a da
 3. **Quake brackets** (weekly M6.5+ count markets). **Round 3 (16 Dec): killed as a money strategy** (see round note); logger kept log-only at no cost. Log-only latency/book logger: research/2026-12-16-quant/quake/quake_watch.py (scripts/quake_watch.py).
 4. **SCOTUS opinions** (first informed fills 70–110 s after 10:00 ET; no dominant bot). A few $ per ruling; needs a server.
 5. **Macro releases** (CPI/jobs/PCE at 08:30 ET). Window ~0–5 s, top wallet takes ~78%. ≤$5–20/month if we win fills; needs a NL server.
+6. **Odd-lot tenders** (17 Dec, niche round). Paper only: research/2026-12-17-niche/oddlot_paper (SPEC.md sha256 c1988258...). Pass bar: >= 6 forward qualifying events, mean >= +2%/event, CI90 lower > 0, <= 1 event below -10%, plus written broker answers on NL retail odd-lot elections and US withholding on tender proceeds. Not worth an IBKR account below ~$10k account size.
 
 ## Paper criteria before any live money (all must hold)
 
@@ -82,7 +90,8 @@ Capacity check at each step-up: the planned bet must fill within the edge bar wh
 
 1. ~~Quake sniping~~ done 16 Dec afternoon (killed, see round 3). Old text: the touch strangle needs nothing more offline; v1 runs to its 12/26-cluster looks. Work: EMSC / GFZ / USGS feed latency and magnitude-revision rates from `quake_watch.py` logs, and the would-be fill review. Success = a measured source→decision latency per quake and a net ≥ +4c/share estimate with a CI, or a kill.
 2. ~~Strangle housekeeping~~ done 16 Dec afternoon (`touch_strangle/candidates_dedup.py`; summarize prints the dedup count). Old text: `candidates.jsonl` has duplicate rows for the 00:00Z slot (scan re-run after a suspend); the v2 offline scorer must keep the first row per (slot, market_id). Check at the first v1 pair/settlement that live and backfill series are scored separately.
-3. **NEXT:** Structural niche scan: markets too small or odd for the big bots with a slow, machine-readable public resolution path.
+3. ~~Structural niche scan~~ done 17 Dec (research/2026-12-17-niche/REPORT.md): two capacity/carry-bound survivors, nothing worth money at $129.
+3b. **NEXT:** run oddlot_paper/logger.py 10 in each research routine; revisit HIP-3 carry only if an IBKR account exists; small-deal merger arb needs delisted price data (paid or an Alpaca data key) before it can be tested. LEGAL: Ksa order vs Polymarket plus Wok art. 1(1)(c)/36a (offence for the user too) flagged to Philipp.
 4. SCOTUS and macro timing: only worth more effort if Philipp approves an NL server (not justified by the strangle; see round 2).
 5. Housekeeping: `_data_api.py` (`market=` → `condition=`), old gitleaks history hits, duplicate Pendle section.
 
@@ -90,6 +99,8 @@ Capacity check at each step-up: the planned bet must fill within the edge bar wh
 
 - Quake logger scripts/quake_watch.py (EMSC/GFZ/USGS sightings + Polymarket quake books through the NL proxy; log-only). The old quake_paper.py and paper_scanner.py are retired (they called Polymarket directly).
 - **Touch-strangle paper trader** `scripts/paper_strangle.py start` (wrapper for `research/2026-12-16-quant/touch_strangle/paper_strangle.py`). Revived every 10 min and right after a box resume by `scripts/daemon_keepalive.sh` (run by box_supervisor; boot_ensure restarts the supervisor). Scans every 3h UTC slot from 16 Dec 00:00 UTC; idempotent (each slot once, keyed in `log/slots.jsonl`); slots missed by >90 min are backfilled from trade prints strictly before the slot (separate series). Raw log in `touch_strangle/log/` (gitignored). Summary: `.venv/bin/python research/2026-12-16-quant/touch_strangle/summarize.py`. Stop: `scripts/daemonctl.sh stop paper_strangle.py`. Spec v1 hash 92980103b2ee… (SPEC.sha256); the trader refuses to run if SPEC.md changes. Box asleep ~75% of the time (since 3 Nov) ⇒ expected ~56% live / ~44% backfill slots; backfill sees only ~11% of markets (those with a print in the prior 3h).
+
+- Odd-lot tender paper logger: /workspace/quant-venv/bin/python research/2026-12-17-niche/oddlot_paper/logger.py 10 (log-only, idempotent, EDGAR + yfinance, no Polymarket traffic; run from the research routine, no daemon). Log in oddlot_paper/log/ (gitignored).
 
 ## Round notes
 
@@ -124,3 +135,9 @@ Capacity check at each step-up: the planned bet must fill within the edge bar wh
 
 ### Evening critique, 16 Dec 2026 (~19:05 CET)
 Learned today: the +30.6% touch-strangle headline did not replicate on the complete universe (+3.6%, CI90 [-5.3, +12.1]), so the only live candidate is now a forward-paper question, not an offline one; quake sniping was killed on capacity (~$143/yr), not on edge. Possible artefacts: the path-model selector's +21%/$ after the stale-print audit still rests on backfilled prints and a selector fitted on the same family (that is why spec v2 is offline-only on the v1 log), and the paper logger itself is mostly backfill. The box was suspended at 4 of 6 slot times (03, 06, 09, 15Z ran late, with lags of 2.0–5.0 h). Paper stats so far: touch-strangle v1 has 6 slots (2 live, 4 backfill), 132 candidates, 24 eligible, **0 pairs**, 0 faults. quake_watch.jsonl has 23 rows: 14 book snapshots, 2 sightings, 5 source errors (EMSC/GFZ timeouts) and 2 starts. The retired paper_scanner.log logged 10 scans (15 Dec 21:18 to 16 Dec 00:12 CET). paper_harvest.jsonl holds 326 rows on 115 unique slugs, all `unverified` with no verifier and no UMA outcome, so the median 1.9c "edge" (max 10c, median ask size 84 sh) is the quoted price gap only, not realised P&L, and it shows nothing yet. Backfill slots must be scored separately from live ones before any N1 look. Next: agenda item 3, the structural niche scan (small or odd markets with a slow, machine-readable resolution path). Box suspends stay a confound for every logger.
+
+
+### 17 Dec 2026, ~23:00 CET: niche round (research/2026-12-17-niche/REPORT.md)
+- Brief: overlooked niches too small for big players, tradfi allowed. Venue map verified from primary sources: IBKR yes (US stocks; PRIIPs blocks US ETFs/CEFs; US tenders free; no round-ups); Alpaca $100 per voluntary corporate action; Betfair gone; Kalshi not on its restricted list but the Ksa calls prediction markets illegal gambling. **The Ksa order vs Polymarket (17 Feb 2026) targets the operator, but Wok art. 1(1)(c) + 36a make knowingly using an unlicensed game a third-category fine for the player.**
+- Tested 7 families on data. Survivors: odd-lot tenders (ex-ANEB +5.0%/event [+2.9,+7.4], ~1.5/yr, 99-share cap -> immaterial at $129) and HIP-3 equity cash-and-carry (+3.9%/yr over cash [+1.6,+6.4], 11 months, one regime). Dead: cross-deployer funding, KRX/ADR carry, weekend gap, new-listing shorts; HIP-4 untestable (no history); round-ups, CEFs, Betfair unavailable.
+- Built: oddlot_paper SPEC + logger (first run: SEER qualifies, in flight). No server, no account recommended now.
