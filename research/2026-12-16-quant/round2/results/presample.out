@@ -1,0 +1,29 @@
+skipped {'not_monthly': 42, 'nostrike': 0, 'notape': 0} rows 41974 markets 276 events 27
+PRE-SAMPLE spec v1 rule (crypto monthly, 2024-10..2025-05): pairs 19 clusters 6 mean -0.163 CI90 [-0.493,+0.139] worst -1.000 n(-100%) 1 touch/leg 0.632 vs p 0.577 both 0.263
+           mean  size
+coin                 
+bitcoin  -0.027     5
+ethereum  0.255     4
+solana   -0.385     6
+xrp      -0.206     4
+                                            event   ret  yu  yd
+0         what-price-will-bitcoin-hit-in-may|2025  0.18   1   0
+1     what-price-will-bitcoin-hit-in-january|2025 -0.02   0   1
+2    what-price-will-bitcoin-hit-in-february|2025  0.16   0   1
+3       what-price-will-bitcoin-hit-in-april|2025 -1.00   1   1
+4     what-price-will-bitcoin-hit-in-october|2024  0.55   1   0
+5        what-price-will-ethereum-hit-in-may|2025 -0.00   1   0
+6      what-price-will-ethereum-hit-in-april|2025  0.34   0   1
+7    what-price-will-ethereum-hit-in-january|2025  0.08   0   1
+8   what-price-will-ethereum-hit-in-february|2025  0.60   0   1
+9      what-price-will-solana-hit-in-january|2025 -1.00   1   1
+10       what-price-will-solana-hit-in-march|2025 -1.00   1   1
+11    what-price-will-solana-hit-in-february|2025  0.51   0   1
+12         what-price-will-solana-hit-in-may|2025  0.08   1   0
+13       what-price-will-solana-hit-in-april|2025 -1.00   1   1
+14     what-price-will-solana-hit-in-october|2024  0.11   1   0
+15          what-price-will-xrp-hit-in-april|2025  0.04   0   1
+16          what-price-will-xrp-hit-in-march|2025 -1.00   1   1
+17            what-price-will-xrp-hit-in-may|2025  0.04   1   0
+18       what-price-will-xrp-hit-in-february|2025  0.11   0   1
+pre-sample in-band legs (first slot): n 130 touch 0.623 vs p 0.585; up touch 0.635 (n 85) down touch 0.600 (n 45)

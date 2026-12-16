@@ -1,0 +1,15 @@
+single-leg NO returns, crypto in-band untouched 6h-thinned slots; week-cluster mean CI90
+  A slot-weighted (all slots)              legs  4507 markets  981 clusters 74 mean +0.141 [+0.047,+0.239]
+  B first in-band slot per market          legs   981 markets  981 clusters 74 mean +0.160 [+0.082,+0.242]
+  C market-weighted (weights 1/n_m, future) legs  4507 markets  981 clusters 74 mean +0.145 [+0.068,+0.228]
+
+n_m (number of in-band 6h slots a market ever has) vs outcome:
+           mean  median  size
+down  yes                    
+False 0    4.39     3.0   248
+      1    4.92     2.0   213
+True  0    4.28     2.5   200
+      1    4.73     3.0   320
+  (yes=1: touched; yes=0: NO wins)
+
+corr(n_m, NO wins) = -0.039

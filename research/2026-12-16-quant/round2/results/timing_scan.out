@@ -1,0 +1,27 @@
+pair-slots 732 events 135 first-slot pairs 135
+
+all pair-slots by entry tau bucket (hours to end); event-equal-weighted, week-cluster
+ period=weekly
+   tau (48, 96]     pair-slots     3 events    1 clusters   1 mean +1.191 [+nan,+nan] both-touch 0.000
+   tau (96, 144]    pair-slots   131 events   64 clusters  41 mean -0.003 [-0.124,+0.111] both-touch 0.130
+   tau (144, 200]   pair-slots   148 events   71 clusters  51 mean -0.025 [-0.134,+0.076] both-touch 0.209
+   first-slot (spec)  pairs   99 clusters  55 mean -0.002 [-0.105,+0.094] both 0.152
+ period=monthly
+   tau (200, 800]   pair-slots   450 events   36 clusters  13 mean +0.006 [-0.173,+0.163] both-touch 0.182
+   first-slot (spec)  pairs   36 clusters  13 mean +0.069 [-0.109,+0.221] both 0.139
+ period=all
+   tau (48, 96]     pair-slots     3 events    1 clusters   1 mean +1.191 [+nan,+nan] both-touch 0.000
+   tau (96, 144]    pair-slots   131 events   64 clusters  41 mean -0.003 [-0.124,+0.111] both-touch 0.130
+   tau (144, 200]   pair-slots   148 events   71 clusters  51 mean -0.025 [-0.134,+0.076] both-touch 0.209
+   tau (200, 800]   pair-slots   450 events   36 clusters  13 mean +0.006 [-0.173,+0.163] both-touch 0.182
+   first-slot (spec)  pairs  135 clusters  60 mean +0.036 [-0.053,+0.121] both 0.148
+
+first-slot pairs: tau at entry (weekly)
+count     99.0
+mean     151.3
+std       12.8
+min      106.0
+25%      142.5
+50%      155.0
+75%      161.0
+max      167.0

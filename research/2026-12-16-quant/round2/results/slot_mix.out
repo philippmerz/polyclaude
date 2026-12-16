@@ -1,0 +1,15 @@
+resume events 503 span 2026-11-03 11:55:03+00:00 -> 2026-12-16 07:59:32+00:00
+asleep share of span: 74.9%  total asleep 770.3 h of 1028.1 h
+gap quantiles (min): median 26 p75 101 p90 278 max 826; gaps>1h: 170, >3h: 75
+optimistic (scan any time <=90 min): slots 343 live 206 (60.1%) backfill 39.9%
+realistic (needs awake start <=75 min): slots 343 live 193 (56.3%) backfill 43.7%
+strict (<=60 min): slots 343 live 173 (50.4%) backfill 49.6%
+   2026-W45 live 59% of 44
+   2026-W46 live 55% of 56
+   2026-W47 live 61% of 56
+   2026-W48 live 62% of 56
+   2026-W49 live 55% of 56
+   2026-W50 live 48% of 56
+   2026-W51 live 47% of 19
+consecutive backfill-slot runs: n 72, mean 2.1 max 5
+live slots per 7-day window: min 25 p10 28 median 31

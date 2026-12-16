@@ -1,0 +1,23 @@
+pairs 135 double-touch 20 rate 0.148 | by period: {'monthly': {'mean': 0.139, 'size': 36}, 'weekly': {'mean': 0.152, 'size': 99}}
+by coin: {'bitcoin': {'mean': 0.175, 'size': 57}, 'ethereum': {'mean': 0.167, 'size': 42}, 'solana': {'mean': 0.1, 'size': 20}, 'xrp': {'mean': 0.062, 'size': 16}} | by half: {'H1(<2026-06)': {'mean': 0.12, 'size': 92}, 'H2(>=2026-06)': {'mean': 0.209, 'size': 43}}
+
+AUC for predicting a double-touch pair (0.5 = no information), Holm over 11 features
+               feature   n   auc  p_perm  auc_lo90  auc_hi90  p_holm
+         rv7_level_ann 135 0.362   0.048     0.261     0.459   0.528
+  vol_spike_1d_over_7d 135 0.390   0.115     0.270     0.533   1.000
+     trail_24h_abs_ret 135 0.401   0.151     0.264     0.534   1.000
+           entry_tau_h 135 0.578   0.288     0.427     0.715   1.000
+    strike_width_sigma 135 0.444   0.442     0.308     0.588   1.000
+          dvol_pct_90d 135 0.453   0.510     0.318     0.599   1.000
+        dvol_minus_rv7  57 0.432   0.524     0.294     0.565   1.000
+        dvol_btc_level 135 0.481   0.782     0.356     0.605   1.000
+        abs_funding_3d 135 0.485   0.815     0.372     0.605   1.000
+vol_regime_7d_over_90d 135 0.486   0.840     0.320     0.643   1.000
+macro_events_in_window 135 0.507   0.929     0.369     0.640   1.000
+
+leave-one-week-out ridge-logistic (all 11 features): CV AUC 0.437, permutation p(>=) 0.816
+
+in-sample illustration only (selected after looking, NOT evidence): skip top tercile of rv7_level_ann: kept 90 pairs
+all  : pairs 135 clusters 60 mean +0.036 CI90 [-0.053,+0.121] worst -1.000 n(-100%) 5 touch/leg 0.559 vs p 0.585 both 0.148 
+kept : pairs 90 clusters 45 mean +0.027 CI90 [-0.085,+0.133] worst -1.000 n(-100%) 5 touch/leg 0.550 vs p 0.586 both 0.122 
+skipped: pairs 45 clusters 36 mean +0.029 CI90 [-0.125,+0.186] worst -1.000 n(-100%) 5 touch/leg 0.578 vs p 0.583 both 0.200

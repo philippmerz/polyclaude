@@ -1,0 +1,17 @@
+== spec-v1 pairs (135): per-leg touch probability: market vs path model vs realised
+  all      legs 270: mean p 0.585 | P_emp 0.545 | realised 0.559 | up: p 0.583 P_emp 0.539 real 0.511 | down: p 0.587 P_emp 0.550 real 0.607
+  weekly   legs 198: mean p 0.585 | P_emp 0.551 | realised 0.561 | up: p 0.584 P_emp 0.544 real 0.515 | down: p 0.586 P_emp 0.558 real 0.606
+  monthly  legs  72: mean p 0.585 | P_emp 0.527 | realised 0.556 | up: p 0.580 P_emp 0.525 real 0.500 | down: p 0.589 P_emp 0.529 real 0.611
+  H1       legs 184: mean p 0.588 | P_emp 0.542 | realised 0.543 | up: p 0.585 P_emp 0.532 real 0.533 | down: p 0.590 P_emp 0.552 real 0.554
+  H2       legs  86: mean p 0.580 | P_emp 0.551 | realised 0.593 | up: p 0.580 P_emp 0.555 real 0.465 | down: p 0.579 P_emp 0.546 real 0.721
+  expected pair return if touch prob = market price p (zero-edge benchmark = -cost)  : week-cluster mean -0.029  CI90 [-0.030,-0.029]
+  expected pair return if touch prob = path model P_emp                              : week-cluster mean +0.061  CI90 [+0.027,+0.094]
+  expected pair return if touch prob = realised touches                              : week-cluster mean +0.036  CI90 [-0.053,+0.121]
+  realised minus path-model-expected: -0.025 CI90 [-0.118,+0.066]  (0 = model explains the return; the model is not luck-neutral: sample is one regime)
+
+== all first in-band slot legs (p in [0.5,0.7), crypto, one row per market) - is touch overpriced on average, and in which direction
+  all   markets  591: p 0.582 P_emp 0.528 realised 0.552 | mean(p - touch) week-cluster +0.064 CI90 [+0.026,+0.103] | LL mkt 0.6889 model 0.6755
+  up    markets  277: p 0.582 P_emp 0.527 realised 0.473 | mean(p - touch) week-cluster +0.164 CI90 [+0.090,+0.236] | LL mkt 0.7117 model 0.7009
+  down  markets  314: p 0.582 P_emp 0.528 realised 0.621 | mean(p - touch) week-cluster +0.060 CI90 [-0.009,+0.132] | LL mkt 0.6687 model 0.6531
+
+break-even overpricing needed: cost of a NO fill ~ slip 1c + fee 1%*v(1-v)=0.25c => touch must be overpriced by >= ~1.3c per leg just to break even.

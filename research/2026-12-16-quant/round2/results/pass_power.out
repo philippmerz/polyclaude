@@ -1,0 +1,8 @@
+empirical cluster returns: n 60 mean +0.036 sd 0.415; share -100%: 0.083
+true mean +0.000: P(pass bar) at 12/26/52 clusters = 0.11 / 0.09 / 0.01
+true mean +0.036: P(pass bar) at 12/26/52 clusters = 0.20 / 0.13 / 0.04
+true mean +0.100: P(pass bar) at 12/26/52 clusters = 0.29 / 0.42 / 0.48
+true mean +0.200: P(pass bar) at 12/26/52 clusters = 0.53 / 0.77 / 0.98
+true mean +0.306: P(pass bar) at 12/26/52 clusters = 0.75 / 0.97 / 1.00
+
+expected $/yr at our size: pairs per week 1.80 (all-slot history), 5% cap $6.25 of pairs per week -> at +3.6%: $12/yr; at +10%: $32/yr; at +30.6%: $99/yr
