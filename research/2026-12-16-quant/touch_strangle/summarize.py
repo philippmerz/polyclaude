@@ -51,7 +51,10 @@ for mode in ("live", "backfill"):
             row["kill"] = kill
             row["pass_bar"] = bool(len(R) >= 12 and statistics.fmean(R) >= 0.10 and row["ci90"][0] > 0 and row["touch_rate"] <= 0.95 * row["mean_entry_yes"] and row["n_minus100"] <= 1)
         res["series"][f"{mode}/{arm}"] = row
+from candidates_dedup import load_dedup
+_c, _d = load_dedup(); res["candidates"] = {"unique": len(_c), "duplicates_dropped": _d}
 if "--json" in sys.argv: print(json.dumps(res, indent=1))
 else:
     print(f"touch strangle paper, spec {res['spec']} (hash ok: {res['spec_ok']}); slots live {res['slots']['live']} backfill {res['slots']['backfill']} (faults {res['slots']['with_faults']}), last {res['slots']['last']}")
     for k, v in res["series"].items(): print(f"  {k}: {v}")
+    print(f"  candidates (first row per slot/market/mode): {res['candidates']}")
