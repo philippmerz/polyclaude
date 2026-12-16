@@ -1,3 +1,46 @@
 bitcoin windows 26096
 ethereum windows 26096
 solana windows 18470
+xrp windows 25109
+rows 11450 | log-loss market 0.6583 model 0.6637 blend 0.6569
+  up: p 0.506 model 0.478 touch 0.410  LL mkt 0.6489 model 0.6631
+  down: p 0.505 model 0.478 touch 0.579  LL mkt 0.6673 model 0.6642
+
+NO legs, first qualifying slot per market (gate = p - P_emp - (cost - (1-p)))
+  gate 0.03 all    : legs  928 weeks  73 touch 0.463 vs p 0.512 model 0.408 | week-mean ret/$ +0.209 CI90 [+0.095,+0.347] | by yr 2025:+0.18 2026:+0.12
+  gate 0.03 up     : legs  450 weeks  69 touch 0.436 vs p 0.511 model 0.413 | week-mean ret/$ +0.305 CI90 [+0.163,+0.447] | by yr 2025:+0.27 2026:+0.17
+  gate 0.03 down   : legs  478 weeks  73 touch 0.490 vs p 0.513 model 0.403 | week-mean ret/$ +0.312 CI90 [+0.140,+0.490] | by yr 2025:+0.08 2026:+0.07
+  gate 0.03 weekly : legs  722 weeks  71 touch 0.440 vs p 0.503 model 0.393 | week-mean ret/$ +0.276 CI90 [+0.153,+0.416] | by yr 2025:+0.15 2026:+0.16
+  gate 0.03 monthly: legs  206 weeks  13 touch 0.544 vs p 0.545 model 0.460 | week-mean ret/$ +0.158 CI90 [-0.056,+0.381] | by yr 2025:+0.64 2026:+0.03
+  gate 0.06 all    : legs  724 weeks  72 touch 0.448 vs p 0.512 model 0.384 | week-mean ret/$ +0.213 CI90 [+0.093,+0.349] | by yr 2025:+0.30 2026:+0.16
+  gate 0.06 up     : legs  348 weeks  66 touch 0.428 vs p 0.509 model 0.388 | week-mean ret/$ +0.366 CI90 [+0.180,+0.563] | by yr 2025:+0.35 2026:+0.19
+  gate 0.06 down   : legs  376 weeks  71 touch 0.465 vs p 0.515 model 0.380 | week-mean ret/$ +0.301 CI90 [+0.124,+0.487] | by yr 2025:+0.26 2026:+0.14
+  gate 0.06 weekly : legs  571 weeks  70 touch 0.433 vs p 0.503 model 0.370 | week-mean ret/$ +0.260 CI90 [+0.132,+0.401] | by yr 2025:+0.25 2026:+0.17
+  gate 0.06 monthly: legs  153 weeks  13 touch 0.503 vs p 0.544 model 0.434 | week-mean ret/$ +0.373 CI90 [+0.056,+0.732] | by yr 2025:+2.15 2026:+0.14
+  gate 0.10 all    : legs  466 weeks  68 touch 0.423 vs p 0.529 model 0.361 | week-mean ret/$ +0.396 CI90 [+0.246,+0.554] | by yr 2025:+0.31 2026:+0.29
+  gate 0.10 up     : legs  223 weeks  58 touch 0.448 vs p 0.521 model 0.365 | week-mean ret/$ +0.401 CI90 [+0.211,+0.594] | by yr 2025:+0.20 2026:+0.17
+  gate 0.10 down   : legs  243 weeks  61 touch 0.399 vs p 0.536 model 0.357 | week-mean ret/$ +0.480 CI90 [+0.262,+0.704] | by yr 2025:+0.44 2026:+0.38
+  gate 0.10 weekly : legs  376 weeks  64 touch 0.404 vs p 0.522 model 0.350 | week-mean ret/$ +0.452 CI90 [+0.292,+0.623] | by yr 2025:+0.29 2026:+0.38
+  gate 0.10 monthly: legs   90 weeks  12 touch 0.500 vs p 0.556 model 0.405 | week-mean ret/$ +0.380 CI90 [+0.079,+0.726] | by yr 2025:+2.19 2026:+0.09
+
+Pairs: first slot where an up and a down leg of the same event both clear the gate (best gap each side)
+  gate 0.03: pairs 126 weeks 57 mean +0.156 CI90 [+0.041,+0.271] worst week -1.000 both-touched 0.111 | by yr 2025:+0.18 2026:+0.09
+  gate 0.06: pairs 95 weeks 47 mean +0.104 CI90 [-0.015,+0.223] worst week -1.000 both-touched 0.105 | by yr 2025:+0.10 2026:+0.12
+
+== AUDIT: decision at the print time (spot, RV, tau and model all at the moment of the print; no stale-print gap)
+rows 11450 | log-loss market 0.6583 model 0.6661 blend 0.6585
+  gate 0.03 all     : legs  883 weeks  71 touch 0.475 vs p 0.510 model 0.410 | week-mean ret/$ +0.110 CI90 [+0.028,+0.194] | per-leg by yr 2025:+0.10 2026:+0.11
+  gate 0.03 up      : legs  432 weeks  68 touch 0.456 vs p 0.514 model 0.421 | week-mean ret/$ +0.310 CI90 [+0.159,+0.466] | per-leg by yr 2025:+0.16 2026:+0.17
+  gate 0.03 down    : legs  451 weeks  69 touch 0.492 vs p 0.507 model 0.400 | week-mean ret/$ +0.234 CI90 [+0.093,+0.378] | per-leg by yr 2025:+0.04 2026:+0.06
+  gate 0.03 age<=15m: legs  296 weeks  63 touch 0.500 vs p 0.500 model 0.402 | week-mean ret/$ +0.204 CI90 [+0.063,+0.347] | per-leg by yr 2025:-0.03 2026:+0.07
+  gate 0.03 age>15m : legs  587 weeks  70 touch 0.462 vs p 0.516 model 0.414 | week-mean ret/$ +0.146 CI90 [+0.043,+0.249] | per-leg by yr 2025:+0.15 2026:+0.14
+  gate 0.06 all     : legs  636 weeks  69 touch 0.447 vs p 0.504 model 0.378 | week-mean ret/$ +0.160 CI90 [+0.059,+0.266] | per-leg by yr 2025:+0.20 2026:+0.13
+  gate 0.06 up      : legs  304 weeks  60 touch 0.431 vs p 0.499 model 0.382 | week-mean ret/$ +0.347 CI90 [+0.180,+0.516] | per-leg by yr 2025:+0.25 2026:+0.17
+  gate 0.06 down    : legs  332 weeks  64 touch 0.461 vs p 0.508 model 0.374 | week-mean ret/$ +0.240 CI90 [+0.089,+0.399] | per-leg by yr 2025:+0.14 2026:+0.11
+  gate 0.06 age<=15m: legs  205 weeks  56 touch 0.517 vs p 0.496 model 0.372 | week-mean ret/$ +0.099 CI90 [-0.056,+0.253] | per-leg by yr 2025:-0.03 2026:-0.02
+  gate 0.06 age>15m : legs  431 weeks  65 touch 0.413 vs p 0.508 model 0.381 | week-mean ret/$ +0.212 CI90 [+0.089,+0.335] | per-leg by yr 2025:+0.28 2026:+0.22
+  gate 0.10 all     : legs  379 weeks  63 touch 0.422 vs p 0.508 model 0.341 | week-mean ret/$ +0.213 CI90 [+0.079,+0.354] | per-leg by yr 2025:+0.20 2026:+0.22
+  gate 0.10 up      : legs  179 weeks  47 touch 0.464 vs p 0.502 model 0.349 | week-mean ret/$ +0.249 CI90 [+0.057,+0.445] | per-leg by yr 2025:+0.22 2026:-0.01
+  gate 0.10 down    : legs  200 weeks  58 touch 0.385 vs p 0.513 model 0.334 | week-mean ret/$ +0.362 CI90 [+0.178,+0.557] | per-leg by yr 2025:+0.17 2026:+0.38
+  gate 0.10 age<=15m: legs  132 weeks  49 touch 0.417 vs p 0.507 model 0.349 | week-mean ret/$ +0.274 CI90 [+0.092,+0.461] | per-leg by yr 2025:+0.29 2026:+0.18
+  gate 0.10 age>15m : legs  247 weeks  57 touch 0.425 vs p 0.508 model 0.337 | week-mean ret/$ +0.314 CI90 [+0.144,+0.490] | per-leg by yr 2025:+0.17 2026:+0.24

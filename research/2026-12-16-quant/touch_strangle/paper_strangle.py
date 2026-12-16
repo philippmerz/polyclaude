@@ -252,7 +252,6 @@ def scan_slot(T, mode):
         for ev in evs:
             if period == "monthly" and not is_calendar_monthly(ev): continue
             if pts(ev["endDate"]) - T < dt.timedelta(hours=6): continue
-            if (mode, ev["slug"]) in pairs_done: continue
             legs = []
             for m in ev.get("markets", []):
                 K, down = strike_dir(m)
@@ -314,7 +313,7 @@ def scan_slot(T, mode):
                 cands.append(row); append("candidates.jsonl", row)
                 if row.get("eligible"): legs.append(row)
             ups = [l for l in legs if not l["down"]]; dns = [l for l in legs if l["down"]]
-            if ups and dns:
+            if ups and dns and (mode, ev["slug"]) not in pairs_done:
                 u = max(ups, key=lambda l: l["edge"]); d = max(dns, key=lambda l: l["edge"])
                 pair = dict(slot=iso(T), series_mode=mode, arm=arm, series=series, event=ev["slug"],
                             end=ev["endDate"], spec=SPEC_HASH, logged_at=iso(run),
