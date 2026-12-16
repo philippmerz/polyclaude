@@ -1,0 +1,73 @@
+=== SPEC v1 RULE on the complete crypto universe (band [.5,.7), shaded-fair 5c gate, first slot, best edge)
+baseline slip 1c fee 1%: pairs 135 clusters 60 mean +0.036 CI90 [-0.053,+0.121] worst -1.000 n(-100%) 5 touch/leg 0.559 vs p 0.585 both 0.148
+
+=== (a1) fill-cost sensitivity (decision unchanged = gate evaluated with the same cost; pairs re-formed)
+slip 0.00: pairs 135 clusters 60 mean +0.062 CI90 [-0.029,+0.149] worst -1.000 n(-100%) 5 touch/leg 0.559 vs p 0.585 both 0.148
+slip 0.01: pairs 135 clusters 60 mean +0.036 CI90 [-0.053,+0.121] worst -1.000 n(-100%) 5 touch/leg 0.559 vs p 0.585 both 0.148
+slip 0.02: pairs 129 clusters 59 mean +0.019 CI90 [-0.073,+0.105] worst -1.000 n(-100%) 5 touch/leg 0.558 vs p 0.582 both 0.147
+slip 0.03: pairs 33 clusters 26 mean -0.119 CI90 [-0.267,+0.017] worst -1.000 n(-100%) 5 touch/leg 0.576 vs p 0.570 both 0.182
+slip 0.05: none
+fee 0, slip 0.01: pairs 138 clusters 61 mean +0.027 CI90 [-0.066,+0.115] worst -1.000 n(-100%) 6 touch/leg 0.558 vs p 0.585 both 0.152 
+fee 2%, slip 0.01: pairs 138 clusters 61 mean +0.019 CI90 [-0.074,+0.107] worst -1.000 n(-100%) 6 touch/leg 0.558 vs p 0.585 both 0.152
+
+=== (a2) print staleness: pairs whose both legs' decision print is fresh (age <= X)
+max print age 15 min: pairs 56 clusters 39 mean -0.080 CI90 [-0.207,+0.038] worst -1.000 n(-100%) 6 touch/leg 0.616 vs p 0.592 both 0.232
+max print age 60 min: pairs 109 clusters 56 mean +0.010 CI90 [-0.099,+0.113] worst -1.000 n(-100%) 7 touch/leg 0.583 vs p 0.586 both 0.193
+max print age 180 min: pairs 135 clusters 60 mean +0.036 CI90 [-0.053,+0.121] worst -1.000 n(-100%) 5 touch/leg 0.559 vs p 0.585 both 0.148
+
+=== (b) subsets of the spec rule: coin / period / half (each is a variant in the family)
+coin=bitcoin: pairs 57 clusters 54 mean +0.036 CI90 [-0.086,+0.157] worst -1.000 n(-100%) 8 touch/leg 0.570 vs p 0.589 both 0.175
+coin=ethereum: pairs 42 clusters 39 mean +0.030 CI90 [-0.109,+0.172] worst -1.000 n(-100%) 6 touch/leg 0.571 vs p 0.590 both 0.167
+coin=solana: pairs 20 clusters 19 mean +0.056 CI90 [-0.114,+0.214] worst -1.000 n(-100%) 2 touch/leg 0.525 vs p 0.567 both 0.100
+coin=xrp: pairs 16 clusters 15 mean +0.123 CI90 [-0.037,+0.250] worst -1.000 n(-100%) 1 touch/leg 0.531 vs p 0.582 both 0.062
+period=weekly: pairs 99 clusters 55 mean -0.002 CI90 [-0.105,+0.094] worst -1.000 n(-100%) 7 touch/leg 0.561 vs p 0.585 both 0.152
+period=monthly: pairs 36 clusters 13 mean +0.069 CI90 [-0.109,+0.221] worst -1.000 n(-100%) 1 touch/leg 0.556 vs p 0.585 both 0.139
+half=H1(<2026-06): pairs 92 clusters 37 mean +0.078 CI90 [-0.030,+0.176] worst -1.000 n(-100%) 2 touch/leg 0.543 vs p 0.588 both 0.120
+half=H2(>=2026-06): pairs 43 clusters 23 mean -0.031 CI90 [-0.192,+0.117] worst -1.000 n(-100%) 3 touch/leg 0.593 vs p 0.580 both 0.209
+
+=== (c) strike-selection and band grid, crypto all periods, slip 1c (first slot with both sides eligible)
+                          variant  pairs  clusters   mean      t  p_wy   lo90
+                    spec coin=xrp     16        15  0.123  1.349 0.577 -0.037
+           spec half=H1(<2026-06)     92        37  0.078  1.227 0.621 -0.030
+  band[0.4,0.6) gate0.05 pick=mid    161        64  0.051  0.984 0.705 -0.033
+band[0.4,0.6) gate0.05 pick=highp    161        64  0.051  0.984 0.705 -0.033
+ band[0.4,0.6) gate0.05 pick=edge    161        64  0.051  0.984 0.705 -0.033
+ band[0.4,0.6) gate0.05 pick=lowp    161        64  0.048  0.935 0.718 -0.036
+  band[0.6,0.8) gate0.0 pick=lowp     76        40  0.091  0.826 0.761 -0.092
+   band[0.6,0.8) gate0.0 pick=mid     76        40  0.091  0.826 0.761 -0.092
+  band[0.6,0.8) gate0.0 pick=edge     76        40  0.091  0.826 0.761 -0.092
+ band[0.6,0.8) gate0.0 pick=highp     76        40  0.090  0.809 0.767 -0.093
+ band[0.5,0.9) gate0.05 pick=edge    135        60  0.043  0.781 0.775 -0.047
+band[0.5,0.9) gate0.05 pick=highp    135        60  0.040  0.726 0.795 -0.050
+  band[0.5,0.9) gate0.05 pick=mid    135        60  0.037  0.694 0.805 -0.052
+ band[0.5,0.7) gate0.05 pick=edge    135        60  0.036  0.670 0.812 -0.053
+ band[0.5,0.9) gate0.05 pick=lowp    135        60  0.036  0.667 0.813 -0.053
+   band[0.5,0.9) gate0.0 pick=mid    150        62  0.044  0.656 0.817 -0.066
+              spec period=monthly     36        13  0.069  0.647 0.819 -0.109
+band[0.5,0.7) gate0.05 pick=highp    135        60  0.033  0.614 0.829 -0.055
+  band[0.5,0.9) gate0.0 pick=edge    150        62  0.040  0.609 0.830 -0.069
+  band[0.5,0.7) gate0.05 pick=mid    135        60  0.031  0.581 0.837 -0.057
+ band[0.5,0.7) gate0.05 pick=lowp    135        60  0.030  0.554 0.848 -0.059
+                 spec coin=solana     20        19  0.056  0.552 0.849 -0.114
+  band[0.5,0.9) gate0.0 pick=lowp    150        62  0.034  0.518 0.860 -0.075
+  band[0.4,0.6) gate0.0 pick=lowp    177        66  0.024  0.518 0.860 -0.052
+   band[0.4,0.6) gate0.0 pick=mid    177        66  0.024  0.506 0.863 -0.054
+  band[0.4,0.6) gate0.0 pick=edge    177        66  0.024  0.506 0.863 -0.054
+ band[0.4,0.6) gate0.0 pick=highp    177        66  0.024  0.506 0.863 -0.054
+                spec coin=bitcoin     57        54  0.036  0.488 0.868 -0.086
+ band[0.5,0.9) gate0.0 pick=highp    150        62  0.026  0.371 0.900 -0.092
+               spec coin=ethereum     42        39  0.030  0.350 0.904 -0.109
+  band[0.5,0.7) gate0.0 pick=edge    138        61  0.017  0.312 0.911 -0.075
+ band[0.5,0.7) gate0.0 pick=highp    138        61  0.014  0.259 0.922 -0.077
+   band[0.5,0.7) gate0.0 pick=mid    138        61  0.012  0.224 0.926 -0.079
+  band[0.5,0.7) gate0.0 pick=lowp    138        61  0.011  0.200 0.932 -0.080
+  band[0.6,0.8) gate0.05 pick=mid     46        31  0.009  0.079 0.949 -0.188
+ band[0.6,0.8) gate0.05 pick=edge     46        31  0.009  0.079 0.949 -0.188
+band[0.6,0.8) gate0.05 pick=highp     46        31  0.009  0.079 0.949 -0.188
+ band[0.6,0.8) gate0.05 pick=lowp     46        31  0.009  0.079 0.949 -0.188
+               spec period=weekly     99        55 -0.002 -0.037 0.964 -0.105
+          spec half=H2(>=2026-06)     43        23 -0.031 -0.324 0.986 -0.192
+
+family jointly bootstrapped: 40 variants. Total variants ever evaluated for the 'strangle has positive expectancy' claim: 99 upper bound (44 round-1 grid + 4 deep + 40 here + equity 3 + pre-sample 1 + timing 7, overlaps NOT removed) -> Bonferroni alpha(one-sided 5%) = 0.0005
+best variant: t=1.35, Westfall-Young FWER p=0.577; Bonferroni-99 p=1.000 (normal approx)
+variants with FWER p < 0.10: 0

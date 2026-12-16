@@ -1,0 +1,33 @@
+1. OUTCOME CHECK Gamma vs Binance candles (legs of the 135 pairs): does the candle touch through event end match Gamma's yes?
+   legs 270, mismatches 0 (0.0%)  [candle touch from T to endDate vs Gamma resolution]
+
+2. UNIVERSE COVERAGE / SURVIVORSHIP
+   crypto weekly+monthly markets 5739; non-0/1 or unparsable outcome (dropped; 50/50 or void) 13; no tape 133; kept events 339, markets with >=1 qualifying slot 4768
+   note: markets with no print in the 3h before every slot never produce a decision row (illiquid strikes excluded ex-ante, a causal filter).
+
+3. WEIGHTING: cluster-mean vs pooled pair mean vs leave-out
+   week-cluster mean +0.036 | pooled-by-pair mean +0.040 | median cluster +0.114 | share clusters>0 0.70
+   leave out bitcoin  : cluster mean +0.034
+   leave out ethereum : cluster mean +0.038
+   leave out solana   : cluster mean +0.037
+   leave out xrp      : cluster mean +0.030
+   drop best 3 clusters: +0.000 | drop worst 3 (the -100% weeks): +0.090
+
+4. OVERLAP: moving-block bootstrap over consecutive ISO weeks (block 4) and by calendar month
+   block 1: mean +0.036 CI90 [-0.051,+0.121]
+   block 4: mean +0.036 CI90 [-0.039,+0.118]
+   block 8: mean +0.036 CI90 [-0.023,+0.110]
+   month-cluster: 18 months mean +0.048 CI90 [-0.037,+0.136]
+
+5. REGIME: pair return vs direction of the BTC week (up/down), and by double-touch
+   BTC down<-2% : pairs  65 mean -0.007 double-touch 0.20
+   BTC flat     : pairs  35 mean +0.178 double-touch 0.06
+   BTC up>2%    : pairs  35 mean -0.068 double-touch 0.14
+
+6. STALE PRINT DOSE-RESPONSE: pair return by the older leg's print age
+   age   0- 15 min: pairs  20 mean +0.045 (pair-weighted) both-touch 0.15
+   age  15- 60 min: pairs  58 mean +0.011 (pair-weighted) both-touch 0.19
+   age  60-180 min: pairs  57 mean +0.067 (pair-weighted) both-touch 0.11
+
+7. CAPACITY at $125: stake $2.50/leg (nominal pair $5); live recorded NO-ask depth in the primary arm (Dec-16 00:00 scan):
+   in-band primary rows 4; $ depth in the best 3 NO ask levels: min 203 median 1963 -> $2.50 is <= 1.2% of the top-3 depth; capacity does not bind at our size

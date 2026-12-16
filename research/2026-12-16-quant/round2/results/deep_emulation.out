@@ -1,0 +1,56 @@
+all volumes, >= 1 prints                         markets  981 pairs 214 clusters  71 mean +0.341 CI90 [+0.265,+0.421] worst -0.461
+final vol >= 5000, >= 1 prints                   markets  903 pairs 199 clusters  68 mean +0.375 CI90 [+0.302,+0.453] worst -0.461
+final vol >= 20000, >= 1 prints                  markets  798 pairs 184 clusters  68 mean +0.446 CI90 [+0.366,+0.529] worst -0.485
+final vol >= 100000, >= 1 prints                 markets  491 pairs 117 clusters  61 mean +0.574 CI90 [+0.479,+0.672] worst -0.419
+final vol < 5000, >= 1 prints                    markets   78 pairs  10 clusters   6 mean +0.313 CI90 [+0.025,+0.624] worst -0.235
+all volumes, >= 3 prints                         markets  522 pairs 125 clusters  58 mean +0.327 CI90 [+0.214,+0.443] worst -1.000
+final vol >= 5000, >= 3 prints                   markets  490 pairs 120 clusters  56 mean +0.340 CI90 [+0.224,+0.458] worst -1.000
+final vol >= 20000, >= 3 prints                  markets  459 pairs 114 clusters  56 mean +0.364 CI90 [+0.249,+0.478] worst -1.000
+final vol >= 100000, >= 3 prints                 markets  303 pairs  68 clusters  44 mean +0.466 CI90 [+0.333,+0.602] worst -1.000
+final vol < 5000, >= 3 prints                    markets   32 pairs   4 clusters   2 mean +0.407 CI90 [-0.476,+1.290] worst -0.476
+
+final-volume vs outcome (market level, first in-band slot): touch rate by final-volume tercile
+              n  touch      p
+down  vq                     
+False low   156  0.615  0.587
+      mid   150  0.453  0.577
+      high  155  0.316  0.576
+True  low   171  0.766  0.585
+      mid   177  0.610  0.574
+      high  172  0.471  0.577
+
+--- debug: market-level means
+all markets mean r +0.035 | up +0.220 down -0.128
+pairable markets mean r +0.030 (n 851) vs non-pairable +0.072 (n 130)
+pair mean +0.308; mean over events of event-level up/down market means
+
+--- debug2: event-level
+          events  mean_mkt_r  pair_ret
+n                                     
+(0, 1]        62       0.309       NaN
+(1, 2]        67       0.300     0.388
+(2, 4]       109       0.095     0.322
+(4, 8]        62      -0.123     0.233
+(8, 100]       4      -0.177     0.128
+market r by (down): mean/median/min/max
+       count   mean    std  min  25%   50%    75%    max
+down                                                    
+False  461.0  0.220  1.145 -1.0 -1.0  0.99  1.260  2.104
+True   520.0 -0.128  1.114 -1.0 -1.0 -1.00  1.139  2.104
+weeks: pair mean by cluster size
+          clusters   mean
+size                     
+(0, 1]          11  0.630
+(1, 2]          23  0.273
+(2, 4]          25  0.293
+(4, 100]        12  0.308
+
+--- event-level: the number of markets that EVER enter the band (known only at week end) vs share of them touched
+          events  touch_share
+nb                           
+(0, 1]        62        0.419
+(1, 2]        67        0.418
+(2, 4]       109        0.518
+(4, 8]        62        0.616
+(8, 100]       4        0.639
+=> equal-weighting events (or sides) by 1/n_ever puts the most weight on calm weeks (few strikes ever in band, few touched): the weight is a function of the future path.

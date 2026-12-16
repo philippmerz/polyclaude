@@ -1,0 +1,4 @@
+observed live share 0.563 over 343 slots
+all-slots: pairs 135 clusters 60 mean +0.036
+live-masked replicates (n=100): pairs 110 (sd 5) vs 135 | clusters 53 vs 60 | event coverage 0.32 vs 0.40 | mean cluster return +0.025 (sd across reps 0.025) vs +0.036
+weeks with >=1 live pair: 71% vs 80% with all slots; => 12 clusters take ~17 weeks live-only vs ~15 all-slots

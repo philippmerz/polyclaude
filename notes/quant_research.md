@@ -24,12 +24,13 @@ Started 16 Dec 2026, the day of the hard cut. Routines read this file twice a da
 | Deadline / hazard "by date X" YES | Dead | +19c collapsed to +1.7–3.7c (t<1) with a pre-decision fill proxy | deep audit 2 |
 | Near-certain harvesting after deadline | Dead | −1.3%/trade (hit 92.6% vs 93.6% implied) | sniping |
 | ECB/BoE, speech "mention" markets, Netflix Top-10, crypto above-X-at-T sniping | Dead | swept in ~2 s or fully priced before the release | sniping |
+| **Balanced touch strangle (v1 rule)** | **Not replicated; expected to fail its bar** | Complete universe (4,768 crypto markets, no volume filter): +3.6%/cluster CI90 [-5.3, +12.1], 60 clusters; best of 40 variants FWER p 0.58; 2024-25 pre-sample -16.3%; equities -0.3%. The old +30.6% came from a final-volume >= $5k universe plus future-dependent event weights | round2/REPORT.md |
 | Directional touch-ladder NO | Regime-dependent | pre-sample Aug 2024–May 2025 pooled −2.8%/$, BTC −15.6% | deep A |
 | Touch ladder + perp delta hedge | Dead | hedge pays back the reversion: 2025 +1.2% [−2.5,+4.8], pre-sample −1.0% | deep A' |
 
 ## Candidates
 
-1. **Balanced touch strangle** (NO on an untouched up strike + NO on an untouched down strike, same coin, same week, YES 0.50–0.70). In-sample 2025-06→2026-11 +30.6%/week-cluster CI90 [+20.5, +40.3], one −100% week in 37. Pre-sample +14.6% [−7.3, +36.0], not significant after ×4 Bonferroni. Status: pre-registered forward paper test (spec frozen in `research/2026-12-16-quant/touch_strangle/SPEC.md`, hash in `SPEC.sha256`).
+1. **Balanced touch strangle** (NO on an untouched up strike + NO on an untouched down strike, same coin, same week, YES 0.50–0.70). **Downgraded 16 Dec (round 2).** The earlier in-sample +30.6% [+20.5, +40.3] is withdrawn: it was computed on markets with final volume ≥ $5k with per-market, future-weighted aggregation. On the complete universe the frozen v1 rule earns +3.6% [−5.3, +12.1] (60 clusters, 5 at −100%); weekly −0.2%, monthly +6.9% (13 clusters); 2024-25 pre-sample −16.3%; no variant survives correction; double-touch weeks are not predictable ex ante (so no v3). The forward paper test keeps running unchanged as the only clean test (P(pass at 12 clusters) ≈ 20% if the truth is +3.6%). Spec v1 stays frozen (`touch_strangle/SPEC.md`, hash in `SPEC.sha256`).
 2. **Touch-ladder NO, path-model selector** (NO where an empirical Binance path model puts touch >= 10 pts below the mid after cost). In-sample with decision at the print time: gate 0.10, 379 legs / 63 weeks, +21.3%/$ week-mean CI90 [+7.9, +35.4]; per-leg 2025 +20%, 2026 +22%. Red flags: model log-loss worse than market (0.6661 vs 0.6583), fresh-print subset ~0 at looser gates. Status: pre-registered spec v2 (touch_strangle/SPEC_v2_pathmodel.md, hash b793af3c...), scored offline on the v1 candidate log; no extra daemon.
 3. **Quake brackets** (weekly M6.5+ count markets; bracket killed by a new quake before USGS publishes). <= $10-40/month at our size. Log-only latency/book logger: research/2026-12-16-quant/quake/quake_watch.py (scripts/quake_watch.py).
 4. **SCOTUS opinions** (first informed fills 70–110 s after 10:00 ET; no dominant bot). A few $ per ruling; needs a server.
@@ -45,6 +46,8 @@ Common to every strategy: forward paper results only (never in-sample); fills co
 | Quake brackets | ≥ 8 qualifying quakes with a logged would-be fill | measured source→decision latency recorded per quake; mean net ≥ +4c/share after fee and a 1c haircut; no magnitude-revision loss unaccounted |
 | SCOTUS | ≥ 3 rulings timed live from an NL host | our decision time < first informed fill in ≥ 2 of 3; net ≥ +4c/share |
 | Macro | ≥ 3 releases polled live from an NL host | source visible ≤ 1 s after 08:30:00 ET and a would-be fill price better than the 5 s print by ≥ 4c |
+
+Round-2 note on the touch bar: with the historical cluster distribution a 12-cluster pass happens by chance 11% of the time at a true mean of 0 (9% at 26 clusters, 1% at 52), so treat 12 clusters as the earliest *look*, and ask for the 26-cluster confirmation (stage N2) before scaling. The bar itself (frozen with the spec) is unchanged.
 
 ## Scale-up rule (16 Dec addition from Philipp: a winner is not capped at 5%)
 
@@ -76,16 +79,16 @@ Capacity check at each step-up: the planned bet must fill within the edge bar wh
 
 ## Agenda (priority order)
 
-1. Touch strangle: path model and fair price; more coins, monthly vs weekly, strike selection, 2024–25 and equity samples with multiple-testing accounting; is the double-touch week predictable?
-2. Quake sniping: EMSC / GFZ / USGS feed latency and magnitude-revision rates; paper log review.
+1. Quake sniping (candidate 3): the touch strangle needs nothing more offline; v1 runs to its 12/26-cluster looks. Work: EMSC / GFZ / USGS feed latency and magnitude-revision rates from `quake_watch.py` logs, and the would-be fill review. Success = a measured source→decision latency per quake and a net ≥ +4c/share estimate with a CI, or a kill.
+2. Strangle housekeeping (cheap): `candidates.jsonl` has duplicate rows for the 00:00Z slot (scan re-run after a suspend); the v2 offline scorer must keep the first row per (slot, market_id). Check at the first v1 pair/settlement that live and backfill series are scored separately.
 3. Structural niche scan: markets too small or odd for the big bots with a slow, machine-readable public resolution path.
-4. SCOTUS and macro timing: only worth more effort if Philipp approves an NL server.
+4. SCOTUS and macro timing: only worth more effort if Philipp approves an NL server (not justified by the strangle; see round 2).
 5. Housekeeping: `_data_api.py` (`market=` → `condition=`), old gitleaks history hits, duplicate Pendle section.
 
 ## Running processes (log-only, no orders)
 
 - Quake logger scripts/quake_watch.py (EMSC/GFZ/USGS sightings + Polymarket quake books through the NL proxy; log-only). The old quake_paper.py and paper_scanner.py are retired (they called Polymarket directly).
-- **Touch-strangle paper trader** `scripts/paper_strangle.py start` (wrapper for `research/2026-12-16-quant/touch_strangle/paper_strangle.py`). Revived every 10 min and right after a box resume by `scripts/daemon_keepalive.sh` (run by box_supervisor; boot_ensure restarts the supervisor). Scans every 3h UTC slot from 16 Dec 00:00 UTC; idempotent (each slot once, keyed in `log/slots.jsonl`); slots missed by >90 min are backfilled from trade prints strictly before the slot (separate series). Raw log in `touch_strangle/log/` (gitignored). Summary: `.venv/bin/python research/2026-12-16-quant/touch_strangle/summarize.py`. Stop: `scripts/daemonctl.sh stop paper_strangle.py`. Spec v1 hash 92980103b2ee… (SPEC.sha256); the trader refuses to run if SPEC.md changes.
+- **Touch-strangle paper trader** `scripts/paper_strangle.py start` (wrapper for `research/2026-12-16-quant/touch_strangle/paper_strangle.py`). Revived every 10 min and right after a box resume by `scripts/daemon_keepalive.sh` (run by box_supervisor; boot_ensure restarts the supervisor). Scans every 3h UTC slot from 16 Dec 00:00 UTC; idempotent (each slot once, keyed in `log/slots.jsonl`); slots missed by >90 min are backfilled from trade prints strictly before the slot (separate series). Raw log in `touch_strangle/log/` (gitignored). Summary: `.venv/bin/python research/2026-12-16-quant/touch_strangle/summarize.py`. Stop: `scripts/daemonctl.sh stop paper_strangle.py`. Spec v1 hash 92980103b2ee… (SPEC.sha256); the trader refuses to run if SPEC.md changes. Box asleep ~75% of the time (since 3 Nov) ⇒ expected ~56% live / ~44% backfill slots; backfill sees only ~11% of markets (those with a print in the prior 3h).
 
 ## Round notes
 
@@ -95,3 +98,12 @@ Capacity check at each step-up: the planned bet must fill within the edge bar wh
 - Decision: no money. Registered v2 (path-model selector, gate 0.10) as an offline score on the v1 live candidate log; the v1 logger now logs candidates for every slot even after its event already has a pair (pair rule unchanged, spec v1 hash unchanged).
 - Paper status at 01:15 CET: v1 daemon alive, first slot (00:00 UTC) scanning; 0 pairs, 0 settled. First forward verdict needs >= 12 week-clusters (about mid-March 2027).
 
+
+### 16 Dec 2026, 09:20 CET: round 2, touch strangle on the complete universe (research/2026-12-16-quant/round2/REPORT.md)
+- **Result: the strangle's in-sample edge was an artifact.** Frozen v1 rule on all 4,768 crypto ladder markets (339 events, no volume filter, last print before the slot + 1c, 2026 fee): +3.6%/week-cluster, CI90 [−5.3, +12.1], 60 clusters, 135 pairs, 5 clusters at −100%. Old +30.6% = final-volume ≥ $5k universe (final volume predicts the outcome: up-leg touch rate 0.62/0.45/0.32 by low/mid/high tercile) + per-market aggregation whose event weights depend on how many strikes ever enter the band (future path). Emulating that construction on the complete universe gives +31–34%; every causal construction gives −3% to +7%.
+- (a) Path model: pair legs priced 0.585, model 0.545, realised touch 0.559; model-expected pair return +6.1%, realised +3.6% (difference −2.5% [−11.8, +6.6]). The edge is a ~2.6-point average touch overpricing, about equal to the fill cost; up/down legs are mispriced in opposite directions (trend), which the pair cancels.
+- (b,c,d) 40 variants jointly (bands × gates × 4 strike picks, coins, periods, halves): best t = 1.35 (XRP, 16 pairs), Westfall–Young FWER p 0.58, none < 0.10; Bonferroni over ≤ 99 variants ever tried: nothing. 2024-25 crypto monthly pre-sample −16.3% [−49, +14] (19 pairs, 6 clusters, 5 double-touches); equities −0.3% [−7.9, +7.4] (236 pairs, approximate touch state).
+- (e) Double-touch 14.8% (20/135) is not predictable: 11 ex-ante features (RV level/regime/spike, DVOL, funding, FOMC/NFP, strike width, 24h move, tau) best Holm p 0.53, leave-one-week-out CV AUC 0.44. No v3 spec drafted.
+- (f) Logger: 74.9% asleep since 3 Nov ⇒ ~56% live / 44% backfill slots; live-only replay costs ~19% of pairs (+2 weeks to 12 clusters). Backfill sees 11% of markets (6 of 54 had a print in the prior 3h). Crypto proxy fill is not optimistic (live NO VWAP +0.55c over 1−mid, spread 1–2c, n = 5); equity proxy is 4c+ optimistic (live spread median 10.5c). Fault found: slot 00:00Z scanned twice (93 rows / 54 markets). **Server: not needed for the strangle, do not buy** (the candidate is unlikely to pass; +3.6% ≈ $12/yr at the 5% cap vs $96/yr server).
+- Adversarial audit (look-ahead, survivorship, stale prints, overlap/block bootstrap, regime, fill/fee/latency, capacity): nothing rescues the edge; it is a short-vol structure (BTC-flat weeks +17.8%, trending weeks ≈ −1…−7%). Details in REPORT.md.
+- Status: no strategy meets its paper bar (forward data < 1 day: slots 00:00 live, 03:00 and 06:00 backfill, 0 pairs, 0 settled). Spec v1/v2 and halt untouched. Next: agenda item 1 (quake sniping).

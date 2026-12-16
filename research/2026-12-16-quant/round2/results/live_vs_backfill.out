@@ -1,0 +1,21 @@
+live markets (first scan of slot 00:00Z) 54 | with a print in the 3h before the slot: 6 (11%)  => backfill can see only this share of the universe
+live in 0.40-0.90 band: 54 | of which with a print: 6
+YES spread: median 0.105 p75 0.220 max 0.580
+live NO VWAP($2.50) - (1 - YES mid): median 0.0525 mean 0.0860 p90 0.2250  (proxy assumes +0.0100)
+
+Paired on markets with a print in 0.40-0.90 (proxy computed exactly like the backfill code):
+  n 6
+  live VWAP - proxy fill: mean -0.0413 median -0.0240  (positive = proxy too optimistic)  |  print minus live mid: mean -0.0497 sd 0.0459 | print age min: median 49 p90 176
+  eligible under backfill rule: 2  | eligible live: 2  | both: 1 | backfill-only (would be a false entry): 1 | live-only: 1
+  by kind: crypto: n 4, mean(live-proxy) -0.0320, backfill-elig 1, live-elig 2; eq: n 2, mean(live-proxy) -0.0600, backfill-elig 1, live-elig 0
+  if every print were print at YES bid: backfill-rule eligible 18 of 54 in-band live markets (live-eligible 6); mean(live - proxy fill) -0.0102
+  if every print were print at YES ask: backfill-rule eligible 14 of 54 in-band live markets (live-eligible 6); mean(live - proxy fill) +0.1622
+  if every print were print at YES mid: backfill-rule eligible 20 of 54 in-band live markets (live-eligible 6); mean(live - proxy fill) +0.0760
+
+3-minute drift between the two scans of the slot (all 54 markets): mean |d mid| 0.0081, p90 0.0200, max 0.0700  (n 39)
+
+--- primary arm only (BTC/ETH/SOL/XRP weekly + monthly; the only arm H1 is tested on)
+n 5 | YES spread median 0.011 p75 0.020 p90 0.050
+live NO VWAP - (1 - YES mid): median 0.0055 mean 0.0101 p90 0.0250 (n 5)
+primary in spec band [0.5,0.7): 2 markets; live-eligible 2; no-depth/other why: {None: 2}
+spread of the in-band primary legs: [0.01, 0.02]
