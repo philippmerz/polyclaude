@@ -1,0 +1,6 @@
+data/
+*/data/
+*.pkl
+*.parquet
+*.log
+api.json

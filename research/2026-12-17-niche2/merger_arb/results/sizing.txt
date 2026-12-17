@@ -1,0 +1,18 @@
+rule sample n=54, breaks=2, gross mean=5.34% median=3.01% median days=44
+break prob Jeffreys mean=4.5% CI90[1.1,9.9]; typical win g=3.07%, mean loss on break l=16.8%
+Kelly f* for a single deal (excess over 4% cash on the median hold, cost 0.5%):
+  p_break= 1.0%  edge/deal=+1.90%  Kelly f*=5.10  half-Kelly=2.55
+  p_break= 2.0%  edge/deal=+1.70%  Kelly f*=4.57  half-Kelly=2.28
+  p_break= 3.7%  edge/deal=+1.36%  Kelly f*=3.66  half-Kelly=1.83
+  p_break= 5.0%  edge/deal=+1.11%  Kelly f*=2.97  half-Kelly=1.48
+  p_break= 7.0%  edge/deal=+0.71%  Kelly f*=1.90  half-Kelly=0.95
+  p_break=10.0%  edge/deal=+0.11%  Kelly f*=0.30  half-Kelly=0.15
+  break-even p_break = 10.6%  (edge is zero above this)
+  bankroll USD     130 alloc/deal 15%: E[excess USD/yr]=     1.97 median=     0.79 P(yr<0)=12.1% 5%-ile=    -2.13 mean as % of bankroll=+1.51%
+  bankroll USD     130 alloc/deal 50%: E[excess USD/yr]=     7.47 median=     3.62 P(yr<0)= 9.5% 5%-ile=    -6.68 mean as % of bankroll=+5.75%
+  bankroll USD   1,300 alloc/deal 15%: E[excess USD/yr]=    24.72 median=    13.32 P(yr<0)= 8.8% 5%-ile=   -17.53 mean as % of bankroll=+1.90%
+  bankroll USD   1,300 alloc/deal 50%: E[excess USD/yr]=    84.85 median=    46.92 P(yr<0)= 8.8% 5%-ile=   -60.65 mean as % of bankroll=+6.53%
+  bankroll USD  13,000 alloc/deal 15%: E[excess USD/yr]=   260.36 median=   146.35 P(yr<0)= 8.4% 5%-ile=  -159.69 mean as % of bankroll=+2.00%
+  bankroll USD  13,000 alloc/deal 50%: E[excess USD/yr]=   870.47 median=   484.86 P(yr<0)= 8.4% 5%-ile=  -560.57 mean as % of bankroll=+6.70%
+  bankroll USD 100,000 alloc/deal 15%: E[excess USD/yr]=  1993.89 median=  1114.72 P(yr<0)= 8.7% 5%-ile= -1321.66 mean as % of bankroll=+1.99%
+  bankroll USD 100,000 alloc/deal 50%: E[excess USD/yr]=  6565.97 median=  3623.87 P(yr<0)= 8.4% 5%-ile= -4095.11 mean as % of bankroll=+6.57%
