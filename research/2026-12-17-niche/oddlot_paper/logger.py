@@ -19,7 +19,13 @@ if os.path.exists(seen_fn): seen={json.loads(l)["adsh"] for l in open(seen_fn)}
 hits={}
 for q in ['"odd lot"','"odd lots"']:
   for form in ["SC TO-I","SC 13E3"]:
-    r=requests.get("https://efts.sec.gov/LATEST/search-index",params={"q":q,"forms":form,"dateRange":"custom","startdt":str(start),"enddt":str(end)},headers=UA,timeout=30).json()
+    r={}
+    for k in range(4):  # EFTS sometimes returns an error body without "hits"; retry, then fail loudly
+      try: r=requests.get("https://efts.sec.gov/LATEST/search-index",params={"q":q,"forms":form,"dateRange":"custom","startdt":str(start),"enddt":str(end)},headers=UA,timeout=30).json()
+      except Exception as ex: r={"error":repr(ex)}
+      if "hits" in r: break
+      time.sleep(2*(k+1))
+    if "hits" not in r: sys.exit(f"EFTS search failed for {q} {form}: {str(r)[:200]}")
     for h in r["hits"]["hits"]:
       s=h["_source"]
       if s["form"] not in ("SC TO-I","SC 13E3"): continue
