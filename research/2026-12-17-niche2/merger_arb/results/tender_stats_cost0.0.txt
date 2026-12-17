@@ -1,0 +1,123 @@
+COST=0.0 RF=0.04
+ALL statuses: Counter({'completed': 538, 'failed': 11, 'ambiguous': 8})
+ALL resolved (completed+failed): n=549 fail=2.0% p(loss)=23.1% mean_r=+0.59% med_r=+0.45% med_days=36 worst=-34.5% | ann(cap-day)=+4.16% | ann EXCESS over 4% = +0.16% CI90[-2.79,+2.94] p(<=0)=0.478
+Negotiated incl. CVR deals (CVR valued at 0): n=525 fail=1.0% p(loss)=22.9% mean_r=+0.49% med_r=+0.45% med_days=35 worst=-34.5% | ann(cap-day)=+3.72% | ann EXCESS over 4% = -0.28% CI90[-2.97,+2.32] p(<=0)=0.576
+MAIN: Negotiated, cash-only (no CVR): n=479 fail=0.8% p(loss)=16.7% mean_r=+0.87% med_r=+0.50% med_days=35 worst=-34.5% | ann(cap-day)=+6.51% | ann EXCESS over 4% = +2.51% CI90[-0.06,+5.06] p(<=0)=0.053
+Unsolicited/hostile: n=1 (too few)
+Negotiated incl. ambiguous as completed: n=531 fail=0.9% p(loss)=23.0% mean_r=+0.59% med_r=+0.45% med_days=35 worst=-34.5% | ann(cap-day)=+4.43% | ann EXCESS over 4% = +0.43% CI90[-2.29,+3.35] p(<=0)=0.420
+Negotiated incl. ambiguous as failed: n=531 fail=0.9% p(loss)=23.5% mean_r=+0.30% med_r=+0.45% med_days=35 worst=-40.2% | ann(cap-day)=+2.27% | ann EXCESS over 4% = -1.73% CI90[-4.88,+1.44] p(<=0)=0.803
+
+SIZE BUCKETS (negotiated, equity value at offer, $M):
+  eqv 0-100: n=87 fail=2.3% p(loss)=4.6% mean_r=+2.01% med_r=+0.98% med_days=36 worst=-34.5% | ann(cap-day)=+16.04% | ann EXCESS over 4% = +12.04% CI90[+0.20,+24.09] p(<=0)=0.048
+  eqv 100-300: n=101 fail=0.0% p(loss)=16.8% mean_r=+0.53% med_r=+0.46% med_days=35 worst=-13.0% | ann(cap-day)=+4.34% | ann EXCESS over 4% = +0.34% CI90[-2.88,+3.84] p(<=0)=0.432
+  eqv 300-1000: n=122 fail=0.8% p(loss)=26.2% mean_r=+0.25% med_r=+0.24% med_days=35 worst=-31.5% | ann(cap-day)=+1.90% | ann EXCESS over 4% = -2.10% CI90[-7.42,+2.77] p(<=0)=0.761
+  eqv 1000-5000: n=130 fail=0.8% p(loss)=19.2% mean_r=+0.82% med_r=+0.44% med_days=35 worst=-8.5% | ann(cap-day)=+5.62% | ann EXCESS over 4% = +1.62% CI90[-0.68,+3.98] p(<=0)=0.142
+  eqv 5000-1000000000.0: n=39 fail=0.0% p(loss)=5.1% mean_r=+1.34% med_r=+1.08% med_days=35 worst=-3.6% | ann(cap-day)=+8.78% | ann EXCESS over 4% = +4.78% CI90[+1.75,+9.08] p(<=0)=0.002
+  eqv unknown: n=0 (too few)
+
+ENTRY GROSS SPREAD (final? no: ORIGINAL offer/entry-1) by bucket, median & mean; and per-deal annualized spread to actual close:
+  0-100: n=87 spread med=0.92% mean=2.25% | annualized med=8.4%
+  100-300: n=101 spread med=0.45% mean=0.41% | annualized med=4.0%
+  300-1000: n=122 spread med=0.24% mean=-0.00% | annualized med=1.9%
+  1000-5000: n=130 spread med=0.43% mean=0.71% | annualized med=3.7%
+  5000-1000000000.0: n=39 spread med=1.08% mean=1.34% | annualized med=8.2%
+
+SMALL(<300M) minus LARGE(>=1B) annualized excess: +3.42pp CI90[-2.32,+9.73] p(<=0)=0.174
+
+BREAKS (negotiated):
+  2010-06-02 EMMIS CORP                         eqv=79 entry=2.21 offer=2.4 exit=1.657 (assumed-25%) r=-25.0% days=103
+  2018-06-07 H2O AMERICA                        eqv=1406 entry=62.6 offer=68.25 exit=57.250 (yahoo) r=-8.5% days=78
+  2019-06-17 CIRCOR INTERNATIONAL INC           eqv=895 entry=44.79 offer=45.0 exit=30.660 (unaffected) r=-31.5% days=41
+  2022-06-06 TherapeuticsMD, Inc.               eqv=87 entry=9.93 offer=10.0 exit=6.500 (yahoo) r=-34.5% days=46
+
+BREAK-EVEN: completion p=0.992, mean loss on break L=24.9% of entry, median days to close=35
+  hold 30d: required gross spread s* = 0.54%  (annualized 6.6%) to beat 4% cash (before costs); +cost 0.0% -> 0.54%
+  hold 60d: required gross spread s* = 0.87%  (annualized 5.3%) to beat 4% cash (before costs); +cost 0.0% -> 0.87%
+  hold 90d: required gross spread s* = 1.20%  (annualized 4.9%) to beat 4% cash (before costs); +cost 0.0% -> 1.20%
+  hold 180d: required gross spread s* = 2.20%  (annualized 4.5%) to beat 4% cash (before costs); +cost 0.0% -> 2.20%
+
+FILTERS (negotiated; H0: annualized excess<=0; cluster bootstrap by quarter; Holm across family):
+  size<300M: n=188 fail=1.1% p(loss)=11.2% mean_r=+1.22% med_r=+0.67% med_days=36 worst=-34.5% | ann(cap-day)=+9.80% | ann EXCESS over 4% = +5.80% CI90[+0.18,+11.91] p(<=0)=0.046
+  size<500M: n=236 fail=0.8% p(loss)=14.4% mean_r=+1.08% med_r=+0.60% med_days=36 worst=-34.5% | ann(cap-day)=+8.89% | ann EXCESS over 4% = +4.89% CI90[+0.13,+9.96] p(<=0)=0.046
+  size>=1B: n=169 fail=0.6% p(loss)=16.0% mean_r=+0.94% med_r=+0.54% med_days=35 worst=-8.5% | ann(cap-day)=+6.38% | ann EXCESS over 4% = +2.38% CI90[+0.61,+4.28] p(<=0)=0.012
+  no CVR: n=479 fail=0.8% p(loss)=16.7% mean_r=+0.87% med_r=+0.50% med_days=35 worst=-34.5% | ann(cap-day)=+6.51% | ann EXCESS over 4% = +2.51% CI90[-0.08,+5.08] p(<=0)=0.057
+  CVR only: n=0 (too few)
+  no financing condition: n=446 fail=0.7% p(loss)=15.5% mean_r=+0.89% med_r=+0.50% med_days=35 worst=-34.5% | ann(cap-day)=+6.62% | ann EXCESS over 4% = +2.62% CI90[+0.15,+5.22] p(<=0)=0.040
+  non-bio SIC: n=328 fail=0.9% p(loss)=19.5% mean_r=+0.62% med_r=+0.43% med_days=36 worst=-31.5% | ann(cap-day)=+4.35% | ann EXCESS over 4% = +0.35% CI90[-1.98,+2.79] p(<=0)=0.396
+  bio SIC: n=151 fail=0.7% p(loss)=10.6% mean_r=+1.42% med_r=+0.71% med_days=34 worst=-34.5% | ann(cap-day)=+12.23% | ann EXCESS over 4% = +8.23% CI90[+1.86,+15.85] p(<=0)=0.017
+  spread>=2%: n=54 fail=3.7% p(loss)=3.7% mean_r=+5.34% med_r=+3.01% med_days=44 worst=-25.0% | ann(cap-day)=+28.04% | ann EXCESS over 4% = +24.04% CI90[+12.89,+35.16] p(<=0)=0.000
+  spread>=5%: n=12 fail=16.7% p(loss)=16.7% mean_r=+12.63% med_r=+9.92% med_days=56 worst=-25.0% | ann(cap-day)=+56.06% | ann EXCESS over 4% = +52.06% CI90[+6.60,+112.71] p(<=0)=0.027
+  spread<2%: n=425 fail=0.5% p(loss)=18.4% mean_r=+0.30% med_r=+0.43% med_days=35 worst=-34.5% | ann(cap-day)=+2.39% | ann EXCESS over 4% = -1.61% CI90[-3.57,+0.18] p(<=0)=0.931
+  no CFIUS: n=457 fail=0.9% p(loss)=17.5% mean_r=+0.82% med_r=+0.49% med_days=35 worst=-34.5% | ann(cap-day)=+6.29% | ann EXCESS over 4% = +2.29% CI90[-0.32,+5.07] p(<=0)=0.074
+  small & spread>=2% & no CVR: n=29 fail=3.4% p(loss)=3.4% mean_r=+5.66% med_r=+2.90% med_days=37 worst=-25.0% | ann(cap-day)=+35.53% | ann EXCESS over 4% = +31.53% CI90[+8.72,+55.45] p(<=0)=0.009
+  Holm-adjusted p:
+    spread>=2%                       raw=0.000 holm=0.003
+    small & spread>=2% & no CVR      raw=0.009 holm=0.114
+    size>=1B                         raw=0.012 holm=0.132
+    bio SIC                          raw=0.017 holm=0.173
+    spread>=5%                       raw=0.027 holm=0.241
+    no financing condition           raw=0.040 holm=0.318
+    size<300M                        raw=0.046 holm=0.322
+    size<500M                        raw=0.046 holm=0.322
+    no CVR                           raw=0.057 holm=0.322
+    no CFIUS                         raw=0.074 holm=0.322
+    non-bio SIC                      raw=0.396 holm=1.000
+    spread<2%                        raw=0.931 holm=1.000
+    CVR only                         raw=1.000 holm=1.000
+
+ROBUSTNESS spread>=2% (negotiated, no CVR):
+  2010-2017: n=24 fail=4.2% p(loss)=4.2% mean_r=+8.11% med_r=+3.01% med_days=49 worst=-25.0% | ann(cap-day)=+37.05% | ann EXCESS over 4% = +33.05% CI90[+12.70,+54.87] p(<=0)=0.007
+  2018-2026: n=30 fail=3.3% p(loss)=3.3% mean_r=+3.13% med_r=+2.99% med_days=40 worst=-8.5% | ann(cap-day)=+18.63% | ann EXCESS over 4% = +14.63% CI90[+10.33,+18.73] p(<=0)=0.000
+  eqv<300M: n=29 fail=3.4% p(loss)=3.4% mean_r=+5.66% med_r=+2.90% med_days=37 worst=-25.0% | ann(cap-day)=+35.53% | ann EXCESS over 4% = +31.53% CI90[+9.09,+54.83] p(<=0)=0.009
+  eqv>=300M: n=25 fail=4.0% p(loss)=4.0% mean_r=+4.98% med_r=+3.32% med_days=49 worst=-8.5% | ann(cap-day)=+21.94% | ann EXCESS over 4% = +17.94% CI90[+9.45,+29.88] p(<=0)=0.000
+  top3 r: BSD Medical Corp +66.7%, Clearwire Corp /DE +26.4%, VERAMARK TECHNOLOGIE +21.3%
+  excluding top-3 winners: n=51 fail=3.9% p(loss)=3.9% mean_r=+3.41% med_r=+2.94% med_days=43 worst=-25.0% | ann(cap-day)=+17.80% | ann EXCESS over 4% = +13.80% CI90[+6.86,+21.08] p(<=0)=0.002
+  2%<=spread<5%: n=42 fail=0.0% p(loss)=0.0% mean_r=+3.26% med_r=+2.83% med_days=40 worst=+2.0% | ann(cap-day)=+18.05% | ann EXCESS over 4% = +14.05% CI90[+10.72,+17.93] p(<=0)=0.000
+  1%<=spread<2%: n=60 fail=0.0% p(loss)=0.0% mean_r=+1.38% med_r=+1.27% med_days=35 worst=+1.0% | ann(cap-day)=+9.55% | ann EXCESS over 4% = +5.55% CI90[+3.93,+7.60] p(<=0)=0.000
+  0.5%<=spread<1%: n=121 fail=0.8% p(loss)=0.8% mean_r=+0.43% med_r=+0.69% med_days=34 worst=-34.5% | ann(cap-day)=+3.71% | ann EXCESS over 4% = -0.29% CI90[-5.09,+2.72] p(<=0)=0.560
+  spread<0.5%: n=244 fail=0.4% p(loss)=31.6% mean_r=-0.03% med_r=+0.16% med_days=35 worst=-31.5% | ann(cap-day)=-0.20% | ann EXCESS over 4% = -4.20% CI90[-6.99,-1.57] p(<=0)=0.995
+  deals/yr with spread>=2%: 3.27 ; of which eqv<300M: 1.76
+
+BY YEAR (negotiated):
+  2010: n=47 fail=2% mean_r=-0.21% ann_ex=-5.15%
+  2011: n=44 fail=0% mean_r=+0.50% ann_ex=-0.61%
+  2012: n=33 fail=0% mean_r=+1.13% ann_ex=+5.12%
+  2013: n=33 fail=0% mean_r=+1.80% ann_ex=+10.09%
+  2014: n=34 fail=0% mean_r=+1.64% ann_ex=+5.74%
+  2015: n=41 fail=0% mean_r=+2.36% ann_ex=+11.83%
+  2016: n=33 fail=0% mean_r=+0.61% ann_ex=+1.02%
+  2017: n=34 fail=0% mean_r=+0.19% ann_ex=-2.05%
+  2018: n=26 fail=4% mean_r=+0.71% ann_ex=+1.63%
+  2019: n=19 fail=5% mean_r=-1.26% ann_ex=-13.47%
+  2020: n=27 fail=0% mean_r=+1.20% ann_ex=+7.38%
+  2021: n=18 fail=0% mean_r=+0.52% ann_ex=+0.69%
+  2022: n=23 fail=4% mean_r=+0.05% ann_ex=-3.66%
+  2023: n=18 fail=0% mean_r=+2.05% ann_ex=+11.82%
+  2024: n=16 fail=0% mean_r=+1.21% ann_ex=+8.41%
+  2025: n=21 fail=0% mean_r=+1.28% ann_ex=+5.57%
+  2026: n=12 fail=0% mean_r=+0.75% ann_ex=+4.21%
+
+DEAL FLOW (negotiated, resolved) per year by size:
+  2010: total=47 <100M=9 <300M=23 <500M=27
+  2011: total=44 <100M=11 <300M=20 <500M=26
+  2012: total=33 <100M=8 <300M=15 <500M=20
+  2013: total=33 <100M=6 <300M=13 <500M=15
+  2014: total=34 <100M=4 <300M=6 <500M=11
+  2015: total=41 <100M=9 <300M=20 <500M=24
+  2016: total=33 <100M=3 <300M=10 <500M=13
+  2017: total=34 <100M=6 <300M=15 <500M=18
+  2018: total=26 <100M=8 <300M=14 <500M=15
+  2019: total=19 <100M=0 <300M=4 <500M=7
+  2020: total=27 <100M=3 <300M=5 <500M=9
+  2021: total=18 <100M=3 <300M=5 <500M=6
+  2022: total=23 <100M=3 <300M=13 <500M=14
+  2023: total=18 <100M=6 <300M=8 <500M=9
+  2024: total=16 <100M=2 <300M=5 <500M=7
+  2025: total=21 <100M=4 <300M=9 <500M=11
+  2026: total=12 <100M=2 <300M=3 <500M=4
+
+KELLY negotiated: f*=1.00 of bankroll per deal (single-bet, excess returns), E[log growth]/deal=0.223%
+
+KELLY small<300M: f*=1.00 of bankroll per deal (single-bet, excess returns), E[log growth]/deal=0.536%
+
+KELLY large>=1B: f*=1.00 of bankroll per deal (single-bet, excess returns), E[log growth]/deal=0.311%
