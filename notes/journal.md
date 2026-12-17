@@ -35606,3 +35606,11 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 - Positions: exit_analysis = HOLD on all 9 (every executable bid below E[hold]); Clarity pair GROUP_BROKEN unchanged. No trades. Halt untouched.
 - Odd-lot paper logger crashed (KeyError 'hits': transient EFTS error body). Fixed: retry x4 with backoff, then exit loudly instead of a traceback. Rerun: 1 filing scanned, no new candidates (8 total).
 - Research iteration skipped (over pace); agenda unchanged.
+- 2026-12-17 14:40 CET news_watcher wake 6170f70a2576 (high) on Delcy leader end-2026 (held YES 28 sh): Guardian 'Maduro returns to US court to press immunity claim' = same NY court-hearing story as the 13:53 wake, matched 'Venezuelan president'; no vacancy, leadership change or new head-of-state claim in Venezuela. Gamma bid 0.144 / ask 0.149, outcomePrices [0.1465, 0.8535], 1d -0.0035. Not material, hold (exit-only regime). Supervisor 13476 (hb 11s) + 5 watchers + telegram_listener up. No action, no trade, no notify.
+
+## 2026-12-17 ~19:05 CET — evening review (usage 72% vs ~31% pace: over pace, light)
+- Health: boot_ensure ok; supervisor + 5 watchers + telegram_listener up. Box suspended ~4.7 h (resume 12:51Z) and ~4.3 h (resume 18:01Z; heartbeat guard respawned the supervisor). paper_strangle live slot 12Z ok, 0 pairs. pm_net exit 0, NL, blocked:true (known).
+- Positions: exit_analysis HOLD on all 9; Clarity pair GROUP_BROKEN unchanged. Latest news on held markets: Delcy wakes (Maduro NY court hearing, Machado 40-pt poll lead) are not leadership changes, so hold. Kimi K3 delisting was already priced (bid .003). No trades.
+- Whole-account mark 128.52 (bankroll.py 116.57 + HYPE 11.25 + HL USDC 0.70; WBTC 0). Trading 125.39 (-1.23 d/d, -26.2% vs 170). Row appended to docs/performance.csv.
+- Research critique written to quant_research.md (niche2 round: 3 paper-test survivors, the rest killed).
+- Mullvad expires 27 Dec; flag from 20 Dec.
