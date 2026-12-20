@@ -35672,3 +35672,8 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 
 ## 2026-12-20 ~09:00 CET — light run (usage over pace, reset Tue 22 Dec)
 - Health ok (boot_ensure, pm_net NL via proxy, loggers up), exit_analysis HOLD on all legs, no trades. Mullvad expires 27 Dec: flagged to Philipp.
+- 2026-12-20 09:00 CET news_watcher wake 20a78c7163e1 (high) on Delcy leader end-2026 (held YES 28 sh): NPR 'U.S. soldier convicted of fraud over Maduro raid bets' (matched 'Maduro') = duplicate coverage of the Dec 18 verdict on the Polymarket bet; no relevance to Delcy staying leader. Gamma bid 0.14 / ask 0.142, outcomePrices ["0.141", "0.859"]. Not material, hold (exit-only regime). Watchers/supervisor up. No action, no trade, no notify.
+- 2026-12-20 09:00 CET news_watcher wake 3399de386cb0 (high) on pedro-snchez-out-as-pm-of-spain-by-january-31-2027: Guardian story on activists urging outgoing government to clear migration backlog; no new info on resignation/PM change. Not material, hold. Watchers/supervisor up. No trade, no notify.
+
+## 2026-12-20 ~14:10 CET — light run (usage 77.3%, over pace, reset Tue 22 Dec)
+- Health ok (boot_ensure, supervisor+6 watchers, quake_watch, paper_strangle up), pm_net NL. exit_analysis HOLD on all legs, no trades, no research helper.
