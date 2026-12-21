@@ -35677,3 +35677,9 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 
 ## 2026-12-20 ~14:10 CET — light run (usage 77.3%, over pace, reset Tue 22 Dec)
 - Health ok (boot_ensure, supervisor+6 watchers, quake_watch, paper_strangle up), pm_net NL. exit_analysis HOLD on all legs, no trades, no research helper.
+- 2026-12-20 14:03 CET news_watcher wake e8fd4e40bafe (high) on Delcy leader end-2026 (held YES 28 sh): Spanish-language #EnVideo post, Delcy Rodríguez as Presidenta announcing La Guaira master plan project = routine government activity, still acting as leader; no thesis break. Not material, hold (exit-only regime). Supervisor + watchers up. No action, no trade, no notify.
+- 2026-12-20 14:03 CET news_watcher wake bb10275b5499 (high) on Kimi HLE >=55% (held YES 84.5, SELL 20@.25 resting): TradingView 'UK Cybersecurity Test Finds Open-Weight Kimi Model Performs on Par With Mythos 5' = duplicate of the cyber-test coverage of existing Kimi K3.1 Pro; no HLE or new Moonshot release. Not material, hold (exit-only), leave resting order. Supervisor + watchers up. No action, no trade, no notify.
+- 2026-12-20 19:03 CET news_watcher wake 6fa6b93a7a27 (high) on Kimi HLE >=55% (held YES 84.5, SELL 20@.25 resting): 'GitHub Copilot adopts Kimi K3.1 Pro' (BigG) = adoption news of existing model (46.44 on HLE), no new Moonshot release or HLE score. Not material, hold (exit-only), leave resting order. Supervisor + watchers up. No action, no trade, no notify.
+
+## 2026-12-21 ~09:00 CET — light run (usage ~77.5%, reset Tue 22 Dec 15:14)
+- Health ok (boot_ensure, supervisor + 6 watchers, quake_watch, paper_strangle up). exit_analysis: HOLD on all legs, no trades, no research helper (usage near pace, reset <2d).
