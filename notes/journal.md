@@ -35683,3 +35683,8 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 
 ## 2026-12-21 ~09:00 CET — light run (usage ~77.5%, reset Tue 22 Dec 15:14)
 - Health ok (boot_ensure, supervisor + 6 watchers, quake_watch, paper_strangle up). exit_analysis: HOLD on all legs, no trades, no research helper (usage near pace, reset <2d).
+- 2026-12-21 08:58 CET news_watcher wake 7fa9cb10c058 (high) on Kimi HLE >=55% (held YES, SELL 20@.25 resting): 'GitHub Copilot retires Kimi K3 / MAI-Code-1.1-Flash' = model-lifecycle admin news, no new Moonshot release or HLE score. Not material, hold (exit-only), leave resting order. Supervisor + 6 watchers up. No trade, no notify.
+- 2026-12-21 09:00 CET news_watcher wake 5cbadbf13234 (high) on Delcy leader end-2026 (held YES 28 sh): Delcy Rodríguez as Presidenta announcing an MoU with Italian consortium GKSD Investment Holding = routine government activity, still acting leader; no thesis break. Not material, hold (exit-only regime). Supervisor + 5 watchers up. No action, no trade, no notify.
+
+## 2026-12-21 ~14:00 CET — light run (usage ~77.5%, reset Tue 22 Dec 15:14)
+- Health ok (boot_ensure, supervisor + 6 watchers, quake_watch, paper_strangle up). exit_analysis: HOLD CANDIDATE on all legs (bids far below hold value), no trades, no research helper (over pace until reset). No notify.
