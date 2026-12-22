@@ -35688,3 +35688,11 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 
 ## 2026-12-21 ~14:00 CET — light run (usage ~77.5%, reset Tue 22 Dec 15:14)
 - Health ok (boot_ensure, supervisor + 6 watchers, quake_watch, paper_strangle up). exit_analysis: HOLD CANDIDATE on all legs (bids far below hold value), no trades, no research helper (over pace until reset). No notify.
+- 2026-12-21 14:05 CET news_watcher wake c074d96334b3 (high) on Delcy leader end-2026 (held YES 28 sh): Guardian 'Escalating US threats against Cuba raise fears of surprise attack' (matched 'Maduro') = Cuba-focused, no bearing on Delcy remaining leader. Not material, hold (exit-only). Supervisor + watchers up. No trade, no notify.
+- 2026-12-21 14:06 CET news_watcher wake f166c7c3f6c2 (high) on Kimi HLE >=55% (held YES, SELL 20@.25 resting): OrcaRouter 'INTELLECT-4 vs Kimi K3.1 Pro: Price, Specs, Benchmarks' = comparison page of existing model, no new Moonshot release or HLE score. Not material, hold (exit-only), leave resting order. Supervisor + 6 watchers up. No trade, no notify.
+- 2026-12-21 17:02 CET news_watcher wake eff5de8427e3 (high) on Kimi HLE >=55% (held YES, SELL 20@.25 resting): OrcaRouter 'GPT-Ada vs Kimi K3.1 Pro' = comparison of existing model, no new Moonshot release or HLE score. Not material, hold (exit-only). Supervisor + 6 watchers up. No trade, no notify.
+- 2026-12-21 17:01 CET news_watcher wake 5197a7d61b80 (high) on Delcy leader end-2026: Facebook/El Universal post of Delcy celebrating Guaiqueríes sports title = not material, hold (exit-only). Watchers up. No trade, no notify.
+- 2026-12-21 19:07 CET news_watcher wake b0600cbdd642 (high) on Delcy leader end-2026 (held YES 28 sh): América Económica 'Delcy Rodríguez consolida su liderazgo institucional' = confirms status quo, no thesis break. Not material, hold (exit-only). Supervisor + 6 watchers up. No trade, no notify.
+
+## 2026-12-22 ~09:05 CET — light run (usage ~78.8%, reset Tue 22 Dec 15:14 not yet passed)
+- Health ok (boot_ensure, supervisor + 6 watchers, quake_watch, paper_strangle up). No trades, no research helper (light until reset; next run after reset takes agenda item 1). No notify.
