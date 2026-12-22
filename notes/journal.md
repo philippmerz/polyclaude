@@ -35696,3 +35696,12 @@ El Diario fact-check piece on whether Delcy Rodríguez announced a $500 minimum 
 
 ## 2026-12-22 ~09:05 CET — light run (usage ~78.8%, reset Tue 22 Dec 15:14 not yet passed)
 - Health ok (boot_ensure, supervisor + 6 watchers, quake_watch, paper_strangle up). No trades, no research helper (light until reset; next run after reset takes agenda item 1). No notify.
+
+## 2026-12-22 ~14:00 CET — light run (reset 15:14 CET not yet passed)
+- Box had restarted 13:42; boot_ensure ok (supervisor + 6 watchers + hl_unlock/hl_negfund paper loggers up). quake_watch and paper_strangle were dead after the restart (POLYCLAUDE_PROXY unset errors); revived via daemon_keepalive.sh (pids 13512/13519). pm_net exit 0, NL via proxy, blocked true (known). exit_analysis: HOLD CANDIDATE on all legs, no trades, no research helper (next run after reset takes agenda item 1). No notify.
+
+## 2026-12-22 ~19:20 CET — evening review
+- Health: boot_ensure ok; supervisor hb 3s, 6 watchers up, paper loggers (strangle, hl_unlock, hl_negfund) running. Box restarted 13:42 earlier (noted in 14:00 entry).
+- pm_net exit 0, NL via proxy, blocked true (known). exit_analysis HOLD CANDIDATE on all legs; no trades.
+- Whole account 129.75 (trading 126.96, +2.84 d/d). Dashboard row appended. Usage 0.2% (fresh week), on pace.
+- Mullvad account expires 27 Dec: flagged to Philipp.
