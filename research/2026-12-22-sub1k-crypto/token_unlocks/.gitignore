@@ -1,0 +1,7 @@
+data/
+*.parquet
+*.pkl
+*.csv
+*.log
+*.json
+__pycache__/
