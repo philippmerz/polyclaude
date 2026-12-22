@@ -1,0 +1,114 @@
+{
+  "spec_version": "1.0.0",
+  "created_utc": "2026-12-22T10:30:00Z",
+  "owner": "Philipp Merz",
+  "mode": "zero_capital_paper_logger",
+  "venue": "Hyperliquid",
+  "api_endpoints": {
+    "hyperliquid_info": "https://api.hyperliquid.xyz/info",
+    "defillama_emissions_list": "https://defillama-datasets.llama.fi/emissionsProtocolsList",
+    "defillama_emissions_item": "https://defillama-datasets.llama.fi/emissions/{slug}",
+    "defillama_protocols": "https://api.llama.fi/protocols"
+  },
+  "security_constraints": {
+    "private_keys_used": false,
+    "trading_endpoints_used": false,
+    "llm_in_loop": false,
+    "vpn_required": false
+  },
+  "cost_model": {
+    "taker_fee_bps_per_side": 4.5,
+    "maker_fee_bps_per_side_shadow": 1.5,
+    "execution_fill_method": "live_l2Book_walk",
+    "funding_method": "exact_hourly_hl_fundingHistory"
+  },
+  "logger_1_pre_unlock_cliff_shorts": {
+    "script": "scripts/hl_unlock_paper.py",
+    "source_report": "research/2026-12-22-sub1k-crypto/token_unlocks/REPORT.md",
+    "universe": "All active (non-delisted) Hyperliquid perps matched to DefiLlama emissions schedules (excluding known bad slug velodrome-v3)",
+    "tiers": {
+      "primary": {
+        "min_pct_unlocked": 5
+      },
+      "secondary": {
+        "min_pct_unlocked": 3
+      }
+    },
+    "hedge": "1:1 equal-notional long BTC",
+    "paper_equity_usd": 1000,
+    "leg_sizing_pct_equity": 0.1,
+    "pilot_tranche_shadow_pct_equity": 0.05,
+    "max_concurrent_slots_per_tier": 5,
+    "entry_rule": "T-7d 00:00 UTC (entered during T-7d UTC day if ex-ante scheduled)",
+    "exit_rule": "T+0d 23:50-23:59 UTC (or delisting notice)",
+    "shadow_exit_rule": "T-1d 23:50 UTC",
+    "schedule_refresh_hours": 24,
+    "conflict_export_window_days": [
+      -8,
+      1
+    ],
+    "graduation_criteria": {
+      "min_events_or_days": "20 paper events or 90 days",
+      "max_realized_funding_drag_pct_per_event": 1.5,
+      "min_realized_net_taker_return_pct_per_event": 1.5,
+      "max_ex_ante_schedule_mismatches": 0,
+      "first_live_tranche_max_pct_equity": 5
+    }
+  },
+  "logger_2_pillar_1b_negfund_longs": {
+    "script": "scripts/hl_negfund_paper.py",
+    "source_report": "research/2026-12-22-sub1k-crypto/hl_alt_perps/REPORT.md",
+    "universe": {
+      "active_hl_perps_only": true,
+      "excluded_majors": [
+        "BTC",
+        "ETH",
+        "SOL"
+      ],
+      "min_trailing_7d_daily_volume_usd": 200000,
+      "max_live_l2_spread_bps": 15
+    },
+    "cadence": "4h UTC bar close (00:00, 04:00, 08:00, 12:00, 16:00, 20:00 UTC)",
+    "signal_formula": "ann_f4h = sum(4 hourly fundingRate prints in bar) * 6 * 365",
+    "variants": {
+      "primary_capped_filtered": {
+        "min_ann_f4h": -2,
+        "max_ann_f4h": -0.75,
+        "exclude_unlock_windows": true
+      },
+      "primary_capped_raw": {
+        "min_ann_f4h": -2,
+        "max_ann_f4h": -0.75,
+        "exclude_unlock_windows": false
+      },
+      "shadow_uncapped_filtered": {
+        "min_ann_f4h": null,
+        "max_ann_f4h": -0.75,
+        "exclude_unlock_windows": true
+      },
+      "shadow_uncapped_raw": {
+        "min_ann_f4h": null,
+        "max_ann_f4h": -0.75,
+        "exclude_unlock_windows": false
+      }
+    },
+    "hedge": "1:1 equal-notional short BTC",
+    "paper_equity_usd": 1000,
+    "leg_sizing_pct_equity": 0.05,
+    "max_concurrent_slots": 10,
+    "max_gross_leverage": 1,
+    "exit_rules": {
+      "funding_turn_positive": "ann_f4h > 0.0",
+      "max_hold_bars_4h": 42,
+      "max_hold_hours": 168,
+      "delisting_exit": true
+    },
+    "graduation_criteria": {
+      "min_days": 30,
+      "min_trades": 30,
+      "min_realized_net_taker_return_bps_per_trade": 20,
+      "funding_and_price_attribution_matches_backtest_sign": true,
+      "first_live_tranche_usd_per_leg": "25-50 (<=5% equity)"
+    }
+  }
+}
