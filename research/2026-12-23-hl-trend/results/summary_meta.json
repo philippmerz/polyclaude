@@ -1,0 +1,29 @@
+{
+  "n_variants": 28,
+  "sr_star_oos": 1.0947444014787315,
+  "sr_star_full": 0.5319048835933307,
+  "f_cov_top10": 0.9390547263681592,
+  "f_cov_top20": 0.9334577114427861,
+  "delisted_in_top10": [
+    "FTM",
+    "TON"
+  ],
+  "delisted_in_top20": [
+    "AI16Z",
+    "FTM",
+    "IP",
+    "LAUNCHCOIN",
+    "MKR",
+    "OM",
+    "TON",
+    "VINE"
+  ],
+  "panel_a_range": [
+    "2023-05-01",
+    "2026-12-21"
+  ],
+  "panel_b_range": [
+    "2024-09-10",
+    "2026-12-21"
+  ]
+}
