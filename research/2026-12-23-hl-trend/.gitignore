@@ -1,0 +1,6 @@
+data/
+*.pkl
+*.npz
+*.log
+__pycache__/
+*.pyc
