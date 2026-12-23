@@ -151,7 +151,9 @@ MANUAL_MAP: Dict[str, str] = {
 }
 
 REFRESH_TTL_SEC = 24 * 3600
-LOOP_SLEEP_SEC = 600  # 10 min
+LOOP_SLEEP_SEC = 600  # 10 min between full cycles
+HEARTBEAT_SEC = 60    # write heartbeat every 60s & detect box suspend/resume wall-clock jumps
+MAX_ENTRY_CATCHUP_DAYS = 1  # catch up missed entry_date if box slept all of T-7d UTC day (strictly tagged)
 MAX_SLOTS = 5
 LEG_PCT = 0.10
 PILOT_LEG_PCT = 0.05
@@ -734,13 +736,20 @@ def step_portfolios(state: Dict[str, Any], hl_univ: Dict[str, Dict[str, Any]]) -
 
         entered_keys = set(port.get("entered_event_keys") or [])
         open_coins = {p["coin"] for p in open_pos.values()}
-        candidates = [
-            e for e in (state.get("upcoming_events") or [])
-            if e["pct_unlocked"] >= min_pct
-            and e["entry_date"] == today_str
-            and e["event_key"] not in entered_keys
-            and e["hl_coin"] not in open_coins
-        ]
+        missed_logged = set(port.get("missed_entry_keys") or [])
+        candidates = []
+        for e in (state.get("upcoming_events") or []):
+            if e["pct_unlocked"] < min_pct or e["event_key"] in entered_keys or e["hl_coin"] in open_coins:
+                continue
+            ev_entry_d = date.fromisoformat(e["entry_date"])
+            ev_exit_d = date.fromisoformat(e["exit_date"])
+            today_d = now.date()
+            if ev_entry_d <= today_d <= ev_entry_d + timedelta(days=MAX_ENTRY_CATCHUP_DAYS) and today_d < ev_exit_d:
+                candidates.append(e)
+            elif today_d > ev_entry_d + timedelta(days=MAX_ENTRY_CATCHUP_DAYS) and today_d <= ev_exit_d and e["event_key"] not in missed_logged:
+                missed_logged.add(e["event_key"])
+                log(f"[{p_name}] WARN: missed entry window for {e['event_key']} (entry_date={e['entry_date']}, today={today_str})")
+        port["missed_entry_keys"] = sorted(missed_logged)
         candidates.sort(key=lambda x: -x["pct_unlocked"])
 
         for ev in candidates:
@@ -756,6 +765,15 @@ def step_portfolios(state: Dict[str, Any], hl_univ: Dict[str, Dict[str, Any]]) -
                 log(f"[{p_name}] Skipping entry {ev['event_key']}: L2 book fill not ok")
                 continue
 
+            sched_entry_dt = datetime.fromisoformat(ev["entry_date"] + "T00:00:00+00:00")
+            entry_delay_sec = round(max(0.0, (now - sched_entry_dt).total_seconds()), 1)
+            if today_str == ev["entry_date"] and entry_delay_sec <= 3600.0:
+                entry_mode = "on_time"
+            elif today_str == ev["entry_date"]:
+                entry_mode = "same_day_delayed"
+            else:
+                entry_mode = "late_catchup"
+
             notional_100 = round(float(port["equity_usd"]) * LEG_PCT, 2)
             notional_50 = round(float(port["pilot_equity_usd"]) * PILOT_LEG_PCT, 2)
             pos = {
@@ -770,6 +788,9 @@ def step_portfolios(state: Dict[str, Any], hl_univ: Dict[str, Dict[str, Any]]) -
                 "tier": ev["tier"],
                 "entry_ts": C.utc_iso(now),
                 "entry_ms": now_ms,
+                "scheduled_entry_iso": ev["entry_date"] + "T00:00:00Z",
+                "entry_delay_sec": entry_delay_sec,
+                "entry_mode": entry_mode,
                 "notional_100": notional_100,
                 "notional_50": notional_50,
                 "entry_coin_snap": c_snap,
@@ -788,6 +809,9 @@ def step_portfolios(state: Dict[str, Any], hl_univ: Dict[str, Dict[str, Any]]) -
             C.append_jsonl(TRADES_PATH, {
                 "action": "entry",
                 "ts": C.utc_iso(now),
+                "scheduled_entry_iso": ev["entry_date"] + "T00:00:00Z",
+                "entry_delay_sec": entry_delay_sec,
+                "entry_mode": entry_mode,
                 "portfolio": p_name,
                 "event_key": ev["event_key"],
                 "coin": coin,
@@ -802,7 +826,7 @@ def step_portfolios(state: Dict[str, Any], hl_univ: Dict[str, Dict[str, Any]]) -
                 "btc_spread_bps": round(b_snap["spread_bps"], 3),
             })
             log(
-                f"[{p_name}] ENTER SHORT {coin} / LONG BTC ({ev['event_key']}, "
+                f"[{p_name}] ENTER SHORT {coin} / LONG BTC ({ev['event_key']}, mode={entry_mode}, delay={entry_delay_sec}s, "
                 f"pct_unlocked={ev['pct_unlocked']:.2f}%, notional=USD {notional_100:.2f}, "
                 f"coin_spr={c_snap['spread_bps']:.1f}bps)"
             )
@@ -811,6 +835,8 @@ def step_portfolios(state: Dict[str, Any], hl_univ: Dict[str, Dict[str, Any]]) -
 def run_cycle(force_refresh: bool = False) -> Dict[str, Any]:
     C.ensure_dirs()
     state = load_state()
+    state["last_heartbeat"] = C.utc_iso()
+    C.atomic_write_json(STATE_PATH, state)
     hl_univ = C.fetch_hl_universe()
     refresh_defillama_schedules(state, hl_univ, force=force_refresh)
     step_portfolios(state, hl_univ)
@@ -857,15 +883,42 @@ def main() -> None:
         signal.signal(signal.SIGTERM, _handle_sig)
         signal.signal(signal.SIGINT, _handle_sig)
         log("Starting hl_unlock_paper daemon (zero-capital read-only logger).")
+        last_cycle_wall = 0.0
+        last_cycle_day = None
         while not _STOP:
-            try:
-                run_cycle(force_refresh=False)
-            except Exception as e:
-                log(f"ERROR in cycle: {e!r}")
-            for _ in range(LOOP_SLEEP_SEC):
+            now_wall = time.time()
+            today_day = C.utc_now().date().isoformat()
+            wall_jump = (last_cycle_wall > 0.0) and ((now_wall - last_cycle_wall) >= LOOP_SLEEP_SEC)
+            day_changed = (last_cycle_day is not None) and (today_day != last_cycle_day)
+            if last_cycle_wall == 0.0 or wall_jump or day_changed:
+                if day_changed:
+                    log(f"UTC day rollover detected ({last_cycle_day} -> {today_day}); running cycle immediately.")
+                try:
+                    run_cycle(force_refresh=False)
+                    last_cycle_wall = time.time()
+                    last_cycle_day = C.utc_now().date().isoformat()
+                except Exception as e:
+                    log(f"ERROR in cycle: {e!r}")
+                    last_cycle_wall = time.time()
+            # Sleep in 1s ticks; detect box suspend/resume wall-clock jump >30s and update heartbeat every 60s
+            prev_tick = time.time()
+            for tick in range(HEARTBEAT_SEC):
                 if _STOP:
                     break
                 time.sleep(1)
+                cur_tick = time.time()
+                if (cur_tick - prev_tick) > 30.0:
+                    log(f"Box resume / clock jump detected (+{cur_tick - prev_tick:.1f}s); waking cycle check.")
+                    last_cycle_wall = 0.0
+                    break
+                prev_tick = cur_tick
+            if not _STOP and last_cycle_wall > 0.0:
+                try:
+                    st = load_state()
+                    st["last_heartbeat"] = C.utc_iso()
+                    C.atomic_write_json(STATE_PATH, st)
+                except Exception as e:
+                    log(f"ERROR updating heartbeat: {e!r}")
         log("Stopped cleanly.")
         return
     print("Usage: hl_unlock_paper.py {start|once|status}", file=sys.stderr)
