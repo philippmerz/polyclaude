@@ -41,7 +41,11 @@ LEG_PCT = 0.05
 MAX_SLOTS = 10
 MAX_HOLD_BARS = 42  # 168h
 BAR_MS = 4 * 3600 * 1000
-VOL_CACHE_TTL_SEC = 4 * 3600
+VOL_CACHE_TTL_SEC = 24 * 3600  # day-aligned UTC cache; refreshed once per UTC day or when incomplete
+LIVE_GRACE_SEC = 600.0  # <=10 min past bar close counts as "live"; otherwise "delayed" or "backfill"
+MAX_CATCHUP_BARS = 18   # cap missed-bar catchup at 72h to avoid hammering API after long outages
+BACKFILL_EXIT_SLIP_BPS = 5.0  # conservative per-leg slip proxy for historical candle_backfill exits
+FUNDING_BOUNDARY_MS = 5000    # HL prints funding at HH:00:00.0xxZ; skip prior bar boundary print
 
 VARIANTS: Dict[str, Dict[str, Any]] = {
     "primary_capped_filtered": {"min_ann": -2.00, "max_ann": -0.75, "exclude_unlock": True},
@@ -87,6 +91,9 @@ def load_state() -> Dict[str, Any]:
         "last_bar_end_ms": 0,
         "last_bar_end_iso": None,
         "vol7d_cache_epoch": 0,
+        "vol7d_cache_day": None,
+        "vol7d_cache_complete": False,
+        "vol7d_failed_coins": [],
         "vol7d_cache": {},
         "last_scan_summary": {},
         "variants": {k: _new_variant_state() for k in VARIANTS},
@@ -98,55 +105,141 @@ def last_completed_4h_bar_end_ms(now_ms: Optional[int] = None) -> int:
     return (t // BAR_MS) * BAR_MS
 
 
-def _fetch_coin_7d_avg_vol(coin: str, end_ms: int) -> Tuple[str, float]:
-    time.sleep(0.12)
-    start_ms = end_ms - 8 * 86400 * 1000
+def get_pending_bar_ends(last_bar_end_ms: int, latest_bar_end_ms: int) -> List[int]:
+    """Return BAR_MS-aligned bar closes in (last_bar_end_ms, latest_bar_end_ms], oldest first."""
+    if latest_bar_end_ms <= last_bar_end_ms:
+        return []
+    if last_bar_end_ms <= 0:
+        return [latest_bar_end_ms]
+    # Align start to the next 4h boundary strictly after last_bar_end_ms
+    first = ((last_bar_end_ms // BAR_MS) + 1) * BAR_MS
+    bars: List[int] = []
+    cur = first
+    while cur <= latest_bar_end_ms:
+        bars.append(cur)
+        cur += BAR_MS
+    if len(bars) > MAX_CATCHUP_BARS:
+        bars = bars[-MAX_CATCHUP_BARS:]
+    return bars
+
+
+def _fetch_bar_close_px(coin: str, bar_end_ms: int) -> Optional[float]:
+    """Fetch historical 1h candle close at/immediately before bar_end_ms (for backfill exits only)."""
     try:
         rows = C.hl_post({
             "type": "candleSnapshot",
-            "req": {"coin": coin, "interval": "1d", "startTime": start_ms, "endTime": end_ms},
-        }, retries=3, timeout=15.0)
+            "req": {"coin": coin, "interval": "1h", "startTime": bar_end_ms - 3 * 3600 * 1000, "endTime": bar_end_ms + 60_000},
+        }, retries=4, timeout=15.0)
         if not rows:
-            return coin, 0.0
-        # Use up to last 7 candles; volume in candleSnapshot is base volume -> multiply by close
+            return None
+        # Pick the last candle whose close time <= bar_end_ms + 60s (or open time < bar_end_ms)
+        eligible = [r for r in rows if int(r.get("t", 0)) < bar_end_ms]
+        pick = eligible[-1] if eligible else rows[-1]
+        px = float(pick.get("c") or 0.0)
+        return px if px > 0 else None
+    except Exception:
+        return None
+
+
+def _fetch_coin_7d_avg_vol(coin: str, day_start_ms: int, pause_sec: float = 0.22) -> Tuple[str, float, bool]:
+    """Fetch trailing 7 COMPLETED UTC daily candles (t < day_start_ms). Returns (coin, avg_usd_vol, ok)."""
+    time.sleep(pause_sec)
+    start_ms = day_start_ms - 8 * 86400 * 1000
+    try:
+        rows = C.hl_post({
+            "type": "candleSnapshot",
+            "req": {"coin": coin, "interval": "1d", "startTime": start_ms, "endTime": day_start_ms},
+        }, retries=5, timeout=20.0)
+        if not isinstance(rows, list):
+            return coin, 0.0, False
+        # Deterministic: strictly completed UTC days (open timestamp < today's 00:00Z)
+        completed = [r for r in rows if int(r.get("t") or 0) < day_start_ms]
+        if not completed:
+            return coin, 0.0, True
         vols = []
-        for r in rows[-7:]:
+        for r in completed[-7:]:
             v_base = float(r.get("v") or 0.0)
             c_px = float(r.get("c") or 0.0)
             vols.append(v_base * c_px)
-        return coin, (sum(vols) / len(vols)) if vols else 0.0
+        return coin, (sum(vols) / len(vols)) if vols else 0.0, True
     except Exception:
-        return coin, 0.0
+        return coin, 0.0, False
 
 
-def refresh_vol7d_cache(state: Dict[str, Any], hl_univ: Dict[str, Dict[str, Any]], now_ms: int) -> Dict[str, float]:
-    now_epoch = time.time()
-    cache: Dict[str, float] = state.get("vol7d_cache") or {}
-    if cache and (now_epoch - float(state.get("vol7d_cache_epoch") or 0)) < VOL_CACHE_TTL_SEC:
-        return cache
+def refresh_vol7d_cache(state: Dict[str, Any], hl_univ: Dict[str, Dict[str, Any]], bar_end_ms: int) -> Tuple[Dict[str, float], Dict[str, Any]]:
+    """Deterministic UTC-day-aligned vol7d cache. Never overwrites valid cached values with failed fetches."""
+    bar_dt = datetime.fromtimestamp(bar_end_ms / 1000.0, tz=timezone.utc)
+    day_str = bar_dt.strftime("%Y-%m-%d")
+    day_start_ms = int(datetime(bar_dt.year, bar_dt.month, bar_dt.day, tzinfo=timezone.utc).timestamp() * 1000)
 
-    # Pre-filter: only query 1d candles for active non-major coins with dayNtlVlm >= $50k
-    # (coins with <$50k today can still be checked if previously in cache or open)
+    prev_cache: Dict[str, float] = dict(state.get("vol7d_cache") or {})
+    prev_day = state.get("vol7d_cache_day")
+    prev_failed: List[str] = list(state.get("vol7d_failed_coins") or [])
+    prev_complete = bool(state.get("vol7d_cache_complete", False))
+
+    # Already cleanly refreshed for this UTC day (and complete) -> reuse deterministically
+    if prev_cache and prev_day == day_str and prev_complete:
+        meta = {"vol7d_day": day_str, "vol7d_complete": True, "vol7d_failed": 0, "vol7d_cached_reuse": True}
+        return prev_cache, meta
+
     open_coins: Set[str] = set()
     for v in (state.get("variants") or {}).values():
         open_coins.update((v.get("open_positions") or {}).keys())
 
-    candidates = [
+    all_candidates = sorted([
         c for c, info in hl_univ.items()
         if not info["is_delisted"]
         and c not in EXCLUDED_MAJORS
-        and (info["day_ntl_vlm"] >= 50_000.0 or c in open_coins)
-    ]
-    new_cache: Dict[str, float] = {}
-    with ThreadPoolExecutor(max_workers=3) as ex:
-        futs = [ex.submit(_fetch_coin_7d_avg_vol, c, now_ms) for c in candidates]
-        for fut in as_completed(futs):
-            coin, avg_v = fut.result()
-            new_cache[coin] = round(avg_v, 2)
+        and (info["day_ntl_vlm"] >= 50_000.0 or c in open_coins or c in prev_cache)
+    ])
 
+    # If same UTC day but prior refresh was incomplete, only retry previously failed/missing coins
+    if prev_day == day_str and prev_cache and not prev_complete:
+        to_fetch = sorted(set(prev_failed) | {c for c in all_candidates if c not in prev_cache})
+    else:
+        to_fetch = all_candidates
+
+    new_cache: Dict[str, float] = dict(prev_cache)
+    failed: List[str] = []
+
+    if to_fetch:
+        with ThreadPoolExecutor(max_workers=2) as ex:
+            futs = [ex.submit(_fetch_coin_7d_avg_vol, c, day_start_ms, 0.22) for c in to_fetch]
+            for fut in as_completed(futs):
+                coin, avg_v, ok = fut.result()
+                if ok:
+                    new_cache[coin] = round(avg_v, 2)
+                else:
+                    failed.append(coin)
+
+        # Gentle sequential retry pass for any transient rate-limit failures
+        if failed:
+            still_failed: List[str] = []
+            for coin in sorted(failed):
+                time.sleep(0.6)
+                c_out, avg_v, ok = _fetch_coin_7d_avg_vol(coin, day_start_ms, pause_sec=0.0)
+                if ok:
+                    new_cache[c_out] = round(avg_v, 2)
+                else:
+                    still_failed.append(coin)
+            failed = still_failed
+
+    complete = len(failed) == 0
     state["vol7d_cache"] = new_cache
-    state["vol7d_cache_epoch"] = now_epoch
-    return new_cache
+    state["vol7d_cache_epoch"] = time.time()
+    state["vol7d_cache_day"] = day_str
+    state["vol7d_cache_complete"] = complete
+    state["vol7d_failed_coins"] = sorted(failed)
+    if failed:
+        log(f"WARN: vol7d refresh for {day_str} incomplete: {len(failed)} failed coins ({failed[:8]}); preserving prior values & will retry next bar.")
+    meta = {
+        "vol7d_day": day_str,
+        "vol7d_complete": complete,
+        "vol7d_failed": len(failed),
+        "vol7d_fetched": len(to_fetch),
+        "vol7d_cached_reuse": False,
+    }
+    return new_cache, meta
 
 
 def _fetch_bar_funding(coin: str, bar_start_ms: int, bar_end_ms: int) -> Tuple[str, Optional[float], int, List[Dict[str, Any]]]:
@@ -159,8 +252,8 @@ def _fetch_bar_funding(coin: str, bar_start_ms: int, bar_end_ms: int) -> Tuple[s
     """
     time.sleep(0.12)
     try:
-        rows = C.fetch_funding_history(coin, bar_start_ms + 1, bar_end_ms + 5000)
-        bar_rows = [r for r in rows if bar_start_ms < r["time"] <= bar_end_ms + 5000]
+        rows = C.fetch_funding_history(coin, bar_start_ms + FUNDING_BOUNDARY_MS, bar_end_ms + FUNDING_BOUNDARY_MS)
+        bar_rows = [r for r in rows if (bar_start_ms + FUNDING_BOUNDARY_MS) < r["time"] <= (bar_end_ms + FUNDING_BOUNDARY_MS)]
         if not bar_rows:
             return coin, None, 0, []
         f4h = sum(r["fundingRate"] for r in bar_rows)
@@ -205,7 +298,12 @@ def _accrue_funding_for_pos(
         pos["last_funding_ms_btc"] = new_b
 
 
-def evaluate_bar(state: Dict[str, Any], bar_end_ms: int, dry_skip_if_done: bool = True) -> Dict[str, Any]:
+def evaluate_bar(
+    state: Dict[str, Any],
+    bar_end_ms: int,
+    dry_skip_if_done: bool = True,
+    is_backfill: bool = False,
+) -> Dict[str, Any]:
     if dry_skip_if_done and int(state.get("last_bar_end_ms") or 0) >= bar_end_ms:
         return state
 
@@ -214,9 +312,22 @@ def evaluate_bar(state: Dict[str, Any], bar_end_ms: int, dry_skip_if_done: bool 
     bar_end_iso = datetime.fromtimestamp(bar_end_ms / 1000.0, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     now = C.utc_now()
     now_ms = C.utc_ms(now)
+    delay_sec = round(max(0.0, (now_ms - bar_end_ms) / 1000.0), 1)
+    if is_backfill:
+        bar_mode = "backfill"
+    elif delay_sec <= LIVE_GRACE_SEC:
+        bar_mode = "live"
+    else:
+        bar_mode = "delayed"
+    # Accrue funding strictly up to bar close on backfill bars so subsequent bars don't double-count/skip
+    accrue_until_ms = (bar_end_ms + FUNDING_BOUNDARY_MS) if is_backfill else now_ms
+
+    # Keep heartbeat fresh before potentially long API scan
+    state["last_heartbeat"] = C.utc_iso(now)
+    C.atomic_write_json(STATE_PATH, state)
 
     hl_univ = C.fetch_hl_universe()
-    vol7d = refresh_vol7d_cache(state, hl_univ, bar_end_ms)
+    vol7d, vol_meta = refresh_vol7d_cache(state, hl_univ, bar_end_ms)
     unlock_info = C.load_unlock_active_windows()
     unlock_coins: Set[str] = set(unlock_info.get("active_coins") or [])
 
@@ -266,12 +377,13 @@ def evaluate_bar(state: Dict[str, Any], bar_end_ms: int, dry_skip_if_done: bool 
     # sorting by most negative within variant bounds prioritizes strongest funding carry).
     raw_entry_cands.sort(key=lambda x: x[1])
 
-    # Check L2 spread <= 15 bps for entry candidates once
+    # Check L2 spread <= 15 bps for entry candidates once (skipped on historical backfill bars)
     cand_l2_ok: Dict[str, Dict[str, Any]] = {}
-    for c, _ann in raw_entry_cands:
-        snap = get_l2(c, "buy")
-        if snap.get("ok") and float(snap.get("spread_bps") or 999.0) <= MAX_SPREAD_BPS:
-            cand_l2_ok[c] = snap
+    if not is_backfill:
+        for c, _ann in raw_entry_cands:
+            snap = get_l2(c, "buy")
+            if snap.get("ok") and float(snap.get("spread_bps") or 999.0) <= MAX_SPREAD_BPS:
+                cand_l2_ok[c] = snap
 
     # Process each variant portfolio
     entries_this_bar: List[Dict[str, Any]] = []
@@ -285,14 +397,14 @@ def evaluate_bar(state: Dict[str, Any], bar_end_ms: int, dry_skip_if_done: bool 
         to_close: List[Tuple[str, str]] = []
         for coin, pos in list(open_pos.items()):
             pos["bars_held"] = int(pos.get("bars_held", 0)) + 1
-            # Fetch full funding from last_funding_ms to now_ms if needed (in case of downtime), else use bar rows
+            # Fetch full funding from last_funding_ms to accrue_until_ms if needed (in case of downtime), else use bar rows
             alt_r = rows_map.get(coin) or []
-            if now_ms - int(pos.get("last_funding_ms_alt", pos["entry_ms"])) > BAR_MS + 3600_000:
-                alt_r = C.fetch_funding_history(coin, int(pos["last_funding_ms_alt"]), now_ms)
+            if accrue_until_ms - int(pos.get("last_funding_ms_alt", pos["entry_ms"])) > BAR_MS + 3600_000:
+                alt_r = C.fetch_funding_history(coin, int(pos["last_funding_ms_alt"]), accrue_until_ms)
             btc_r = btc_rows
-            if now_ms - int(pos.get("last_funding_ms_btc", pos["entry_ms"])) > BAR_MS + 3600_000:
-                btc_r = C.fetch_funding_history("BTC", int(pos["last_funding_ms_btc"]), now_ms)
-            _accrue_funding_for_pos(pos, alt_r, btc_r, now_ms)
+            if accrue_until_ms - int(pos.get("last_funding_ms_btc", pos["entry_ms"])) > BAR_MS + 3600_000:
+                btc_r = C.fetch_funding_history("BTC", int(pos["last_funding_ms_btc"]), accrue_until_ms)
+            _accrue_funding_for_pos(pos, alt_r, btc_r, accrue_until_ms)
 
             info = hl_univ.get(coin)
             is_delisted = (info is None) or bool(info.get("is_delisted", False))
@@ -309,16 +421,9 @@ def evaluate_bar(state: Dict[str, Any], bar_end_ms: int, dry_skip_if_done: bool 
             pos = open_pos.pop(coin)
             info = hl_univ.get(coin) or {}
             btc_info = hl_univ.get("BTC") or {}
-            try:
-                a_out = get_l2(coin, "sell")
-            except Exception:
-                a_out = {"ok": False}
-            b_out = get_l2("BTC", "buy")
 
             a_mid_in = float(pos["entry_alt_snap"]["mid"])
             b_mid_in = float(pos["entry_btc_snap"]["mid"])
-            a_mid_out = float(a_out.get("mid") or info.get("mark_px") or a_mid_in)
-            b_mid_out = float(b_out.get("mid") or btc_info.get("mark_px") or b_mid_in)
 
             def _vwap50(snap: Dict[str, Any], fb: float) -> float:
                 f = (snap.get("fills") or {}).get("50") or {}
@@ -326,8 +431,29 @@ def evaluate_bar(state: Dict[str, Any], bar_end_ms: int, dry_skip_if_done: bool 
 
             a_in_50 = _vwap50(pos["entry_alt_snap"], a_mid_in)
             b_in_50 = _vwap50(pos["entry_btc_snap"], b_mid_in)
-            a_out_50 = _vwap50(a_out, a_mid_out)
-            b_out_50 = _vwap50(b_out, b_mid_out)
+
+            if is_backfill:
+                # Historical missed-bar exit: use exact 1h candle close at bar_end_ms + conservative slip proxy
+                a_px = _fetch_bar_close_px(coin, bar_end_ms)
+                b_px = _fetch_bar_close_px("BTC", bar_end_ms)
+                a_mid_out = float(a_px or info.get("mark_px") or a_mid_in)
+                b_mid_out = float(b_px or btc_info.get("mark_px") or b_mid_in)
+                slip_frac = BACKFILL_EXIT_SLIP_BPS / 10000.0
+                # Selling long alt -> worse price down; buying short BTC -> worse price up
+                a_out_50 = a_mid_out * (1.0 - slip_frac)
+                b_out_50 = b_mid_out * (1.0 + slip_frac)
+                exit_fill_source = "candle_backfill"
+            else:
+                try:
+                    a_out = get_l2(coin, "sell")
+                except Exception:
+                    a_out = {"ok": False}
+                b_out = get_l2("BTC", "buy")
+                a_mid_out = float(a_out.get("mid") or info.get("mark_px") or a_mid_in)
+                b_mid_out = float(b_out.get("mid") or btc_info.get("mark_px") or b_mid_in)
+                a_out_50 = _vwap50(a_out, a_mid_out)
+                b_out_50 = _vwap50(b_out, b_mid_out)
+                exit_fill_source = "live_l2"
 
             # Long Alt + Short BTC
             a_ret_mid = C.compute_leg_price_return("long", a_mid_in, a_mid_out)
@@ -363,6 +489,10 @@ def evaluate_bar(state: Dict[str, Any], bar_end_ms: int, dry_skip_if_done: bool 
                 "action": "exit",
                 "ts": C.utc_iso(now),
                 "bar_end_iso": bar_end_iso,
+                "bar_mode": bar_mode,
+                "delay_sec": delay_sec,
+                "fill_source": exit_fill_source,
+                "backfill_slip_bps": BACKFILL_EXIT_SLIP_BPS if is_backfill else 0.0,
                 "variant": v_name,
                 "coin": coin,
                 "reason": reason,
@@ -384,7 +514,9 @@ def evaluate_bar(state: Dict[str, Any], bar_end_ms: int, dry_skip_if_done: bool 
             C.append_jsonl(TRADES_PATH, rec)
             exits_this_bar.append(rec)
 
-        # 2. Check entries
+        # 2. Check entries (skipped on historical backfill bars to keep live L2 OOS entries pure)
+        if is_backfill:
+            continue
         for coin, ann_val in raw_entry_cands:
             if len(open_pos) >= MAX_SLOTS:
                 break
@@ -407,6 +539,9 @@ def evaluate_bar(state: Dict[str, Any], bar_end_ms: int, dry_skip_if_done: bool 
                 "entry_ts": C.utc_iso(now),
                 "entry_ms": now_ms,
                 "entry_bar_end_ms": bar_end_ms,
+                "entry_bar_mode": bar_mode,
+                "entry_delay_sec": delay_sec,
+                "entry_fill_source": "live_l2",
                 "entry_ann_f4h": round(ann_val, 6),
                 "in_unlock_window": in_ul,
                 "notional_usd": notional,
@@ -425,6 +560,9 @@ def evaluate_bar(state: Dict[str, Any], bar_end_ms: int, dry_skip_if_done: bool 
                 "action": "entry",
                 "ts": C.utc_iso(now),
                 "bar_end_iso": bar_end_iso,
+                "bar_mode": bar_mode,
+                "delay_sec": delay_sec,
+                "fill_source": "live_l2",
                 "variant": v_name,
                 "coin": coin,
                 "ann_f4h": round(ann_val, 6),
@@ -448,7 +586,8 @@ def evaluate_bar(state: Dict[str, Any], bar_end_ms: int, dry_skip_if_done: bool 
             "in_capped_band": (-2.00 <= ann <= -0.75),
             "in_unlock_window": (c in unlock_coins),
             "spread_bps": round(l2_cache[(c, "buy")]["spread_bps"], 2) if (c, "buy") in l2_cache and "spread_bps" in l2_cache[(c, "buy")] else None,
-            "passed_spread": (c in cand_l2_ok),
+            "passed_spread": (c in cand_l2_ok) if not is_backfill else None,
+            "skipped_entry_backfill": is_backfill,
             "vol_7d_avg_usd": vol7d.get(c),
         }
         for c, ann in raw_entry_cands
@@ -457,8 +596,11 @@ def evaluate_bar(state: Dict[str, Any], bar_end_ms: int, dry_skip_if_done: bool 
         "ts": C.utc_iso(now),
         "bar_end_ms": bar_end_ms,
         "bar_end_iso": bar_end_iso,
+        "bar_mode": bar_mode,
+        "delay_sec": delay_sec,
         "elapsed_sec": round(time.time() - t0, 2),
         "qualifying_universe": len(qualifying),
+        **vol_meta,
         "funding_fetched": len(ann_map),
         "unlock_window_coins": sorted(unlock_coins),
         "n_signals_le_neg75": len(raw_entry_cands),
@@ -476,9 +618,10 @@ def evaluate_bar(state: Dict[str, Any], bar_end_ms: int, dry_skip_if_done: bool 
     C.atomic_write_json(STATE_PATH, state)
 
     log(
-        f"Bar {bar_end_iso} done in {bar_rec['elapsed_sec']}s: "
-        f"univ={len(qualifying)}, sigs<= -75%={len(raw_entry_cands)} "
-        f"(capped={bar_rec['n_signals_capped']}), entries={len(entries_this_bar)}, exits={len(exits_this_bar)}"
+        f"Bar {bar_end_iso} [{bar_mode}, delay={delay_sec}s] done in {bar_rec['elapsed_sec']}s: "
+        f"univ={len(qualifying)} (vol_ok={vol_meta.get('vol7d_complete')}, fail={vol_meta.get('vol7d_failed', 0)}), "
+        f"sigs<= -75%={len(raw_entry_cands)} (capped={bar_rec['n_signals_capped']}), "
+        f"entries={len(entries_this_bar)}, exits={len(exits_this_bar)}"
     )
     return state
 
@@ -500,7 +643,9 @@ def print_status() -> None:
     print(f"Spec SHA256: {s.get('spec_sha256')}")
     summary = s.get("last_scan_summary") or {}
     print(
-        f"Last scan: qualifying_univ={summary.get('qualifying_universe')}, "
+        f"Last scan: mode={summary.get('bar_mode', 'legacy')}, delay={summary.get('delay_sec')}s, "
+        f"qualifying_univ={summary.get('qualifying_universe')} (vol_day={s.get('vol7d_cache_day')}, "
+        f"vol_complete={s.get('vol7d_cache_complete')}, vol_fail={len(s.get('vol7d_failed_coins') or [])}), "
         f"sigs<=-75%={summary.get('n_signals_le_neg75')} (capped={summary.get('n_signals_capped')})"
     )
     for v_name, v_st in (s.get("variants") or {}).items():
@@ -538,10 +683,18 @@ def main() -> None:
             try:
                 state = load_state()
                 now_ms = C.utc_ms()
-                bar_end_ms = last_completed_4h_bar_end_ms(now_ms)
-                # Wait 45s past bar close so HL hourly funding print is finalized
-                if bar_end_ms > int(state.get("last_bar_end_ms") or 0) and (now_ms - bar_end_ms) >= 45_000:
-                    evaluate_bar(state, bar_end_ms, dry_skip_if_done=True)
+                latest_bar_end_ms = last_completed_4h_bar_end_ms(now_ms)
+                last_done_ms = int(state.get("last_bar_end_ms") or 0)
+                pending = get_pending_bar_ends(last_done_ms, latest_bar_end_ms)
+                # Wait 45s past the newest bar close so HL hourly funding print is finalized
+                if pending and (pending[-1] < latest_bar_end_ms or (now_ms - latest_bar_end_ms) >= 45_000):
+                    if len(pending) > 1:
+                        log(f"Detected {len(pending) - 1} missed 4h bar(s) after suspend/outage; catching up oldest-first.")
+                    for idx, b_ms in enumerate(pending):
+                        if _STOP:
+                            break
+                        is_bf = (b_ms < latest_bar_end_ms)
+                        evaluate_bar(state, b_ms, dry_skip_if_done=True, is_backfill=is_bf)
                 else:
                     # Update heartbeat every loop so supervisor/status knows daemon is alive
                     state["last_heartbeat"] = C.utc_iso()
