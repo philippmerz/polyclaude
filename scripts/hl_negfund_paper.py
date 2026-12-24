@@ -663,6 +663,66 @@ def print_status() -> None:
                 f"capped={sg['in_capped_band']} unlock_conflict={sg['in_unlock_window']} "
                 f"spr={sg['spread_bps']}bps pass={sg['passed_spread']}"
             )
+    _print_mode_audit()
+
+
+def _print_mode_audit() -> None:
+    """Read-only breakdown separating live vs delayed vs backfill vs legacy bars & trades."""
+    if not BARS_PATH.exists():
+        return
+    bar_mode_by_iso: Dict[str, str] = {}
+    bar_delay_by_iso: Dict[str, Optional[float]] = {}
+    bar_counts: Dict[str, int] = {}
+    with open(BARS_PATH, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            b = json.loads(line)
+            iso = str(b.get("bar_end_iso") or "")
+            mode = str(b.get("bar_mode") or "legacy_untagged")
+            bar_mode_by_iso[iso] = mode
+            bar_delay_by_iso[iso] = b.get("delay_sec")
+            bar_counts[mode] = bar_counts.get(mode, 0) + 1
+    total_bars = sum(bar_counts.values())
+    parts = [f"{k}={bar_counts[k]}" for k in ("live", "delayed", "backfill", "legacy_untagged") if k in bar_counts]
+    print(f"Bar mode audit (total={total_bars}): " + ", ".join(parts))
+    if not TRADES_PATH.exists():
+        return
+    entry_mode_by_key: Dict[Tuple[str, str], str] = {}
+    entries_by_mode: Dict[str, int] = {}
+    exits_by_class: Dict[str, List[Tuple[float, float]]] = {}
+    with open(TRADES_PATH, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            t = json.loads(line)
+            if t.get("variant") != "primary_capped_filtered":
+                continue
+            iso = str(t.get("bar_end_iso") or "")
+            mode = bar_mode_by_iso.get(iso, "unknown")
+            coin = str(t.get("coin") or "")
+            key = (str(t.get("variant")), coin)
+            if t.get("action") == "entry":
+                entry_mode_by_key[key] = mode
+                entries_by_mode[mode] = entries_by_mode.get(mode, 0) + 1
+            elif t.get("action") == "exit":
+                e_mode = entry_mode_by_key.get(key, "unknown")
+                cls = "pure_live" if (e_mode == "live" and mode == "live") else f"{e_mode}->{mode}"
+                pnl = float(t.get("pnl_usd") or 0.0)
+                bps = float(t.get("net_taker_bps") or 0.0)
+                exits_by_class.setdefault(cls, []).append((pnl, bps))
+    e_parts = [f"{k}={v}" for k, v in sorted(entries_by_mode.items())]
+    print("  primary_capped_filtered entries by bar_mode: " + (", ".join(e_parts) if e_parts else "none"))
+    if exits_by_class:
+        print("  primary_capped_filtered closed trades by entry->exit mode:")
+        for cls in sorted(exits_by_class):
+            rows = exits_by_class[cls]
+            pnls = [r[0] for r in rows]
+            bps_list = [r[1] for r in rows]
+            wins = sum(1 for x in pnls if x > 0)
+            print(f"    {cls:32s}: n={len(rows):2d} wins={wins} pnl=USD {sum(pnls):+.4f} (avg {sum(pnls)/len(rows):+.4f}, {sum(bps_list)/len(rows):+.1f}bps)")
 
 
 def main() -> None:
