@@ -1,0 +1,359 @@
+{
+  "ts_utc": "2026-12-26T13:08:06+00:00",
+  "scotus": {
+    "n_total_2526_active": 44,
+    "n_active": 18,
+    "n_closed_2526": 26,
+    "n_closed_2026_non_meta": 16,
+    "closed_2026_non_meta_by_type": {
+      "merits_holding": 14,
+      "timing_by_date": 1,
+      "procedural_cert_stay": 1
+    },
+    "vol_median": 22747.0,
+    "market_types": {
+      "meta_personnel": 50,
+      "procedural_cert_stay": 8,
+      "merits_holding": 41,
+      "timing_by_date": 6
+    },
+    "fee_schedules": {
+      "(True, 'politics_fees', '{\"exponent\": 1, \"rate\": 0.01, \"rebateRate\": 0.25, \"takerOnly\": true}')": 71,
+      "(True, 'tech_fees', '{\"exponent\": 1, \"rate\": 0.05, \"rebateRate\": 0.25, \"takerOnly\": true}')": 1,
+      "(True, 'general_fees', '{\"exponent\": 1, \"rate\": 0.05, \"rebateRate\": 0.25, \"takerOnly\": true}')": 1,
+      "(False, None, None)": 32
+    },
+    "books_sample": [
+      {
+        "bb": 0.12,
+        "ba": 0.13,
+        "spr": 0.01,
+        "ask_usd_1c": 1429.84,
+        "ask_usd_3c": 1925.94,
+        "bid_usd_3c": 1484.25,
+        "slug": "will-samuel-alito-announce-his-retirement-by",
+        "q": "Will Samuel Alito announce his retirement by June 30, 2",
+        "vol": 5192427,
+        "type": "meta_personnel"
+      },
+      {
+        "bb": 0.002,
+        "ba": 0.003,
+        "spr": 0.001,
+        "ask_usd_1c": 0.35,
+        "ask_usd_3c": 18.58,
+        "bid_usd_3c": 4.83,
+        "slug": "scotus-accepts-sports-event-contract-case-by-july-31-2026",
+        "q": "SCOTUS accepts sports event contract case by December 3",
+        "vol": 1156947,
+        "type": "procedural_cert_stay"
+      },
+      {
+        "bb": 0.001,
+        "ba": 0.002,
+        "spr": 0.001,
+        "ask_usd_1c": 19.13,
+        "ask_usd_3c": 19.13,
+        "bid_usd_3c": 0.11,
+        "slug": "supreme-court-vacancy-in-2026",
+        "q": "Supreme Court vacancy in 2026?",
+        "vol": 38682,
+        "type": "meta_personnel"
+      },
+      {
+        "bb": 0.001,
+        "ba": 0.002,
+        "spr": 0.001,
+        "ask_usd_1c": 9.47,
+        "ask_usd_3c": 24.39,
+        "bid_usd_3c": 0.29,
+        "slug": "will-clarence-thomas-announce-his-retirement-byptptpt-20260701190627804",
+        "q": "Will Clarence Thomas announce his retirement by Decembe",
+        "vol": 26734,
+        "type": "meta_personnel"
+      },
+      {
+        "bb": 0.33,
+        "ba": 0.35,
+        "spr": 0.02,
+        "ask_usd_1c": 91.8,
+        "ask_usd_3c": 106.97,
+        "bid_usd_3c": 521.11,
+        "slug": "supreme-court-overturns-federal-ban-on-home-distilleries",
+        "q": "Supreme Court overturns federal ban on home distillerie",
+        "vol": 15567,
+        "type": "merits_holding"
+      },
+      {
+        "bb": 0.04,
+        "ba": 0.06,
+        "spr": 0.02,
+        "ask_usd_1c": 34.5,
+        "ask_usd_3c": 75.05,
+        "bid_usd_3c": 73.03,
+        "slug": "120th-congress-confirms-a-federal-judge-by",
+        "q": "Will the 120th Congress confirm a federal judge by Marc",
+        "vol": 10745,
+        "type": "meta_personnel"
+      },
+      {
+        "bb": 0.08,
+        "ba": 0.12,
+        "spr": 0.04,
+        "ask_usd_1c": 24.83,
+        "ask_usd_3c": 24.83,
+        "bid_usd_3c": 66.78,
+        "slug": "supreme-court-justice-confirmed-byptptpt",
+        "q": "Supreme Court justice confirmed by December 31, 2027?",
+        "vol": 7765,
+        "type": "meta_personnel"
+      },
+      {
+        "bb": 0.011,
+        "ba": 0.07,
+        "spr": 0.059,
+        "ask_usd_1c": 3.36,
+        "ask_usd_3c": 3.36,
+        "bid_usd_3c": 9.63,
+        "slug": "who-will-be-the-trump-admin-next-nominate-as-scotus-justice-20260624144117702",
+        "q": "Will John Sauer be the next Supreme Court nominee?",
+        "vol": 6883,
+        "type": "meta_personnel"
+      },
+      {
+        "bb": 0.7,
+        "ba": 0.89,
+        "spr": 0.19,
+        "ask_usd_1c": 10.8,
+        "ask_usd_3c": 47.6,
+        "bid_usd_3c": 152.03,
+        "slug": "supreme-court-rules-for-apple-in-epic-games-appeal",
+        "q": "Supreme Court sides with Apple in Epic Games appeal?",
+        "vol": 5319,
+        "type": "merits_holding"
+      },
+      {
+        "bb": 0.59,
+        "ba": 0.63,
+        "spr": 0.04,
+        "ask_usd_1c": 579.19,
+        "ask_usd_3c": 605.84,
+        "bid_usd_3c": 691.29,
+        "slug": "supreme-court-lets-parents-sue-over-washington-trans-law",
+        "q": "Supreme Court lets parents sue over Washington trans la",
+        "vol": 5268,
+        "type": "merits_holding"
+      },
+      {
+        "bb": 0.83,
+        "ba": 0.85,
+        "spr": 0.02,
+        "ask_usd_1c": 8232.04,
+        "ask_usd_3c": 9872.76,
+        "bid_usd_3c": 5099.75,
+        "slug": "scotus-invalidates-ar-15-bans-20260630193915657",
+        "q": "SCOTUS invalidates AR-15 bans?",
+        "vol": 4942,
+        "type": "merits_holding"
+      },
+      {
+        "bb": 0.75,
+        "ba": 0.76,
+        "spr": 0.01,
+        "ask_usd_1c": 702.7,
+        "ask_usd_3c": 893.8,
+        "bid_usd_3c": 731.48,
+        "slug": "supreme-court-upholds-arizonas-proof-of-citizenship-voting-rules",
+        "q": "Supreme Court revives Arizona's proof-of-citizenship vo",
+        "vol": 3849,
+        "type": "merits_holding"
+      }
+    ]
+  },
+  "macro": {
+    "stats": {
+      "cpi": {
+        "total": 43,
+        "active": 4,
+        "closed_2526": 39,
+        "closed_2026": 39,
+        "rel_dates_2026": 13,
+        "vol_med_2026": 127500.0,
+        "vol_max_2026": 3344780.0,
+        "fees_26h2": {
+          "(True, 'economics_fees', '{\"exponent\": 1, \"rate\": 0.01, \"rebateRate\": 0.25, \"takerOnly\": true}')": 222
+        }
+      },
+      "jobs": {
+        "total": 29,
+        "active": 2,
+        "closed_2526": 27,
+        "closed_2026": 21,
+        "rel_dates_2026": 15,
+        "vol_med_2026": 45809.0,
+        "vol_max_2026": 308214.0,
+        "fees_26h2": {
+          "(True, 'economics_fees', '{\"exponent\": 1, \"rate\": 0.01, \"rebateRate\": 0.25, \"takerOnly\": true}')": 75
+        }
+      },
+      "pce": {
+        "total": 16,
+        "active": 2,
+        "closed_2526": 14,
+        "closed_2026": 14,
+        "rel_dates_2026": 6,
+        "vol_med_2026": 34486.0,
+        "vol_max_2026": 79449.0,
+        "fees_26h2": {
+          "(True, 'economics_fees', '{\"exponent\": 1, \"rate\": 0.01, \"rebateRate\": 0.25, \"takerOnly\": true}')": 84,
+          "(True, 'zero_fees', '{\"exponent\": 1, \"rate\": 0, \"rebateRate\": 0, \"takerOnly\": true}')": 14
+        }
+      },
+      "fomc": {
+        "total": 37,
+        "active": 7,
+        "closed_2526": 30,
+        "closed_2026": 21,
+        "rel_dates_2026": 11,
+        "vol_med_2026": 1108933.0,
+        "vol_max_2026": 659499549.0,
+        "fees_26h2": {
+          "(True, 'economics_fees', '{\"exponent\": 1, \"rate\": 0.01, \"rebateRate\": 0.25, \"takerOnly\": true}')": 54,
+          "(True, 'zero_fees', '{\"exponent\": 1, \"rate\": 0, \"rebateRate\": 0, \"takerOnly\": true}')": 7
+        }
+      }
+    },
+    "books_sample": [
+      {
+        "bb": 0.41,
+        "ba": 0.43,
+        "spr": 0.02,
+        "ask_usd_1c": 429.12,
+        "ask_usd_3c": 750.63,
+        "bid_usd_3c": 1079.68,
+        "kind": "cpi",
+        "slug": "december-inflation-us-annual-20270113",
+        "q": "Will December 2026 CPI YoY be 3.3%?",
+        "vol": 54331,
+        "fee": "economics_fees"
+      },
+      {
+        "bb": 0.43,
+        "ba": 0.45,
+        "spr": 0.02,
+        "ask_usd_1c": 2565.73,
+        "ask_usd_3c": 2640.93,
+        "bid_usd_3c": 2390.07,
+        "kind": "cpi",
+        "slug": "core-cpi-mom-december-2026",
+        "q": "Will December 2026 Core CPI MoM be 0.2%?",
+        "vol": 32787,
+        "fee": "economics_fees"
+      },
+      {
+        "bb": 0.41,
+        "ba": 0.43,
+        "spr": 0.02,
+        "ask_usd_1c": 141.07,
+        "ask_usd_3c": 183.99,
+        "bid_usd_3c": 382.84,
+        "kind": "cpi",
+        "slug": "december-inflation-us-monthly-20270113",
+        "q": "Will December 2026 CPI MoM be -0.1% (negative)?",
+        "vol": 30805,
+        "fee": "economics_fees"
+      },
+      {
+        "bb": 0.29,
+        "ba": 0.32,
+        "spr": 0.03,
+        "ask_usd_1c": 75.08,
+        "ask_usd_3c": 109.08,
+        "bid_usd_3c": 46.3,
+        "kind": "jobs",
+        "slug": "how-many-jobs-added-in-december-20270108",
+        "q": "Will the US add at least 125k jobs in December?",
+        "vol": 15919,
+        "fee": "economics_fees"
+      },
+      {
+        "bb": 0.37,
+        "ba": 0.39,
+        "spr": 0.02,
+        "ask_usd_1c": 583.65,
+        "ask_usd_3c": 1574.2,
+        "bid_usd_3c": 1423.72,
+        "kind": "jobs",
+        "slug": "december-unemployment-rate-20270108",
+        "q": "Will the December 2026 unemployment rate be 4.0%?",
+        "vol": 13067,
+        "fee": "economics_fees"
+      },
+      {
+        "bb": 0.34,
+        "ba": 0.45,
+        "spr": 0.11,
+        "ask_usd_1c": 50.0,
+        "ask_usd_3c": 50.0,
+        "bid_usd_3c": 60.6,
+        "kind": "pce",
+        "slug": "core-pce-mom-december-2026",
+        "q": "Will Core PCE MoM be 0.2% in December?",
+        "vol": 6611,
+        "fee": "economics_fees"
+      },
+      {
+        "bb": 0.31,
+        "ba": 0.33,
+        "spr": 0.02,
+        "ask_usd_1c": 22.3,
+        "ask_usd_3c": 32.1,
+        "bid_usd_3c": 105.46,
+        "kind": "pce",
+        "slug": "core-pce-yoy-december-2026",
+        "q": "Will Core PCE YoY be 3.4% in December?",
+        "vol": 5523,
+        "fee": "economics_fees"
+      },
+      {
+        "bb": 0.88,
+        "ba": 0.89,
+        "spr": 0.01,
+        "ask_usd_1c": 6448350.79,
+        "ask_usd_3c": 7284372.44,
+        "bid_usd_3c": 575798.96,
+        "kind": "fomc",
+        "slug": "fed-decision-in-january-20260729233815502",
+        "q": "Will the Fed increase interest rates by 25 bps aft",
+        "vol": 25238898,
+        "fee": "economics_fees"
+      },
+      {
+        "bb": 0.23,
+        "ba": 0.29,
+        "spr": 0.06,
+        "ask_usd_1c": 50.9,
+        "ask_usd_3c": 50.9,
+        "bid_usd_3c": 168.87,
+        "kind": "fomc",
+        "slug": "fed-rate-cut-by-629",
+        "q": "Fed rate cut by July 2027 meeting?",
+        "vol": 4134763,
+        "fee": "economics_fees"
+      },
+      {
+        "bb": 0.63,
+        "ba": 0.64,
+        "spr": 0.01,
+        "ask_usd_1c": 8940.08,
+        "ask_usd_3c": 25612.08,
+        "bid_usd_3c": 19567.78,
+        "kind": "fomc",
+        "slug": "fed-decision-in-march-2027",
+        "q": "Will the Fed increase interest rates by 25 bps aft",
+        "vol": 1542499,
+        "fee": "economics_fees"
+      }
+    ]
+  }
+}

@@ -1,0 +1,693 @@
+{
+  "scotus_repricing": [
+    {
+      "slug": "will-the-supreme-court-rule-on-trumps-tarriffs-by",
+      "t0": "2026-02-20T15:00:00Z",
+      "vol": 831015.0,
+      "tot_stale_net": 4785.75,
+      "tot_stale_cost": 9508.88,
+      "inf": [
+        {
+          "q": "Will the Supreme Court rule on Trump's tarriffs by February ",
+          "win_idx": 0,
+          "pre_yes": 0.18,
+          "fee_rate": 0.0,
+          "n_pre": 33,
+          "n_post": 42,
+          "n_stale": 7,
+          "first_dt": 82,
+          "t50": 82,
+          "t90": 98,
+          "stale_net": 3613.03,
+          "stale_cost": 5163.22,
+          "n_wallets": 6,
+          "top1_share": 0.585,
+          "left_by_d": {
+            "0": 3613.03,
+            "2": 3613.03,
+            "5": 3613.03,
+            "10": 3613.03,
+            "30": 3613.03,
+            "60": 3613.03,
+            "120": 19.86,
+            "300": 0
+          },
+          "first_ts_utc": "15:01:22"
+        },
+        {
+          "q": "Will the Supreme Court rule on Trump's tarriffs by February ",
+          "win_idx": 0,
+          "pre_yes": 0.41,
+          "fee_rate": 0.0,
+          "n_pre": 8,
+          "n_post": 25,
+          "n_stale": 2,
+          "first_dt": 100,
+          "t50": 100,
+          "t90": 100,
+          "stale_net": 1091.84,
+          "stale_cost": 3376.54,
+          "n_wallets": 1,
+          "top1_share": 1.0,
+          "left_by_d": {
+            "0": 1091.84,
+            "2": 1091.84,
+            "5": 1091.84,
+            "10": 1091.84,
+            "30": 1091.84,
+            "60": 1091.84,
+            "120": 0,
+            "300": 0
+          },
+          "first_ts_utc": "15:01:40"
+        },
+        {
+          "q": "Will the Supreme Court rule on Trump's tarriffs by March 31?",
+          "win_idx": 0,
+          "pre_yes": 0.89,
+          "fee_rate": 0.0,
+          "n_pre": 3,
+          "n_post": 12,
+          "n_stale": 2,
+          "first_dt": 110,
+          "t50": 110,
+          "t90": 110,
+          "stale_net": 80.88,
+          "stale_cost": 969.12,
+          "n_wallets": 2,
+          "top1_share": 0.932,
+          "left_by_d": {
+            "0": 80.88,
+            "2": 80.88,
+            "5": 80.88,
+            "10": 80.88,
+            "30": 80.88,
+            "60": 80.88,
+            "120": 0,
+            "300": 0
+          },
+          "first_ts_utc": "15:01:50"
+        }
+      ],
+      "rule_snippet": "This market will resolve to \u201cYes\u201d if the United States Supreme Court issues an official ruling in the case Donald J. Trump, et al., v. V.O.S. Selections, Inc. by the listed date, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.  An official ruling on the case is defined as any decision on t"
+    },
+    {
+      "slug": "will-the-supreme-court-rule-in-favor-of-trumps-tariffs",
+      "t0": "2026-02-20T15:00:00Z",
+      "vol": 4760539.0,
+      "tot_stale_net": 1010.61,
+      "tot_stale_cost": 5351.85,
+      "inf": [
+        {
+          "q": "Supreme Court rules in favor of Trump's tariffs?",
+          "win_idx": 1,
+          "pre_yes": 0.23,
+          "fee_rate": 0.0,
+          "n_pre": 56,
+          "n_post": 105,
+          "n_stale": 6,
+          "first_dt": 112,
+          "t50": 112,
+          "t90": 114,
+          "stale_net": 1010.61,
+          "stale_cost": 5351.85,
+          "n_wallets": 5,
+          "top1_share": 0.99,
+          "left_by_d": {
+            "0": 1010.61,
+            "2": 1010.61,
+            "5": 1010.61,
+            "10": 1010.61,
+            "30": 1010.61,
+            "60": 1010.61,
+            "120": 9.97,
+            "300": 0
+          },
+          "first_ts_utc": "15:01:52"
+        }
+      ],
+      "rule_snippet": "This market will resolve to \"Yes\" if the Supreme Court of the United States issues a decision that reverses, vacates, or otherwise overturns the U.S. Court of Appeals for the Federal Circuit\u2019s August 29, 2025 decision in V.O.S. Selections, Inc. v. Trump, in which the Federal Circuit held that the ta"
+    },
+    {
+      "slug": "how-many-scotus-justices-rule-in-favor-of-trumps-tarriffs",
+      "t0": "2026-02-20T15:00:00Z",
+      "vol": 401823.0,
+      "tot_stale_net": 1309.77,
+      "tot_stale_cost": 13290.45,
+      "inf": [
+        {
+          "q": "Will 0 judges rule in favor of Trump's Tarriffs?",
+          "win_idx": 1,
+          "pre_yes": null,
+          "fee_rate": 0.0,
+          "n_pre": 0,
+          "n_post": 50,
+          "n_stale": 33,
+          "first_dt": 104,
+          "t50": 364,
+          "t90": 364,
+          "stale_net": 657.7,
+          "stale_cost": 9406.37,
+          "n_wallets": 9,
+          "top1_share": 0.511,
+          "left_by_d": {
+            "0": 657.7,
+            "2": 657.7,
+            "5": 657.7,
+            "10": 657.7,
+            "30": 657.7,
+            "60": 657.7,
+            "120": 650.69,
+            "300": 576.12
+          },
+          "first_ts_utc": "15:01:44"
+        },
+        {
+          "q": "Will 2 judges rule in favor of Trump's Tarriffs?",
+          "win_idx": 1,
+          "pre_yes": 0.29,
+          "fee_rate": 0.0,
+          "n_pre": 1,
+          "n_post": 13,
+          "n_stale": 10,
+          "first_dt": 102,
+          "t50": 176,
+          "t90": 176,
+          "stale_net": 87.74,
+          "stale_cost": 591.95,
+          "n_wallets": 7,
+          "top1_share": 0.557,
+          "left_by_d": {
+            "0": 87.74,
+            "2": 87.74,
+            "5": 87.74,
+            "10": 87.74,
+            "30": 87.74,
+            "60": 87.74,
+            "120": 73.08,
+            "300": 0
+          },
+          "first_ts_utc": "15:01:42"
+        },
+        {
+          "q": "Will 3 judges rule in favor of Trump's Tarriffs?",
+          "win_idx": 0,
+          "pre_yes": 0.365,
+          "fee_rate": 0.0,
+          "n_pre": 4,
+          "n_post": 40,
+          "n_stale": 25,
+          "first_dt": 114,
+          "t50": 174,
+          "t90": 256,
+          "stale_net": 442.96,
+          "stale_cost": 1373.57,
+          "n_wallets": 21,
+          "top1_share": 0.495,
+          "left_by_d": {
+            "0": 442.96,
+            "2": 442.96,
+            "5": 442.96,
+            "10": 442.96,
+            "30": 442.96,
+            "60": 442.96,
+            "120": 366.8,
+            "300": 16.84
+          },
+          "first_ts_utc": "15:01:54"
+        }
+      ],
+      "rule_snippet": "This market will resolve according to the number of Supreme Court Justices who voted in favor of the petitioner (Donald J. Trump) in the case Donald J. Trump, et al., v. V.O.S. Selections, Inc., by December 31, 2026, 11:59 PM ET.  A justice will be considered to have voted in favor of the petitioner"
+    },
+    {
+      "slug": "will-scotus-let-drug-users-own-guns-20260615190653355",
+      "t0": "2026-06-18T14:00:00Z",
+      "vol": 1752.0,
+      "tot_stale_net": 27.02,
+      "tot_stale_cost": 368.68,
+      "inf": [
+        {
+          "q": "Will SCOTUS let drug users own guns? ",
+          "win_idx": 0,
+          "pre_yes": null,
+          "fee_rate": 0.01,
+          "n_pre": 0,
+          "n_post": 6,
+          "n_stale": 4,
+          "first_dt": 98,
+          "t50": 101,
+          "t90": 142,
+          "stale_net": 27.02,
+          "stale_cost": 368.68,
+          "n_wallets": 1,
+          "top1_share": 1.0,
+          "left_by_d": {
+            "0": 27.02,
+            "2": 27.02,
+            "5": 27.02,
+            "10": 27.02,
+            "30": 27.02,
+            "60": 27.02,
+            "120": 8.21,
+            "300": 0
+          },
+          "first_ts_utc": "14:01:38"
+        }
+      ],
+      "rule_snippet": "The Supreme Court has heard arguments on the constitutionality of 18 U.S.C. \u00a7 922(g)(3), the federal statute that prohibits the possession of firearms by a person who \u201cis an unlawful user of or addicted to any controlled substance.\"   This market will resolve to \u201cYes\u201d if the Supreme Court of the Uni"
+    },
+    {
+      "slug": "scotus-rules-in-favor-of-monsanto",
+      "t0": "2026-06-25T14:00:00Z",
+      "vol": 2976.0,
+      "tot_stale_net": 8.21,
+      "tot_stale_cost": 241.37,
+      "inf": [
+        {
+          "q": "SCOTUS rules in favor of Monsanto?",
+          "win_idx": 0,
+          "pre_yes": null,
+          "fee_rate": 0.05,
+          "n_pre": 0,
+          "n_post": 2,
+          "n_stale": 1,
+          "first_dt": 77,
+          "t50": 77,
+          "t90": 77,
+          "stale_net": 8.21,
+          "stale_cost": 241.37,
+          "n_wallets": 1,
+          "top1_share": 1.0,
+          "left_by_d": {
+            "0": 8.21,
+            "2": 8.21,
+            "5": 8.21,
+            "10": 8.21,
+            "30": 8.21,
+            "60": 8.21,
+            "120": 0,
+            "300": 0
+          },
+          "first_ts_utc": "14:01:17"
+        }
+      ],
+      "rule_snippet": "This market will resolve to \u201cYes\u201d if the Supreme Court, in Monsanto Co. v. Durnell, rules that the Federal Insecticide, Fungicide, and Rodenticide Act (FIFRA) preempts state failure-to-warn claims by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.  The Supreme Court will"
+    },
+    {
+      "slug": "scotus-bars-counting-mail-ballots-after-election-day",
+      "t0": "2026-06-29T14:00:00Z",
+      "vol": 385840.0,
+      "tot_stale_net": 4000.18,
+      "tot_stale_cost": 19006.64,
+      "inf": [
+        {
+          "q": "SCOTUS bars counting mail ballots after election day?",
+          "win_idx": 1,
+          "pre_yes": 0.715,
+          "fee_rate": 0.01,
+          "n_pre": 6,
+          "n_post": 35,
+          "n_stale": 16,
+          "first_dt": 70,
+          "t50": 82,
+          "t90": 106,
+          "stale_net": 4000.18,
+          "stale_cost": 19006.64,
+          "n_wallets": 7,
+          "top1_share": 0.786,
+          "left_by_d": {
+            "0": 4000.18,
+            "2": 4000.18,
+            "5": 4000.18,
+            "10": 4000.18,
+            "30": 4000.18,
+            "60": 4000.18,
+            "120": 16.37,
+            "300": 0
+          },
+          "first_ts_utc": "14:01:10"
+        }
+      ],
+      "rule_snippet": "This market will resolve to \u201cYes\u201d if the United States Supreme Court, in Watson v. Republican National Committee, rules that the federal election-day statutes preempt a state law that allows ballots cast by federal Election Day to be received and counted after election day, by August 1, 2026, 11:59 "
+    },
+    {
+      "slug": "scotus-strikes-down-trumps-birthright-citizenship-eo",
+      "t0": "2026-06-30T14:00:00Z",
+      "vol": 231611.0,
+      "tot_stale_net": 153.93,
+      "tot_stale_cost": 1569.88,
+      "inf": [
+        {
+          "q": "SCOTUS strikes down Trump's Birthright Citizenship EO?",
+          "win_idx": 0,
+          "pre_yes": 0.931,
+          "fee_rate": 0.01,
+          "n_pre": 33,
+          "n_post": 39,
+          "n_stale": 19,
+          "first_dt": 86,
+          "t50": 1159,
+          "t90": 1559,
+          "stale_net": 153.93,
+          "stale_cost": 1569.88,
+          "n_wallets": 10,
+          "top1_share": 0.775,
+          "left_by_d": {
+            "0": 153.93,
+            "2": 153.93,
+            "5": 153.93,
+            "10": 153.93,
+            "30": 153.93,
+            "60": 153.93,
+            "120": 132.16,
+            "300": 132.16
+          },
+          "first_ts_utc": "14:01:26"
+        }
+      ],
+      "rule_snippet": "The Supreme Court is hearing arguments on the merits of Donald Trump\u2019s Executive Order \u201cProtecting the Meaning and Value of American Citizenship\u201d (https://www.whitehouse.gov/presidential-actions/2025/01/protecting-the-meaning-and-value-of-american-citizenship/) which directed that children born in t"
+    },
+    {
+      "slug": "scotus-lets-trump-fire-ftc-commissioners-in-trump-v-slaughter",
+      "t0": "2026-06-30T14:00:00Z",
+      "vol": 36568.0,
+      "tot_stale_net": 0.0,
+      "tot_stale_cost": 0,
+      "inf": [],
+      "rule_snippet": "This market will resolve to \u201cYes\u201d if the Supreme Court, in Trump v. Slaughter, rules to overturn Humphrey's Executor v. United States by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo\u201d.  The Supreme Court will be considered to overturn Humphrey's Executor v. United States"
+    },
+    {
+      "slug": "scotus-upholds-trans-sports-bans-20260615184841389",
+      "t0": "2026-07-02T14:00:00Z",
+      "vol": 4682.0,
+      "tot_stale_net": 0.0,
+      "tot_stale_cost": 0,
+      "inf": [],
+      "rule_snippet": "The Supreme Court has heard arguments on the merits of state laws that would limit participation in certain girls' and boys' sports teams based on biological sex at birth.   This market will resolve to \u201cYes\u201d if the Supreme Court of the United States rules that states may limit inclusion in boys' or "
+    }
+  ],
+  "macro_h2": [
+    {
+      "kind": "cpi",
+      "slug": "core-cpi-yoy-october-2026",
+      "t0": "2026-11-10T13:30:00Z",
+      "vol": 60634.0,
+      "first_dt": null,
+      "tot_net": 0.0,
+      "left_5s": 0,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 0
+    },
+    {
+      "kind": "cpi",
+      "slug": "core-cpi-mom-october-2026",
+      "t0": "2026-11-10T13:30:00Z",
+      "vol": 68510.0,
+      "first_dt": 6,
+      "tot_net": 1118.17,
+      "left_5s": 1118.17,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 1.0
+    },
+    {
+      "kind": "cpi",
+      "slug": "core-cpi-yoy-november-2026",
+      "t0": "2026-12-10T13:30:00Z",
+      "vol": 63502.0,
+      "first_dt": 3,
+      "tot_net": 735.6,
+      "left_5s": 360.14,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 1.0
+    },
+    {
+      "kind": "cpi",
+      "slug": "core-cpi-mom-november-2026",
+      "t0": "2026-12-10T13:30:00Z",
+      "vol": 36179.0,
+      "first_dt": null,
+      "tot_net": 0.0,
+      "left_5s": 0,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 0
+    },
+    {
+      "kind": "cpi",
+      "slug": "november-inflation-us-annual",
+      "t0": "2026-12-10T13:30:00Z",
+      "vol": 205150.0,
+      "first_dt": 3,
+      "tot_net": 64.93,
+      "left_5s": 0,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 1.0
+    },
+    {
+      "kind": "jobs",
+      "slug": "how-many-jobs-added-in-september-522",
+      "t0": "2026-10-02T12:30:00Z",
+      "vol": 393331.0,
+      "first_dt": null,
+      "tot_net": 0.0,
+      "left_5s": 0,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 0
+    },
+    {
+      "kind": "pce",
+      "slug": "core-pce-yoy-august-2026-20260826182127",
+      "t0": "2026-09-25T12:30:00Z",
+      "vol": 79449.0,
+      "first_dt": null,
+      "tot_net": 0.0,
+      "left_5s": 0,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 0
+    },
+    {
+      "kind": "pce",
+      "slug": "pce-mom-november-2026",
+      "t0": "2026-12-23T13:30:00Z",
+      "vol": 1579.0,
+      "first_dt": null,
+      "tot_net": 0.0,
+      "left_5s": 0,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 0
+    },
+    {
+      "kind": "fomc",
+      "slug": "fed-decision-in-december-20260729232808632",
+      "t0": "2026-12-09T19:00:00Z",
+      "vol": 190948873.0,
+      "first_dt": null,
+      "tot_net": 0,
+      "left_5s": 0,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 0
+    },
+    {
+      "kind": "jobs",
+      "slug": "how-many-jobs-added-in-november-2026",
+      "t0": "2026-12-04T13:30:00Z",
+      "vol": 46953.0,
+      "first_dt": 3,
+      "tot_net": 88.12,
+      "left_5s": 51.08,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 1.0
+    },
+    {
+      "kind": "jobs",
+      "slug": "november-unemployment-rate-2026",
+      "t0": "2026-12-04T13:30:00Z",
+      "vol": 83367.0,
+      "first_dt": 5,
+      "tot_net": 184.13,
+      "left_5s": 184.13,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 0.873
+    },
+    {
+      "kind": "pce",
+      "slug": "core-pce-mom-october-2026",
+      "t0": "2026-11-25T13:30:00Z",
+      "vol": 39308.0,
+      "first_dt": 7,
+      "tot_net": 3.38,
+      "left_5s": 3.38,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 0
+    },
+    {
+      "kind": "jobs",
+      "slug": "how-many-jobs-added-in-october-2026",
+      "t0": "2026-11-06T13:30:00Z",
+      "vol": 43899.0,
+      "first_dt": 4,
+      "tot_net": 112.39,
+      "left_5s": 84.29,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 0.757
+    },
+    {
+      "kind": "jobs",
+      "slug": "october-unemployment-rate-2026",
+      "t0": "2026-11-06T13:30:00Z",
+      "vol": 47152.0,
+      "first_dt": 7,
+      "tot_net": 112.98,
+      "left_5s": 112.98,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 1.0
+    },
+    {
+      "kind": "fomc",
+      "slug": "fed-decision-in-october-20260617190323537",
+      "t0": "2026-10-28T18:00:00Z",
+      "vol": 101896355.0,
+      "first_dt": null,
+      "tot_net": 0,
+      "left_5s": 0,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 0
+    },
+    {
+      "kind": "fomc",
+      "slug": "fed-decision-in-september-762",
+      "t0": "2026-09-16T18:00:00Z",
+      "vol": 208022818.0,
+      "first_dt": 0,
+      "tot_net": 4335.18,
+      "left_5s": 2706.18,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 0.712
+    },
+    {
+      "kind": "fomc",
+      "slug": "fed-decision-in-september-568",
+      "t0": "2026-09-16T18:00:00Z",
+      "vol": 53020.0,
+      "first_dt": null,
+      "tot_net": 0.0,
+      "left_5s": 0,
+      "left_10s": 0,
+      "left_30s": 0,
+      "top1_max": 0
+    }
+  ],
+  "scotus_pdfs": [
+    {
+      "title": "West Virginia v. B. P. J.",
+      "pdf": "/opinions/25pdf/609us2r68_hgci.pdf",
+      "kb": 477,
+      "last_modified": "Wed, 28 Oct 2026 16:10:24 GMT",
+      "disp": [
+        "reversed"
+      ],
+      "in_part_or_judgment": true,
+      "held": "1. Title IX allows schools to provide separate women's and men's sports teams defned by biological sex, and West Virginia has permissibly maintained female sports for biological females consistent wit"
+    },
+    {
+      "title": "Trump v. Barbara",
+      "pdf": "/opinions/25pdf/609us2r66_o7kq.pdf",
+      "kb": 1513,
+      "last_modified": "Tue, 17 Nov 2026 15:00:20 GMT",
+      "disp": [],
+      "in_part_or_judgment": true,
+      "held": "Children born in the United States to parents unlawfully or temporarily present are \u201csubject to the jurisdiction\u201d of the United States and are citizens at birth under the Fourteenth Amendment's Citize"
+    },
+    {
+      "title": "Watson v. Republican National Committee",
+      "pdf": "/opinions/25pdf/609us2r65_g314.pdf",
+      "kb": 365,
+      "last_modified": "Mon, 28 Sep 2026 17:28:52 GMT",
+      "disp": [
+        "reversed"
+      ],
+      "in_part_or_judgment": true,
+      "held": "The federal election-day statutes do not prevent Mississippi from counting absentee ballots postmarked by election day but received up to fve days thereafter; nothing in the federal election-day statu"
+    },
+    {
+      "title": "Trump v. Slaughter",
+      "pdf": "/opinions/25pdf/609us2r62_g314.pdf",
+      "kb": 610,
+      "last_modified": "Mon, 21 Sep 2026 17:18:01 GMT",
+      "disp": [],
+      "in_part_or_judgment": true,
+      "held": "The FTC's for-cause removal provision is contrary to the separation of powers enshrined in the Constitution. Pp. 431\u2013464. (a) The Constitution vests \u201c[t]he executive Power\u201d in a \u201cPresident of the Unit"
+    },
+    {
+      "title": "Monsanto v. Durnell",
+      "pdf": "/opinions/25pdf/609us1r61_3314.pdf",
+      "kb": 381,
+      "last_modified": "Wed, 23 Sep 2026 19:26:20 GMT",
+      "disp": [],
+      "in_part_or_judgment": false,
+      "held": "FIFRA expressly preempts Durnell's state-law failure-to-warn claim because the claim would require Monsanto to add a cancer warning to Roundup's label. Pp. 382\u2013395. (a) FIFRA's preemption clause, enti"
+    },
+    {
+      "title": "United States v. Hemani",
+      "pdf": "/opinions/25pdf/608us2r51_k4lo.pdf",
+      "kb": 319,
+      "last_modified": "Wed, 09 Sep 2026 18:40:23 GMT",
+      "disp": [],
+      "in_part_or_judgment": false,
+      "held": "The government's prosecution of Mr. Hemani under \u00a7 922(g)(3)'s unlawful user provision is inconsistent with the Second Amendment. Pp. 779\u2013795. (a) The Second Amendment protects the right of \u201call Ameri"
+    },
+    {
+      "title": "Louisiana v. Callais",
+      "pdf": "/opinions/25pdf/608us1r29_n648.pdf",
+      "kb": 785,
+      "last_modified": "Mon, 17 Aug 2026 18:00:38 GMT",
+      "disp": [],
+      "in_part_or_judgment": false,
+      "held": "Because the Voting Rights Act did not require Louisiana to create an additional majority-minority district, no compelling interest justifed the State's use of race in creating SB8, and that map is an "
+    },
+    {
+      "title": "Chiles v. Salazar",
+      "pdf": "/opinions/25pdf/607us2r24_4315.pdf",
+      "kb": 440,
+      "last_modified": "Thu, 16 Jul 2026 19:00:14 GMT",
+      "disp": [],
+      "in_part_or_judgment": false,
+      "held": "Colorado's law banning conversion therapy, as applied to Ms. Chiles's talk therapy, regulates speech based on viewpoint, and the lower courts erred by failing to apply suffciently rigorous First Amend"
+    },
+    {
+      "title": "Learning Resources, Inc. v. Trump",
+      "pdf": "/opinions/25pdf/607us2r12_8nj9.pdf",
+      "kb": 836,
+      "last_modified": "Thu, 18 Jun 2026 15:48:24 GMT",
+      "disp": [
+        "vacated and remanded"
+      ],
+      "in_part_or_judgment": true,
+      "held": "IEEPA does not authorize the President to impose tariffs. The judgment in No. 24\u20131287 is vacated, and the case is remanded with instructions to dismiss for lack of jurisdiction; the judgment in No. 25"
+    },
+    {
+      "title": "Bost v. Illinois Bd. of Elections",
+      "pdf": "/opinions/25pdf/607us1r05_e2q3.pdf",
+      "kb": 321,
+      "last_modified": "Thu, 02 Apr 2026 21:22:27 GMT",
+      "disp": [],
+      "in_part_or_judgment": false,
+      "held": "As a candidate for offce, Congressman Bost has standing to challenge the rules that govern the counting of votes in his election. Pp. 76\u201383. (a) Under Article III of the Constitution, plaintiffs must "
+    }
+  ]
+}
