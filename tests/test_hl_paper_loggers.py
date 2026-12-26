@@ -148,3 +148,125 @@ def test_unlock_exit_metrics_decomposition():
     assert m["taker_fee_rate"] == pytest.approx(0.0018)
     assert m["net_maker_shadow_ret"] == pytest.approx(0.10 - 0.006 - 0.0006)
     assert m["net_taker_ret_100"] < m["net_taker_ret_50_pilot"] < m["net_maker_shadow_ret"]
+
+
+# ---------------------------------------------------------------------------
+# Non-spec hygiene fixes (26 Dec 2026): BAD_SLUGS 'stable', DeFiLlama identity
+# guard (layerzero/Stargate collision), compact streaming DeFiLlama parser.
+# ---------------------------------------------------------------------------
+import json as _json
+
+
+def _dl_payload(pid, token, gecko, cliff_ts, cliff_tokens, pre_unlocked):
+    day = 86400
+    return {
+        "name": "X",
+        "gecko_id": gecko,
+        "pId": pid,
+        "defillamaIds": [pid],
+        "supplyMetrics": {"maxSupply": 1000},
+        "unlockUsdChart": [[1, 2]],
+        "documentedData": {"data": [
+            {"label": "a", "data": [
+                {"timestamp": cliff_ts - 3 * day, "unlocked": pre_unlocked / 2, "rawEmission": 1},
+                {"timestamp": cliff_ts - day, "unlocked": pre_unlocked / 2},
+            ]},
+            {"label": "b", "data": [
+                {"timestamp": cliff_ts - 3 * day, "unlocked": pre_unlocked / 2},
+                {"timestamp": cliff_ts - day, "unlocked": pre_unlocked / 2},
+            ]},
+        ]},
+        "metadata": {
+            "token": token,
+            "protocolIds": [pid],
+            "events": [
+                {"timestamp": cliff_ts, "unlockType": "cliff", "category": "insiders",
+                 "noOfTokens": [cliff_tokens], "description": "team"},
+            ],
+        },
+    }
+
+
+def test_bad_slugs_blocks_stale_stable():
+    assert "stable" in U.BAD_SLUGS
+    assert "velodrome-v3" in U.BAD_SLUGS
+
+
+def test_compact_parser_matches_full_json_extraction():
+    payload = _dl_payload("4867", "coingecko:layerzero", "layerzero", 1798416000 + 5 * 86400, 65.0, 1000.0)
+    raw = _json.dumps(payload, indent=1)
+    comp = U.compact_dl_from_bytes(raw)
+    assert U.COMPACT_DL_AGG_KEY in comp and "documentedData" not in comp
+    assert U.dl_identity(comp) == U.dl_identity(payload)
+    a = U.extract_cliff_events_from_dl("layerzero", "ZRO", payload, 3.0)
+    b = U.extract_cliff_events_from_dl("layerzero", "ZRO", comp, 3.0)
+    assert a == b
+    assert len(a) == 1 and a[0]["pct_unlocked"] == pytest.approx(6.5)
+    # escaped strings / nested skipped containers must not confuse the skipper
+    weird = {"skip": {"s": 'quote " brace } ] {', "arr": [1, {"x": ["]"]}]}, **payload}
+    assert U.extract_cliff_events_from_dl("layerzero", "ZRO", U.compact_dl_from_bytes(_json.dumps(weird)), 3.0) == a
+    protos = [{"id": "1", "symbol": "AAA", "gecko_id": None, "name": "A", "slug": "a", "tvl": 3, "chains": ["x"]}]
+    assert U.compact_protocols_from_bytes(_json.dumps(protos)) == [
+        {"id": "1", "symbol": "AAA", "gecko_id": None, "name": "A", "slug": "a"}
+    ]
+
+
+def test_dl_identity_guard_detects_layerzero_stargate_collision():
+    good = U.dl_identity(_dl_payload("4867", "coingecko:layerzero", "layerzero", 0, 1, 1))
+    bad = U.dl_identity(_dl_payload("1571", "ethereum:0xaf5191b0de278c7286d6c7cc6ab6bb8a73ba2cd6", "layerzero", 0, 1, 1))
+    owners = U._pinned_pid_owner()
+    assert U.dl_identity_conflict("layerzero", good, None, owners) is None
+    assert U.dl_identity_conflict("layerzero", bad, None, owners) is not None
+    # another slug serving LayerZero's pinned protocol id is also a collision
+    assert U.dl_identity_conflict("some-other-slug", good, None, owners) is not None
+    # unpinned slug: drift vs last verified identity is rejected, stable identity passes
+    base = {"pids": ["111"], "token": "coingecko:aave", "gecko_id": "aave"}
+    same = {"pids": ["111"], "token": "coingecko:aave", "gecko_id": "aave"}
+    drift = {"pids": ["222"], "token": "coingecko:aave", "gecko_id": "aave"}
+    tok_drift = {"pids": ["111"], "token": "ethereum:0xdead", "gecko_id": "aave"}
+    assert U.dl_identity_conflict("aave", same, base, owners) is None
+    assert U.dl_identity_conflict("aave", drift, base, owners) is not None
+    assert U.dl_identity_conflict("aave", tok_drift, base, owners) is not None
+
+
+def test_refresh_guard_restores_zro_and_excludes_stable(tmp_path, monkeypatch):
+    cliff = 1798416000 + 30 * 86400  # within 90d window of "today" only if today is near; use patched clock below
+    payloads = {
+        "layerzero": _dl_payload("1571", "ethereum:0xaf5191b0de278c7286d6c7cc6ab6bb8a73ba2cd6", "layerzero", cliff, 50.0, 1000.0),
+        "stable": _dl_payload("7086", "coingecko:stable-2", "stable-2", cliff, 80.0, 1000.0),
+        "eigencloud": _dl_payload("5291", "coingecko:eigencloud", "eigencloud", cliff, 40.0, 1000.0),
+    }
+    fetched = []
+
+    def fake_fetch(slug, max_age_sec=0):
+        fetched.append(slug)
+        return U.compact_dl_from_bytes(_json.dumps(payloads[slug]))
+
+    def fake_bytes(url, retries=4, timeout=25.0):
+        if url == C.DL_PROTOCOLS_URL:
+            return b"[]"
+        if url == C.DL_EMISSIONS_LIST_URL:
+            return _json.dumps(["layerzero", "stable", "eigencloud"]).encode()
+        raise AssertionError(url)
+
+    monkeypatch.setattr(U, "_fetch_dl_slug_compact", fake_fetch)
+    monkeypatch.setattr(U, "_http_get_bytes", fake_bytes)
+    snap = tmp_path / "snap.jsonl"
+    monkeypatch.setattr(U, "SNAPSHOTS_PATH", snap)
+    from datetime import datetime, timezone
+    fixed_now = datetime.fromtimestamp(1798416000, tz=timezone.utc)
+    monkeypatch.setattr(C, "utc_now", lambda: fixed_now)
+
+    hl_univ = {c: {"is_delisted": False} for c in ("ZRO", "STABLE", "EIGEN", "BTC")}
+    state = {"last_dl_refresh_epoch": 0, "last_schedule_map": {}, "schedule_diffs_detected": 0}
+    U.refresh_defillama_schedules(state, hl_univ, force=True)
+
+    assert "stable" not in fetched  # blocked before fetch
+    keys = [e["event_key"] for e in state["upcoming_events"]]
+    assert not any(k.startswith("STABLE:") for k in keys)
+    zro = [e for e in state["upcoming_events"] if e["hl_coin"] == "ZRO"]
+    # collided payload has no real ZRO cliff; audited fallback restores the real ones in window
+    assert [e["event_key"] for e in zro] == ["ZRO:2027-01-19", "ZRO:2027-02-18", "ZRO:2027-03-21"]
+    assert any(e["hl_coin"] == "EIGEN" for e in state["upcoming_events"])
+    assert [r["slug"] for r in state["dl_identity_rejects"]] == ["layerzero"]
+    assert "layerzero" not in state["dl_slug_identity"]  # bad identity never becomes baseline
