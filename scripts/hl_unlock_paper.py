@@ -10,12 +10,12 @@ Usage:
 """
 from __future__ import annotations
 
+import gc
 import json
 import os
 import signal
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -28,7 +28,7 @@ SNAPSHOTS_PATH = C.PAPER_LOG_DIR / "unlock_snapshots.jsonl"
 TRADES_PATH = C.PAPER_LOG_DIR / "unlock_trades.jsonl"
 FUNDING_PATH = C.PAPER_LOG_DIR / "unlock_funding.jsonl"
 
-BAD_SLUGS = {"velodrome-v3"}
+BAD_SLUGS = {"velodrome-v3", "stable"}  # "stable": stale pre-v2.0 schedule (Universal Lock moved first release to 2027-12-08) + illiquid HL perp
 
 # Audited slug -> Hyperliquid perp ticker overrides from 01_fetch_unlocks_and_match.py
 MANUAL_MAP: Dict[str, str] = {
@@ -229,6 +229,382 @@ def _fetch_dl_slug_cached(slug: str, max_age_sec: int = REFRESH_TTL_SEC) -> Tupl
         return slug, None
 
 
+# ---------------------------------------------------------------------------
+# Non-spec data-hygiene / RAM fixes (26 Dec 2026, per
+# research/2026-12-26-unlock-audit-vps-plan/REPORT.md). Strategy rules unchanged.
+# ---------------------------------------------------------------------------
+
+# Audited DeFiLlama emissions identities (slug -> accepted protocol ids / metadata.token).
+# "layerzero" must be LayerZero (pId 4867, coingecko:layerzero). Since ~24-25 Dec 2026
+# /emissions/layerzero serves Stargate Finance (pId 1571, STG token
+# ethereum:0xaf5191b0de278c7286d6c7cc6ab6bb8a73ba2cd6), which silently dropped the real
+# ZRO monthly cliffs.
+DL_IDENTITY_PINS: Dict[str, Dict[str, Any]] = {
+    "layerzero": {"pids": {"4867"}, "tokens": {"coingecko:layerzero"}},
+}
+
+# Audited last-known-good cliff events (>=3% of pre-unlock supply), extracted with the
+# unchanged extract_cliff_events_from_dl() from the 22 Dec 2026 DeFiLlama snapshot
+# (token_unlocks/data/dl_raw/layerzero.json, pId 4867). Used only when the live payload
+# for the slug fails the identity guard and no newer verified events are stored in state,
+# so real ZRO cliffs are not falsely dropped while DeFiLlama serves the collided payload.
+DL_AUDITED_FALLBACK_EVENTS: Dict[str, List[Dict[str, Any]]] = {
+    "layerzero": [
+        {"categories": ["insiders"], "descriptions": ["On {timestamp} {tokens[0]} of Core Contributors tokens will be unlocked", "On {timestamp} {tokens[0]} of Strategic Partners tokens will be unlocked"], "entry_date": "2027-01-12", "event_date": "2027-01-19", "event_key": "ZRO:2027-01-19", "event_ts": 1800363643, "exit_date": "2027-01-19", "hl_coin": "ZRO", "max_supply": 867000000.0, "pct_max_supply": 2.7249, "pct_unlocked": 3.2575, "pre_unlocked": 725250000.0, "shadow_exit_date": "2027-01-18", "slug": "layerzero", "tier": "secondary_3pct", "tokens": 23625000.0},
+        {"categories": ["insiders"], "descriptions": ["On {timestamp} {tokens[0]} of Core Contributors tokens will be unlocked", "On {timestamp} {tokens[0]} of Strategic Partners tokens will be unlocked"], "entry_date": "2027-02-11", "event_date": "2027-02-18", "event_key": "ZRO:2027-02-18", "event_ts": 1802993386, "exit_date": "2027-02-18", "hl_coin": "ZRO", "max_supply": 867000000.0, "pct_max_supply": 2.7249, "pct_unlocked": 3.1547, "pre_unlocked": 748875000.0, "shadow_exit_date": "2027-02-17", "slug": "layerzero", "tier": "secondary_3pct", "tokens": 23625000.0},
+        {"categories": ["insiders"], "descriptions": ["On {timestamp} {tokens[0]} of Core Contributors tokens will be unlocked", "On {timestamp} {tokens[0]} of Strategic Partners tokens will be unlocked"], "entry_date": "2027-03-14", "event_date": "2027-03-21", "event_key": "ZRO:2027-03-21", "event_ts": 1805623129, "exit_date": "2027-03-21", "hl_coin": "ZRO", "max_supply": 867000000.0, "pct_max_supply": 2.7249, "pct_unlocked": 3.0583, "pre_unlocked": 772500000.0, "shadow_exit_date": "2027-03-20", "slug": "layerzero", "tier": "secondary_3pct", "tokens": 23625000.0},
+    ],
+}
+
+
+def _release_memory() -> None:
+    """Return freed heap pages to the OS (limits RSS growth from pymalloc fragmentation)."""
+    gc.collect()
+    try:
+        import ctypes
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except Exception:
+        pass
+
+
+COMPACT_DL_AGG_KEY = "_compact_unlock_agg"
+_JSON_DEC = json.JSONDecoder()
+_JSON_WS = " \t\n\r"
+
+
+class _CompactJSON:
+    """
+    Streaming JSON reader over str that materializes only requested subtrees and
+    skips everything else without building Python objects. Keeps DeFiLlama parsing
+    memory low (some emissions files are ~30 MB on disk and >100 MB fully parsed).
+    """
+
+    def __init__(self, b: str):
+        self.b = b
+        self.i = 0
+
+    def peek(self) -> str:
+        b = self.b
+        i = self.i
+        n = len(b)
+        while i < n and b[i] in _JSON_WS:
+            i += 1
+        self.i = i
+        if i >= n:
+            raise ValueError("unexpected end of JSON")
+        return b[i]
+
+    def value(self) -> Any:
+        self.peek()
+        v, j = _JSON_DEC.raw_decode(self.b, self.i)
+        self.i = j
+        return v
+
+    def string(self) -> str:
+        if self.peek() != '"':
+            raise ValueError("expected JSON string")
+        v, j = _JSON_DEC.raw_decode(self.b, self.i)
+        self.i = j
+        return v
+
+    def skip(self) -> None:
+        c = self.peek()
+        b = self.b
+        n = len(b)
+        if c == '"':  # '"'
+            i = self.i + 1
+            while i < n:
+                ch = b[i]
+                if ch == "\\":  # backslash
+                    i += 2
+                    continue
+                if ch == '"':
+                    self.i = i + 1
+                    return
+                i += 1
+            raise ValueError("unterminated string")
+        if c in ("{", "["):  # { [
+            depth = 0
+            i = self.i
+            while i < n:
+                ch = b[i]
+                if ch == '"':
+                    i += 1
+                    while i < n:
+                        if b[i] == "\\":
+                            i += 2
+                            continue
+                        if b[i] == '"':
+                            break
+                        i += 1
+                elif ch in ("{", "["):
+                    depth += 1
+                elif ch in ("}", "]"):
+                    depth -= 1
+                    if depth == 0:
+                        self.i = i + 1
+                        return
+                i += 1
+            raise ValueError("unterminated container")
+        i = self.i
+        while i < n and b[i] not in ",}]" and b[i] not in _JSON_WS:
+            i += 1
+        self.i = i
+
+    def obj(self, handlers: Dict[str, Any], out: Dict[str, Any]) -> None:
+        """Iterate an object; handlers[key](reader) returns the kept value, others are skipped."""
+        if self.peek() != "{":
+            self.skip()
+            return
+        self.i += 1
+        first = True
+        while True:
+            c = self.peek()
+            if c == "}":
+                self.i += 1
+                return
+            if not first:
+                if c != ",":
+                    raise ValueError("expected ',' in object")
+                self.i += 1
+            first = False
+            key = self.string()
+            if self.peek() != ":":
+                raise ValueError("expected ':' in object")
+            self.i += 1
+            h = handlers.get(key)
+            if h is None:
+                self.skip()
+            else:
+                out[key] = h(self)
+
+    def arr_each(self, fn: Any) -> None:
+        if self.peek() != "[":
+            self.skip()
+            return
+        self.i += 1
+        first = True
+        while True:
+            c = self.peek()
+            if c == "]":
+                self.i += 1
+                return
+            if not first:
+                if c != ",":
+                    raise ValueError("expected ',' in array")
+                self.i += 1
+            first = False
+            fn(self)
+
+
+def _keep_value(r: "_CompactJSON") -> Any:
+    return r.value()
+
+
+def compact_dl_from_bytes(raw: str) -> Dict[str, Any]:
+    """
+    Parse a DeFiLlama emissions payload keeping only what the unchanged
+    extract_cliff_events_from_dl() and the slug->HL matching read:
+    name, gecko_id, pId, defillamaIds, supplyMetrics,
+    documentedData aggregated as COMPACT_DL_AGG_KEY, metadata.{events,token,protocolIds}.
+    Output is shape-compatible with the full JSON for those consumers.
+    """
+    p = _CompactJSON(raw)
+    out: Dict[str, Any] = {}
+
+    def documented(pp: _CompactJSON) -> Dict[str, Any]:
+        # Aggregate on the fly (same arithmetic/order as extract_cliff_events_from_dl):
+        # per-section max unlocked and per-UTC-day summed unlocked. Avoids holding
+        # ~180k point dicts for the largest emissions files.
+        agg: Dict[str, Any] = {"ts_totals": {}, "max_supply_est": 0.0, "n_points": 0}
+        sec: Dict[str, Any] = {"max_b": None, "n": 0}
+
+        def point(r: _CompactJSON) -> None:
+            o: Dict[str, Any] = {}
+            r.obj({"timestamp": _keep_value, "unlocked": _keep_value}, o)
+            u = float(o.get("unlocked") or 0.0)
+            if sec["n"] == 0 or u > sec["max_b"]:
+                sec["max_b"] = u
+            sec["n"] += 1
+            ts = int(o["timestamp"])
+            day_ts = (ts // 86400) * 86400
+            tt = agg["ts_totals"]
+            tt[day_ts] = tt.get(day_ts, 0.0) + float(o.get("unlocked") or 0.0)
+
+        def data_arr(r: _CompactJSON) -> None:
+            r.arr_each(point)
+
+        def section(q: _CompactJSON) -> None:
+            sec["max_b"] = None
+            sec["n"] = 0
+            o: Dict[str, Any] = {}
+            q.obj({"data": data_arr}, o)
+            if sec["n"]:
+                agg["max_supply_est"] += sec["max_b"]
+                agg["n_points"] += sec["n"]
+
+        def data(q: _CompactJSON) -> None:
+            q.arr_each(section)
+
+        pp.obj({"data": data}, {})
+        return {COMPACT_DL_AGG_KEY: agg}
+
+    def metadata(pp: _CompactJSON) -> Dict[str, Any]:
+        o: Dict[str, Any] = {}
+        pp.obj({"events": _keep_value, "token": _keep_value, "protocolIds": _keep_value}, o)
+        return o
+
+    handlers: Dict[str, Any] = {k: _keep_value for k in ("name", "gecko_id", "pId", "defillamaIds", "supplyMetrics")}
+    handlers["documentedData"] = lambda pp: documented(pp)[COMPACT_DL_AGG_KEY]
+    handlers["metadata"] = metadata
+    p.obj(handlers, out)
+    if "documentedData" in out:
+        out[COMPACT_DL_AGG_KEY] = out.pop("documentedData")
+    return out
+
+
+def compact_protocols_from_bytes(raw: str) -> List[Dict[str, Any]]:
+    """Parse api.llama.fi/protocols keeping only id, symbol, gecko_id, name, slug."""
+    p = _CompactJSON(raw)
+    rows: List[Dict[str, Any]] = []
+    keep = {"id": _keep_value, "symbol": _keep_value, "gecko_id": _keep_value, "name": _keep_value, "slug": _keep_value}
+
+    def one(q: _CompactJSON) -> None:
+        o: Dict[str, Any] = {}
+        q.obj(keep, o)
+        rows.append(o)
+
+    p.arr_each(one)
+    return rows
+
+
+def _http_get_bytes(url: str, retries: int = 4, timeout: float = 25.0) -> bytes:
+    """GET raw response bytes (same retry policy as C.http_get_json, without building objects)."""
+    import random
+    last_err: Optional[Exception] = None
+    for i in range(retries):
+        try:
+            r = C.requests.get(url, timeout=timeout, headers={"User-Agent": C.USER_AGENT})
+            if r.status_code == 200:
+                return r.content
+            if r.status_code in (429, 500, 502, 503, 504):
+                time.sleep(min(20.0, 0.8 * (1.7 ** i)) + random.uniform(0.1, 0.5))
+                continue
+            raise RuntimeError(f"GET HTTP {r.status_code} for {url}")
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            time.sleep(min(15.0, 0.7 * (1.6 ** i)) + random.uniform(0.05, 0.3))
+    raise RuntimeError(f"GET failed after {retries} retries ({url}): {last_err}")
+
+
+def _atomic_write_bytes(path: Path, raw: bytes) -> None:
+    import tempfile
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=".tmp_", suffix=".json", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(raw)
+        os.replace(tmp_name, path)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except Exception:
+            pass
+        raise
+
+
+def _fetch_dl_slug_compact(slug: str, max_age_sec: int = REFRESH_TTL_SEC) -> Optional[Dict[str, Any]]:
+    """
+    Same cache policy as _fetch_dl_slug_cached (fresh cache < max_age_sec, else network,
+    stale cache as fallback on network failure) but returns the compact projection only.
+    """
+    cache_path = C.DL_CACHE_DIR / f"{slug}.json"
+    now = time.time()
+    if cache_path.exists() and (now - cache_path.stat().st_mtime) < max_age_sec and cache_path.stat().st_size > 10:
+        try:
+            return compact_dl_from_bytes(cache_path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    try:
+        raw = _http_get_bytes(C.DL_EMISSIONS_ITEM_URL.format(slug=slug), retries=4, timeout=20.0)
+        data = compact_dl_from_bytes(raw.decode("utf-8"))
+        if raw:
+            _atomic_write_bytes(cache_path, raw)
+        return data
+    except Exception:
+        if cache_path.exists() and cache_path.stat().st_size > 10:
+            try:
+                return compact_dl_from_bytes(cache_path.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+        return None
+
+
+def dl_identity(data: Dict[str, Any]) -> Dict[str, Any]:
+    """Protocol identity carried by a DeFiLlama emissions payload."""
+    meta = data.get("metadata") or {}
+    pids: List[str] = []
+    cands: List[Any] = []
+    if data.get("pId") is not None:
+        cands.append(data.get("pId"))
+    cands.extend(data.get("defillamaIds") or [])
+    cands.extend(meta.get("protocolIds") or [])
+    for x in cands:
+        sx = str(x)
+        if sx not in pids:
+            pids.append(sx)
+    tok = meta.get("token")
+    tok = tok.strip().lower() if isinstance(tok, str) and tok.strip() else None
+    gecko = data.get("gecko_id")
+    gecko = gecko.strip().lower() if isinstance(gecko, str) and gecko.strip() else None
+    return {"pids": pids, "token": tok, "gecko_id": gecko}
+
+
+def dl_identity_conflict(
+    slug: str,
+    ident: Dict[str, Any],
+    baseline: Optional[Dict[str, Any]] = None,
+    pin_owner: Optional[Dict[str, str]] = None,
+) -> Optional[str]:
+    """
+    Return a reason string if the payload identity does not belong to `slug`, else None.
+    Checks (1) audited pins, (2) payload carrying another pinned slug's protocol id,
+    (3) identity drift vs the last verified identity recorded for this slug.
+    """
+    pids = set(ident.get("pids") or [])
+    tok = ident.get("token")
+    pin = DL_IDENTITY_PINS.get(slug)
+    if pin:
+        exp_p = set(pin.get("pids") or [])
+        exp_t = {t.lower() for t in (pin.get("tokens") or [])}
+        if pids and exp_p and pids.isdisjoint(exp_p):
+            return f"pId {sorted(pids)} != pinned {sorted(exp_p)}"
+        if tok and exp_t and tok not in exp_t:
+            return f"metadata.token {tok} != pinned {sorted(exp_t)}"
+    if pin_owner:
+        for pid in sorted(pids):
+            owner = pin_owner.get(pid)
+            if owner is not None and owner != slug:
+                return f"pId {pid} belongs to pinned slug {owner}"
+    if baseline:
+        b_p = set(baseline.get("pids") or [])
+        b_t = baseline.get("token")
+        if pids and b_p and pids.isdisjoint(b_p):
+            return f"pId changed {sorted(b_p)} -> {sorted(pids)}"
+        if tok and b_t and tok != b_t:
+            return f"metadata.token changed {b_t} -> {tok}"
+    return None
+
+
+def _pinned_pid_owner() -> Dict[str, str]:
+    owner: Dict[str, str] = {}
+    for s, pin in DL_IDENTITY_PINS.items():
+        for pid in pin.get("pids") or []:
+            owner[str(pid)] = s
+    return owner
+
+
+
 def extract_cliff_events_from_dl(
     slug: str,
     hl_coin: str,
@@ -247,6 +623,11 @@ def extract_cliff_events_from_dl(
 
     ts_totals: Dict[int, float] = {}
     max_supply_est = 0.0
+    agg = data.get(COMPACT_DL_AGG_KEY)
+    if isinstance(agg, dict):
+        ts_totals = dict(agg.get("ts_totals") or {})
+        max_supply_est = float(agg.get("max_supply_est") or 0.0)
+        dd = []
     for b in dd:
         bdata = b.get("data") or []
         if not bdata:
@@ -354,7 +735,7 @@ def refresh_defillama_schedules(state: Dict[str, Any], hl_univ: Dict[str, Dict[s
         if c.startswith("k") and len(c) > 1 and c[1:].isupper():
             hl_norm_to_coin[c[1:]] = c
 
-    dl_protocols = C.http_get_json(C.DL_PROTOCOLS_URL, retries=4, timeout=25.0) or []
+    dl_protocols = compact_protocols_from_bytes(_http_get_bytes(C.DL_PROTOCOLS_URL, retries=4, timeout=25.0).decode("utf-8")) or []
     pid_to_sym: Dict[str, str] = {}
     gecko_to_sym: Dict[str, str] = {}
     name_to_sym: Dict[str, str] = {}
@@ -371,20 +752,24 @@ def refresh_defillama_schedules(state: Dict[str, Any], hl_univ: Dict[str, Dict[s
             name_to_sym[str(p["name"]).lower().strip()] = sym
         if p.get("slug"):
             slug_to_sym[str(p["slug"]).lower().strip()] = sym
+    dl_protocols = []
+    _release_memory()
 
-    slugs: List[str] = C.http_get_json(C.DL_EMISSIONS_LIST_URL, retries=4, timeout=25.0) or []
+    slugs: List[str] = json.loads(_http_get_bytes(C.DL_EMISSIONS_LIST_URL, retries=4, timeout=25.0).decode("utf-8")) or []
+    if not slugs:
+        raise RuntimeError("DefiLlama emissionsProtocolsList empty; keeping previous schedule")
     slugs = [s for s in slugs if s not in BAD_SLUGS]
 
-    all_dl: Dict[str, Dict[str, Any]] = {}
-    with ThreadPoolExecutor(max_workers=10) as ex:
-        futs = [ex.submit(_fetch_dl_slug_cached, s, REFRESH_TTL_SEC) for s in slugs]
-        for fut in as_completed(futs):
-            slug, data = fut.result()
-            if data is not None:
-                all_dl[slug] = data
+    today = C.utc_now().date()
+    win_start = (today - timedelta(days=2)).isoformat()
+    win_end = (today + timedelta(days=90)).isoformat()
 
-    matched: List[Tuple[str, str, int]] = []
-    for slug, d in all_dl.items():
+    baselines: Dict[str, Dict[str, Any]] = dict(state.get("dl_slug_identity") or {})
+    last_good: Dict[str, Any] = dict(state.get("dl_last_good_events") or {})
+    pin_owner = _pinned_pid_owner()
+    identity_rejects: List[Dict[str, Any]] = []
+
+    def match_coin(slug: str, d: Dict[str, Any]) -> Tuple[Optional[str], int]:
         meta = d.get("metadata") or {}
         name = (d.get("name") or slug).strip()
         gecko_id = (d.get("gecko_id") or "").lower().strip()
@@ -406,16 +791,70 @@ def refresh_defillama_schedules(state: Dict[str, Any], hl_univ: Dict[str, Dict[s
             cand_syms.append(name_to_sym[name.lower()])
         cand_syms.append(slug.upper().replace("-", ""))
 
-        hl_coin = None
         for s in cand_syms:
             if s in active_hl:
-                hl_coin = s
-                break
+                return s, len(meta.get("events") or [])
             if s.upper() in hl_norm_to_coin:
-                hl_coin = hl_norm_to_coin[s.upper()]
-                break
+                return hl_norm_to_coin[s.upper()], len(meta.get("events") or [])
+        return None, len(meta.get("events") or [])
+
+    # Stream one slug at a time: fetch/parse compact projection, match, extract the
+    # compact cliff events, then drop the payload before moving to the next slug.
+    matched: List[Tuple[str, str, int]] = []
+    events_by_slug: Dict[str, List[Dict[str, Any]]] = {}
+    n_fetched = 0
+    for slug in slugs:
+        d = _fetch_dl_slug_compact(slug, REFRESH_TTL_SEC)
+        if d is None:
+            continue
+        n_fetched += 1
+        ident = dl_identity(d)
+        conflict = dl_identity_conflict(slug, ident, baselines.get(slug), pin_owner)
+        hl_coin, nev = match_coin(slug, d)
+        if conflict is not None:
+            # Upstream slug collision: never match the foreign payload. Keep the last
+            # verified events for this slug (state, else audited fallback) instead of
+            # falsely dropping its real cliffs.
+            fb = last_good.get(slug)
+            source = "state_last_good"
+            if fb is None and slug in DL_AUDITED_FALLBACK_EVENTS:
+                fb = {"hl_coin": MANUAL_MAP.get(slug), "events": DL_AUDITED_FALLBACK_EVENTS[slug]}
+                source = "audited_fallback"
+            fb_coin = (fb or {}).get("hl_coin") or hl_coin
+            identity_rejects.append({
+                "slug": slug,
+                "reason": conflict,
+                "observed_identity": ident,
+                "fallback_source": source if fb is not None else None,
+                "fallback_hl_coin": fb_coin if fb is not None else None,
+            })
+            log(f"DefiLlama identity guard: rejecting slug={slug} ({conflict}); fallback={source if fb is not None else 'none'}")
+            if fb is not None and fb_coin and fb_coin in active_hl:
+                matched.append((slug, fb_coin, nev))
+                events_by_slug[slug] = [
+                    dict(e) for e in (fb.get("events") or [])
+                    if win_start <= str(e.get("event_date")) <= win_end
+                ]
+            del d
+            _release_memory()
+            continue
+
+        if ident["pids"] or ident["token"]:
+            baselines[slug] = {"pids": ident["pids"], "token": ident["token"], "gecko_id": ident["gecko_id"]}
         if hl_coin:
-            matched.append((slug, hl_coin, len(meta.get("events") or [])))
+            matched.append((slug, hl_coin, nev))
+            allev = extract_cliff_events_from_dl(
+                slug=slug,
+                hl_coin=hl_coin,
+                data=d,
+                min_pct=3.0,
+                window_start_date=win_start,
+                window_end_date=None,
+            )
+            last_good[slug] = {"hl_coin": hl_coin, "events": allev, "verified_at": C.utc_iso()}
+            events_by_slug[slug] = [e for e in allev if e["event_date"] <= win_end]
+        del d
+        _release_memory()
 
     best_by_coin: Dict[str, Tuple[str, int]] = {}
     for slug, coin, nev in matched:
@@ -423,21 +862,9 @@ def refresh_defillama_schedules(state: Dict[str, Any], hl_univ: Dict[str, Dict[s
         if prev is None or nev > prev[1]:
             best_by_coin[coin] = (slug, nev)
 
-    today = C.utc_now().date()
-    win_start = (today - timedelta(days=2)).isoformat()
-    win_end = (today + timedelta(days=90)).isoformat()
-
     upcoming: List[Dict[str, Any]] = []
     for coin, (slug, _nev) in sorted(best_by_coin.items()):
-        evs = extract_cliff_events_from_dl(
-            slug=slug,
-            hl_coin=coin,
-            data=all_dl[slug],
-            min_pct=3.0,
-            window_start_date=win_start,
-            window_end_date=win_end,
-        )
-        upcoming.extend(evs)
+        upcoming.extend(e for e in events_by_slug.get(slug, []) if e.get("hl_coin") == coin)
 
     upcoming.sort(key=lambda x: (x["event_date"], -x["pct_unlocked"], x["hl_coin"]))
 
@@ -477,13 +904,15 @@ def refresh_defillama_schedules(state: Dict[str, Any], hl_univ: Dict[str, Dict[s
     snap_rec = {
         "snapshot_ts": C.utc_iso(),
         "elapsed_sec": round(time.time() - t0, 2),
-        "dl_slugs_fetched": len(all_dl),
+        "dl_slugs_fetched": n_fetched,
         "matched_active_hl_coins": len(best_by_coin),
         "n_upcoming_90d_3pct": len(upcoming),
         "n_upcoming_90d_5pct": sum(1 for e in upcoming if e["pct_unlocked"] >= 5.0),
         "schedule_sha256": sched_sha,
         "n_diffs": len(diffs),
         "diffs": diffs,
+        "identity_rejects": identity_rejects,
+        "excluded_bad_slugs": sorted(BAD_SLUGS),
         "events": upcoming,
     }
     C.append_jsonl(SNAPSHOTS_PATH, snap_rec)
@@ -495,12 +924,16 @@ def refresh_defillama_schedules(state: Dict[str, Any], hl_univ: Dict[str, Dict[s
     state["upcoming_events"] = upcoming
     state["matched_active_hl_coins"] = len(best_by_coin)
     state["schedule_diffs_detected"] = int(state.get("schedule_diffs_detected") or 0) + len(diffs)
+    state["dl_slug_identity"] = baselines
+    state["dl_last_good_events"] = last_good
+    state["dl_identity_rejects"] = identity_rejects
     log(
         f"DefiLlama refresh done in {snap_rec['elapsed_sec']}s: "
         f"{len(best_by_coin)} matched active HL coins, "
         f"{snap_rec['n_upcoming_90d_3pct']} upcoming >=3% ({snap_rec['n_upcoming_90d_5pct']} >=5%), "
-        f"diffs={len(diffs)}"
+        f"diffs={len(diffs)}, identity_rejects={len(identity_rejects)}"
     )
+    _release_memory()
 
 
 def export_active_windows(state: Dict[str, Any]) -> None:
