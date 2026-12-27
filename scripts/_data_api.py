@@ -187,12 +187,19 @@ _TRADE_KEYS = {'proxy_wallet': 'proxyWallet', 'token_id': 'asset', 'condition_id
                'event_slug': 'eventSlug', 'outcome_index': 'outcomeIndex', 'transaction_hash': 'transactionHash'}
 
 
-def get_trades(user=None, market=None, limit=500, max_pages=50, timeout=15, **params) -> list[dict]:
+def get_trades(user=None, market=None, condition=None, limit=500, max_pages=50, timeout=15, **params) -> list[dict]:
     params = dict(params, limit=limit)
     if user is not None:
         params['user'] = user
-    if market is not None:
-        params['market'] = market
+    raw_market = params.pop('market', None)
+    if market is not None and raw_market is not None and market != raw_market:
+        raise DataApiError('/v2/trades: conflicting market values')
+    market_val = market if market is not None else raw_market
+    if condition is not None and market_val is not None and condition != market_val:
+        raise DataApiError('/v2/trades: conflicting market and condition values')
+    cond_val = condition if condition is not None else market_val
+    if cond_val is not None:
+        params['condition'] = cond_val
     if 'offset' in params:
         raise DataApiError('/v2/trades: offset unsupported; use cursor pagination')
     return [{_TRADE_KEYS.get(k, k): v for k, v in row.items()}

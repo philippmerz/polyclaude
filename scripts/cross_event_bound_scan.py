@@ -185,6 +185,9 @@ def implication_pair(a_slug: str, b_slug: str, fee_rate: float, min_edge_pp: flo
     b_ask, b_dep = _ask(B, "Yes", books)
     if a_ask is None or b_ask is None:
         print("-> NO BOOK on one leg — mid-only, not executable")
+        print(f"\n# {1 if gap > 0 else 0} mid violation(s); 0 "
+              f"provisional after batched live-CLOB walk + fees (floor {min_edge_pp:.1f}pp); "
+              "REVALIDATION REQUIRED")
         return 0
     fees = fee_per_share_at(fee_rate, a_ask) + fee_per_share_at(fee_rate, b_ask)
     net = (1.0 - (a_ask + b_ask) - fees) * 100

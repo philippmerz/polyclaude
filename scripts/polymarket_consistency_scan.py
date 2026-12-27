@@ -507,13 +507,24 @@ def fetch_universe(
                 raise RuntimeError(
                     "active-event keyset returned inconsistent neg-risk identity"
                 )
-            try:
-                group_id = (
-                    _strict_hex_id(raw_group_id, "event negRiskMarketID")
-                    if neg_risk else ""
+            missing_group_id = False
+            if neg_risk and not group_id_present:
+                child_has_group_id = any(
+                    isinstance(m, dict) and m.get("negRiskMarketID") not in (None, "")
+                    for m in members
                 )
-            except ValueError as exc:
-                raise RuntimeError(str(exc)) from exc
+                if child_has_group_id:
+                    raise RuntimeError("malformed event negRiskMarketID")
+                group_id = ""
+                missing_group_id = True
+            else:
+                try:
+                    group_id = (
+                        _strict_hex_id(raw_group_id, "event negRiskMarketID")
+                        if neg_risk else ""
+                    )
+                except ValueError as exc:
+                    raise RuntimeError(str(exc)) from exc
             parent = {
                 "id": event_id,
                 "title": event.get("title"),
@@ -528,7 +539,8 @@ def fetch_universe(
             normalized_event: list[dict] = []
             event_invalid_reason: str | None = (
                 "empty neg-risk market membership"
-                if neg_risk and not members else None
+                if neg_risk and not members
+                else ("missing event negRiskMarketID" if missing_group_id else None)
             )
             event_condition_ids: set[str] = set()
             for raw_market in members:
@@ -544,7 +556,7 @@ def fetch_universe(
                 if not is_open:
                     continue
                 open_markets_scanned += 1
-                if not neg_risk:
+                if not neg_risk or missing_group_id:
                     continue
                 try:
                     normalized = _normalize_neg_risk_market(raw_market, parent)

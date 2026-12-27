@@ -118,7 +118,13 @@ def test_trades(monkeypatch):
     assert trades[0] == {'proxyWallet':'a','asset':'t','conditionId':'c','eventSlug':'e','outcomeIndex':1,
                          'transactionHash':'hash','side':'BUY','size':2,'price':.4,'timestamp':1,'extra':3}
     assert calls[1][1]['cursor'] == 'next' and calls[0][1]['takerOnly'] is True
-    assert all('offset' not in p for _,p,_ in calls)
+    assert calls[0][1]['condition'] == 'cid' and 'market' not in calls[0][1]
+    assert all('offset' not in p and 'market' not in p for _,p,_ in calls)
+
+
+def test_trades_condition_conflict(monkeypatch):
+    with pytest.raises(api.DataApiError, match='conflicting'):
+        api.get_trades(market='a', condition='b')
 
 
 def test_page_cap(monkeypatch):
