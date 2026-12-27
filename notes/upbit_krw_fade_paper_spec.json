@@ -1,0 +1,70 @@
+{
+  "name": "upbit_krw_fade_paper",
+  "version": 1,
+  "frozen_at_utc": "2026-12-27T13:40:00Z",
+  "status": "FROZEN pre-registered paper spec. Log-only, zero capital. Do not edit after deployment; any change requires a new version file and a new paper sample.",
+  "source_research": "research/2026-12-27-cex-listing-fade/REPORT.md (Section 5)",
+  "host": "polyclaude-paper-nl (Amsterdam VPS), user paper, /home/paper/polyclaude-paper",
+  "mode": "paper / log-only. Public read-only endpoints only: Upbit public REST, Hyperliquid public POST /info. No keys, no orders, no exchange endpoint.",
+  "signal": {
+    "poll": "GET https://api.upbit.com/v1/market/all?isDetails=false every 15 minutes (cron */15).",
+    "seeding": "The first successful poll seeds every existing KRW-* market into known_krw_markets and opens nothing. If the Upbit market list fails, nothing is seeded and the next poll retries the seed.",
+    "new_listing": "Any KRW-<SYM> market absent from known_krw_markets on a later poll. T_detect = UTC time of the poll that first observed it. The market is added to known_krw_markets immediately so it can trigger at most once.",
+    "hl_match": "SYM must map to an active (not isDelisted) Hyperliquid perp: exact name SYM, otherwise the k-prefixed name 'k'+SYM (e.g. PEPE -> kPEPE, BONK -> kBONK) which quotes 1000 tokens, so price_factor = 1000 and the per-token HL price = hl_mid / 1000. If both exist, the candidate passing the parity guard is used (exact preferred if both pass).",
+    "fx_usd_krw": "Median of the Upbit-implied KRW-per-USD rates KRW-BTC/HL_BTC_mid, KRW-ETH/HL_ETH_mid, KRW-SOL/HL_SOL_mid (requires >= 2 of 3). Fallback: Upbit KRW-USDT last trade. This measures the Upbit-implied KRW/USD rate with no extra data dependency.",
+    "price_parity_guard": "upbit_usd = upbit KRW last trade price / usd_krw_fx; hl_unit_mid = hl_mid / price_factor. Require 0.80 <= upbit_usd / hl_unit_mid <= 1.25, else reject and log as ticker_collision_or_parity_fail (e.g. Upbit AI = Gensyn vs HL AI = Sleepless AI).",
+    "parity_retry": "If the Upbit ticker for the new market is not yet available (trading not open) or FX cannot be computed, the event stays pending_checks and is retried each poll for up to 24h after T_detect; after that it is rejected as unresolved. T_detect is never moved.",
+    "liquidity_filter": "Causal pre-event 7-day HL ADV >= $250,000. ADV = mean over HL 1d candles of (base volume v * close c) for candles with open time t in [T_detect - 8d, T_detect - 24h) (same window as the historical audit). Requires >= 5 such daily candles (HL perp existed >= 7 days before T_detect); otherwise reject as insufficient_pre_event_history.",
+    "eligible": "An event passing HL match, parity guard and liquidity filter schedules one paper trade in each portfolio."
+  },
+  "portfolios": {
+    "primary_d12_h168": {
+      "entry": "first poll at or after T_detect + 12h",
+      "exit": "first poll at or after T_entry + 168h",
+      "role": "primary"
+    },
+    "shadow_d4_h168": {
+      "entry": "first poll at or after T_detect + 4h",
+      "exit": "first poll at or after T_entry + 168h",
+      "role": "shadow (comparison only)"
+    },
+    "books_per_portfolio": {
+      "ref_1000": "paper reference equity $1,000",
+      "shadow_120": "scaled shadow equity $120 (real-account scale; checks the $10 HL minimum)"
+    }
+  },
+  "execution": {
+    "legs": "Short the alt HL perp and long BTC HL perp, equal target notional per leg.",
+    "sizing": "25% of the book's current realized equity per leg, compounded at trade close. Skip the book if leg notional < $10 (HL minimum).",
+    "max_concurrent": "Max 3 open positions per portfolio (counted on the ref_1000 book). A due entry when 3 are open is skipped (skipped_max_concurrent), not queued.",
+    "same_coin": "If the same HL coin already has an open or pending trade in the portfolio, the new event is skipped for that portfolio.",
+    "fills": "Live HL l2Book walk at the poll when entry/exit executes. Entry: sell alt into bids, buy BTC from asks, sized by target notional. Exit: buy alt from asks, sell BTC into bids, sized by the held base quantity. Fill price = VWAP.",
+    "fees": "4.5 bps taker fee per leg per side on filled notional (18 bps round trip for both legs), plus actual L2 slippage embedded in VWAP fills.",
+    "funding": "Exact hourly HL fundingHistory for both legs, payments with T_entry < time <= T_exit, USD = signed rate * entry leg notional. Short alt: pnl = +fundingRate (short pays when alt funding < 0, receives when > 0). Long BTC: pnl = -fundingRate (long pays when BTC funding > 0, receives when < 0).",
+    "stop_loss": "50% hard stop on the pair trade, checked every 15-min poll while open: pair price return = (alt_entry_vwap - alt_mid)/alt_entry_vwap + (btc_mid - btc_entry_vwap)/btc_entry_vwap using live L2 mids. If <= -50%, close both legs at live L2 walk on that poll.",
+    "missed_entry": "If an entry cannot be executed (API failure, empty book) it is retried on later polls for up to 2h after its scheduled time; then skipped as missed_entry.",
+    "delisting": "If the alt perp is delisted or has no book while open, close at the last observed mid (fallback) and flag the trade.",
+    "trade_return": "net_ret_on_leg_notional = (price pnl + funding pnl - fees) / entry alt leg notional. Book equity += entry alt leg notional * net_ret."
+  },
+  "evaluation": {
+    "clean_trade": "A closed primary trade entered and exited by the logger without data gaps flagged.",
+    "pass_criteria_before_live_capital": [
+      "n >= 20 clean live paper trades (primary_d12_h168)",
+      "net mean >= +3.0% per trade with bootstrap CI90 lower bound > 0",
+      "annualized paper CAGR > HLP APR + 500 bps",
+      "MaxDD > -15%",
+      "Philipp's explicit go"
+    ],
+    "expected_pace": "roughly 20-28 Upbit KRW listings per year matched to HL, so n=20 takes about 8-12 months"
+  },
+  "outputs": {
+    "dir": "research/2026-12-27-cex-listing-fade/paper_logs/ (runtime, not committed)",
+    "files": [
+      "state.json",
+      "events.jsonl",
+      "trades.jsonl",
+      "polls.jsonl",
+      "logger.lock"
+    ]
+  }
+}
