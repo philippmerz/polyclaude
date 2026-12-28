@@ -443,3 +443,24 @@ Learned today: the sub-$1k crypto/perp screen (HL alt-perps, token unlocks, L2 C
   2. `EIGEN:2026-12-31` unlock paper exit (shadow Dec 30, primary Dec 31) and monitor `hl-unlock-paper` memory (459.6M / 512M cgroup max); `ONDO:2027-01-17` primary entry Jan 10.
   3. Keep collecting `upbit_krw_fade_paper` (0 listings since seed) and clean `hl_negfund_paper` `live->live` sample (re-check at `n>=15–30`); `structural_yield_paper` to 2027-03-27.
   4. Pending Philipp decision on `Veranta avUSDC` post-audit.
+
+### 28 Dec 2026, ~19:05 CET — Evening research critique
+- **What was learned today:**
+  - **Bithumb KRW listing-fade (`1cd1d061`) — KILL:** Naive all-Bithumb (`n=62`) looked positive (`+3.41%`, `CI90 [+0.1,+6.5]`), but decomposing by Upbit overlap (`±7d`, `n=15`, `+8.11%`) left pure ex-Upbit Bithumb (`n=47`) at `+1.90%` (`CI90 [-1.7%, +5.2%]`, `p_Holm=0.985`, `DSR=0.19`, `$120` CAGR `+6.7%` < HLP `7.54%`). Economic reason: standalone Bithumb listings lack Upbit's global pre-listing pump (`-3.9%..+1.3%` vs `+17.9%`). Also caught `STRAX` 10:1 redenomination (`0.0831`), validating the `[0.80, 1.25]` parity guard.
+  - **Upbit/DAXA delisting & warning short (`b3615e62`) — KILL:** `0/50` variants pass (`p_Holm=1.000`, max `DSR=0.27`); `$120` sim loses `-4.91%` (`MaxDD -18.22%`). Heavy negative funding drag (`-5.50%` on 30d; `-37.24%` on ongoing `INIT`) and short-squeeze MAEs (`-62.6%..-77.9%`) overwhelm the spot selloff. Cross-audit for `hl_negfund_paper`: `14/19` DAXA events hit `<=-75%` APR within 7d; 72h longs averaged `+1.88%` (`-1.79%` ex-`INIT`) — high-variance noise, not clean adverse selection; keep frozen `hl_negfund_paper` spec untouched.
+- **Potential artefacts / caveats:**
+  - Both kills today exposed classic backtest traps: **cross-exchange confounding** (Bithumb piggybacking on simultaneous Upbit listings) and **outlier/truncation bias** (Upbit `DELISTING` `n=5` `+9.77%` was one outlier `SOPH +36.5%` and collapsed to `+0.51%` once live `INIT -45.8%` was included; HL also wipes candles on `isDelisted` coins).
+  - Live paper numbers remain tiny-`n`: `hl_negfund_paper` `pure_live` is `n=4` (`0W`, `-169.3 bps` avg) — far below the `n>=15-30` review gate; `hl_unlock_paper` `EIGEN:2026-12-31` (`~+13.5%` gross mark) is `n=1` secondary tier; `upbit_krw_fade_paper` has `0` events since 27 Dec seed; `structural_yield_paper` has `7` snapshots (~1.5d of a 90d window).
+- **Live paper-logger stats (28 Dec ~18:00Z):**
+  - **VPS (`polyclaude-paper-nl`, up 2d 9h, 595 MiB avail):**
+    - `hl-negfund-paper`: active, `NRestarts=0`, 20.1 MiB, hb `17:59:08Z`, last 4h bar `16:00Z` (`mode=live`, `delay=48.2s`, 102 qual coins, 5 sigs <=-75%, 2 capped); `primary_capped_filtered` `$991.51` (18 closed / 5W / 10 open; `pure_live` `n=4`, `0W`, `-$3.37` / `-169.3 bps` avg).
+    - `hl-unlock-paper`: active, `NRestarts=0`, **452.6 MiB / 512 MiB cgroup max** (watch), hb `17:59:28Z`, `primary_5pct` `$1000.00` (0 open/closed), `secondary_3pct` `$1000.00` (1 open: `EIGEN:2026-12-31`, entered `0.0739`/BTC `47821`, now `0.0652`/BTC `48595.5` -> `~+13.5%` gross incl. `+0.07%` net funding; shadow exit Dec 30, primary Dec 31).
+    - `upbit_krw_fade_paper` (15m cron): 115 polls, 0 errors, last `17:45:02Z`, spec `ea2318e6…` match, 308 KRW markets, 0 new listings yet.
+    - `structural_yield_paper` (6h cron): 7 snapshots (latest `12:05:01Z`; `18:05Z` next): HLP `7.70%` APR, Veranta `avUSDC` `1.440831` (`49.76 bp` exit fee, `liq_ratio 1.0`), HL MN basket 2 vaults active.
+  - **Local box:** `paper_strangle` (pid 13512, 102 slots, last `15:00Z`, 3 pairs, 2 settled legs, 0 faults), `quake_watch` (pid 13519), `oddlot_paper` (3 filings 2026-12-18..28).
+  - **Paper-validation status:** **No strategy passed paper-validation criteria today.**
+- **Next agenda item:**
+  1. Watch `ANT` Tue 29–Thu 31 Dec NOCP vs `0.580` stressed exit threshold (`2.00–2.25T NO`, 9 sh) and Dec 31 resolutions (Clarity, Kimi, Delcy, Trump).
+  2. Log `EIGEN:2026-12-31` unlock paper exit (shadow Dec 30, primary Dec 31) and watch `hl-unlock-paper` RAM (`452.6M / 512M`); `ONDO:2027-01-17` primary entry Jan 10.
+  3. Keep accumulating `upbit_krw_fade_paper`, `hl_negfund_paper` `pure_live` (`n>=15-30`), and `structural_yield_paper` (to 2027-03-27).
+  4. Pending Philipp decision on `Veranta avUSDC` post-audit.
