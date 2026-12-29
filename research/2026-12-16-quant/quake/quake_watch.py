@@ -5,7 +5,7 @@ Every 15 s: EMSC FDSN, GFZ GEOFON FDSN and the USGS 2.5_hour feed (M>=5.3). Each
 logged (source, id, origin, mag, sight delay). Events across sources are matched by |dt|<90 s and distance<400 km.
 On the first sighting of an M>=5.4 event by any source, the books of the open weekly M5.5+ and M6.5+ count events are
 snapshotted (via the [redacted]) at +0, +1, +3, +10, +30 min. All books are also snapshotted every 30 min.
-Output: log/quake_watch.jsonl (gitignored). Usage: quake_watch.py start|once"""
+Output: log/quake_watch.jsonl (gitignored). Usage: quake_watch.py start|once|status"""
 import json, math, os, sys, time, datetime as dt
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
@@ -94,5 +94,25 @@ def main():
         try: tick()
         except Exception as ex: log(dict(type="tick_error", err=str(ex)[:150]))
         time.sleep(POLL)
+def status():
+    """Read-only: print the last log rows and whether a 'start' daemon holds the lock. Never polls sources."""
+    import fcntl
+    held = False
+    try:
+        with (LOG / "quake_watch.lock").open("a") as lf:
+            try: fcntl.flock(lf, fcntl.LOCK_EX | fcntl.LOCK_NB); fcntl.flock(lf, fcntl.LOCK_UN)
+            except OSError: held = True
+    except OSError: pass
+    rows = OUT.read_text().splitlines()[-3:] if OUT.exists() else []
+    print(json.dumps(dict(daemon_running=held, log=str(OUT), lines=sum(1 for _ in OUT.open()) if OUT.exists() else 0,
+                          last=[r[:200] for r in rows])))
 if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "status": status(); sys.exit(0)
+    if cmd not in ("start", "once"): sys.exit("usage: quake_watch.py start|once|status")
+    if cmd == "start":   # single instance: a 2nd 'start' (or an old unrecognised 'status') used to run a duplicate loop forever
+        import fcntl
+        _lock = (LOG / "quake_watch.lock").open("a")
+        try: fcntl.flock(_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError: sys.exit("quake_watch already running (lock held)")
     main()
