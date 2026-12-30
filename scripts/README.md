@@ -165,6 +165,6 @@ provisional and requires an independent fresh rewalk before any action.
 
 ## Polymarket network path
 
-- All Polymarket requests go directly over the host's own network; no proxy or alternate egress is configured.
+- All Polymarket requests go directly over the host's own network.
 - Geoblock check: run `.venv/bin/python scripts/pm_net.py` (prints country/region/blocked only, no IP; exit 0 = NL).
 - `clob_v2.post_order` calls `pm_net.require_nl()` before every order POST. It fails closed (no order) if the check errors or the country is not NL. Cancels and on-chain redeems are not gated (redeems go through the Polygon RPC, not Polymarket).

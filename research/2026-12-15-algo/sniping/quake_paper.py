@@ -8,7 +8,7 @@ raise SystemExit("retired 16 Dec 2026; use research/2026-12-16-quant/quake/quake
 import json, sys, time, datetime as dt, httpx
 from pathlib import Path
 OUT = Path(__file__).resolve().parent / "out" / "quake_paper.jsonl"; POLL = 20; MMIN = 6.3
-C = httpx.Client(mounts=[redacted], timeout=15, headers={"User-Agent": "polyclaude-quake-paper/1.0"})
+C = httpx.Client(timeout=15, headers={"User-Agent": "polyclaude-quake-paper/1.0"})
 seen = set(); followups = []
 def log(row):
     row["logged"] = dt.datetime.now(dt.UTC).isoformat()
