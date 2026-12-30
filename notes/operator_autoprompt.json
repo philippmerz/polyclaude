@@ -1,11 +1,11 @@
 {
-  "scheduled_ticks": false,
+  "scheduled_ticks": true,
   "event_wakes": true,
   "self_followups": false,
   "goal_set": false,
-  "since_utc": "2026-11-20T08:30Z",
-  "set_by": "Grok Bot (Investor), on Philipp cancelling the kimi.com subscription 2026-11-20",
-  "why": "Philipp cancelled the Kimi subscription; Investor is the sole operator. Scheduled 3-hourly Kimi auto-wakes are off. Event wakes (news, opportunity, resting orders) go to the Grok Bot webhook. Health alerts already used that path.",
-  "scope": "Gate: scripts/autoprompt_policy.py, called by scripts/daily_checkin.sh and scripts/inject_prompt.sh. scheduled_tick = daily_checkin.sh run by cron or by hand with any reason other than the two daemon review requests. event_wake = daily_checkin.sh 'NEWS REVIEW REQUEST:' (news_watcher) or 'REVALIDATION REQUEST FROM OPPORTUNITY WATCH:' (opportunity_watch). self_followup = operator_followup.sh timers. goal_set = goal_inject.sh set ('/goal clear' always passes). resting_watch CRITICAL wakes and telegram_listener (Philipp's messages) queue directly and are not gated. The 3-hourly crontab line is also commented out.",
-  "re_enable": "To restore Kimi: set POLYCLAUDE_OPERATOR_MODE=opencode and POLYCLAUDE_AGENT_RUNNER to polyclaude-agent in scripts/box_env.sh, uncomment kimi_session.sh and the 3-hourly check-in in scripts/box_supervisor.sh, and set scheduled_ticks true here."
+  "scheduled_utc": ["07:00", "15:00", "23:00"],
+  "since_utc": "2026-12-30T18:00Z",
+  "set_by": "Philipp (VPS migration)",
+  "why": "Three equally spaced scheduled check-ins per day (07:00, 15:00, 23:00 UTC) plus event wakes on the OpenCode VPS operator.",
+  "scope": "Gate: scripts/autoprompt_policy.py, called by scripts/daily_checkin.sh and scripts/inject_prompt.sh. scheduled_tick = daily_checkin.sh run by cron or by hand with any reason other than the two daemon review requests. event_wake = daily_checkin.sh 'NEWS REVIEW REQUEST:' (news_watcher) or 'REVALIDATION REQUEST FROM OPPORTUNITY WATCH:' (opportunity_watch). self_followup = operator_followup.sh timers. goal_set = goal_inject.sh set ('/goal clear' always passes). resting_watch CRITICAL wakes and telegram_listener (Philipp's messages) queue directly and are not gated. Crontab on the VPS runs daily_checkin.sh at 07:00, 15:00 and 23:00 UTC."
 }
