@@ -12,7 +12,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import sqlite3
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -119,6 +121,58 @@ def format_snapshot(snapshot: dict[str, Any], *, brief: bool = False) -> str:
     return "\n".join(lines)
 
 
+def _opencode_bin() -> str | None:
+    candidate = os.environ.get("POLYCLAUDE_OPENCODE_BIN")
+    if candidate and Path(candidate).is_file():
+        return candidate
+    for p in (
+        Path.home() / ".opencode" / "bin" / "opencode",
+        Path.home() / ".local" / "bin" / "opencode",
+    ):
+        if p.is_file() and os.access(p, os.X_OK):
+            return str(p)
+    return shutil.which("opencode")
+
+
+def fetch_go_limits(timeout: float = 15.0) -> dict[str, Any] | None:
+    """Read real OpenCode Go rolling/weekly/monthly limits from the server."""
+    binary = _opencode_bin()
+    if not binary:
+        return None
+    try:
+        r = subprocess.run(
+            [binary, "api", "get", "/api/experimental/usage/limits"],
+            capture_output=True, text=True, timeout=timeout, check=False,
+        )
+        if r.returncode != 0:
+            return None
+        payload = json.loads(r.stdout)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+    data = payload.get("data") if isinstance(payload, dict) else None
+    go = data.get("go") if isinstance(data, dict) else None
+    return go if isinstance(go, dict) else None
+
+
+def _iso_ms(ms: Any) -> str:
+    try:
+        return datetime.fromtimestamp(float(ms) / 1000.0, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except (TypeError, ValueError, OverflowError, OSError):
+        return "unknown"
+
+
+def format_go_limits(go: dict[str, Any]) -> str:
+    lines = ["OpenCode Go usage limits:"]
+    for key, label in (("rolling", "5-hour"), ("weekly", "weekly"), ("monthly", "monthly")):
+        meter = go.get(key)
+        if not isinstance(meter, dict):
+            continue
+        pct = meter.get("percent", "?")
+        limited = " LIMITED" if meter.get("limited") else ""
+        lines.append(f"  {label}: {pct}% used{limited} (resets {_iso_ms(meter.get('resetsAt'))})")
+    return "\n".join(lines)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--brief", action="store_true", help="omit token totals")
@@ -134,16 +188,31 @@ def main() -> int:
         "--timeout",
         type=float,
         default=20.0,
-        help="accepted for CLI compatibility; the probe is a local read",
+        help="OpenCode usage API timeout in seconds",
     )
     parser.add_argument(
         "--db",
-        default=os.environ.get("POLYCLAUDE_OPENCODE_DB", str(DEFAULT_DB)),
-        help="opencode session database path",
+        default=None,
+        help="opencode session database path (explicit path skips the live Go probe)",
     )
     args = parser.parse_args()
 
-    db_path = Path(args.db)
+    explicit_db = args.db is not None
+    db_path = Path(args.db) if explicit_db else Path(
+        os.environ.get("POLYCLAUDE_OPENCODE_DB", str(DEFAULT_DB))
+    )
+    if explicit_db and not db_path.is_file():
+        print(f"ERROR: opencode database not found: {db_path}", file=sys.stderr)
+        return 2
+
+    go = None if explicit_db else fetch_go_limits(args.timeout)
+    if go is not None:
+        if args.json:
+            print(json.dumps({"go": go, "source": "opencode-api"}, indent=2, sort_keys=True))
+        else:
+            print(format_go_limits(go))
+        return 0
+
     if not db_path.is_file():
         print(f"ERROR: opencode database not found: {db_path}", file=sys.stderr)
         return 2

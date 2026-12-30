@@ -4,7 +4,6 @@
 #   - kimi_session.sh ensure/heal: DISABLED 2026-11-20 (kimi.com sub cancelled; do not respawn)
 #   - daily_checkin.sh 3-hourly Kimi auto-wake + sleep catch-up: DISABLED 2026-11-20
 #   - arb_cron.sh hourly at :30
-#   - wake_webhook.py replay every 10 min (pending outbox wakes/alerts to Grok Bot)
 # Singleton via flock. Start:  setsid nohup scripts/box_supervisor.sh >> logs/box_supervisor.log 2>&1 < /dev/null &
 # Stop:   scripts/box_ctl.sh stop
 set -u
@@ -37,10 +36,9 @@ while :; do
         timeout 120 .venv/bin/python scripts/wake_webhook.py replay >> logs/wake_replay.log 2>&1 8>&-
         last_keep=$now
     fi
-    # 3-hourly Kimi check-in + sleep catch-up retired 2026-11-20. Event wakes
-    # still go to the Grok Bot webhook (wake_webhook.py). news_watcher critical
-    # reviews use daily_checkin.sh; opportunity_watch uses the existing telegram
-    # alert path only, so the same hit is not also queued as a wake.
+    # Scheduled check-ins are controlled by notes/operator_autoprompt.json and
+    # crontab. Event wakes use daily_checkin.sh -> inject_prompt.sh -> the
+    # OpenCode operator queue; opportunity_watch uses the Telegram alert path.
     if [[ "$min" == "30" && "$hour" != "$last_arb_hour" ]]; then
         last_arb_hour=$hour
         ( bash scripts/arb_cron.sh 8>&- ) &

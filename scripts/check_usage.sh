@@ -11,9 +11,10 @@ PYTHON="${POLYCLAUDE_PYTHON:-${POLYCLAUDE_DIR}/.venv/bin/python}"
 
 # Scheduled check-ins call inject_prompt.sh, which calls this probe, and
 # inherit cron's minimal PATH. OpenCode lives under the service account's
-# ~/.local/bin, so make the normal system/local user locations explicit before
-# Python resolves the executable. Keep caller-supplied PATH entries after the prefix.
-export PATH="/usr/local/bin:${HOME}/.local/bin:${PATH:-/usr/bin:/bin}"
+# ~/.opencode/bin or ~/.local/bin, so make the normal system/local user
+# locations explicit before Python resolves the executable. Keep
+# caller-supplied PATH entries after the prefix.
+export PATH="/usr/local/bin:${HOME}/.local/bin:${HOME}/.opencode/bin:${PATH:-/usr/bin:/bin}"
 
 if [[ ! -x "${PYTHON}" ]]; then
     echo "ERROR: project Python is unavailable: ${PYTHON}" >&2

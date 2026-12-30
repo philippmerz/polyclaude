@@ -21,6 +21,7 @@ Subcommands (same CLI shape callers already use):
 
 Config (environment wins over <repo>/.env.wake, which is chmod 600 and git-ignored):
   POLYCLAUDE_WAKE_URL, POLYCLAUDE_WAKE_KEY
+  POLYCLAUDE_WAKE_LOCAL=1       deliver pending wakes locally via POLYCLAUDE_AGENT_RUNNER
   POLYCLAUDE_WAKE_AUTH_HEADER   default "Authorization"
   POLYCLAUDE_WAKE_AUTH_SCHEME   default "Bearer" (empty = send the raw key)
   POLYCLAUDE_WAKE_MARKET_COOLDOWN_S default 1800, POLYCLAUDE_WAKE_DAILY_CAP default 12,
@@ -98,6 +99,8 @@ def load_config(repo: Path) -> dict:
         "health_cooldown": int(get("POLYCLAUDE_WAKE_HEALTH_COOLDOWN_S", "3600") or 3600),
         "max_age": int(get("POLYCLAUDE_WAKE_REPLAY_MAX_AGE_S", "86400") or 86400),
         "timeout": float(get("POLYCLAUDE_WAKE_TIMEOUT_S", "10") or 10),
+        "local": get("POLYCLAUDE_WAKE_LOCAL", "").strip().lower() in ("1", "true", "yes"),
+        "runner": get("POLYCLAUDE_AGENT_RUNNER") or str(repo / "scripts" / "opencode_runner.py"),
     }
 
 
@@ -265,9 +268,39 @@ def _payload(row: dict) -> dict:
     return out
 
 
+def _local_prompt(row: dict) -> str:
+    text = row.get("text")
+    if isinstance(text, str) and text.strip():
+        return text
+    head = f"[{row.get('kind', 'wake')} source={row.get('source', 'other')} " \
+           f"severity={row.get('severity', 'info')}"
+    if row.get("market_slug"):
+        head += f" market={row['market_slug']}"
+    return head + "]\n\n" + str(row.get("headline") or "")
+
+
+def delivery_local(cfg: dict, row: dict, repo: Path) -> tuple[bool, str]:
+    import subprocess
+    runner = cfg.get("runner") or ""
+    if not runner or not Path(runner).is_file():
+        return False, "local runner unavailable"
+    try:
+        r = subprocess.run(
+            [runner, "queue", "--workdir", str(repo), "--reference-id", f"wake:{row['id']}"],
+            input=_local_prompt(row), text=True, capture_output=True, timeout=60, check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        return False, type(exc).__name__
+    if r.returncode == 0:
+        return True, "local"
+    detail = (r.stderr or r.stdout or f"rc={r.returncode}").strip().splitlines()
+    return False, f"local rc={r.returncode} {(detail[-1] if detail else '')[:120]}"
+
+
 def replay(repo: Path, cfg: dict, ob: Outbox) -> dict:
     counts = {"sent": 0, "failed": 0, "expired": 0}
-    if not (cfg["url"] and cfg["key"]):
+    local = bool(cfg.get("local"))
+    if not local and not (cfg["url"] and cfg["key"]):
         return counts
     now = _now()
     for wid, row in state_of(ob.rows()).items():
@@ -277,7 +310,7 @@ def replay(repo: Path, cfg: dict, ob: Outbox) -> dict:
             ob.append({"event": "status", "id": wid, "status": "expired", "at": now.isoformat()})
             counts["expired"] += 1
             continue
-        ok, detail = post(cfg, _payload(row))
+        ok, detail = delivery_local(cfg, row, repo) if local else post(cfg, _payload(row))
         ob.append({"event": "status", "id": wid, "status": "sent" if ok else "pending",
                    "attempt": detail, "at": now.isoformat()})
         counts["sent" if ok else "failed"] += 1
@@ -374,10 +407,12 @@ def record_alert(text: str, *, source: str, severity: str | None = None,
     row = {"event": "wake", "kind": "alert", "id": wid,
            "ts": now.isoformat().replace("+00:00", "Z"), **info, "dedupe_key": dkey,
            "prompt_sha256": hashlib.sha256(text.encode()).hexdigest()}
+    if cfg.get("local"):
+        row["text"] = text
     with Outbox(repo) as ob:
         row["status"] = admit(row, ob.rows(), cfg, now)
         ob.append(row)
-        if row["status"] == "pending" and cfg["url"] and cfg["key"]:
+        if row["status"] == "pending" and (cfg.get("local") or (cfg["url"] and cfg["key"])):
             replay(repo, cfg, ob)
         final = state_of(ob.rows()).get(wid, row).get("status")
     return wid, final
@@ -411,10 +446,12 @@ def cmd_queue(args) -> int:
     wid = hashlib.sha256(f"{dkey}|{now.isoformat()}".encode()).hexdigest()[:12]
     row = {"event": "wake", "kind": "wake", "id": wid, "ts": now.isoformat().replace("+00:00", "Z"),
            **info, "dedupe_key": dkey, "prompt_sha256": hashlib.sha256(text.encode()).hexdigest()}
+    if cfg.get("local"):
+        row["text"] = text
     with Outbox(repo) as ob:
         row["status"] = admit(row, ob.rows(), cfg, now)
         ob.append(row)
-        if row["status"] == "pending" and cfg["url"] and cfg["key"]:
+        if row["status"] == "pending" and (cfg.get("local") or (cfg["url"] and cfg["key"])):
             replay(repo, cfg, ob)
         final = state_of(ob.rows()).get(wid, row).get("status")
     print(f"wake {wid}: {final}")
