@@ -1,10 +1,10 @@
-"""Shared helpers for the copy-trade study (read-only public data via the [redacted])."""
+"""Shared helpers for the copy-trade study (read-only public data)."""
 from __future__ import annotations
 import os, sys, time, json, threading
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'scripts'))
-import _paths  # noqa: F401  autoload env + pm_net.install() (polymarket.com -> [redacted])
+import _paths  # noqa: F401  autoload env
 import httpx
 
 DATA = os.path.join(HERE, 'data')          # gitignored raw cache

@@ -33,4 +33,4 @@ Executor overnight hunt, written 00:40 CET 8 Dec 2026. **Status: CLEARS the bar 
 - Stablecoin supply collapse (a USDT event) lowers the total: re-price.
 
 ## Venue / legality
-- Polymarket CLOB via the [redacted] [redacted] only (`scripts/pm_net.py` exit 0, country NL). NL resident, own account, non-restricted crypto market, no KYC evasion, no sanctioned counterparty. Resolution via UMA from public CG data.
+- Historical research memo; Polymarket is not available to NL residents (new entries halted). No KYC evasion; no sanctioned counterparty. Resolution via UMA from public CG data.

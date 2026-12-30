@@ -1,17 +1,13 @@
 """Cached read-only Polymarket data helpers (gamma events/markets, data-api trades, CLOB price history).
-Polymarket reads go via the [redacted] [redacted] only (policy 16 Dec 2026; earlier runs read direct).
+Polymarket reads go directly to the public API.
 Cache lives in ./cache (gitignored)."""
 from __future__ import annotations
 import hashlib, json, os, time, gzip
 from pathlib import Path
 import httpx
-import os as _os, sys as _sys
-_sys.path.insert(0, '/workspace/polyclaude-live/scripts'); import _paths  # noqa: loads ~/.polyclaude/env
-[redacted] = _os.environ['[redacted]']  # Polymarket hosts only via the [redacted] [redacted] (fails closed if unset)
-[redacted] = {'all://polymarket.com': httpx.HTTPTransport(proxy=[redacted]), 'all://*.polymarket.com': httpx.HTTPTransport(proxy=[redacted])}
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / "cache"; CACHE.mkdir(exist_ok=True)
-_C = httpx.Client(mounts=[redacted], timeout=40, headers={"User-Agent": "polyclaude-research/1.0"})
+_C = httpx.Client(timeout=40, headers={"User-Agent": "polyclaude-research/1.0"})
 GAMMA = "https://gamma-api.polymarket.com"; DATA = "https://data-api.polymarket.com"; CLOB = "https://clob.polymarket.com"
 
 def _get(url, params=None, ttl=None, tries=4):

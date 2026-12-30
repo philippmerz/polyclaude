@@ -10,7 +10,7 @@ No bot design is proposed, and no paper-trading loop was built, because nothing 
   - all crypto level/ladder markets
   - sports markets with ≥$100k volume
   - a 3% sample of crypto up/down markets
-- **Tapes:** the full taker-side tape from data-api /v2/trades (taker_only, fills ≥$1), pulled over the [redacted] [redacted]. That's **29.7M fills**, giving **19.1M taker orders ≥$5** from **~80k wallets** scored. Raw data is cached in data/ (gitignored, ~2.5 GB).
+- **Tapes:** the full taker-side tape from data-api /v2/trades (taker_only, fills ≥$1). That's **29.7M fills**, giving **19.1M taker orders ≥$5** from **~80k wallets** scored. Raw data is cached in data/ (gitignored, ~2.5 GB).
 - **YES-space model:** each fill becomes (t, wallet, direction, YES-price, shares). Fees follow the official schedule, fee = shares·rate·p(1−p), with the rate set by category (core.FEE_RATE).
 
 ## Method (code: core.py, features.py, backtest.py, variants.py, dive.py)
@@ -90,7 +90,7 @@ No bot design is proposed, and no paper-trading loop was built, because nothing 
 - "Fresh wallet" means new *to this sample*. join_date wasn't checked, because the signal was dead regardless (validate.py has the helper).
 
 ## Files
-- common.py, fetch_markets.py, fetch_tapes.py: data pull ([redacted], rate-limited, resumable)
+- common.py, fetch_markets.py, fetch_tapes.py: data pull (rate-limited, resumable)
 - core.py, stats.py: YES-space model, fees, tape lookups, clustered t, EB, BH, cluster bootstrap. tests/ has 6 pytest tests.
 - features.py, backtest.py, variants.py, dive.py, longshot_check.py: the analysis
 - results/: full text outputs and dive_naive_pnl.csv

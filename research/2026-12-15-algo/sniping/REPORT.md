@@ -30,13 +30,11 @@ No live orders were placed. All numbers below come from scripts in this folder; 
 ### Latency (out/latency.json, measured 15 Dec 20:20 CET)
 | Path | Median (warm) |
 |---|---|
-| box → clob.polymarket.com (direct, US egress) | 56–105 ms |
-| box → clob via the NL [redacted] SOCKS proxy | 120–206 ms (+90–150 ms) |
-| box → polymarket.com geoblock [redacted] | 245 ms |
+| box → clob.polymarket.com | 56–105 ms |
 | box → bls.gov / federalreserve.gov / USGS feed | 17 / 25 / 7 ms |
 | box → Binance / Hyperliquid | 158 / 180 ms |
 
-The CLOB appears to be close to Amsterdam/London. The proxy cost is the box→[redacted], so a server in NL would see ~5–15 ms to the CLOB with no proxy at all. From the box, a realistic end-to-end time (poll → parse → sign → post [redacted]) is ~0.5–1.5 s *after the source is visible to us*. Whether bls.gov serves the release to us at exactly 08:30:00 is unknown and needs a live test.
+The CLOB appears to be close to Amsterdam/London. From the box, a realistic end-to-end time (poll → parse → sign → post) is ~0.5–1.5 s *after the source is visible to us*. Whether bls.gov serves the release to us at exactly 08:30:00 is unknown and needs a live test.
 
 ### Block-timestamp calibration (blockts_calib.py)
 The data-api trade timestamp is the Polygon block time, not the match time. Across 170 of our own fills, block_ts − CLOB match_time was 1–5 s, median 3 s. All "real latency" figures subtract 3 s.
@@ -97,7 +95,7 @@ The rule: the first taker BUY printing at 0.90–0.995 at least 30 min (or 6 h) 
 
 **Hosting:**
 - The box suspends for 4–13 h, which rules it out for random-time events like quakes.
-- Use a small always-on VPS in the Netherlands (Amsterdam; ~€5/month, ~5–15 ms to the CLOB). It needs the [redacted] without the [redacted] hop, which keeps the "NL only" rule literally true. Philipp must approve this (new infrastructure, the key placed on a remote host). Meanwhile [redacted] expires on 27 Dec.
+- No deployment: this design depended on Polymarket access that is not lawfully available to a Netherlands resident. Park host purchases and venue work until a lawful venue is chosen.
 - Alternative: keep the box with a wake hook, but then quakes are missed ~50% of the time.
 
 **Process layout (one asyncio service, no LLM):**

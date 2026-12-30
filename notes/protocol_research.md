@@ -265,7 +265,7 @@ Account ~$156 (2026-11-25 review): PM ~$70, WBTC ~$56, Arbitrum ETH ~$13, HL HYP
 - **Hedge logic:** spread across 3 uncorrelated value drivers (AI subscriptions, physical-world B2B, Base DEX fees) + the
   BTC/ETH/HYPE core. A beta hedge (short ETH perp on HL) is not worth it at this size (HL USDC $0.70); revisit if sleeve > $40.
 - **Legal (NL):** spot DEX swaps on Base/Polygon from a self-custodied wallet; HL ToS restricts only US/Ontario/sanctioned
-  but HL holds no MiCA authorisation — same footing as our existing HL use. [redacted]. HL perps cost ~0.00125%/h funding
+  but HL holds no MiCA authorisation — same footing as our existing HL use. Direct connection. HL perps cost ~0.00125%/h funding
   (~11%/yr) → prefer spot.
 - Gas: Base/Polygon swaps cost cents; batch.
 

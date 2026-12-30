@@ -2,7 +2,7 @@
 Prints only offset statistics; never prints keys or addresses."""
 import sys, statistics as st
 sys.path.insert(0, "scripts")
-import _paths  # noqa: F401  (installs [redacted] for polymarket hosts)
+import _paths  # noqa: F401  (loads env)
 import clob_v2, httpx
 res = clob_v2.list_authenticated_trades()
 rows = (res.get("body") or {}).get("data") or []

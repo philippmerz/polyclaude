@@ -1,12 +1,11 @@
 """Complete (no volume filter) universe of closed 'what price will X hit' ladder events + their full trade tapes.
-Polymarket traffic only via [redacted] ([redacted] NL). Output (gitignored): data/ladder_events.json, data/tapes/<cid>.json
+Polymarket public data. Output (gitignored): data/ladder_events.json, data/tapes/<cid>.json
 Usage: .venv/bin/python fetch_ladders.py events|tapes"""
 import json, os, sys, asyncio, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 import _paths  # noqa  (loads env)
 import httpx
-PROXY = os.environ["[redacted]"]
 OUT = Path(__file__).resolve().parent / "data"; (OUT / "tapes").mkdir(parents=True, exist_ok=True)
 CRYPTO = ["bitcoin", "ethereum", "solana", "xrp"]
 EQ = ["nvidia", "tesla", "spy", "meta", "google", "amazon", "microsoft", "apple", "palantir", "netflix"]
@@ -14,7 +13,7 @@ SERIES = [f"{c}-hit-price-{p}" for c in CRYPTO for p in ("weekly", "monthly")] +
 KEEP = ["id", "question", "conditionId", "groupItemTitle", "startDate", "createdAt", "endDate", "closedTime", "outcomes",
         "outcomePrices", "clobTokenIds", "volumeNum", "feeSchedule", "description"]
 def events():
-    c = httpx.Client(proxy=PROXY, timeout=60); allev = []
+    c = httpx.Client(timeout=60); allev = []
     for s in SERIES:
         off = 0; n = 0
         while True:
@@ -37,7 +36,7 @@ async def tapes():
     todo = [c for c in cids if not (OUT / "tapes" / f"{c}.json").exists()]
     print("markets", len(cids), "todo", len(todo), flush=True)
     sem = asyncio.Semaphore(12); done = [0]
-    async with httpx.AsyncClient(proxy=PROXY, timeout=60) as c:
+    async with httpx.AsyncClient(timeout=60) as c:
         async def one(cid):
             rows = []; cur = None; ok = True
             async with sem:

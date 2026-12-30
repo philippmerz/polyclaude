@@ -27,5 +27,5 @@ Written 00:40 CET 8 Dec 2026. **Status: CLEARS the house flat-haircut gate, but 
 - WLFI token freeze or blacklist events, or reserve/USD1 redemption failure: re-price.
 
 ## Venue / legality
-- Polymarket via NL [redacted] only (pm_net exit 0, NL). Legal for an NL resident; no KYC evasion; counterparties are anonymous CLOB.
+- Historical research memo; Polymarket is not available to NL residents. No KYC evasion; counterparties are anonymous CLOB.
 - **Judgment risk:** my edge over Korean-market traders is unproven. Recommend at most half size (4 shares) if the parent wants exposure.

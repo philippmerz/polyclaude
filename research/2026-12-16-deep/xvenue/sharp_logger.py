@@ -1,6 +1,6 @@
 """Region C: read-only Pinnacle (public guest odds) vs Polymarket moneyline logger. NO ORDERS.
 Every LOOP s: Pinnacle matchups+straight moneylines (pre-game, full game) for basketball/hockey/football/soccer,
-PM moneyline markets for matching leagues (gamma) + books (CLOB, [redacted]). Match on start time (+-20 min) and team-name tokens.
+PM moneyline markets for matching leagues (gamma) + books (CLOB). Match on start time (+-20 min) and team-name tokens.
 Writes data/sharp_snaps.jsonl: one row per matched outcome per snapshot."""
 import sys, json, time, re, math, datetime as dt
 sys.path.insert(0,'/workspace/polyclaude-live/scripts'); import _paths, httpx

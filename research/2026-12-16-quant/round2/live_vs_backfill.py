@@ -1,6 +1,6 @@
 """(f) Live book fills vs the backfill proxy on the SAME markets and slot (the 2026-12-16 00:00 UTC live scan, first scan per market).
 For each live row we (1) rebuild the backfill rule (last data-api print strictly before the slot, within 3h; fill = (1-p_print)+0.01),
-fetched now via the paper trader's own [redacted] helper (read-only), and (2) compare with the recorded live book: NO VWAP for $2.50 walked on
+fetched now via the paper trader's read-only helper, and (2) compare with the recorded live book: NO VWAP for $2.50 walked on
 the recorded asks, YES mid, and spec eligibility. Also measures the 3-minute price drift between the two scans of that slot (latency proxy)."""
 import sys, json, collections, datetime as dt, statistics as st
 class _NP:   # tiny numpy shim: the repo venv has no numpy

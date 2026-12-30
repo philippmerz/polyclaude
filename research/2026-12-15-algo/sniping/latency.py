@@ -1,7 +1,6 @@
-"""Measure request latency: direct (box US egress) vs [redacted], for PM endpoints and key resolution sources.
+"""Measure direct request latency for PM endpoints and key resolution sources.
 Usage: .venv/bin/python research/2026-12-15-algo/sniping/latency.py  -> out/latency.json"""
 import os, time, json, statistics as st, httpx, datetime as dt
-P = os.environ.get("[redacted]")
 PM = {"clob_time": "https://clob.polymarket.com/time",
       "clob_book": "https://clob.polymarket.com/markets?next_cursor=MA==",
       "gamma": "https://gamma-api.polymarket.com/markets?limit=1",
@@ -24,12 +23,9 @@ def bench(c, url, n=8, post=False):
     if not ts: return {"err": err}
     ts2 = ts[1:] or ts  # drop first (TLS handshake)
     return {"first_ms": round(ts[0]), "median_ms": round(st.median(ts2)), "min_ms": round(min(ts2)), "p90_ms": round(sorted(ts2)[int(0.9*(len(ts2)-1))]), "err": err}
-out = {"when": dt.datetime.now().astimezone().isoformat(), "proxy": bool(P)}
+out = {"when": dt.datetime.now().astimezone().isoformat()}
 with httpx.Client(timeout=20, http2=False) as d:
     out["direct_pm"] = {k: bench(d, u) for k, u in PM.items()}
     out["direct_src"] = {k: bench(d, u, post=(k == "hl")) for k, u in SRC.items()}
-if P:
-    with httpx.Client(timeout=20, proxy=P) as p:
-        out["proxy_pm"] = {k: bench(p, u) for k, u in PM.items()}
 json.dump(out, open(os.path.join(os.path.dirname(__file__), "out", "latency.json"), "w"), indent=1)
 print(json.dumps(out, indent=1))

@@ -1,4 +1,4 @@
-"""Read-only negRisk scanner ([redacted]). Every loop: all active negRisk events -> books for every outcome.
+"""Read-only negRisk scanner. Every loop: all active negRisk events -> books for every outcome.
 Logs per event: buy-all-YES cost and buy-all-NO cost (payout N-1) at 5 and 20 shares, incl. taker fees.
 Usage: scan.py [loops] [sleep_s]"""
 import sys, os, json, time

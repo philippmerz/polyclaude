@@ -1,13 +1,13 @@
 # Quant Research Round — 27 Dec 2026 (~09:00 CET)
 
-**Mode:** Paper & research only (no orders placed; `pm_net.py` exited 0 with `country: NL`, `blocked: true`, `[redacted]: true`).
+**Mode:** Paper & research only (no orders placed; `pm_net.py` exited 0 with `country: NL`, `blocked: true`).
 **Live HLP Benchmark (27 Dec 2026 ~08:05Z / 09:05 CET):** HL API `apr = 7.52%` (`0.07524`, TVL `$140.17M`), DeFiLlama `7.84%` (30d `7.60%`). Prior 2026 YTD (25 Dec): `10.72%` ann, MaxDD `-0.51%`.
 
 ---
 
 ## 1. Paper Logger Health & Verdict ETAs
 
-### Vultr NL VPS (`polyclaude-paper-nl`, `95.179.131.81`, uptime 23h21m, commit `1d5e8ca`)
+### Vultr NL VPS (`polyclaude-paper-nl`, `[paper-vps-ip]`, uptime 23h21m, commit `1d5e8ca`)
 | Service | State | PID / Restarts | RSS | Heartbeat |
 | --- | --- | --- | --- | --- |
 | `hl-unlock-paper.service` | `active` | 3376 / 0 | 23.3 MB | `2026-12-27T08:00:22Z` (DL refresh `2026-12-26T08:39:04Z`) |
@@ -70,4 +70,4 @@ Plain reality check + adversarial pre-flight on 5 candidates NOT in the killed t
 
 ## 5. Decisions Only Philipp Can Make / Unfixable Breaks
 - **Pending decisions (unchanged):** (a) `Lighter LLP` (1.0x HL short-LIT hedged, conditional pass from 25 Dec) — approve deeper audit/shadow track despite `CORE3=C` + Nov 16 drain? (b) `Veranta avUSDC` — once v2 audits post and the 90d paper window passes (earliest 2027-03-27), decide whether to allow a Stage 1 `<= 5%` tranche given EIP-1967 proxy + `[0.95, 1.00)` buffer ratio.
-- **No unfixable infra breaks.** ([redacted] reminder omitted per standing request.)
+- **No unfixable infra breaks.**

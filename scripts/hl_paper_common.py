@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Shared read-only public-API utilities for Hyperliquid zero-capital paper loggers.
-NO private keys, NO trading endpoints,  NO LLM in the loop.
+NO private keys, NO trading endpoints, NO LLM in the loop.
 """
 from __future__ import annotations
 

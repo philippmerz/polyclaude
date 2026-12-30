@@ -1,5 +1,5 @@
-"""Quake-count markets: closed events of the weekly M5.5+ / M6.5+ count series and their tapes (Polymarket via the
-[redacted] only), plus the USGS catalog (M>=5.0, 2025-01..now) with each event's first-publication time and first
+"""Quake-count markets: closed events of the weekly M5.5+ / M6.5+ count series and their tapes (Polymarket public
+data), plus the USGS catalog (M>=5.0, 2025-01..now) with each event's first-publication time and first
 magnitude (ComCat detail with includesuperseded). Output in data/ (gitignored).
 Usage: .venv/bin/python fetch_quake.py pm|usgs"""
 import json, os, sys, time, asyncio, datetime as dt
@@ -8,10 +8,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 import _paths  # noqa
 import httpx
 OUT = Path(__file__).resolve().parent / "data"; (OUT / "tapes").mkdir(parents=True, exist_ok=True)
-P = os.environ["[redacted]"]
 SERIES = ["5-5-earthquake", "6pt5-earthquake-weekly"]
 def pm():
-    c = httpx.Client(proxy=P, timeout=60); ev = []
+    c = httpx.Client(timeout=60); ev = []
     for s in SERIES:
         off = 0
         while True:

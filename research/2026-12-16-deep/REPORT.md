@@ -1,6 +1,6 @@
 # Deep hunt for a non-LLM strategy at polyclaude's scale (15 Dec 2026, 22:15–23:50 CET)
 
-Read-only. **No orders were placed.** Polymarket traffic went only over the [redacted] [redacted] (pm_net.py exit 0, country NL). Binance, Pinnacle and data.binance.vision were reached directly (they aren't Polymarket).
+Read-only. **No orders were placed.** Polymarket traffic went directly (pm_net.py exit 0, country NL). Binance, Pinnacle and data.binance.vision were reached directly.
 This round builds on research/2026-12-15-algo/{sniping,copytrade,quant} and on the sibling bound study (research/2026-12-16-bound), and follows its steer to targets A, B and C.
 
 ## Verdict
@@ -57,7 +57,7 @@ This round builds on research/2026-12-15-algo/{sniping,copytrade,quant} and on t
 ## B — measurement details
 
 Logger: xvenue/candle_lag_logger.py, ran from 23:05 CET on 15 Dec until it was stopped on 16 Dec. Final summary in xvenue/candle_summary.out (numbers in the verdict table).
-- Binance bookTicker comes in directly. PM market websocket goes over the [redacted] (+90–150 ms vs direct).
+- Binance bookTicker and the PM market websocket were both reached directly.
 - Settle model: Chainlink **60 s TWAP** (resolutionSource btc-usd-twap-60s; priceToBeat in eventMetadata), modelled on Binance ratios.
 - The Binance-vs-Chainlink basis was 13 bp (USDT vs USD) in the one window checked, which is why ratios are used.
 

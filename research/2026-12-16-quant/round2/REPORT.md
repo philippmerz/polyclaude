@@ -1,6 +1,6 @@
 # Round 2 (16 Dec 2026): touch strangle, complete-universe rigor pass
 
-All code here is read-only research (no orders). Data lives in the gitignored `../data/`. Run order: `../build_legs.py` (existing) -> `pemp_for_legs.py`, `presample.py`, `fetch_aux.py`, then `family_test.py`, `timing_scan.py`, `deep_emulation.py`, `weighting_artifact.py`, `path_fair.py`, `double_touch.py`, `equity_oos.py`, `pass_power.py`, `audit_r2.py`, `slot_mix.py`, `live_mask_sim.py`, `live_vs_backfill.py` (needs the repo `.venv` and the [redacted], read-only). Outputs: `results/*.out`.
+All code here is read-only research (no orders). Data lives in the gitignored `../data/`. Run order: `../build_legs.py` (existing) -> `pemp_for_legs.py`, `presample.py`, `fetch_aux.py`, then `family_test.py`, `timing_scan.py`, `deep_emulation.py`, `weighting_artifact.py`, `path_fair.py`, `double_touch.py`, `equity_oos.py`, `pass_power.py`, `audit_r2.py`, `slot_mix.py`, `live_mask_sim.py`, `live_vs_backfill.py` (needs the repo `.venv`, read-only). Outputs: `results/*.out`.
 
 ## Headline
 1. **The +30.6% in-sample number does not replicate.** The frozen v1 rule on the complete crypto universe (4,768 markets, 339 events, no volume filter, decision at the last print before the slot, +1c slippage, 2026 fee) gives **+3.6%/week-cluster, CI90 [-5.3, +12.1], 60 clusters, 135 pairs, 5 clusters at -100%**. Weekly -0.2%, monthly +6.9% (13 clusters). 2025-26 H1 +7.8%, H2 -3.1%.

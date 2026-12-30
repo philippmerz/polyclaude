@@ -163,9 +163,8 @@ provisional and requires an independent fresh rewalk before any action.
 
 - `position_state_audit.py` — malformed criteria-read dates are flagged as unknown/stale; they cannot abort claim-insurance checks.
 
-## Polymarket network path ([redacted])
+## Polymarket network path
 
-- `pm_net.py` routes **only** `*.polymarket.com` traffic (CLOB, geoblock, data-api, relayer; httpx and requests) through `[redacted]` (a local [redacted] SOCKS5, set in the git-ignored env file). All other traffic (RPC, news, Hyperliquid) stays direct. `_paths` installs it on import, so any script that imports `_paths` is covered.
-- Geoblock check: run `.venv/bin/python scripts/pm_net.py` (prints country/region/blocked only, no IP; exit 0 = NL). A raw `curl https://polymarket.com/api/geoblock` shows the box's own country and no longer reflects what orders see; do not use it. `blocked:true` with country NL is the known frontend state and is fine.
-- `clob_v2.post_order` calls `pm_net.require_nl()` before every order POST, over the same path as the order. It fails closed (no order) if the proxy is down, the check errors, or the country is not NL. Cancels and on-chain redeems are not gated (redeems go through the Polygon RPC, not Polymarket).
-- `[redacted].sh` restarts the proxy; it runs first in `boot_ensure.sh` and every supervisor tick, so it survives box suspend/restore. Binary and [redacted] config live outside the repo (`$[redacted]`, default `~/vpn`). The exit must stay the owner's own jurisdiction (NL relays only); never point it at another country.
+- All Polymarket requests go directly over the host's own network; no proxy or alternate egress is configured.
+- Geoblock check: run `.venv/bin/python scripts/pm_net.py` (prints country/region/blocked only, no IP; exit 0 = NL).
+- `clob_v2.post_order` calls `pm_net.require_nl()` before every order POST. It fails closed (no order) if the check errors or the country is not NL. Cancels and on-chain redeems are not gated (redeems go through the Polygon RPC, not Polymarket).

@@ -1,13 +1,8 @@
-"""Live negRisk rebalancing scan (read-only, [redacted]): for active negRisk events, sum of best YES asks (buy-all
+"""Live negRisk rebalancing scan (read-only): for active negRisk events, sum of best YES asks (buy-all
 arbitrage if < 1 - fees) and sum of best YES bids (sell-all/mint arbitrage if > 1), with depth at those prices."""
 import os, json, time, datetime as dt, numpy as np, httpx
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-env = {}
-for line in open('/home/box/.polyclaude/env'):
-    line = line.strip()
-    if '=' in line and not line.startswith('#'):
-        k, v = line.split('=', 1); env[k.replace('export ', '').strip()] = v.strip().strip('"').strip("'")
-C = httpx.Client(timeout=30, proxy=env['[redacted]'], headers={'User-Agent': 'polyclaude-research/1.0'})
+C = httpx.Client(timeout=30, headers={'User-Agent': 'polyclaude-research/1.0'})
 evs = []
 for off in (0, 100):
     evs += C.get('https://gamma-api.polymarket.com/events', params={'active': 'true', 'closed': 'false', 'order': 'volume24hr', 'ascending': 'false', 'limit': 100, 'offset': off}).json()

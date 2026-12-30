@@ -28,7 +28,6 @@ while :; do
         last_keep=0
     fi
     previous_iteration=$now
-    bash scripts/[redacted].sh >/dev/null 2>&1 8>&- || echo "$(date -u +%FT%TZ) [redacted] rc=$?"
     if (( now - last_keep >= 600 )); then
         timeout 300 bash scripts/daemon_keepalive.sh 8>&- || echo "$(date -u +%FT%TZ) keepalive rc=$?"
         # Kimi/OpenCode tmux retired 2026-11-20. To restore: uncomment the next two

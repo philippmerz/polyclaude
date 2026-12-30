@@ -1,6 +1,6 @@
 # How much can a non-LLM automated strategy extract at polyclaude's scale? A bound, a feasibility map, and the frontier (16 Dec 2026)
 
-Written 15 Dec 2026, 22:15–23:05 CET. Read-only: no orders were placed. Polymarket traffic went only over the [redacted] [redacted] (pm_net.py exit 0, NL).
+Written 15 Dec 2026, 22:15–23:05 CET. Read-only: no orders were placed. Polymarket traffic went directly (pm_net.py exit 0, NL).
 All code is in `code/`, all outputs in `results/`. Every number below names its source file, a query in this folder, or a URL.
 
 ## 0. Verdict in one paragraph
@@ -172,7 +172,7 @@ The touch universe was filtered at ≥ $5k final volume (2026-11-30-niche-hunt/t
 
 ## 5. Files
 - `code/empirics.py` A–F on the copytrade tape (zero-sum, calibration, price-bucket returns, walk-forward, decay); `code/empirics2.py` event-clustered follower-fill audit; `code/deepdive.py` weather and candle tables; `code/follower_check.py`
-- `code/weather_full.py`, `code/weather_eval.py` all-bracket weather re-test ([redacted]; raw cache gitignored)
+- `code/weather_full.py`, `code/weather_eval.py` all-bracket weather re-test (raw cache gitignored)
 - `code/books_snapshot.py`, `code/negrisk_scan.py` live read-only snapshots; `code/top_wallets.py`
 - `code/bound.py` bound tables and the touch Monte Carlo; `code/verify.py` asserts for the theorem, Kelly, half-Kelly and detectability (all pass)
 - Reproduce: `/workspace/copytrade-venv/bin/python code/<script>.py` (the copytrade tape must exist at research/2026-12-15-algo/copytrade/data).

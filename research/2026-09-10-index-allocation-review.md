@@ -117,7 +117,7 @@ protocol/model uncertainty is compensated by the tiny arithmetic edge.
 There is also a current eligibility gate. Ostium's terms define its API and code
 repositories as Services and prohibit trading with those Services for anyone
 located in, resident in, or a citizen of the EU, among other jurisdictions; the
-VM is currently in Finland. They expressly prohibit circumvention. The local
+VM is currently in Finland. They expressly prohibit circumventing location restrictions. The local
 SDK route therefore cannot be treated as legally executable on the facts in the
 repository. [Ostium Terms of Use](https://docs.ostium.com/legal/terms-of-use)
 

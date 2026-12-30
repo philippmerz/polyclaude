@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
-"""LOG-ONLY quake latency + book logger (no orders, no keys). Replaces sniping/quake_paper.py (which read Polymarket
-without the [redacted] and died on suspend).
+"""LOG-ONLY quake latency + book logger (no orders, no keys). Replaces sniping/quake_paper.py.
 Every 15 s: EMSC FDSN, GFZ GEOFON FDSN and the USGS 2.5_hour feed (M>=5.3). Each source's first sighting of an event is
 logged (source, id, origin, mag, sight delay). Events across sources are matched by |dt|<90 s and distance<400 km.
 On the first sighting of an M>=5.4 event by any source, the books of the open weekly M5.5+ and M6.5+ count events are
-snapshotted (via the [redacted]) at +0, +1, +3, +10, +30 min. All books are also snapshotted every 30 min.
+snapshotted at +0, +1, +3, +10, +30 min. All books are also snapshotted every 30 min.
 Output: log/quake_watch.jsonl (gitignored). Usage: quake_watch.py start|once|status"""
 import json, math, os, sys, time, datetime as dt
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 import _paths  # noqa
 import httpx
-PX = os.environ.get("[redacted]") or sys.exit("[redacted] unset: refusing")
 LOG = Path(__file__).resolve().parent / "log"; LOG.mkdir(exist_ok=True); OUT = LOG / "quake_watch.jsonl"
 SRC = httpx.Client(timeout=12, headers={"User-Agent": "polyclaude-research/1.0"})
-PM = httpx.Client(proxy=PX, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+PM = httpx.Client(timeout=20, headers={"User-Agent": "Mozilla/5.0"})
 POLL = 15; MMIN = 5.3; TRIG = 5.4
 def now(): return time.time()
 def log(row):

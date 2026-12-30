@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Log-only forward paper trader for the balanced touch strangle (spec v1, SPEC.md).
 
-NEVER places orders. Reads Gamma/CLOB/data-api through the [redacted] [redacted] only
-([redacted]; refuses to run without it), Binance and Yahoo directly.
+NEVER places orders. Reads Gamma/CLOB/data-api directly, Binance and Yahoo directly.
 
   paper_strangle.py start   # daemon loop (revived by scripts/daemon_keepalive.sh)
   paper_strangle.py once    # process due/missed slots + settle, then exit
@@ -20,7 +19,7 @@ from zoneinfo import ZoneInfo
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(REPO / "scripts"))
-import _paths  # noqa: F401,E402  (loads ~/.polyclaude/env, installs PM proxy routing)
+import _paths  # noqa: F401,E402  (loads ~/.polyclaude/env)
 import pm_net  # noqa: E402
 import httpx  # noqa: E402
 
@@ -78,10 +77,7 @@ def read(name):
     return out
 
 # ---------------- network ----------------
-PROXY = os.environ.get("[redacted]")
-if not PROXY:
-    sys.exit("[redacted] unset: refusing to touch Polymarket without the [redacted]")
-PM = httpx.Client(proxy=PROXY, timeout=30, headers={"User-Agent": "Mozilla/5.0"})
+PM = httpx.Client(timeout=30, headers={"User-Agent": "Mozilla/5.0"})
 DIRECT = httpx.Client(timeout=30, headers={"User-Agent": "Mozilla/5.0"})
 
 def pm_get(url, params=None, tries=4):

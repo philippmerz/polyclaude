@@ -8,8 +8,8 @@
 py-clob-client==0.34.6
 web3==7.15.0
 eth-account==0.13.7
-httpx[socks]==0.28.1
-requests[socks]
+httpx==0.28.1
+requests
 
 # News watcher daemon
 feedparser==6.0.12

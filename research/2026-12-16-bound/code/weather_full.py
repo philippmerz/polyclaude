@@ -2,7 +2,7 @@
 The copytrade universe kept only markets with >= $20k FINAL volume; in bracket families final volume is
 correlated with the outcome (the bracket the temperature drifts into gets traded), which manufactures
 'cheap brackets win too often'. Here every bracket of each city-day event is used (gamma event -> all
-markets), whatever its volume. Data via data-api v2 /trades over the [redacted] [redacted] ([redacted]).
+markets), whatever its volume. Data via data-api v2 /trades.
 Decision times tau = t0 - {24h,12h,6h,3h}; t0 = local day end (sniping/events_weather.json).
  price      = last taker print (YES space) before tau
  exec YES   = first taker print buying YES at >= tau (within 2h);  exec NO = first taker print buying NO
@@ -10,13 +10,7 @@ Outputs results/weather_full.json, results/weather_full.txt."""
 import os, sys, json, gzip, hashlib, time, datetime as dt, numpy as np, httpx
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
 CACHE = os.path.join(ROOT, 'cache'); os.makedirs(CACHE, exist_ok=True)
-env = {}
-for line in open('/home/box/.polyclaude/env'):
-    line = line.strip()
-    if '=' in line and not line.startswith('#'):
-        k, v = line.split('=', 1); env[k.replace('export ', '').strip()] = v.strip().strip('"').strip("'")
-PROXY = env.get('[redacted]'); assert PROXY, 'no [redacted] configured'
-C = httpx.Client(timeout=40, proxy=PROXY, headers={'User-Agent': 'polyclaude-research/1.0'})
+C = httpx.Client(timeout=40, headers={'User-Agent': 'polyclaude-research/1.0'})
 def get(url, params):
     key = hashlib.sha1((url + json.dumps(params, sort_keys=True)).encode()).hexdigest()
     f = os.path.join(CACHE, key + '.json.gz')

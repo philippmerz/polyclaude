@@ -44,4 +44,4 @@ Executor overnight hunt, written ~00:13 CET 8 Dec 2026. **Status: BORDERLINE. Cl
 - The YES bid rises above .10 on volume (informed flow).
 
 ## Venue / legality
-- Polymarket CLOB via the [redacted] [redacted] only (`scripts/pm_net.py` must exit 0 with country NL). NL resident, non-restricted market, own account, no KYC evasion, no sanctioned counterparty. Resolution via UMA.
+- Historical research memo; Polymarket is not available to NL residents (new entries halted). No KYC evasion; no sanctioned counterparty. Resolution via UMA.

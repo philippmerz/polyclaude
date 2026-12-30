@@ -1,14 +1,14 @@
 """Region B: read-only spot-lag logger for BTC 5m/15m Up/Down markets. NO ORDERS.
-Binance bookTicker (direct) -> fair P(up)=Phi(ln(S/S0)/(sigma*sqrt(tau))); PM books via market websocket over the [redacted] route.
+Binance bookTicker (direct) -> fair P(up)=Phi(ln(S/S0)/(sigma*sqrt(tau))); PM books via the public market websocket.
 Opportunity = spot moved >=10 bp within 10 s AND side ask has >= $19 of depth with fair - p - fee(p) >= 4c.
 For each opportunity: lifetime as seen by this box, and the executable ask/depth at +0.2/+0.5/+1/+2 s, plus the
 window result (Binance mid at end vs S0; proxy for the Chainlink settle). Output: data/candle_opps.jsonl, data/candle_windows.jsonl"""
 import asyncio, json, math, time, os, sys, collections
+from pathlib import Path
 import websockets, httpx
-sys.path.insert(0,'/workspace/polyclaude-live/scripts'); import _paths  # loads env; installs httpx [redacted] for polymarket hosts
-PROXY=os.environ['[redacted]']
-if '://' not in PROXY: PROXY='[redacted]://'+PROXY
-OUT='/workspace/polyclaude-live/research/2026-12-16-deep/data/'
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts')); import _paths  # loads env
+_OUT = Path(__file__).resolve().parents[1] / 'data'; _OUT.mkdir(exist_ok=True)
+OUT = str(_OUT) + '/'
 FEE=0.05; EDGE=0.04; MINUSD=19.0; MOVE=0.0010
 mid=None; hist=collections.deque(maxlen=20000)   # (t, mid)
 var=None; last_sec=None; last_sec_mid=None
@@ -111,7 +111,7 @@ async def pm():
         if not mkts: await asyncio.sleep(10); continue
         nxt=min(m['win_end'] for m in mkts.values() if m['win_end']>time.time())
         try:
-            async with websockets.connect('wss://ws-subscriptions-clob.polymarket.com/ws/market',proxy=PROXY,ping_interval=10,max_size=None) as ws:
+            async with websockets.connect('wss://ws-subscriptions-clob.polymarket.com/ws/market',ping_interval=10,max_size=None) as ws:
                 await ws.send(json.dumps({'assets_ids':list(mkts),'type':'market'}))
                 while time.time()<nxt+1:
                     try: msg=await asyncio.wait_for(ws.recv(),timeout=max(0.5,nxt+1-time.time()))

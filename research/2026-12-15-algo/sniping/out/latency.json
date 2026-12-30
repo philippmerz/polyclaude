@@ -1,6 +1,5 @@
 {
  "when": "2026-12-15T20:20:51.627285+01:00",
- "proxy": true,
  "direct_pm": {
   "clob_time": {
    "first_ms": 189,
@@ -86,43 +85,6 @@
    "median_ms": 180,
    "min_ms": 165,
    "p90_ms": 465,
-   "err": 0
-  }
- },
- "proxy_pm": {
-  "clob_time": {
-   "first_ms": 394,
-   "median_ms": 120,
-   "min_ms": 116,
-   "p90_ms": 123,
-   "err": 0
-  },
-  "clob_book": {
-   "first_ms": 391,
-   "median_ms": 206,
-   "min_ms": 191,
-   "p90_ms": 214,
-   "err": 0
-  },
-  "gamma": {
-   "first_ms": 287,
-   "median_ms": 98,
-   "min_ms": 98,
-   "p90_ms": 98,
-   "err": 0
-  },
-  "data_api": {
-   "first_ms": 296,
-   "median_ms": 105,
-   "min_ms": 102,
-   "p90_ms": 106,
-   "err": 0
-  },
-  "geoblock": {
-   "first_ms": 704,
-   "median_ms": 245,
-   "min_ms": 228,
-   "p90_ms": 332,
    "err": 0
   }
  }

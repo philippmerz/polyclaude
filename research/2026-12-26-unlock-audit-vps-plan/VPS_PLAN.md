@@ -69,14 +69,14 @@ This shared sandbox box sleeps **~86.9%** of the time (overnight suspends of 13+
 1. **ZERO secrets / keys on the VPS:**
    - NO Polymarket wallet private keys, API keys, or CLOB signing credentials.
    - NO Hyperliquid wallet private keys, agent keys, or withdraw/trade rights.
-   - NO [redacted] account number, NO [redacted] configs (not needed for read-only public APIs).
+   - NO external account credentials or tunnel configs (not needed for read-only public APIs).
    - NO GitHub write deploy key (use a **read-only** deploy key or pull-only snapshot; sync logs back to this box via `rsync` initiated *from* this box, or push logs to a dedicated read-restricted branch/bucket).
    - Dedicated unprivileged Linux user `paper` (no `sudo`, no shell login for scripts).
 2. **Hardened OS & Network:**
    - Ubuntu 24.04 LTS minimal; `unattended-upgrades` enabled for security patches.
    - **SSH:** Key-only (`PasswordAuthentication no`, `PermitRootLogin no`, Ed25519 key), optionally `fail2ban`.
    - **UFW firewall:** Default deny incoming; allow **only** TCP `22` (SSH, rate-limited with `ufw limit 22/tcp`, ideally restricted to Philipp's/Tailscale IP); allow outbound HTTPS `443` only (plus DNS `53` / NTP `123`).
-   - **Optional zero-inbound upgrade:** Tailscale/[redacted] admin-only interface so port 22 is closed to the public internet.
+   - **Optional zero-inbound upgrade:** Tailscale admin-only interface so port 22 is closed to the public internet.
 3. **Process Supervision & Durability:**
    - One `systemd` unit per logger (`hl-negfund-paper.service`, `hl-unlock-paper.service`, `paper-strangle.service`, `quake-watch.service`) with:
      - `User=paper`, `Restart=always`, `RestartSec=15`, `MemoryMax=256M` (or `2500M` for unfixed `hl_unlock_paper`), `NoNewPrivileges=true`, `ProtectSystem=strict`, `ReadWritePaths=/opt/polyclaude-paper/data`.

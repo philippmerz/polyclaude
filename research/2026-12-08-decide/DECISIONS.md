@@ -1,6 +1,6 @@
 # High-effort decisions — 2026-12-08 decide run
 (01:00–01:10 CET research/blind fairs; box suspended ~01:00–13:50; resumed 22:28 CET. Confirmed no orders placed before resume: only open order = old Kimi HLE SELL 20@.25.)
-pm_net: exit 0, NL ([redacted]) at 22:30 and immediately before each order.
+pm_net: exit 0, NL at 22:30 and immediately before each order.
 
 ## 4. NITROUS 160k+ YES — PLACED
 - Fair (not blind; contamination disclosed in blind_nitrous.md): 01:05 = .72 on HDD 7 Dec projection 160–170k.

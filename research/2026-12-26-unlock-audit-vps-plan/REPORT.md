@@ -2,7 +2,7 @@
 
 **Timestamp:** Saturday, 26 Dec 2026, ~09:15 CET (08:15 UTC)
 **Repo:** `philippmerz/polyclaude`
-**Constraints honored:** Zero discretionary trades; zero LLM in trading loop; zero edits to frozen paper-logger spec files (SHA256s verified intact); zero secrets, [redacted] account numbers, or [redacted] configs printed or committed.
+**Constraints honored:** Zero discretionary trades; zero LLM in trading loop; zero edits to frozen paper-logger spec files (SHA256s verified intact); zero secrets printed or committed.
 
 ---
 
@@ -14,7 +14,6 @@
    - **DeFiLlama `/emissions/layerzero` upstream corruption (`ZRO` diffs):** Both 25 Dec diffs (`ZRO:2027-01-19` and `ZRO:2027-02-18` removed, plus `ZRO:2027-03-21` outside the 60d diff window) are **NOT** genuine unlock cancellations. Between Dec 24 and Dec 25, DeFiLlama's `layerzero` endpoint switched from LayerZero (`pId: 4867`, `coingecko:layerzero`) to **Stargate Finance (`pId: 1571`, `STG` ERC-20 `0xaf5191b0de278c7286d6c7cc6ab6bb8a73ba2cd6`, `nonIncentiveAmount: -91.28M` from STG burns)**. Real `ZRO` monthly unlocks continue (~23.6M–25.7M ZRO on Jan 20, Feb 20, Mar 20, 2027).
    - **`STABLE:2027-01-07` (`primary_5pct`, 7.95%, scheduled enter `2026-12-31`) is a STALE schedule + severely illiquid perp:** Per Stable Whitepaper v2.0 (published Aug 14, 2026; effective **Oct 5, 2026**), a **Universal Lock** placed **82B / 100B STABLE** under a unified release starting **Dec 8, 2027** (4.1B linear over 180d, NOT a cliff — and deferred if 30d VWAP < `$0.025`; live mark is `$0.01272`). DeFiLlama (`/emissions/stable`) and Tokenomics.com still serve the stale pre-v2.0 schedule. Moreover, Hyperliquid `STABLE` has only **`$20,994` 24h volume**, **`20.45 bps` spread**, **`$0` depth within 10 bps**, and **`3x` max leverage**.
    - **`hl_unlock_paper.py` RAM leak / RSS bloat (`665 MB` current, `1.83 GB` peak `VmHWM`):** `refresh_defillama_schedules()` loads all 370 full DeFiLlama JSON files (`837 MB` on disk) into one simultaneous in-memory Python dict (`all_dl`) with 10 worker threads. Streaming one slug at a time would drop peak RSS from `~1.83 GB` to `<80 MB`. **Not modified** here — flagged as a non-spec implementation bug for approval and factored into VPS sizing.
-4. **URGENT — [redacted] expires TOMORROW:** Live [redacted] API check confirms expiry **`2026-12-27T09:22:27+00:00` (Sunday, 27 Dec 2026, 10:22:27 CET)** — ~25 hours from now, NOT yet topped up.
 
 ---
 
@@ -127,11 +126,7 @@ Full plan written to [`VPS_PLAN.md`](./VPS_PLAN.md). Summary:
 
 ---
 
-## Workstream 3 — Live Stats & [redacted] Expiry (26 Dec ~08:15Z / 09:15 CET)
-
-### [redacted] Expiry Check
-- **LIVE API RESULT:** **`2026-12-27T09:22:27+00:00` (Sunday, 27 Dec 2026, 10:22:27 CET)**.
-- **Status:** **NOT topped up yet — expires in ~25 hours!** Without renewal, Polymarket access via [redacted] [redacted] (`[redacted]` / `[redacted].py`) breaks tomorrow morning at 10:22 CET.
+## Workstream 3 — Live Stats (26 Dec ~08:15Z / 09:15 CET)
 
 ### Frozen Spec Integrity Check
 - `notes/hl_paper_spec.json`: `3772fe8a0759c695fc8a715642cfc47ff1aaa9aecb5b5b7b38ac056144cbbf7c` (**INTACT**)
@@ -152,9 +147,8 @@ Full plan written to [`VPS_PLAN.md`](./VPS_PLAN.md). Summary:
 
 ## Items Requiring Philipp's Decision Right Now
 
-1. **URGENT — [redacted] renewal before `2026-12-27 10:22 CET` (~25h left).** Live API verified it has NOT been topped up.
-2. **Approve NL VPS spend (`~$6.05/mo` Vultr AMS `vc2-1c-1gb` or `~$7.75/mo` Hetzner FI `CX23` incl. 21% NL VAT; `$12–$24` 60–90d cap).**
-3. **Approve non-spec fixes for `hl_unlock_paper.py`** (without altering strategy/spec rules):
+1. **Approve NL VPS spend (`~$6.05/mo` Vultr AMS `vc2-1c-1gb` or `~$7.75/mo` Hetzner FI `CX23` incl. 21% NL VAT; `$12–$24` 60–90d cap).**
+2. **Approve non-spec fixes for `hl_unlock_paper.py`** (without altering strategy/spec rules):
    - Stream DeFiLlama JSONs one-by-one (cuts peak RSS `1.83 GB → <80 MB`, enabling a 1 GB NL VPS for all loggers).
    - Guard against upstream DeFiLlama protocol-ID collisions (e.g. reject refresh when `pId` / `metadata.token` changes unexpectedly or `nonIncentiveAmount < 0`, fixing `ZRO`).
    - Decide whether to exclude `stable` (`STABLE:2027-01-07`) in `BAD_SLUGS` before **Dec 31** given the Oct 5 Universal Lock (moving first release to Dec 8, 2027) and `$21k` 24h volume.

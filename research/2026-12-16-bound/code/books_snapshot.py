@@ -1,14 +1,9 @@
-"""Live order-book snapshot (read-only) of the most active Polymarket markets, over the [redacted] [redacted].
+"""Live order-book snapshot (read-only) of the most active Polymarket markets.
 Measures quoted half-spread and depth within 1c/2c/5c of the touch, by price and 24h volume, to calibrate
 the s/2 term and the capacity constraint. Output results/books_snapshot.json + .txt"""
 import os, json, time, datetime as dt, numpy as np, httpx
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-env = {}
-for line in open('/home/box/.polyclaude/env'):
-    line = line.strip()
-    if '=' in line and not line.startswith('#'):
-        k, v = line.split('=', 1); env[k.replace('export ', '').strip()] = v.strip().strip('"').strip("'")
-C = httpx.Client(timeout=30, proxy=env['[redacted]'], headers={'User-Agent': 'polyclaude-research/1.0'})
+C = httpx.Client(timeout=30, headers={'User-Agent': 'polyclaude-research/1.0'})
 mk = []
 for off in range(0, 1000, 250):
     r = C.get('https://gamma-api.polymarket.com/markets', params={'active': 'true', 'closed': 'false', 'order': 'volume24hr', 'ascending': 'false', 'limit': 250, 'offset': off})

@@ -49,7 +49,7 @@ Most of the mismatches **favor this pair**:
 - If HL changes the mark definition or the deployer fee scale (now 1.0), re-price.
 
 ## Venue and legality
-- **PM:** existing account, NL [redacted] route; `scripts/pm_net.py` must exit 0 with NL.
+- **PM:** historical memo only; Polymarket is not available to NL residents (new entries halted).
 - **HL:** HL ToS bar US persons; the owner is NL-resident, so access is legal. HL needs USDC on HL (via Arbitrum bridge, no KYC). Don't use scripts/across_bridge.py from this research; use the existing sanctioned funding path. No sanctioned counterparties.
 - **Cluster:** this pair is direction-neutral, so it adds no exposure to `crypto-crash-dec26`.
 

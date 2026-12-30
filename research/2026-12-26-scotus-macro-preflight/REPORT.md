@@ -1,7 +1,7 @@
 # Adversarial Pre-Flight & Empirical Feasibility Audit: SCOTUS & US Macro Sniping on `polyclaude-paper-nl`
 
 **Date:** 2026-12-26 ~14:00 CET (13:00 UTC)
-**Host probed:** `polyclaude-paper-nl` (Vultr AMS, `95.179.131.81`, $0 marginal cost — already deployed for `hl_negfund_paper` & `hl_unlock_paper`)
+**Host probed:** `polyclaude-paper-nl` (Vultr AMS, `[paper-vps-ip]`, $0 marginal cost — already deployed for `hl_negfund_paper` & `hl_unlock_paper`)
 **Mode:** Read-only GETs only. **NO orders placed. NO LLM in trading loop. NO final-volume filter.**
 **Scripts:** `audit_universe.py`, `audit_repricing_and_parsing.py` (compact outputs in `universe_summary.json`, `repricing_and_parsing.json`). Raw API caches kept in `/tmp/scotus_macro_preflight_cache` (not committed).
 
@@ -29,11 +29,11 @@ The 15 Dec report flagged SCOTUS as *"Marginal, worth a live test (70–110 s, $
 
 ## 2. Live Network, Geo & Source-Endpoint Audit from `polyclaude-paper-nl`
 
-Measured 2026-12-26 ~13:04 UTC from Vultr Amsterdam (`95.179.131.81`, warm medians across 3–5 fresh `Connection: close` requests):
+Measured 2026-12-26 ~13:04 UTC from Vultr Amsterdam (`[paper-vps-ip]`, warm medians across 3–5 fresh `Connection: close` requests):
 
 | Endpoint | Status | Warm Median | Caching / Bot Behavior / Notes |
 |---|---|---:|---|
-| `polymarket.com/api/geoblock` | 200 | 151.7 ms | `{"blocked":true,"ip":"95.179.131.81","country":"NL","region":"NH"}` — same known frontend flag seen previously on NL [redacted] |
+| `polymarket.com/api/geoblock` | 200 | 151.7 ms | `{"blocked":true,"country":"NL","region":"NH"}` — known frontend flag |
 | `clob.polymarket.com/time` | 200 | **42.2 ms** | Cloudflare AMS (`DYNAMIC`) |
 | `clob.polymarket.com/book` | 200 | **43.5 ms** | Cloudflare AMS (`DYNAMIC`, 5.4 KB) |
 | `gamma-api.polymarket.com/events` | 200 | **13.2 ms** | CloudFront `AMS58-P1`, `cache-control: public, max-age=300` |

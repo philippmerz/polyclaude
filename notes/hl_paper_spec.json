@@ -13,8 +13,7 @@
   "security_constraints": {
     "private_keys_used": false,
     "trading_endpoints_used": false,
-    "llm_in_loop": false,
-    "[redacted]": false
+    "llm_in_loop": false
   },
   "cost_model": {
     "taker_fee_bps_per_side": 4.5,

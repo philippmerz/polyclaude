@@ -1,4 +1,3 @@
-import httpx
 import pytest
 
 import pm_net
@@ -8,13 +7,6 @@ import pm_net
 def fresh(monkeypatch):
     pm_net._geo_cache.update(t=0.0, v=None)
     monkeypatch.delenv("POLYCLAUDE_ALLOWED_COUNTRIES", raising=False)
-
-
-def test_pm_host_matching():
-    assert pm_net.[redacted]("clob.polymarket.com")
-    assert pm_net.[redacted]("polymarket.com")
-    assert not pm_net.[redacted]("evilpolymarket.com")
-    assert not pm_net.[redacted]("polygon.drpc.org")
 
 
 def test_nl_passes_even_when_frontend_blocked(monkeypatch):
@@ -29,9 +21,9 @@ def test_non_nl_fails_closed(monkeypatch, country):
         pm_net.require_nl()
 
 
-def test_proxy_down_fails_closed(monkeypatch):
+def test_geoblock_error_fails_closed(monkeypatch):
     def boom(*a, **k):
-        raise httpx.ConnectError("refused")
+        raise OSError("network down")
     monkeypatch.setattr(pm_net, "geoblock", boom)
     with pytest.raises(pm_net.GeoblockError):
         pm_net.require_nl()
