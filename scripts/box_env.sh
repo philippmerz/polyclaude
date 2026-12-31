@@ -11,3 +11,4 @@ export GIT_SSH_COMMAND="ssh -i ${HOME}/.ssh/id_ed25519 -o IdentitiesOnly=yes"
 export PATH="${HOME}/.opencode/bin:${HOME}/.local/bin:${POLYCLAUDE_REPO}/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 umask 077
 export POLYCLAUDE_TELEGRAM_OUTBOUND=1
+export POLYCLAUDE_WAKE_LOCAL=1
