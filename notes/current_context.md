@@ -1,6 +1,6 @@
 ---
-reviewed_at: "2026-12-31T18:48:00Z"
-valid_until: "2026-12-31T23:00:00Z"
+reviewed_at: "2026-12-31T23:10:00Z"
+valid_until: "2027-01-01T07:00:00Z"
 source_hashes:
   README.md: e6775dd99a1a31a1017f821deaee3a5bbdc5fea5e6dd67a800e486e52307a9d6
   strategy/01_lessons.md: 0a86e61f94ed6978cbab5dcfd9a9143406c4041531d506abf5a4f178cae4b519
@@ -10,38 +10,36 @@ source_hashes:
   docs/README.md: bacd07d38a8885d76b6df1a4e8bd27e80c45ea51c8135065d963dba41e9d7e00
   notes/backlog.md: cbdaac1cb4e3d48eef958d4c27ee87fe40ca518f055476b35a8f220bfce80800
   notes/resting_orders.md: b67ba02a6fb0366d853b9b8e3b4873a8a4201c05492934a69d105aa823189c32
-  notes/journal.md: 22f7b3aff7d98da2b405cc4ddf04a6615083b6982500deb9417648e3b5cce273
+  notes/journal.md: cd61f9a37c137c57a9c6bce1c36a03ffb3b624551ac763b7f63e624ad74d7e08
   notes/longterm_watchlist.md: feaf850d2675e638de1e49ba7d5bb41520a359bfd6144f1172c99c8bbffa1a50
 ---
 ## Current decision
 
-**2026-12-31 15:19 UTC:** exit-only/hold; hard entry halt since 2026-12-16 remains (`notes/entry_review_gate.json`; lifting requires Philipp). Completed the 15:00 UTC scheduled tick: sold all 9 ANT 2.00–2.25T NO at 0.627 FAK (DEC-0283) and all 66 Sánchez-out NO at 0.011 FAK (DEC-0284). Only live order is the pre-existing Kimi HLE YES GTC SELL 20 @0.25 (0 matched). No new BUY, no other orders. `redeem-all --dry-run`: 0 winning redeemable, 13 losing/uncertain skipped.
+**2026-12-31 23:10 UTC:** exit-only/hold; hard entry halt since 2026-12-16 remains (`notes/entry_review_gate.json`; lifting requires Philipp's explicit decision). **Delcy Rodríguez YES 28 resolved NO at $0**; position removed, prior retired, DEC-0254/0262/0267 graded. Remaining 5 open PM rows; only live order is the pre-existing Kimi HLE YES GTC SELL 20 @0.25 (0 matched). No buys, no other orders. `redeem-all`: 0/18 winning redeemable; 14 losing/uncertain skipped.
 
-Delcy YES 28: Gamma reported `umaResolutionStatus: proposed` at 17:37 UTC with YES 0.0005 / NO 0.9995; expected NO/$0, pending. The Dec-23 rule clarification says temporary exercise of presidential powers is not a transfer, official acts sign Delcy as "Presidenta (E)", and the official site lists Maduro. Clarity pair expected both legs NO (29 >58 NO pays $29; >50 YES $0). Kimi resolves 23:59 ET; ANT NOCP at 21:00 UTC has no live position after today's sale.
+Kimi HLE ≥55 YES 46.02, Clarity pair, Trump-out dust all resolve at **2026-12-31 23:59 ET = 2027-01-01 04:59 UTC**; ANT NOCP at 21:00 UTC had no held position. Gamma Kimi at 23:00Z: YES .02 / NO .98 (bid .002 / ask .038).
 
 ## Account and underwriting
 
-- PM open cost **$46.93**, midpoint **$37.93**, indicative depth/fee-net **$35.24**; free pUSD **$47.99** + USDC.e **$5.00**; no committed BUY. `bankroll.py` TOTAL **$107.39** vs $170 contributed (realized settled −$69.02; active PM loss moved to realized on the Sánchez exit). Add HL HYPE 0.16988101 × $70.5965 = $11.99 + HL USDC $0.70 = **indicative whole account $120.09** (−$49.91, −29.4% vs $170). Gas tokens $2.92 (POL pm $2.66 + POL crypto $0.11 + Base ETH $0.15; Arbitrum ETH $12.47 held as trading capital) gives **trading mark $117.17** (−31.1%). Ostium collateral unvalued; sequential marks, not settled cash or synchronized liquidation; VM/API costs unreconciled.
+- PM open cost **$41.89**, midpoint **$36.77**, depth/fee-net realizable **$35.16** (mid overstates $1.61); free pUSD **$47.99** + USDC.e **$5.00**; no committed BUY. `bankroll.py` TOTAL **$106.01** vs $170 contributed (realized settled −$74.06; includes gas tokens $2.88: POL pm $2.62 + POL crypto $0.11 + Base ETH $0.15; Arb ETH $12.30 treated as trading capital). Add HL HYPE 0.16988101 × $69.8155 = $11.86 + HL USDC $0.70 = **indicative whole account $118.58** (−$51.42, −30.3% vs $170); ex-gas trading mark ≈$115.70. Ostium collateral unvalued (subgraph error, 0 prior trades); sequential marks, not settled cash or synchronized liquidation; VM/API costs unreconciled.
 
 | Holding | Size; central / stress | Management |
 |---|---:|---|
-| Clarity pair (>58 NO / >50 YES) | 29 / 29; both expected NO | Hold complete pair to resolution; $29 logical floor; exit $28.56 |
-| Kimi HLE ≥55 YES | 46.02; .025 / .01 | `agi.safe.ai` unchanged (no qualifying Kimi row); 20 offered @0.25; hold to 23:59 ET |
-| RSA-2048 NO | 8; .955 | Resolves Dec 31 2027; criteria reread today; bid .845 < fair; hold |
-| Delcy leader YES | 28; .01 / .05 | UMA resolution proposed NO at 17:37 UTC; expected $0, pending; no bid; hold |
-| Trump-out NO | 0.33; .97 | Dust below 5-share min; White House Dec30–31 releases show active presidency; hold |
+| Clarity pair (>58 NO / >50 YES) | 29 / 29; both expected NO | Hold complete pair to resolution; $29 logical floor; exit unpriced due deindexed >50 leg |
+| Kimi HLE ≥55 YES | 46.02; .025 / .01 | HOLD to 04:59Z; official `dashboard.safe.ai` unchanged (Kimi K3.1 Pro 46.44 highest, no K3.2/K4 row); 20 offered @0.25 |
+| RSA-2048 NO | 8; .955 | HOLD; bid .845 < fair; resolves Dec 31 2027; criteria reread today |
+| Trump-out NO | 0.33; .97 | Dust below 5-share min; HOLD to end-2026 resolution |
 
-## Alerts, hunt, and hygiene
+All standalone legs `exit_analysis` HOLD CANDIDATE; `check_marginal_apy` 0 flagged; `portfolio_kelly` RSA scale blocked by 15% ticket cap, Kimi over-sized (hidden-info maker sell only above fair). Delcy total loss $5.04 realized today.
 
-- **Material alerts since 13:12Z:** `d4104ebfeb69864d005c79850ef2fe4504851f1b` (AlbertoNews, 13:32Z) on Delcy YES — de facto transition/person releases, not formal transfer; hold 28 YES, expected $0. `9ba26553bc65b63fc92a5df8cd517410bd6bd750` (24/7 Wall St, 14:15Z) on ANT cap — secondary Amazon-stake valuation, not NOCP; no live ANT position (post-sale ANT $145.72 ≈ $1.95T, below band). All other rows through 15:16Z non-material.
-- **New alert wake (15:33Z):** Kimi K3.2 Flash TechNode article reports AA Intelligence Index 43 / HLE-Diamond 39% (not full HLE); official dashboard.safe.ai unchanged (Kimi K3.1 Pro 46.44 highest), Gamma unchanged 0.042; HOLD Kimi YES. Newly-fed RSA-2048 alerts are old Dec 3/18 rumor and theoretical paper; no prime factors, NO bid 0.845 unchanged; hold 8 NO.
-- **Delcy wake (18:47Z):** CAF financing Dec 30 release calls Delcy "presidenta de la República" but also "encargada" elsewhere; no formal transfer; market resolution still proposed NO. Hold 28 YES.
-- **Delcy wake (17:37Z):** El Nacional/EFE year-end feature on amnesty and prisoner releases after the Jan 3 Maduro capture; no new formal transfer. Market resolution proposed NO; hold 28 YES.
-- **Delcy wake (16:17Z):** Bloomberg Línea feature recycles Reuters Dec 29 on Maduro's Jan 3 ouster; no new formal transfer. Government still lists Maduro as temporary-absent president, Delcy as "Presidenta Encargada"; Gamma YES 0.0005/NO 0.9995 (no bid). Expect NO/$0 at 17:00 UTC; hold 28 YES.
-- **ROI hunt:** Venezuela leader lead KILLED via Dec-23 rule clarification. Ornn monthly GPU rental-index ladders studied (`research/2026-12-31-ornn-monthly-ladders.json`): December near-locks offer only ~0.1–0.3% ($0.14 capacity on $47, entry halt blocks); January ladders resolve Feb 2027 outside Jan-2027 evaluation and drift models span the market price — KILL. No live BUY. Idle pUSD $47.99 earning 0; Aave 1.96% available but not opened under exit-only (flagged for operator).
-- **Hygiene:** `position_state_audit --fix` CLEAN (6 indexed positions); retired 24 orphan priors, refreshed short-dated priors, RSA criteria hash, Clarity topology end date 2027-01-01. `crux_coverage_check` CLEAN after adding RSA-2048 feed/keywords. `resting_watch` master=false. Known non-blocking: AAVE watchlist review trigger $96.08 ≤$105 (no buy), `--auto-revet` worker traceback, Ostium subgraph unavailable, 13 closed/deindexed UMA lookups, sports scan helper missing.
-- **Report:** `notes/pnl_weekly.md` appended consolidated 2026-11-08 → 2026-12-31 year-end review (weekly cadence had lapsed 7 weeks); DEC-0283/0284 recorded.
+## Alerts, scans, hunt, and hygiene
+
+- **Alerts since 18:48Z (29 rows; 1 material impact):** `3eb6e32991554cf2a7308df869193f390802bc40` (OrcaRouter, Kimi K4 headline) was a false alarm: Dec 24 article explicitly says **no Kimi K4 exists** (no model card/API/repo/AA page); no threshold hit; HOLD. Other rows non-material (Delcy post-resolution features/backstory, K3.2 Flash coverage HLE-Diamond 39%, Anthropic IPO commentary, sports/entertainment/gas).
+- **Scans:** primary 1000 fetched, 10/10 pages page_cap INCOMPLETE, 537 pre-top eligible, 80 selected, 457 top_omitted; thin-tail 45,369/20 pages page_cap, 2,323 hurdle candidates, top_omitted 0; macro 6; event monotonicity 1,172 events/893 multi-market/no violations; consistency 5,000 markets/49 pages, 453 negRisk/68 events, 16 groups requested/7 live quoted, 0 provisional; favorite_fade 14 candidates/9 emitted; sports consensus failed (missing helper).
+- **ROI hunt (research-only):** Evidence `research/2026-12-31-late-hunt.json`. KILLED: Fed Jan 25bp hike (.905 vs CME ~88%/Kalshi ~90%); BTC/ETH Dec28–Jan3 barrier ladder vs Deribit 3JAN27 IVs (raw ≤4.3c edges, all fail 10pp robust haircut); ETH dip $1,200 NO at .986 (central +0.8c but empirical 3-day −25% touch 6/997=0.60% → K=5 stress .970 < .986).
+- **LEAD (halt-blocked, expires 23:59Z Dec 31):** USGS country event `where-will-a-6pt0-magnitude-earthquake-occur-by-end-of-december` (resolves by Jan 4): Mexico has **0 M6.0+** in December (global Dec M6+ only 5), historical 2.4/yr → final-50-min P≈0.023%; Mexico NO ask **.984 ×40 sh / .985 ×24.4 sh**, ~48 sh for $47.99 yields ~+$0.77 (1.6%) in ~3d; K=5 stress NO .9989 > .984. **Not executed** because hard halt blocks BUYs; expires 23:59Z. Japan YES .996 already-qualified Dec 18 M7.1 (~0.4%); Indonesia YES .988 exact-M6.0 revision risk; Chile/Peru/US/PH NO .993–.996 lower yield. Repeat pattern: month-end USGS count markets, thin $50–250 capacity, operator decision needed if halt lifts.
+- **Hygiene:** daemons 6 up + supervisor, no stale code; `position_state_audit --fix` CLEAN (5 indexed positions); `crux_coverage_check` CLEAN; `resting_watch` master=false; watchlist AAVE PROJECT_REVIEW at $94.8 ≤$105 review trigger (no buy); auto-revet worker traceback persists; redeem 0 redeemable; weekly review already appended 15:15Z today; 169 lessons, 284 decisions/186 resolved/98 pending (forecast sample 209/127/82; pending notional $516.03 historical, not exposure).
 
 ## Next boundary
 
-Delcy resolves 17:00 UTC; Clarity/Kimi/Trump end today; ANT NOCP 21:00 UTC (no holding); next scheduled check **2026-12-31 23:00 UTC**, then 2027-01-01 evaluation. Entry halt remains; idle-cash/Aave and paper-logger decisions are operator/Philipp items, not authorized here.
+**2027-01-01 04:59Z:** Kimi, Clarity pair, Trump-out resolve. **Next scheduled tick 2027-01-01 07:00 UTC.** Keep entry halt; no new buys. Recheck Delcy/Kimi/Clarity redemptions and year-end marks next tick.

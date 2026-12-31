@@ -1304,3 +1304,20 @@ Screen: Gamma events ending 15 Dec–6 Jan (503 events, titles only, no prices) 
 - **December 2026 (near-locked):** 30 of 31 daily prints known through Dec 30. B300 sum 310.54 (mean at Dec31=0 = 10.0174), B200 248.59 (8.0190), H200 163.62 (5.2781), H100 83.18 (2.6832). These thresholds are YES even if the missing Dec 31 print is $0; best YES asks are B300 >$10 0.998, B200 >$8 0.999, H100 >$2.70 0.997 (439.5 sh), H200 no ask. Best locked return ~0.30% over 1–2 days. At $47 dry powder the absolute capacity is ~$0.14; live BUYs are blocked by the Dec-16 hard halt. Not an actionable lead.
 - **January 2027 (forward):** 31 unknown days. 91-day daily log return bootstrap gives p(YES): B200 >$7.50 .681 raw-empirical / .706 zero-drift / .170 under last-30d trend (+ noise), vs .54 ask; H100 >$2.80 .459/.477/.337 vs .27 ask; H200 >$4.50 .568/.656/.278 vs .748 ask; B300 >$9.50 .366/.536/.306 vs .52 ask. The market sits inside the drift/model envelope; no robust edge after 0.10 haircut. Also resolves Feb 2027, outside the Jan-2027 evaluation. KILL; no trade.
 - Generalization: month-end index locks are real but tiny-capacity; forward-month ladders are drift-dominated and should not be traded off a 3-month random-walk bootstrap.
+
+## Niche iteration — 2026-12-31 23:10 UTC (23:00 tick; research-only under entry halt)
+
+### E1. Late-month USGS country earthquake markets — LEAD (halt-blocked, time-limited)
+- Event `where-will-a-6pt0-magnitude-earthquake-occur-by-end-of-december` (id 1484423); qualifying window Dec 1–31 2026 UTC; resolution USGS preferred magnitude ≥6.0 and country attribution in location description; market/event end 2027-01-03T23:59Z.
+- USGS verified at 23:09Z: December 2026 global M6.0+ events = 5 (Fiji 6.4, S East Pacific Rise 6.0, East of Hokkaido Japan 7.1 Dec 18, Argentina 6.0, Indonesia 6.0 Dec 31 02:17Z). Mexico has **0** M6+ in December (and no M≥5.5 in country place). 2016–2025 USGS place-matched Mexico M6+ count = 24 (2.4/yr); Poisson probability of one in final ~50 min ≈0.023%.
+- Book 23:09Z: Mexico NO asks 0.984 ×40 sh, 0.985 ×24.42, 0.987 ×10.56, 0.988 ×300. With $47.99 deployable pUSD, ~48 shares at average ~.985 yields ~$0.77 gross (1.6%) if NO; resolution ~3 days (by Jan 4). K=5 stress: p_no=0.99977 → 1−5×(0.00023) = 0.9989 > 0.984; passes tail-mult robust gate. **Blocked by 2026-12-16 entry halt; no order placed; expires 23:59Z Dec 31.**
+- Other legs: Japan YES ask .996 ×250 (already-qualified M7.1 East of Hokkaido Dec 18; ~0.4% to $1); Indonesia YES .988 (M6.0 exact threshold; revision risk too high for robust bond); Chile NO .994 (0.6%); Peru NO .993 (0.7%); US/PH NO .996 (0.4%; stress marginal).
+- Generalization: month-end country-count markets on USGS are mechanically decidable in the final hours, but books are thin ($50–$250 top depth), event resolution waits up to Jan 4, and K=5 tail stress requires event probability <~0.3%. Revisit at January month-end after halt status known. Evidence: `research/2026-12-31-late-hunt.json`.
+
+### C1. Crypto barrier ladder vs Deribit — KILL
+- Event `what-price-will-bitcoin-hit-december-28-january-3-2027`; spot BTC 49,356, ETH 1,599 at 23:09Z; T=3.24d; Deribit 3JAN27 OTM IVs (BTC 52k 51.1%, 54k 61.5%, 56k 71.7%, 46k put 57.8%, 44k put 72.7%).
+- Zero-drift barrier touch model: BTC reach52 .299 vs YES ask .27 (raw +2.9c), reach54 .130 vs .09 (+4.0c), dip46 .183 vs .14 (+4.3c), dip44 .088 vs .062 (+2.6c); all die after 10pp robust haircut (e.g. .299−.10=.199<.27). Market sits within model/vol envelope; KILL.
+- ETH dip-to-$1,200 YES bid .014/ask .015 → NO ask .986; central model with empirical 2024–26 3-day touch ≤−25% = 6/997 (0.60%) gives ~.994 central but K=5 stress .970 < .986; KILL tail gate.
+
+### F1. Fed January 2027 hike — KILL
+- Polymarket 25bp hike .905 (bid .90/ask .91) vs CME FedWatch ~88% and Kalshi ~90% on Dec 31; within 2pp and below 10pp robust gate. No lead.

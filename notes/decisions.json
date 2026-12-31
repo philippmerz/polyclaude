@@ -5571,9 +5571,10 @@
         "pending-limit-order"
       ],
       "slug": "will-delcy-rodrguez-be-the-leader-of-venezuela-end-of-2026",
-      "outcome": null,
-      "calibration_delta": null,
-      "lesson": null
+      "outcome": "NO \u2014 Delcy YES expired worthless; 28 shares cost USD 5.04, payout USD 0.",
+      "calibration_delta": "Open p_yes .746 / selected .596 hugely overestimated official-transfer path; Dec-23 rule clarification plus Venezuelan official framing (Maduro temporary absent, Delcy encargada) correctly overturned it late. Predicted ceiling was not reached; loss fully realized.",
+      "lesson": "Resolution asks official head-of-state status, not de facto governance. An acting title and UN protocol listing do not override the government formal framing absent an explicit transfer or rule clarification; update the prior when literal rules resolve the fork.",
+      "resolved_at": "2026-12-31T23:10:48Z"
     },
     {
       "id": 255,
@@ -5724,9 +5725,10 @@
         "primary-review"
       ],
       "slug": "will-delcy-rodrguez-be-the-leader-of-venezuela-end-of-2026",
-      "outcome": null,
-      "calibration_delta": null,
-      "lesson": null
+      "outcome": "NO \u2014 Delcy YES resolved zero; 28 shares held to settlement, USD 0 payout.",
+      "calibration_delta": "Post-fill hold review was directionally wrong on Oct-22; late-Dec clarification resolved NO.",
+      "lesson": "Hidden-info hold reviews must revisit the literal official-status branch when new rule clarifications appear, not anchor on price.",
+      "resolved_at": "2026-12-31T23:10:48Z"
     },
     {
       "id": 263,
@@ -5823,9 +5825,10 @@
         "hold_review"
       ],
       "slug": "will-delcy-rodrguez-be-the-leader-of-venezuela-end-of-2026",
-      "outcome": null,
-      "calibration_delta": null,
-      "lesson": null
+      "outcome": "NO \u2014 Delcy YES resolved zero at 17:00 UTC Dec 31; USD 0 payout.",
+      "calibration_delta": "Machado-return state change lowered p_yes but still left stale .51; final resolution NO.",
+      "lesson": "Event-driven p_yes cuts can still leave large residual loss when the base branch was misread; price governed by exact resolution wording.",
+      "resolved_at": "2026-12-31T23:10:48Z"
     },
     {
       "id": 268,
