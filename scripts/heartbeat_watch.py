@@ -571,23 +571,44 @@ def _operator_tmux_live(proc_root: Path = Path("/proc")) -> bool:
     return False
 
 
-def check_operator_session(state: dict) -> None:
-    """Alert when philipp's opencode tmux session is absent.
+def _opencode_operator_live() -> bool:
+    runner = os.environ.get("POLYCLAUDE_AGENT_RUNNER") or str(
+        _REPO_ROOT / "scripts" / "opencode_runner.py"
+    )
+    if not Path(runner).is_file():
+        return False
+    try:
+        r = subprocess.run([runner, "operator-live"], capture_output=True,
+                           text=True, timeout=20, check=False)
+        return r.returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
 
-    2026-07-16 audit: after a reboot, every daemon auto-recovered except the
-    interactive session. The session is the kimi opencode TUI (tmux session
-    ``kimi``), not a tmux session named operator.
+
+def check_operator_session(state: dict) -> None:
+    """Alert when the OpenCode operator session is unreachable.
+
+    VPS operator: OpenCode background service + persistent session managed by
+    scripts/opencode_runner.py. Legacy tmux checks are retained below only
+    for non-opencode modes.
     """
     if _webhook_mode():
         return  # no interactive operator on the box host
     try:
+        if os.environ.get("POLYCLAUDE_OPERATOR_MODE") == "opencode":
+            if _opencode_operator_live():
+                return
+            _emit(state, "operator_session_missing",
+                  "OpenCode operator session is UNREACHABLE — check "
+                  "`systemctl status polyclaude-opencode` and "
+                  "`scripts/opencode_runner.py status` on the VPS. Ticks, "
+                  "wakes and Telegram messages cannot be delivered until it is back.",
+                  cooldown=DAEMON_DOWN_COOLDOWN)
+            return
         if _operator_tmux_live():
             return
         _emit(state, "operator_session_missing",
-              "interactive kimi opencode tmux session is ABSENT (reboot?) — "
-              "ticks/injects/messages have no destination and only headless "
-              "fallbacks run. Operator: start `opencode` in a fresh tmux session "
-              "named `kimi` as philipp (the grok pc-attach path is retired).",
+              "interactive opencode tmux session is ABSENT (reboot?)",
               cooldown=DAEMON_DOWN_COOLDOWN)
     except Exception:
         pass
