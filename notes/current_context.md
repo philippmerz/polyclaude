@@ -1,5 +1,5 @@
 ---
-reviewed_at: "2026-12-31T17:38:00Z"
+reviewed_at: "2026-12-31T18:48:00Z"
 valid_until: "2026-12-31T23:00:00Z"
 source_hashes:
   README.md: e6775dd99a1a31a1017f821deaee3a5bbdc5fea5e6dd67a800e486e52307a9d6
@@ -10,7 +10,7 @@ source_hashes:
   docs/README.md: bacd07d38a8885d76b6df1a4e8bd27e80c45ea51c8135065d963dba41e9d7e00
   notes/backlog.md: cbdaac1cb4e3d48eef958d4c27ee87fe40ca518f055476b35a8f220bfce80800
   notes/resting_orders.md: b67ba02a6fb0366d853b9b8e3b4873a8a4201c05492934a69d105aa823189c32
-  notes/journal.md: 80280b2b80a2d828b7a10a195855deb6a849075cc5f1396dce715d7b461a78c6
+  notes/journal.md: 22f7b3aff7d98da2b405cc4ddf04a6615083b6982500deb9417648e3b5cce273
   notes/longterm_watchlist.md: feaf850d2675e638de1e49ba7d5bb41520a359bfd6144f1172c99c8bbffa1a50
 ---
 ## Current decision
@@ -35,6 +35,7 @@ Delcy YES 28: Gamma reported `umaResolutionStatus: proposed` at 17:37 UTC with Y
 
 - **Material alerts since 13:12Z:** `d4104ebfeb69864d005c79850ef2fe4504851f1b` (AlbertoNews, 13:32Z) on Delcy YES — de facto transition/person releases, not formal transfer; hold 28 YES, expected $0. `9ba26553bc65b63fc92a5df8cd517410bd6bd750` (24/7 Wall St, 14:15Z) on ANT cap — secondary Amazon-stake valuation, not NOCP; no live ANT position (post-sale ANT $145.72 ≈ $1.95T, below band). All other rows through 15:16Z non-material.
 - **New alert wake (15:33Z):** Kimi K3.2 Flash TechNode article reports AA Intelligence Index 43 / HLE-Diamond 39% (not full HLE); official dashboard.safe.ai unchanged (Kimi K3.1 Pro 46.44 highest), Gamma unchanged 0.042; HOLD Kimi YES. Newly-fed RSA-2048 alerts are old Dec 3/18 rumor and theoretical paper; no prime factors, NO bid 0.845 unchanged; hold 8 NO.
+- **Delcy wake (18:47Z):** CAF financing Dec 30 release calls Delcy "presidenta de la República" but also "encargada" elsewhere; no formal transfer; market resolution still proposed NO. Hold 28 YES.
 - **Delcy wake (17:37Z):** El Nacional/EFE year-end feature on amnesty and prisoner releases after the Jan 3 Maduro capture; no new formal transfer. Market resolution proposed NO; hold 28 YES.
 - **Delcy wake (16:17Z):** Bloomberg Línea feature recycles Reuters Dec 29 on Maduro's Jan 3 ouster; no new formal transfer. Government still lists Maduro as temporary-absent president, Delcy as "Presidenta Encargada"; Gamma YES 0.0005/NO 0.9995 (no bid). Expect NO/$0 at 17:00 UTC; hold 28 YES.
 - **ROI hunt:** Venezuela leader lead KILLED via Dec-23 rule clarification. Ornn monthly GPU rental-index ladders studied (`research/2026-12-31-ornn-monthly-ladders.json`): December near-locks offer only ~0.1–0.3% ($0.14 capacity on $47, entry halt blocks); January ladders resolve Feb 2027 outside Jan-2027 evaluation and drift models span the market price — KILL. No live BUY. Idle pUSD $47.99 earning 0; Aave 1.96% available but not opened under exit-only (flagged for operator).
