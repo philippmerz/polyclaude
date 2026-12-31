@@ -1,5 +1,5 @@
 {
- "master": true,
+ "master": false,
  "poll_seconds": 120,
  "max_lifetime_hours": 72,
  "notes": "v1 sells-only. Auto-pull requires a CRITICAL-level impact explicitly attributed to the rest's conditionId by the news classifier (the fast profile over-attributes MATERIAL on routine keyword mentions; MATERIAL stays with the 3-hour tick review per the ops doc). Buy rests remain a documented follow-up.",
@@ -66,8 +66,8 @@
     "earthquake",
     "usgs"
    ],
-   "justification": "USGS count remains 13 on 2026-11-10; central P(11-13) is 0.15 from the measured remaining-window catalog. A 0.18 post-only offer is strictly above fair and the prior 72h no-event fair sensitivity (about 0.168); it improves queue position without selling at fair. Any new M7.0+ invalidates the ticket. 72h lifetime; cancel-first on CRITICAL identity-matched alerts.",
-   "enabled": true,
+   "justification": "Disabled 2026-12-31: USGS 2026 M7+ count reached 14 (30 Nov M7.4 Attu), so the market resolved NO and is closed with accepting_orders=false (winner No, YES price 0). Posting the stale 0.18 SELL returned 400 invalid token id; the losing 28.31 YES claim has zero value and must not be rested.",
+   "enabled": false,
    "condition_id": "0x5328ccb90355de61509485631db102862ec06146c9fd10d101fb9607c4344e03"
   }
  ],
