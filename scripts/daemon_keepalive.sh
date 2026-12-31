@@ -55,8 +55,9 @@ revive "telegram_listener.py"  "$PY" "${REPO}/scripts/telegram_listener.py" star
 revive "news_watcher.py"       "$PY" "${REPO}/scripts/news_watcher.py" start
 revive "resting_watch.py"      "$PY" "${REPO}/scripts/resting_watch.py" start
 revive "source_watch.py"       "$PY" "${REPO}/scripts/source_watch.py" start
-revive "paper_strangle.py"     "$PY" "${REPO}/scripts/paper_strangle.py" start   # log-only quant paper trader (16 Dec 2026)
-revive "quake_watch.py"        "$PY" "${REPO}/scripts/quake_watch.py" start   # log-only quake latency/book logger (16 Dec 2026)
+# Paper loggers stay off the main operator VPS (1 GB RAM); run them on a paper host.
+# revive "paper_strangle.py"     "$PY" "${REPO}/scripts/paper_strangle.py" start   # log-only quant paper trader (16 Dec 2026)
+# revive "quake_watch.py"        "$PY" "${REPO}/scripts/quake_watch.py" start   # log-only quake latency/book logger (16 Dec 2026)
 # MIGRATED to Vultr polyclaude-paper-nl 2026-12-26 (INV-27 cutover); uncomment to restore box logging:
 # revive "hl_unlock_paper.py"    "$PY" "${REPO}/scripts/hl_unlock_paper.py" start   # log-only HL pre-unlock cliff shorts paper logger (22 Dec 2026)
 # MIGRATED to Vultr polyclaude-paper-nl 2026-12-26 (INV-27 cutover); uncomment to restore box logging:
