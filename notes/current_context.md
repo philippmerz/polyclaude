@@ -1,39 +1,39 @@
 ---
-reviewed_at: "2026-11-10T12:28:08Z"
-valid_until: "2026-11-10T15:00:00Z"
+reviewed_at: "2026-12-31T12:00:00Z"
+valid_until: "2026-12-31T15:00:00Z"
 source_hashes:
-  README.md: e6cf85347b6cae95395f0eeed5a2556dd2a04fbeb02b41bfc1f49863689c7c82
+  README.md: e6775dd99a1a31a1017f821deaee3a5bbdc5fea5e6dd67a800e486e52307a9d6
   strategy/01_lessons.md: 0a86e61f94ed6978cbab5dcfd9a9143406c4041531d506abf5a4f178cae4b519
   strategy/02_operations.md: ecf83a271cc99828afd04ce053c99e0555ecd699e9586f95993cd163ddd608ff
   strategy/03_opportunity_method.md: ccf7f1a46a6e3fdf7a88f725143edbac98c7123369a6f5171f6be4ed52842e16
-  scripts/README.md: e3ad891eeb8f73752c01cd057f5463e23a0c6dbb4a6c315ff7efd3f49e1e9446
+  scripts/README.md: e863f59d1f00d2974f9b110ae5d2ed9b0690b450ba66b474b2da425e6f7c5412
   docs/README.md: bacd07d38a8885d76b6df1a4e8bd27e80c45ea51c8135065d963dba41e9d7e00
   notes/backlog.md: cbdaac1cb4e3d48eef958d4c27ee87fe40ca518f055476b35a8f220bfce80800
-  notes/resting_orders.md: 7864299e4aca9a36f39ce984abbf700c3d08411b9f3ae397a4a3f8f1393adc91
-  notes/journal.md: b4be239d693ef6ab15857f4865979b869d165f718f9b5c64acfe1425484bea9f
+  notes/resting_orders.md: b67ba02a6fb0366d853b9b8e3b4873a8a4201c05492934a69d105aa823189c32
+  notes/journal.md: 5f8fb3d8e7f29864772b2e78f8d7d0be1c9397b7fd2453c6fa95aba0d0aa6e44
   notes/longterm_watchlist.md: feaf850d2675e638de1e49ba7d5bb41520a359bfd6144f1172c99c8bbffa1a50
 ---
 ## Current decision
 
-**2026-11-10 12:28 UTC:** no new BUY survived. Messi 5 YES SELL @0.65 renewed (`0x6428a011…`, DEC-0279); USGS 28.31 YES premium SELL repriced 0.20→0.18 (`0xbc12b767…`, DEC-0278). Both LIVE/unmatched. Iran, Anthropic Text Arena and weekly USGS candidates were killed on evidence, robust economics or free-cash minimum; details `notes/hunt_iteration.md` P1–P5.
+**2026-12-31 12:00 UTC:** exit-only/hold. Operator Telegram "Start" triggered a light check; no new BUY, no trades, no order changes. `resting_watch` is halted (`master=false`) after a stale USGS SELL hit a closed market: its two 11:44Z orders (Kimi 15@0.97, Delcy 10@0.70) were cancelled unfilled, the USGS rest is disabled, and only the pre-existing manual Kimi SELL 20@0.25 remains live. `exit_analysis`: HOLD on all standalone legs plus Clarity pair `GROUP_BROKEN` HOLD. `redeem-all --dry-run`: 0 winning redeemable, 13 losing/uncertain skipped. Today's resolutions: Clarity pair, Delcy, Kimi (23:59 ET), ANT cap (16:00 ET NOCP close).
 
 ## Account and underwriting
 
-- PM open cost **$45.86**, midpoint **$40.53**, indicative depth/fee-net **$36.75**; free pUSD **$2.462932**, no committed BUY. `bankroll.py` TOTAL **$95.76**, still omitting WBTC/HYPE/HL USDC. Indicative reconstructed whole account ≈**$178.82** vs $170 contributed, using last verified omitted quantities and sequential public marks; not settled cash or synchronized liquidation. VM/API costs unreconciled.
-- USGS annual M7+ count remains **13** through 11:52Z. No add at 0.088. New 0.18 offer exceeds 0.15 central fair and prior 0.168 72h sensitivity; any new M7.0+ invalidates.
-- Messi 2026 page remains 404; official growth method cannot be reproduced from public Trends exports. Retain dated unfitted 0.60/0.40; no add at 0.49 or taker exit at 0.43. Official list/method/cutoff or real full-field evidence invalidates.
+- PM open cost **$67.93**, midpoint **$40.48**, indicative depth/fee-net **$38.26**; free pUSD **$41.72**; no committed BUY. `bankroll.py` TOTAL **$103.81** (vs $170 contributed), realized settled cash **-$54.29**. Adding HL HYPE 0.16988101 × $71.1925 = $12.09 and HL USDC $0.70 gives indicative whole account **$116.60**; gas $2.96 (POL pm 2.70 + POL crypto 0.11 + Base ETH 0.15; Arb ETH $12.57 held) gives trading mark **~$113.64** (not settled cash or synchronized liquidation; VM/API costs unreconciled).
+- Quick pass only: UMA/Ostium/full Kelly not rerun this tick; earlier checks clean.
 
 | Holding | Size; current central / stress | Management |
 |---|---:|---|
-| Clarity pair | over-58 NO 29 + over-50 YES 29; pair floor accounting | Hold complete set; no independent-leg action |
-| Kimi HLE>=55 YES | 64.5; .2646 / .1146 | Chart unchanged; hold/no add; SELL 15@0.97 |
-| Delcy YES | 28; .35 / .25 | Current MoU activity is no new end-date instrument; hold/no add; SELL 10@0.70 |
-| Messi YES | 5; .60 central | Hold; SELL 5@0.65 renewed |
-| USGS 11–13 M7+ YES | 28.31; .15 central | Count 13; SELL 28.31@0.18; any new M7 breaks it |
-| Trump-out NO | 0.33; .97 central | Sub-minimum dust; hold to resolution |
+| Clarity pair | >58 NO 29 + >50 YES 29; no qualifying Senate vote | Hold complete set; resolves Dec 31; pair expected $29 |
+| ANT cap 2.00–2.25T NO | 9; refreshed ~.40–.60 central / .58 stress | Official share count 13.366642276B; ANT ~$153.12 premarket → ~$2.047T inside band ($149.63–$168.33). HOLD to 16:00 ET NOCP close. Bid ~0.245 vs hold | 
+| Kimi HLE>=55 YES | 46.02; .025 / .010 (stale) | `agi.safe.ai` unchanged at last check; hold to Dec 31; manual SELL 20@0.25 live |
+| Delcy YES | 28; market ~.002; stored prior stale | Hold to Dec 31; no head-of-state change seen |
+| Sánchez NO | 66; stored prior .46 stale | Bid ~.012; hold |
+| RSA-2048 NO | 8; .955 | Dec 31 2027; bid .840; hold |
+| Trump-out NO | 0.33; .97 | Dust; hold |
+| USGS 11–13 M7+ YES | 28.31 resolved NO | 2026 count reached 14; zero value; rest disabled |
 
-## Completed check and next boundary
+## Material-alert review and next boundary
 
-Recovery/scheduled check completed 11:48–12:28Z. The 09Z block was missed after the prior session's empty-assistant error; 11:48Z dispatch and 12:00Z cron were consumed once in this run. UMA/Ostium/state/coverage checks clean; marginal APY and exit screens no sale; redemption zero; HLE unchanged; watchers healthy. DEC-0273 closed with the Astra loss lesson; DEC-0277 closed unfilled. Primary/thin-tail discovery remained page-capped; sports consensus incomplete. Weekly report not due after Nov 8.
-
-Next scheduled boundary **2026-11-10 15:00 UTC**. Messi next quote review by 2026-11-13 12:05Z; USGS by 2026-11-13 12:20Z. Delcy talks Nov 11–15; monthly review Nov 12. No extra timer, goal or idle follow-up.
+- 5 MATERIAL ANT alerts today (Tesla long-term Anthropic usage deal/SpaceX-Grok dispute; Jan 5 303M-share unlock retrospective; SEC pre-IPO compute-deal questions; two IPO-proceeds year-end wraps): no primary filing change to the Dec 31 NOCP or official 13.366642276B share count; no thesis break. Other alerts non-material; AAVE watchlist review trigger hit at $96.68 (no automatic buy).
+- Next scheduled boundary **2026-12-31 15:00 UTC**; ANT NOCP close 21:00 UTC. No extra timer, goal, or idle follow-up.
