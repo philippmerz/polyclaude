@@ -61,5 +61,14 @@
       "summary": "Do not enter at $96.68. Reassess on a **<$75** share price with uranium long-term pricing still above $80/lb and production guidance intact, or after Q4 2026 results verify Westinghouse cash-flow recovery without a material increase in capital needs.",
       "fresh": true
     }
+  },
+  "AAVE": {
+    "ts": 1798729232.2687562,
+    "result": {
+      "verdict": "ERROR",
+      "score": "?/4",
+      "summary": "# longterm_check: AAVE # type=crypto horizon=0.25y profile=research # spawning scoped research worker ... Traceback (most recent call last):   File \"/home/polyclaude/polyclaude/scripts/longterm_check.",
+      "fresh": true
+    }
   }
 }

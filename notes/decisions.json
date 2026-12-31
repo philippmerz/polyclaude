@@ -1,5 +1,5 @@
 {
-  "next_id": 283,
+  "next_id": 285,
   "decisions": [
     {
       "id": 1,
@@ -6110,6 +6110,36 @@
         "renewal"
       ],
       "slug": "will-the-highest-score-achieved-by-a-moonshot-kimi-model-on-humanitys-last-exam-in-2026-be-55-or-higher-20260723191206823",
+      "outcome": null,
+      "calibration_delta": null,
+      "lesson": null
+    },
+    {
+      "id": 283,
+      "timestamp": "2026-12-31T15:12:14Z",
+      "type": "close_position",
+      "thesis": "Sold all 9 NO ANT 2.00-2.25T shares on 2026-12-31 via guarded FAK at 0.627 after exit_analysis returned SELL TAKER ALL NOW (executable net bid ~0.615 above stored stressed hold 0.580 from Dec-27 zero-drift lognormal). Order 0x78354542d1de5bc3431afc0c41c8b6f7f26a811a444267079d4770d149fdc1d4, trade 0x18f65ec81061634c77a545af058c9138c57a6aa257b6cd2d286766569c81c2da, tx 0xde219a8e9c5272077e571828bfda66c94ae3e7af274ad007e77aabced17c43f6. No live ANT position remains; bankroll verified after sale.",
+      "confidence": "high",
+      "prediction": "The exit locks about 5.64 cash against the stored stressed hold value of 5.22; if the Dec-31 16:00 ET Nasdaq NOCP leaves ANT market cap inside 2.00-2.25T, the sold NO leg would have paid 0 instead, while if NOCP closes below 149.63 the NO would have paid 9. Any post-sale ANT move is not retroactive justification.",
+      "size_usd": 5.64,
+      "resolution_at": "2026-12-31",
+      "tags": [],
+      "slug": "will-anthropics-market-capitalization-be-between-2pt00t-and-2pt25t-at-the-end-of-december-2026",
+      "outcome": null,
+      "calibration_delta": null,
+      "lesson": null
+    },
+    {
+      "id": 284,
+      "timestamp": "2026-12-31T15:12:14Z",
+      "type": "close_position",
+      "thesis": "Sold all 66 NO shares on 2026-12-31 at 0.011 FAK gross 0.726 after re-deriving p_no 0.005 central / 0.01 stress from the Dec-29 Feijoo nomination, Jan-12-13 investiture date, and announced PP+Vox+UPN 186 votes vs 176 threshold. exit_analysis returned SELL TAKER ALL NOW; order 0xe3704601d2bd959b4c5b5e56a85cebf842b9c62d99f76b174b866402a0471dbb, trade 0x18f65f4f49267be964e86367c3595908925531a0dad3c8ecf2ef2cb8932ad901, tx 0x612da7de3ffc9a80f0b50384b2759d8ef03f8edc3468531e38391633f40e4139. Wallet pUSD verified 47.264640 to 47.990640 (+0.726). No live Sanchez position remains.",
+      "confidence": "high",
+      "prediction": "Sanchez ceases to be PM of Spain on or before 2027-01-31 as Feijoo is invested around Jan 13-14, so the sold NO leg expires worthless and the 0.726 cash preserves value versus a near-zero expected hold.",
+      "size_usd": 0.73,
+      "resolution_at": "2027-01-31",
+      "tags": [],
+      "slug": "pedro-snchez-out-as-pm-of-spain-by-january-31-2027",
       "outcome": null,
       "calibration_delta": null,
       "lesson": null

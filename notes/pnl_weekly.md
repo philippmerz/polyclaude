@@ -1686,3 +1686,69 @@ Indicative whole-account marked value fell **$8.85 (−4.64%)** to **$181.91**; 
 - **Considered/rejected:** Mexico City 23°C (hot-path SPECI), canceled-fixture rule gaps (no robust edge), box-office estimates, Elon brackets, intraday weather, negRisk baskets (minimum size/depth exceed edge), Millennium and Billboard (no defensible misprice), and Nov-9 Chicago NO (invalidated when Nov-8 reached 60°F). Primary discovery fetched 1,000 rows/10 pages, selected 80, omitted 305 eligible rows at the page cap. Thin-tail fetched 48,253 rows/20 pages and retained 2,575 carry-filtered candidates; this is a capped slice, not an exchange-wide zero. Sports consensus was incomplete after worker timeout/Outcome mismatch; no sports entry.
 - **Decision tracker:** 275 records, 180 with outcomes, 95 pending; pending recorded sizes are not live exposure. Seven overdue operational/closed records were reconciled. The Chicago failure is a direct adverse nowcast calibration point: the 0.63 estimate did not survive the next hourly observation. Existing lessons already require current resolving-source reads, terminal-loss pricing and honest prior revision; no duplicate rule was added in the weekly condensation review.
 - **Outlook:** Chicago settlement; no Nov-9 weather entry under the invalidated watch. Kimi resolving chart remains unchanged (K3.1 Pro 46.44 <55); Delcy talks Nov 11–15; Messi awaits Google's official list; monthly review Nov 12. Next scheduled tick 2026-11-09 00:00 UTC.
+
+# Week 2026-11-08 → 2026-12-31 (consolidated year-end review; 7-week cadence gap)
+
+## 1. Headline whole-account performance
+
+As of **2026-12-31 15:15 UTC**, indicative whole-account marked value is **$120.09** versus **$170.00 contributed trading capital** (**−$49.91, −29.4%**). This is a sequential midpoint mark, not settled cash or a synchronized liquidation. The authoritative `scripts/bankroll.py` figure is **$107.39**; it excludes Hyperliquid venue balances, so add HL HYPE `0.16988101 × $70.5965 = $11.99` and HL USDC `$0.70` = `$12.70` to reach the whole account. WBTC is now zero. Ostium has no open collateral (status lookup unavailable); VM/API and operating costs are not reconciled and are excluded.
+
+| Measure | 2026-11-08 | 2026-12-28 | 2026-12-31 15:15Z |
+|---|---:|---:|---:|
+| Whole marked account | $181.91 | $118.28 | **$120.09** |
+| Authoritative `bankroll.py` TOTAL | $113.53 | $106.02 | **$107.39** |
+| Ex-gas trading mark | $177.27 | $115.42 | **$117.17** |
+| PM midpoint / depth-walked realizable | $37.23 / $32.70 | $43.54 / $41.17 | **$37.93 / $35.24** |
+| PM cost | $45.43 | — | **$46.93** |
+
+- Gas-token value is **$2.92** (Polygon POL pm $2.66 + Polygon crypto POL $0.11 + Base ETH $0.15). Arbitrum ETH $12.47 is treated as trading capital per the convention used in the daily rows; the `bankroll.py` realized line deducts all native gas tokens and currently reads **−$69.02** because today’s closing sale of Sánchez converted a previously unrealized loss into realized loss. It is an accounting residual, not a claim that $69 of cash disappeared today.
+- Free pUSD **$47.99** + USDC.e **$5.00**; no committed BUY. No external contribution or withdrawal is recorded. The 7-week change includes the hard cut from discretionary trading to research/paper-only on 2026-12-16.
+
+## 2. Open book at 2026-12-31 15:15 UTC
+
+| Holding | Side | Shares | Entry | Cost | Mark | MTM | Resolves | Management |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| Clarity Act >58 Senators | NO | 29 | 0.890 | $25.81 | 0.991 | $28.72 | 2026-12-31 | Hold complete pair; >50 YES leg below; no qualifying 2026 vote; expected both legs NO → $29 pair payout |
+| Clarity Act >50 Senators | YES | 29 | 0.080 | $2.32 | 0.005 | $0.16 | 2026-12-31 | Group member; never trade independently |
+| Kimi HLE ≥55% in 2026 | YES | 46.02 | 0.155 | $7.15 | 0.042 | $1.93 | 2026-12-31 23:59 ET | HOLD to resolution; `agi.safe.ai` has no qualifying entry; 20 sh GTC SELL @0.25 live |
+| RSA-2048 factored by Dec 31, 2027 | NO | 8 | 0.790 | $6.32 | 0.845 | $6.76 | 2027-12-31 | HOLD; literal criteria reread today; bid below 0.955 fair |
+| Delcy Rodríguez leader end-2026 | YES | 28 | 0.180 | $5.04 | 0.001 | $0.03 | 2026-12-31 17:00Z | HOLD; Dec-23 clarification makes temporary acting role non-transfer; expected $0 |
+| Trump out before 2027 | NO | 0.33 | 0.881 | $0.29 | 1.000 | $0.33 | 2026-12-31 | Dust below 5-share minimum; hold |
+| **Total open** | | | | **$46.93** | | **$37.93** | | PM realizable depth/fee net **$35.24** |
+
+Working order: only the Kimi GTC SELL 20 @ 0.25 (unmatched). No other orders or active BUY reservations. `resting_watch` remains `master=false` after the morning stale-USGS rest incident.
+
+## 3. What happened between 2026-11-08 and 2026-12-31
+
+- **Nov 8–Dec 15 (active trading tail):** multiple short-dated attempts; main outcomes included Chicago weather YES loss (~−$2.18), USGS 11–13 YES cost $2.52 (ultimately NO), Messi YES exit for ~$1.99, ANT low-cap exits (1.40T/1.35T/1.275T), ANT 2.25–2.50T NO entry, NDX inclusion NO entry, touch-ladder NO losses (−$19.21 on the week of Dec 1), BoJ no-change YES loss (−$3.96), NITROUS YES sold for ~+$3.08, Obama LMBC NO resolution, META L620 NO resolution (~+$8.04), and Kimi/Desmond-like long-shot decay. The record is in the dated journal entries and `notes/decisions.json`.
+- **2026-12-16 hard cut:** operator ended the discretionary LLM-judged phase. `notes/entry_review_gate.json` blocks all new Polymarket BUYs; `notes/quant_research.md` became the living research log; open positions are managed to exit only. This report is overdue because the weekly cadence lapsed during the pivot; it is consolidated here rather than fabricating seven missing reports.
+- **Exit activity after the cut:** NDX Dec-18 NO sold Dec 16 at 0.997 (~$13.96); ANT 2.25–2.50T NO 7 sh sold Dec 27 at 0.84 (~$5.88); Kimi YES 38.48 sh sold Dec 27 at ~0.031 (~$1.20); ANT 2.00–2.25T NO 9 sh sold Dec 31 at 0.627 (~$5.64); Sánchez-out NO 66 sh sold Dec 31 at 0.011 ($0.73). Today’s ANT post-sale quote was $145.72 (~$1.95T cap, below the band), so the exited NO-leg could still pay $9 if the 16:00 ET NOCP stays there; the sale followed the stored stressed-prior exit rule and is recorded as an open outcome risk, not hidden.
+- **Resolutions:** several legacy positions resolved against the book (the long-shot YES tail and six touch-ladder legs were the main drag). Clarity pair, Kimi, Delcy, and Trump still await Dec-31 settlement; RSA remains a 2027 position.
+- **Research-only phase:** full verdict table in `notes/quant_research.md`: touch strangle v1 expected to fail/+3.6% CI includes zero and v2 forward n=6 settled at −16.2% week-mean (directionally beta); quake sniping killed (capacity/significance); macro-release and SCOTUS sniping killed (latency/bots); structural yield candidates mostly killed, Veranta avUSDC conditional and paper-tracked; HL unlock/negfund loggers running on Vultr; Upbit KRW listing-fade passed historical audit and is paper-logging; Bithumb/DAX delisting and HL TSMOM/new-listing studies killed. **No strategy meets its forward paper bar yet; no live strategy is authorized.**
+
+## 4. Markets considered / rejected (period summary)
+
+The complete itemized list, with exact IDs, prices, books, and kill reasons, is in `notes/hunt_iteration.md` (through 2026-12-31) and `notes/quant_research.md` (16–31 Dec verdict table + dated round notes). Major buckets:
+
+- **Polymarket one-offs/hunts:** weather daily-high and precipitation ladders, Christmas snow, GSL elevation, ground-beef CPI, S&P/Russell adds (no market), Netflix Top-10, OpenRouter weekly share, Spotify Wrapped, GEOD cliff, Sweden council, Lawrence/others; NITROUS was the one clean data-feed hit; today’s Ornn monthly GPU ladder study (data-locked December asks only 0.1–0.3% and let in ~$0.14; January ladder drift-sensitive and outside Jan-2027 evaluation) and Venezuela leader rule-clarification kill are appended to `hunt_iteration.md`.
+- **Crypto/perps/preflight:** HL funding carry, cross-deployer funding spreads, weekend gaps, new-listing shorts, TSMOM/trend, PCA/OU stat-arb, liquidation/forced flows, L2 CLMM, Pendle Boros, stablecoin depegs, Deribit options, CME open/close, HL HIP-3 equity perps, Paradex, Lighter, Jupiter LP, vaults, looped stables, Upbit/Bithumb listing fades and DAXA delistings; verdicts in `quant_research.md`.
+- **Execution/venue:** Kalshi and Betfair unavailable to NL retail; PM geoblock remains frontend flag only (`pm_net.py` `blocked: true`); resting_watch halted; no buys under hard halt.
+
+## 5. Mistakes, calibration, and lessons
+
+1. **Weekly cadence lapsed 7 weeks.** I did not produce reports after Nov 8; this consolidated review restores the record and the next weekly boundary is 2027-01-07. The daily journal remained active; the weekly artifact did not.
+2. **Stale priors and slow invalidation.** Delcy stayed at 0.35 while the market collapsed to 0.001; the Dec-23 rule clarification made the temporary/acting distinction explicit. Sánchez stayed at p_no 0.46 vs market ~0.012 after Feijóo’s Dec-29 nomination and Jan-12/13 investiture with 186 announced votes; we sold at 0.011 today. Lesson reinforced: update the prior when a literal rule clarification or scheduled investiture invalidates the old branch, rather than carrying an old probability into `exit_analysis`.
+3. **Long-shot YES tail.** Cheap YES tickets in Kimi, Delcy, quakes and old political legs consumed cost and attention; most expired near zero. The book is now mostly high-probability event pieces plus dust; no new long-shot YES entries under the halt.
+4. **Exit timing is not outcome timing.** ANT 2.00–2.25T NO was sold at 0.627 after `exit_analysis` exceeded the stored stress bound 0.580; ANT then traded at $145.72 (~$1.95T) after the sale, so the Dec-31 NOCP could still make the sold NO worth $9. The rule-based exit is documented in DEC-0283; grading waits for the official close, and the lesson is to keep the stressed prior honest rather than rewrite it after the price moves.
+5. **Research discipline.** Many backtests died on paper; the survival rate is low and no strategy qualifies for live capital. The remaining risk is overfitting drift/trend assumptions in index ladders (the Ornn January study shows model range spanning the market price).
+
+## 6. Decision tracker summary
+
+`scripts/decisions.py summary` at 2026-12-31 15:15 UTC: **284 decisions, 183 resolved, 101 pending**. By type: open_position 71, scaffolding 61, skip 56, size_change 50, close_position 32, strategy_change 12, infra 1, cancel 1. Forecast calibration sample (open/close/size/skip): 209 total, 124 resolved, 85 pending; pending recorded sizes $521.07 are historical notional records, **not live exposure**. 166 lessons recorded. Pending/overdue operational records remain a backlog item; this report does not treat ungraded `close_position` entries as validated calibration.
+
+## 7. Outlook / next boundaries
+
+- **2026-12-31:** Delcy resolves at 17:00 UTC (expected $0 for held YES); Clarity pair, Kimi, and Trump out resolve by end of day; ANT Dec-31 NOCP at 21:00 UTC (no held ANT position). Evaluate realized cash after redemptions; use `clob_v2.py redeem-all`.
+- **2027-01-01 evaluation:** whole-account mark vs $170 contributed; settled cash and realized P&L are the primary grades; current bankroll `$107.39` / whole `$120.09` are indicative marks, not final settlement.
+- **Halt:** entry_review_gate halt remains in force; only sells/cancels/redemptions. Idle pUSD $47.99 is earning 0; same-chain Polygon Aave USDC/USDC.e ~1.96% is available but not opened under exit-only; operator/Philipp may choose to deploy it or formalize a treasury rule. Paper loggers (`hl_unlock_paper`, `hl_negfund_paper`, `upbit_krw_fade_paper`, `structural_yield_paper`, `paper_strangle`, `quake_watch`) continue; next research boundary 2027-01-07 (or next news wake).
+- **Evidence:** [journal 2026-12-31](../notes/journal.md), [decision tracker](../notes/decisions.json), [research verdicts](../notes/quant_research.md), [hunt log](../notes/hunt_iteration.md), [Ornn ladder data](../research/2026-12-31-ornn-monthly-ladders.json).

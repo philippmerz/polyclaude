@@ -1,6 +1,6 @@
 ---
-reviewed_at: "2026-12-31T12:00:00Z"
-valid_until: "2026-12-31T15:00:00Z"
+reviewed_at: "2026-12-31T15:19:00Z"
+valid_until: "2026-12-31T23:00:00Z"
 source_hashes:
   README.md: e6775dd99a1a31a1017f821deaee3a5bbdc5fea5e6dd67a800e486e52307a9d6
   strategy/01_lessons.md: 0a86e61f94ed6978cbab5dcfd9a9143406c4041531d506abf5a4f178cae4b519
@@ -10,30 +10,34 @@ source_hashes:
   docs/README.md: bacd07d38a8885d76b6df1a4e8bd27e80c45ea51c8135065d963dba41e9d7e00
   notes/backlog.md: cbdaac1cb4e3d48eef958d4c27ee87fe40ca518f055476b35a8f220bfce80800
   notes/resting_orders.md: b67ba02a6fb0366d853b9b8e3b4873a8a4201c05492934a69d105aa823189c32
-  notes/journal.md: 5f8fb3d8e7f29864772b2e78f8d7d0be1c9397b7fd2453c6fa95aba0d0aa6e44
+  notes/journal.md: b856bf3be8783a61fd7849e099d2e61f1766350d95c60c4a93543eabdc679d65
   notes/longterm_watchlist.md: feaf850d2675e638de1e49ba7d5bb41520a359bfd6144f1172c99c8bbffa1a50
 ---
 ## Current decision
 
-**2026-12-31 12:00 UTC:** exit-only/hold. Operator Telegram "Start" triggered a light check; no new BUY, no trades, no order changes. `resting_watch` is halted (`master=false`) after a stale USGS SELL hit a closed market: its two 11:44Z orders (Kimi 15@0.97, Delcy 10@0.70) were cancelled unfilled, the USGS rest is disabled, and only the pre-existing manual Kimi SELL 20@0.25 remains live. `exit_analysis`: HOLD on all standalone legs plus Clarity pair `GROUP_BROKEN` HOLD. `redeem-all --dry-run`: 0 winning redeemable, 13 losing/uncertain skipped. Today's resolutions: Clarity pair, Delcy, Kimi (23:59 ET), ANT cap (16:00 ET NOCP close).
+**2026-12-31 15:19 UTC:** exit-only/hold; hard entry halt since 2026-12-16 remains (`notes/entry_review_gate.json`; lifting requires Philipp). Completed the 15:00 UTC scheduled tick: sold all 9 ANT 2.00–2.25T NO at 0.627 FAK (DEC-0283) and all 66 Sánchez-out NO at 0.011 FAK (DEC-0284). Only live order is the pre-existing Kimi HLE YES GTC SELL 20 @0.25 (0 matched). No new BUY, no other orders. `redeem-all --dry-run`: 0 winning redeemable, 13 losing/uncertain skipped.
+
+Delcy YES 28 held to 17:00 UTC resolution; the Dec-23 rule clarification says temporary exercise of presidential powers is not a transfer, official acts sign Delcy as "Presidenta (E)", and the official site lists Maduro—expected NO/$0. Clarity pair expected both legs NO (29 >58 NO pays $29; >50 YES $0). Kimi resolves 23:59 ET; ANT NOCP at 21:00 UTC has no live position after today's sale.
 
 ## Account and underwriting
 
-- PM open cost **$67.93**, midpoint **$40.48**, indicative depth/fee-net **$38.26**; free pUSD **$41.72**; no committed BUY. `bankroll.py` TOTAL **$103.81** (vs $170 contributed), realized settled cash **-$54.29**. Adding HL HYPE 0.16988101 × $71.1925 = $12.09 and HL USDC $0.70 gives indicative whole account **$116.60**; gas $2.96 (POL pm 2.70 + POL crypto 0.11 + Base ETH 0.15; Arb ETH $12.57 held) gives trading mark **~$113.64** (not settled cash or synchronized liquidation; VM/API costs unreconciled).
-- Quick pass only: UMA/Ostium/full Kelly not rerun this tick; earlier checks clean.
+- PM open cost **$46.93**, midpoint **$37.93**, indicative depth/fee-net **$35.24**; free pUSD **$47.99** + USDC.e **$5.00**; no committed BUY. `bankroll.py` TOTAL **$107.39** vs $170 contributed (realized settled −$69.02; active PM loss moved to realized on the Sánchez exit). Add HL HYPE 0.16988101 × $70.5965 = $11.99 + HL USDC $0.70 = **indicative whole account $120.09** (−$49.91, −29.4% vs $170). Gas tokens $2.92 (POL pm $2.66 + POL crypto $0.11 + Base ETH $0.15; Arbitrum ETH $12.47 held as trading capital) gives **trading mark $117.17** (−31.1%). Ostium collateral unvalued; sequential marks, not settled cash or synchronized liquidation; VM/API costs unreconciled.
 
-| Holding | Size; current central / stress | Management |
+| Holding | Size; central / stress | Management |
 |---|---:|---|
-| Clarity pair | >58 NO 29 + >50 YES 29; no qualifying Senate vote | Hold complete set; resolves Dec 31; pair expected $29 |
-| ANT cap 2.00–2.25T NO | 9; refreshed ~.40–.60 central / .58 stress | Official share count 13.366642276B; ANT ~$153.12 premarket → ~$2.047T inside band ($149.63–$168.33). HOLD to 16:00 ET NOCP close. Bid ~0.245 vs hold | 
-| Kimi HLE>=55 YES | 46.02; .025 / .010 (stale) | `agi.safe.ai` unchanged at last check; hold to Dec 31; manual SELL 20@0.25 live |
-| Delcy YES | 28; market ~.002; stored prior stale | Hold to Dec 31; no head-of-state change seen |
-| Sánchez NO | 66; stored prior .46 stale | Bid ~.012; hold |
-| RSA-2048 NO | 8; .955 | Dec 31 2027; bid .840; hold |
-| Trump-out NO | 0.33; .97 | Dust; hold |
-| USGS 11–13 M7+ YES | 28.31 resolved NO | 2026 count reached 14; zero value; rest disabled |
+| Clarity pair (>58 NO / >50 YES) | 29 / 29; both expected NO | Hold complete pair to resolution; $29 logical floor; exit $28.56 |
+| Kimi HLE ≥55 YES | 46.02; .025 / .01 | `agi.safe.ai` unchanged (no qualifying Kimi row); 20 offered @0.25; hold to 23:59 ET |
+| RSA-2048 NO | 8; .955 | Resolves Dec 31 2027; criteria reread today; bid .845 < fair; hold |
+| Delcy leader YES | 28; .01 / .05 | Expected $0 at 17:00 UTC (Dec-23 rule clarification); no bid; hold |
+| Trump-out NO | 0.33; .97 | Dust below 5-share min; White House Dec30–31 releases show active presidency; hold |
 
-## Material-alert review and next boundary
+## Alerts, hunt, and hygiene
 
-- 5 MATERIAL ANT alerts today (Tesla long-term Anthropic usage deal/SpaceX-Grok dispute; Jan 5 303M-share unlock retrospective; SEC pre-IPO compute-deal questions; two IPO-proceeds year-end wraps): no primary filing change to the Dec 31 NOCP or official 13.366642276B share count; no thesis break. Other alerts non-material; AAVE watchlist review trigger hit at $96.68 (no automatic buy).
-- Next scheduled boundary **2026-12-31 15:00 UTC**; ANT NOCP close 21:00 UTC. No extra timer, goal, or idle follow-up.
+- **Material alerts since 13:12Z:** `d4104ebfeb69864d005c79850ef2fe4504851f1b` (AlbertoNews, 13:32Z) on Delcy YES — de facto transition/person releases, not formal transfer; hold 28 YES, expected $0. `9ba26553bc65b63fc92a5df8cd517410bd6bd750` (24/7 Wall St, 14:15Z) on ANT cap — secondary Amazon-stake valuation, not NOCP; no live ANT position (post-sale ANT $145.72 ≈ $1.95T, below band). All other rows through 15:16Z non-material.
+- **ROI hunt:** Venezuela leader lead KILLED via Dec-23 rule clarification. Ornn monthly GPU rental-index ladders studied (`research/2026-12-31-ornn-monthly-ladders.json`): December near-locks offer only ~0.1–0.3% ($0.14 capacity on $47, entry halt blocks); January ladders resolve Feb 2027 outside Jan-2027 evaluation and drift models span the market price — KILL. No live BUY. Idle pUSD $47.99 earning 0; Aave 1.96% available but not opened under exit-only (flagged for operator).
+- **Hygiene:** `position_state_audit --fix` CLEAN (6 indexed positions); retired 24 orphan priors, refreshed short-dated priors, RSA criteria hash, Clarity topology end date 2027-01-01. `crux_coverage_check` CLEAN after adding RSA-2048 feed/keywords. `resting_watch` master=false. Known non-blocking: AAVE watchlist review trigger $96.08 ≤$105 (no buy), `--auto-revet` worker traceback, Ostium subgraph unavailable, 13 closed/deindexed UMA lookups, sports scan helper missing.
+- **Report:** `notes/pnl_weekly.md` appended consolidated 2026-11-08 → 2026-12-31 year-end review (weekly cadence had lapsed 7 weeks); DEC-0283/0284 recorded.
+
+## Next boundary
+
+Delcy resolves 17:00 UTC; Clarity/Kimi/Trump end today; ANT NOCP 21:00 UTC (no holding); next scheduled check **2026-12-31 23:00 UTC**, then 2027-01-01 evaluation. Entry halt remains; idle-cash/Aave and paper-logger decisions are operator/Philipp items, not authorized here.

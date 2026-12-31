@@ -175,6 +175,10 @@
     {
       "name": "Fed official speeches",
       "url": "https://www.federalreserve.gov/feeds/speeches.xml"
+    },
+    {
+      "name": "RSA-2048 factoring news",
+      "url": "https://news.google.com/rss/search?q=%22RSA-2048%22+OR+%22RSA+Factoring+Challenge%22&hl=en-US&gl=US&ceid=US%3Aen"
     }
   ],
   "tier1_keywords": [
@@ -515,7 +519,10 @@
     "Chicago weather",
     "KORD",
     "earthquake",
-    "USGS"
+    "USGS",
+    "RSA-2048",
+    "RSA factoring challenge",
+    "RSA-2048 factored"
   ],
   "_trump_approval_note": "Trump approval coverage added 2026-09-18 for the short-dated held 38.5-38.9 YES bucket. The exact Datawrapper source is checked separately before close; tier 2 catches broader source/methodology reporting. Prune after the event resolves.",
   "_duma_note": "Duma coverage added 2026-08-28 for the held 295-339 equal-share range. Tier 2 is appropriate because forecasts/results need judgment, not an emergency tick. Prune after the September 2026 election resolves.",

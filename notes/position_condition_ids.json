@@ -1,6 +1,6 @@
 {
  "_purpose": "Claim insurance: de-index-during-resolution is a known failure (Mojtaba, Marvel) \u2014 redemption must never depend on data-api indexing. Unresolved/final-winning deindexed rows are retained until deliberate cleanup. Refreshed by position_state_audit.py --fix.",
- "_refreshed": "2026-11-12",
+ "_refreshed": "2026-12-31",
  "positions": [
   {
    "slug": "will-over-58-senators-vote-for-the-clarity-act-20260729193533309",
@@ -11,11 +11,27 @@
    "negativeRisk": false
   },
   {
+   "slug": "will-rsa-2048-be-factored-by-december-31-2027",
+   "outcome": "No",
+   "size": 8.0,
+   "conditionId": "0xb795b9f41f91d1d89f8d6e41c8fef1f254b91571af55bc5a37d2aa5f244ca69e",
+   "asset": "113270735871923179879775329631617934880593547321592047088133228126329591663433",
+   "negativeRisk": false
+  },
+  {
    "slug": "will-the-highest-score-achieved-by-a-moonshot-kimi-model-on-humanitys-last-exam-in-2026-be-55-or-higher-20260723191206823",
    "outcome": "Yes",
-   "size": 84.5,
+   "size": 46.02,
    "conditionId": "0x99ac08ed7765e5b35836b9e68bd90a7d6ad89417a8444d90bac61febcb8a8d41",
    "asset": "37766872206008704788193600553604631093824104239948970702184049381100338243383",
+   "negativeRisk": false
+  },
+  {
+   "slug": "trump-out-as-president-before-2027",
+   "outcome": "No",
+   "size": 0.33,
+   "conditionId": "0x48b0b0bca515f68fccf95af4793dbd0edbfec1f8ec6e8df2c0f69ba74f8c4722",
+   "asset": "2849827372590072151380088930233312280478318575453624773762283369907909283027",
    "negativeRisk": false
   },
   {
@@ -33,42 +49,6 @@
    "conditionId": "0xa01d48a973e40770719dab42faf1aeae5da4376d9eca46e77265c7551d1be0f7",
    "asset": "38667196958602416137463628517439560119304765709104570192447644733106171420112",
    "negativeRisk": true
-  },
-  {
-   "slug": "will-there-be-between-11-and-13-earthquakes-of-magnitude-7pt0-or-higher-worldwide-in-2026",
-   "outcome": "Yes",
-   "size": 28.3146,
-   "conditionId": "0x5328ccb90355de61509485631db102862ec06146c9fd10d101fb9607c4344e03",
-   "asset": "53690317089366474143234098661596586722077438719337429627862224648098471810135",
-   "negativeRisk": true
-  },
-  {
-   "slug": "trump-out-as-president-before-2027",
-   "outcome": "No",
-   "size": 0.33,
-   "conditionId": "0x48b0b0bca515f68fccf95af4793dbd0edbfec1f8ec6e8df2c0f69ba74f8c4722",
-   "asset": "2849827372590072151380088930233312280478318575453624773762283369907909283027",
-   "negativeRisk": false
-  },
-  {
-   "slug": "will-openrouter-process-between-725t-and-775t-tokens-oct-26-to-nov-22-2026",
-   "outcome": "No",
-   "size": 5,
-   "conditionId": "0x2d7163f12f27b32d1e422b4c67aa21dee48a7e69c84b6c7b467c87ceba7a20d1",
-   "asset": "69361310336830576230613545878669264146295166638950702624315653157292183550426",
-   "negativeRisk": true,
-   "deindexed": true,
-   "umaResolutionStatus": null
-  },
-  {
-   "slug": "strait-of-hormuz-traffic-returns-to-normal-by-august-31-20260702154212320",
-   "outcome": "No",
-   "size": 0.003571,
-   "conditionId": "0x60c2c085ee8c16bc8f2419739a94971d4c9d00f637ead10fc0f540afa1be64e8",
-   "asset": "90869494087977018607792751230236923002303032923064138180950209430688758061828",
-   "negativeRisk": false,
-   "deindexed": true,
-   "umaResolutionStatus": "resolved"
   }
  ]
 }
