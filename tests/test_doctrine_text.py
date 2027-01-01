@@ -126,6 +126,19 @@ def test_hidden_info_guidance_allows_only_premium_to_fair_sells():
         assert "strictly above fair" in text
 
 
+def test_general_context_and_handoff_stay_bounded():
+    core = (
+        "AGENTS.md",
+        "strategy/01_lessons.md",
+        "strategy/02_operations.md",
+        "scripts/README.md",
+    )
+    total = sum((ROOT / rel).stat().st_size for rel in core)
+    assert total <= 13 * 1024, f"general context docs are {total} bytes (>13KB)"
+    handoff = (ROOT / "notes" / "current_context.md").stat().st_size
+    assert handoff <= 3 * 1024, f"current_context.md is {handoff} bytes (>3KB)"
+
+
 def test_live_clob_not_a_static_markdown_snapshot():
     text = _normalized(ROOT / "notes" / "resting_orders.md")
     assert "live orders (all 7" not in text
