@@ -1,0 +1,94 @@
+{
+  "schema": "polyclaude.hunt_evidence.v1",
+  "created_utc": "2027-01-01T15:09:00Z",
+  "entry_halt": {
+    "active": true,
+    "since": "2026-12-16",
+    "buys_blocked": true,
+    "orders_placed": false
+  },
+  "lead_tornado_2026_annual_count": {
+    "event_id": "228259",
+    "market_id": "1428393",
+    "slug": "will-1250-or-more-tornadoes-occur-in-the-united-states-in-2026",
+    "condition_id": "0x8573d651a82cbec45f07062b45f3d57a53767d25f71cee58bc3b8cceba591d4d",
+    "resolution_source": "https://www.ncei.noaa.gov/access/monitoring/tornadoes/time-series",
+    "release_schedule": "https://www.ncei.noaa.gov/access/monitoring/dyk/monthly-releases",
+    "scheduled_release_utc": "2027-01-11T16:00:00Z",
+    "end_date": "2027-01-11T04:59:00Z",
+    "verified_utc": "2027-01-01T15:06:41Z",
+    "official_data": {
+      "ncei_ytd_2026_through_nov": 1535,
+      "ncei_ytd_preliminary": true,
+      "ncei_monthly_2026_jan_nov": [23, 55, 211, 306, 174, 399, 137, 100, 57, 55, 18],
+      "ncei_2025_final": 1383,
+      "spc_stamts_through_dec23_2026_preliminary": 1630,
+      "spc_stamts_dec23_2026_preliminary_dec_count": 94,
+      "threshold": 1250,
+      "margin_above_threshold_at_nov": 285,
+      "recent_preliminary_to_final_revisions": {
+        "2025": "1559 preliminary -> 1383 final (-11.3%)",
+        "2024": "1910 preliminary -> 1805 final (-5.5%)"
+      },
+      "tail_math": "Current 1535 through November is already 285 above 1250; December is still unpublished and SPC already counts 94 through Dec 23. Even a ~19% downward revision of Jan-Nov with zero December would reach 1250; with Dec near 90-100, ~23% would be needed. Recent revision range is about 5.5-11.3%."
+    },
+    "source_hashes": {
+      "ncei_monthly_csv": "5b9b99962851dc271fa154cde61954630f919fdf5e950d88b2531c17566ff51d",
+      "ncei_ytd_csv": "3d33fec3560ef2528c9b268e76dbbf78bad0cf6dc17be45747f492fd1687fbaf",
+      "ncei_12month_csv": "189b2c5264f17dbbab0c315fb9ff7ee9ff64c9e2db7a5ba8c2fc1c522e83f6f5"
+    },
+    "market_quote_utc": "2027-01-01T15:06:41Z",
+    "book": {
+      "yes_bid": 0.951,
+      "yes_bid_size": 38.45,
+      "yes_ask": 0.988,
+      "yes_ask_size": 22.13,
+      "ask_ladder": [[0.988, 22.13], [0.989, 526.68], [0.99, 1010.41], [0.998, 402.41], [0.999, 996.92]],
+      "bid_ladder": [[0.951, 38.45], [0.95, 1546.36], [0.921, 3.70886], [0.92, 182.37], [0.88, 830.09], [0.81, 1144.72]],
+      "order_min_size": 5,
+      "fee_schedule": {"rate": 0.01, "exponent": 1, "takerOnly": true},
+      "taker_fee_per_share_at_ask": 0.00011856
+    },
+    "economics": {
+      "ask": 0.988,
+      "days_to_resolution": 10.04,
+      "gross_return": "1.2146% to $1.00",
+      "net_return_after_taker_fee": "1.2026%",
+      "simple_annualized_return": "~43.7%",
+      "ticket_cap_15pct_usd": 15.82,
+      "shares_under_cap": 16,
+      "cost_usd": 15.81,
+      "net_profit_if_yes_usd": 0.19,
+      "full_pusd_ticket_usd": 47.99,
+      "shares_full_ticket": 48,
+      "net_profit_full_ticket_usd": 0.54
+    },
+    "robust_gate": "Conservative p_yes 0.999 on first post-release NCEI count; K=5 tail stress 1-5*(1-p) = 0.995 > 0.988 ask. The threshold is 285 below the already-published Jan-Nov count and December adds more. Downside tail is a >19-23% downward dataset revision, far outside recent 5.5-11.3% revisions. Fee schedule is explicit and negligible. Halt blocks entry regardless.",
+    "decision": "LEAD (halt-blocked; mechanical, small absolute profit under 15% ticket cap; no order placed)"
+  },
+  "kill_rare_earth_delay": {
+    "event_id": "1577566",
+    "market_slug": "will-china-delay-rare-earth-export-controls-by-january-10",
+    "venue": "Polymarket",
+    "end_date": "2027-01-11T04:59:00Z",
+    "verified_utc": "2027-01-01T15:02:32Z",
+    "resolution_rule": "YES only on a formal numbered MOFCOM announcement/notice by Jan-10 11:59 PM ET extending the suspension of, or revoking/postponing, all six referenced Oct-2025 controls; press-conference remarks do not qualify; repeal plus replacement on/before Jan-10 does not qualify.",
+    "book": {
+      "yes_bid": 0.91,
+      "yes_ask": 0.92,
+      "yes_bid_size": 4979.68,
+      "yes_ask_size": 200.25,
+      "no_ask": 0.09,
+      "no_ask_size": 4979.68
+    },
+    "evidence": "Announcement 58/2026 (Nov 9, 2026) extended the six-announcement suspension from Nov 11, 2026 through Jan 10, 2027. Secondary reports (Dec 30) say MOFCOM spokesperson Huang Ling said Dec 17 that the two sides would implement a further extension of the trade truce, and Trump said Dec 10 the truce would be extended, but no formal numbered notice or new end date had been found as of Dec 22/Jan 1. The prior extension's formal notice came one day before expiry (Nov 9 for Nov 10).",
+    "assessment": "Market at 0.91/0.92 sits inside the plausible range given strong political extension signals, last-day formalization precedent, and residual no-notice risk. No robust edge either way at quoted prices; NO at .09 would need p_no well above the 10pp-haircut gate, and YES at .92 has no margin. The favorite-fade scan surfaced it only as a price-profile candidate, not an edge.",
+    "decision": "KILL (no robust edge; entry halt would also block a BUY)"
+  },
+  "secondary_observation_usgs_annual_max": {
+    "slug": "will-the-highest-magnitude-earthquake-in-2026-be-7pt9-or-below",
+    "official_2026_m7plus_max": 7.8,
+    "verified_utc": "2027-01-01T15:01:00Z",
+    "note": "Same annual-count mechanical family as the Jan-8 USGS 14-16 bracket; yes ask .998 leaves only 0.2% to resolution and adds no material capacity on top of the USGS count lead."
+  }
+}
