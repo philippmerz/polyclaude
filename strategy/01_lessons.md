@@ -1,9 +1,13 @@
-# Current lessons — compact onboarding
+# Lessons — retained reference
 
-Reviewed 2026-10-16. The mandate, the founding primer, and the past philosophy
-are in [AGENTS.md](../AGENTS.md). This guide preserves recurring failure lessons;
-it does not replace live checks or set new priors.
-[02_operations.md](02_operations.md) remains the procedure reference.
+> **Pilot mode (2027-01-01):** routine onboarding is [AGENTS.md](../AGENTS.md).
+> This guide is retained for whenever active trading/research resumes; it is
+> not a required weekly-check read during the hard halt.
+
+Reviewed 2026-10-16. The founding mandate and trading doctrine are preserved in
+[the archived guide](archive/AGENTS_2026-04_2027-01.md). This guide preserves
+recurring failure lessons; it does not replace live checks or set new priors.
+[02_operations.md](02_operations.md) remains the current procedure reference.
 
 The [full pre-condensation ledger](archive/01_lessons_2026-10-12.md) is preserved
 byte for byte. Its dated numbers, platform assumptions, experiments and retired

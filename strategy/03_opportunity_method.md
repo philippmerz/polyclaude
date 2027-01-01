@@ -1,6 +1,11 @@
 # Opportunity discovery and evaluation
 
-Use this with [the entry pipeline](../AGENTS.md#4-entry-pipeline-every-gate-is-an-ev-term-in-application-order).
+> **Pilot mode (2027-01-01):** dormant while the entry halt is active. Do not
+> run discovery scans or routine hunts; see [AGENTS.md](../AGENTS.md). The
+> legacy entry pipeline is in
+> [the archived guide](archive/AGENTS_2026-04_2027-01.md#4-entry-pipeline-every-gate-is-an-ev-term-in-application-order).
+
+Use this with the legacy entry pipeline.
 New buys are authorized by the live entry gates. A finished valuation list is
 not a token allowlist. Discovery or one attractive case does not replace those
 gates.

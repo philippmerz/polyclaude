@@ -1,8 +1,8 @@
 """Operator auto-prompt policy (notes/operator_autoprompt.json, scripts/autoprompt_policy.py).
 
-2026-11-02 policy: scheduled ticks off (even when daily_checkin.sh is run by
-hand), event wakes from news_watcher / opportunity_watch on, operator
-self-follow-ups and /goal set off, /goal clear always allowed.
+Pilot policy (2027-01-01): one weekly scheduled tick (Sunday 15:00 UTC), event
+wakes off (watchers retired), operator self-follow-ups and /goal set off,
+/goal clear always allowed.
 """
 
 from __future__ import annotations
@@ -126,9 +126,10 @@ def test_corrupt_policy_fails_safe(tmp_path):
     assert NEWS in calls.read_text()
 
 
-def test_repo_policy_file_is_ticks_off_events_on():
+def test_repo_policy_file_is_weekly_ticks_on_events_off():
     data = json.loads((REPO / "notes" / "operator_autoprompt.json").read_text())
-    assert data["scheduled_ticks"] is False and data["event_wakes"] is True
+    assert data["scheduled_ticks"] is True and data["event_wakes"] is False
+    assert data["scheduled_utc"] == ["Sun 15:00"]
     assert "enabled" not in data
 
 

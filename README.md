@@ -6,6 +6,10 @@ A small, real-money experiment in which AI agents trade [Polymarket](https://pol
 
 See also the [Polymarket profile](https://polymarket.com/profile/0x9032ad983Ee5a22bfd078ECc4fD3D4D69E57267B) and the two wallets on DeBank: the [prediction-market wallet](https://debank.com/profile/0x9032ad983Ee5a22bfd078ECc4fD3D4D69E57267B) and a [separate crypto wallet](https://debank.com/profile/0x83dADaC202cd1276E985703f90d39EE31F3D3eE6).
 
+## 1 Jan 2027: simpler hobby-pilot mode
+
+The hard entry halt remains in force. The process has been reduced to one supervised daemon (Telegram listener) and one weekly scheduled check (Sunday 15:00 UTC); the news/opportunity/resting/source/heartbeat watchers, multi-hour ticks, and routine scanner/hunt loop are retired. The single active forward test is the Upbit KRW listing pump-fade paper logger on the separate VPS; HL negfund/unlock and structural-yield loggers remain passive. Go/no-go review is **25 April 2027**.
+
 ## 16 Dec 2026: hard cut, pivot to quant research
 
 As of **16 December 2026** the discretionary, LLM-judged trading phase has ended. It was a decent and interesting run, but model and server costs did not justify the uneven returns at this account size.

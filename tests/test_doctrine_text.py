@@ -5,7 +5,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FEE_DOCTRINE_PATHS = (
     ROOT / "notes" / "resting_orders.md",
-    ROOT / "scripts" / "daily_checkin.sh",
     ROOT / "scripts" / "limitless_arb_scan.py",
     ROOT / "scripts" / "limitless_arb_executor.py",
     ROOT / "scripts" / "sports_pm_scan.py",
@@ -14,7 +13,6 @@ FEE_DOCTRINE_PATHS = (
 )
 HIDDEN_INFO_PATHS = (
     ROOT / "notes" / "resting_orders.md",
-    ROOT / "scripts" / "daily_checkin.sh",
     ROOT / "scripts" / "portfolio_kelly.py",
 )
 ACTIVE_SCRIPT_PATHS = tuple(
@@ -47,7 +45,6 @@ def test_active_fee_guidance_names_canonical_helper():
 def test_operator_guidance_uses_structured_curve_and_legacy_only_cap():
     for path in (
         ROOT / "notes" / "resting_orders.md",
-        ROOT / "scripts" / "daily_checkin.sh",
     ):
         text = _normalized(path)
         assert "rate x [p x (1-p)]^exponent" in text
@@ -71,7 +68,7 @@ def test_tick_summaries_remain_material_only():
 
 
 def test_telegram_reader_exceptions_are_in_operator_onboarding():
-    readme = _normalized(ROOT / "README.md")
+    readme = _normalized(ROOT / "docs" / "DEVELOPMENT.md")
     assert "already_claimed" in readme
     assert "expired" in readme
     assert "private one-time" in readme

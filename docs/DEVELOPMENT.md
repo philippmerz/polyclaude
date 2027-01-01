@@ -19,23 +19,18 @@ Resting-order policy and the audit trail are in [`notes/resting_orders.md`](../n
 ## Essential commands
 
 ```bash
+bash scripts/pilot_check.sh
 .venv/bin/python scripts/polyclaude_status.py
 .venv/bin/python scripts/bankroll.py
 .venv/bin/python scripts/positions.py
-.venv/bin/python scripts/wallet_status.py
-.venv/bin/python scripts/crypto_status.py
 .venv/bin/python scripts/clob_v2.py orders
-.venv/bin/python scripts/exit_analysis.py
-.venv/bin/python scripts/portfolio_kelly.py --constrained
 ```
 
-The full catalog and usage notes live in [`scripts/README.md`](../scripts/README.md). `bankroll.py` omits wrapped Bitcoin, Hyperliquid HYPE, and Hyperliquid USDC; whole-account marks add those sleeves and exclude gas from trading value.
+`pilot_check.sh` is the minimal weekly status (bankroll, positions, orders). The short catalog lives in [`scripts/README.md`](../scripts/README.md); dormant/legacy tooling stayed on disk from the pre-2027-01-01 phase. `bankroll.py` omits wrapped Bitcoin, Hyperliquid HYPE, and Hyperliquid USDC; whole-account marks add those sleeves and exclude gas from trading value.
 
-## Watchers and scheduled work
+## Pilot runtime and scheduled work
 
-Reactive monitors watch for material news and armed opportunities. Ordinary news is reviewed on the next scheduled session; critical and safety leads can wake a bounded review immediately. Health checks watch daemon freshness, session progress, and disk headroom.
-
-Discovery snapshots can be organized with `scripts/market_context_batches.py`. Offline batches carry no model or execution authority and do not replace a complete scanner, literal-criteria, or live-book review. Broad book scanners use `scripts/clob_books.py` against the public books endpoint; those snapshots are advisory, and any action still requires a fresh final book rewalk.
+Since 2027-01-01 the project runs in a reduced hobby-pilot mode: hard entry halt remains active, only `telegram_listener.py` runs as a supervised daemon, and a single weekly check runs Sunday 15:00 UTC via `scripts/daily_checkin.sh`. News/opportunity/resting/source/heartbeat watchers, multi-hour ticks, discovery scanners, and the hunt loop are dormant. The paper loggers live on the separate VPS `polyclaude-paper-nl` (Upbit KRW listing fade is the active forward test; HL negfund/unlock and structural yield are passive). See [`../AGENTS.md`](../AGENTS.md) and [`../strategy/02_operations.md`](../strategy/02_operations.md) for the current runbook; the old watchers and full catalog are archived under `../strategy/archive/`.
 
 ## Canonical records
 

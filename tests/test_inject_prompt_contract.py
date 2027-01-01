@@ -116,18 +116,17 @@ def test_scheduled_prompts_append_bounded_run_contract(tmp_path: Path) -> None:
     assert "no provider quota exposed" not in log_path.read_text(encoding="utf8")
 
 
-def test_daily_checkin_includes_direct_quota_preflight() -> None:
+def test_daily_checkin_is_short_weekly_pilot_driver() -> None:
     prompt_source = (REPO / "scripts" / "daily_checkin.sh").read_text()
 
-    assert "BOUNDED RUN CONTRACT" in prompt_source
-    assert "Do not create or maintain an indefinite durable goal" in prompt_source
-    assert "Cron and event watchers handle waiting" in prompt_source
+    assert "Weekly pilot check" in prompt_source
+    assert "bash scripts/pilot_check.sh" in prompt_source
+    assert "hard entry halt remains" in prompt_source
+    assert "no scans, no hunts" in prompt_source
+    assert "ROI hunt" not in prompt_source
+    assert "discover_markets.py" not in prompt_source
     assert "CONTINUATION CONTRACT:" not in prompt_source
     assert "create one whose objective is to keep operating polyclaude" not in prompt_source
-    assert "RESOURCE PRE-FLIGHT" in prompt_source
-    assert "./scripts/check_usage.sh --brief" in prompt_source
-    assert "do not inject `/usage`" in prompt_source
-    assert "Never skip required safety checks" in prompt_source
 
 
 def test_failed_usage_probe_never_blocks_scheduled_risk_prompt(tmp_path: Path) -> None:

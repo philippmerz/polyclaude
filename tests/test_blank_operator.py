@@ -16,10 +16,9 @@ def test_operator_start_does_not_launch_a_model():
     assert "pc-attach" in source
 
 
-def test_headless_fallback_onboards_from_agents():
+def test_weekly_driver_points_to_pilot_guide():
     source = (SCRIPTS / "daily_checkin.sh").read_text(encoding="utf-8")
 
-    assert (
-        "Onboard first: read AGENTS.md, strategy/01_lessons.md, "
-        "and strategy/02_operations.md"
-    ) in source
+    assert "Read AGENTS.md" in source
+    assert "pilot_check.sh" in source
+    assert "hard entry halt remains" in source

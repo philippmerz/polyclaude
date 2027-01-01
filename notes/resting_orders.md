@@ -1,4 +1,12 @@
-# Current resting orders — October 26, 10:32 UTC
+# Resting orders — historical policy and audit trail
+
+> **Pilot mode (2027-01-01):** only RSA-2048 NO 8 sh remains open and there are
+> **no open orders**. This file is retained as historical maker-order policy and
+> audit trail; do not act on old tables below. The authoritative live order set
+> is always `.venv/bin/python scripts/clob_v2.py orders`. Premium-to-fair sells
+> and hidden-info rules remain reference only while the halt is active.
+
+# Historical record — October 26, 10:32 UTC
 
 ## 2026-11-11 14:00 UTC — current overlay
 

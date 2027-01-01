@@ -1,10 +1,8 @@
 #!/bin/bash
-# Boot/restore self-heal for the polyclaude box daemons.
+# Boot/restore self-heal for the minimal pilot supervisor (telegram_listener only).
 #
-# Why: the box has no cron/systemd (PID1 is tini -> pod-daemon; `crontab` is not
-# installed and nothing runs user init scripts), and box restarts/restores have
-# repeatedly left the supervisor + 6 watchers dead for 1-3h (26 Nov ~1h gap), and
-# restores wipe the git-ignored .venv and clob_node/node_modules.
+# Why: box restarts/restores have repeatedly left the supervisor/listener dead
+# for 1-3h, and restores wipe the git-ignored .venv and clob_node/node_modules.
 #
 # This script is idempotent and safe to call from anywhere, any number of times:
 #   - fast path: supervisor alive with fresh heartbeat -> exit 0 immediately
