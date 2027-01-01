@@ -22,6 +22,7 @@ import fcntl
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -264,6 +265,32 @@ def queue_main_prompt(text: str) -> tuple[bool, str]:
         return False, f"{type(exc).__name__}: {exc}"
 
 
+def cleanup_batch(batch_dir: Path, results: list[dict], keep_batches: int = 100) -> None:
+    """Keep reports/small artifacts; drop huge raw dumps and old batches."""
+    keep_names = {"report.md", "prompt.md", "stderr.log", "meta.json"}
+    for res in results:
+        worker_dir = Path(str(res.get("worker_dir", "")))
+        if not worker_dir.is_dir():
+            continue
+        limit = 5 * 1024 * 1024 if res.get("verdict") in ("PROMISING_LEAD", "HYPOTHESIS_WITH_PLAN") else 1024 * 1024
+        for path in worker_dir.rglob("*"):
+            try:
+                if path.is_file() and path.name not in keep_names and path.stat().st_size > limit:
+                    path.unlink()
+            except OSError:
+                pass
+    try:
+        batches = sorted(
+            [p for p in SWARM_ROOT.iterdir() if p.is_dir() and re.fullmatch(r"\d{8}T\d{6}Z", p.name)],
+            key=lambda p: p.name,
+        )
+        for old in batches[:-max(1, keep_batches)]:
+            if old != batch_dir:
+                shutil.rmtree(old, ignore_errors=True)
+    except OSError:
+        pass
+
+
 def write_digest(batch_id: str, results: list[dict]) -> Path:
     lines = [
         f"# Research swarm digest — batch {batch_id}",
@@ -423,6 +450,7 @@ def cmd_batch(args: argparse.Namespace) -> int:
             "results": results,
         })
         digest = write_digest(batch_id, results)
+        cleanup_batch(batch_dir, results, int(cfg.get("keep_batches", 100)))
         with (SWARM_ROOT / "history.jsonl").open("a", encoding="utf-8") as fh:
             fh.write(json.dumps({
                 "ts": iso(), "batch_id": batch_id,
