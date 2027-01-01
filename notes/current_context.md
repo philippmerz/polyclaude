@@ -1,5 +1,5 @@
 ---
-reviewed_at: "2027-01-01T12:45:00Z"
+reviewed_at: "2027-01-01T12:55:00Z"
 valid_until: "2027-01-01T15:00:00Z"
 source_hashes:
   README.md: e6775dd99a1a31a1017f821deaee3a5bbdc5fea5e6dd67a800e486e52307a9d6
@@ -10,7 +10,7 @@ source_hashes:
   docs/README.md: bacd07d38a8885d76b6df1a4e8bd27e80c45ea51c8135065d963dba41e9d7e00
   notes/backlog.md: cbdaac1cb4e3d48eef958d4c27ee87fe40ca518f055476b35a8f220bfce80800
   notes/resting_orders.md: b67ba02a6fb0366d853b9b8e3b4873a8a4201c05492934a69d105aa823189c32
-  notes/journal.md: 1a2b071408b70a8a3be0fc4f8b0385b41efc3d8e62cd2f707d977bd9222cece7
+  notes/journal.md: 49be6a2a6a2990704b51fc880e5fd5f51be9649b0967f2f7ba5798728e645d9d
   notes/longterm_watchlist.md: feaf850d2675e638de1e49ba7d5bb41520a359bfd6144f1172c99c8bbffa1a50
 ---
 ## Current decision
@@ -33,7 +33,7 @@ Retired priors with resolution reasons: Kimi, Clarity pair, Trump-out. `exit_ana
 - **Resolutions/orders:** `clob_v2.py orders` empty; `redeem-all` actual redeemed Clarity >58 NO $29.00; post-redeem dry run 0/17 redeemable; 16 losing rows skipped. `resting_watch_config` disabled resolved Kimi and Delcy rows (master=false).
 - **Alerts:** 17 rows since 07:10Z, no MATERIAL/CRITICAL impacts; no action.
 - **ROI hunt (halt-blocked, research only):** `research/2027-01-01-hunt.json` — USGS 2026 M7+ count 15, 14–16 YES ask .994 (234 sh), tiny/halt-blocked lead; Tesla Q4 deliveries 500–525k at 95% vs consensus 481.9k, NO .046, unexplained flow → do-not-fade watch, report Jan 2.
-- **Hygiene:** `position_state_audit --fix` CLEAN (1 indexed position); `crux_coverage_check` clean; `watchlist_monitor` AAVE PROJECT_REVIEW $96.42 ≤$105 (no buy; auto-revet worker traceback persists); `pm_net` NL/NH blocked:true; sports helper missing; Ostium subgraph error persists. Telegram reply to operator Hello sent.
+- **Hygiene:** paper VPS SSH currently rejects this box's key (reachable on 22; operator asked to re-add key); local `paper_strangle`/`quake_watch` stopped since Dec31 keepalive change; last VPS paper check Dec29 (no strategy passes paper bar; details in journal). `position_state_audit --fix` CLEAN (1 indexed position); `crux_coverage_check` clean; `watchlist_monitor` AAVE PROJECT_REVIEW $96.42 ≤$105 (no buy; auto-revet worker traceback persists); `pm_net` NL/NH blocked:true; sports helper missing; Ostium subgraph error persists. Telegram reply to operator Hello sent.
 
 ## Next boundary
 
