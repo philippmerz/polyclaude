@@ -17,8 +17,8 @@
     "moonshot",
     "hle"
    ],
-   "justification": "Fills only above the post-jump fair (~0.95 after an official >=55 submission lands on agi.safe.ai; enforced via post_jump_fair since 2026-11-02 after the Grok review caught 0.90 donating the jump). Converts 15 of 64.5 sh to cash only on a mania overpay beyond jumped fair. 72h lifetime; auto-pull is CRITICAL+identity-matched (source_watch writes the row when the resolving chart confirms >=55).",
-   "enabled": true,
+   "justification": "Fills only above the post-jump fair (~0.95 after an official >=55 submission lands on agi.safe.ai; enforced via post_jump_fair since 2026-11-02 after the Grok review caught 0.90 donating the jump). Converts 15 of 64.5 sh to cash only on a mania overpay beyond jumped fair. 72h lifetime; auto-pull is CRITICAL+identity-matched (source_watch writes the row when the resolving chart confirms >=55). Disabled 2027-01-01: market resolved NO; Kimi YES 46.02 paid $0, no live order/position; stale sell row must not replay if master re-enabled.",
+   "enabled": false,
    "condition_id": "0x99ac08ed7765e5b35836b9e68bd90a7d6ad89417a8444d90bac61febcb8a8d41",
    "post_jump_fair": 0.95
   },
@@ -36,8 +36,8 @@
     "machado",
     "maduro"
    ],
-   "justification": "Fills only on a major consolidation repricing (post-Madrid-summit confirmation or a survived Nov 11-15 talks round); 0.70 clears any plausible post-jump fair. Auto-pull is CRITICAL+identity-matched only (the fast classifier over-attributes MATERIAL on routine Delcy mentions). 72h lifetime.",
-   "enabled": true,
+   "justification": "Fills only on a major consolidation repricing (post-Madrid-summit confirmation or a survived Nov 11-15 talks round); 0.70 clears any plausible post-jump fair. Auto-pull is CRITICAL+identity-matched only (the fast classifier over-attributes MATERIAL on routine Delcy mentions). 72h lifetime. Disabled 2027-01-01: market resolved NO; Delcy YES 28 paid $0; stale sell row must not replay if master re-enabled.",
+   "enabled": false,
    "condition_id": "0xa01d48a973e40770719dab42faf1aeae5da4376d9eca46e77265c7551d1be0f7"
   },
   {
@@ -50,8 +50,8 @@
    "alert_keys": [
     "messi"
    ],
-    "justification": "Disabled 2026-11-11 after the unfitted 0.60 thesis was revised to 0.30 central / 0.20 stress on competitor-growth and perennial-baseline evidence; the executable exit exceeds hold value.",
-    "enabled": false,
+   "justification": "Disabled 2026-11-11 after the unfitted 0.60 thesis was revised to 0.30 central / 0.20 stress on competitor-growth and perennial-baseline evidence; the executable exit exceeds hold value.",
+   "enabled": false,
    "condition_id": "0xfc0db4dd2a5a4de205351141724a341d0b5197bcdb0f284278a57e21e5dbfe69"
   },
   {

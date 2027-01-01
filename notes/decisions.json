@@ -75,9 +75,10 @@
         "carry",
         "trump_out"
       ],
-      "outcome": null,
-      "calibration_delta": null,
-      "lesson": null
+      "outcome": "Resolved NO 2027-01-01: Trump remained in office through 2026; NO paid $1. 0.33-share dust not redeemed via data-api threshold.",
+      "calibration_delta": "High-confidence direction correct; threat tail did not materialize.",
+      "lesson": "Terminal tail risk remained real ex ante but small dust below minimum held to resolution.",
+      "resolved_at": "2027-01-01T12:44:56Z"
     },
     {
       "id": 5,
@@ -450,9 +451,10 @@
         "recoup-campaign",
         "kelly-sized"
       ],
-      "outcome": null,
-      "calibration_delta": null,
-      "lesson": null
+      "outcome": "Resolved NO 2027-01-01: Trump completed 2026 in office; NO paid $1; dust position unresolved/immaterial.",
+      "calibration_delta": "Predicted NO before 2027; realized NO.",
+      "lesson": "Directional thesis and structural blocker assessment held.",
+      "resolved_at": "2027-01-01T12:44:56Z"
     },
     {
       "id": 23,
@@ -632,9 +634,10 @@
         "scale-up",
         "skeptic-champion"
       ],
-      "outcome": null,
-      "calibration_delta": null,
-      "lesson": null
+      "outcome": "Resolved NO 2027-01-01: Trump remained in office; NO paid $1; dust below redemption minimum.",
+      "calibration_delta": "Medium-confidence sizing thesis resolved NO as predicted; no late removal event.",
+      "lesson": "Calendar/structural edge held; dust sizing avoided unnecessary exit friction.",
+      "resolved_at": "2027-01-01T12:44:56Z"
     },
     {
       "id": 33,
@@ -2764,9 +2767,10 @@
         "protected-pair"
       ],
       "slug": "will-over-50-senators-vote-for-the-clarity-act-20260729193533307",
-      "outcome": null,
-      "calibration_delta": null,
-      "lesson": null
+      "outcome": "Resolved 2027-01-01 as predicted: over-58 NO 29 sh paid $29.00 (redeemed tx 0x9fd74ca053a76b8eeeaae5c5f85aad9c510b829e6ea99296b640905532216020); over-50 YES 29 sh paid $0. Total $29.00 vs $28.32893 all-in cost = +$0.67107 gross, exactly the criteria-consistent floor; no 51-58 bonus state.",
+      "calibration_delta": "Block prediction realized exactly at $29 floor; no qualifying 2026 vote, so pair resolved NO/NO rather than bonus branch.",
+      "lesson": "Exact-source threshold pairs can lock a floor; pair identity, same-event criteria and redemption path matched.",
+      "resolved_at": "2027-01-01T12:44:56Z"
     },
     {
       "id": 140,
@@ -2973,9 +2977,10 @@
         "skip-exit"
       ],
       "slug": "will-over-50-senators-vote-for-the-clarity-act-20260729193533307",
-      "outcome": null,
-      "calibration_delta": null,
-      "lesson": null
+      "outcome": "Resolved 2027-01-01: both Clarity legs resolved NO; 29 over-58 NO paid $29 and redeemed, 29 over-50 YES paid $0. September cloture vote excluded; pair paid the $29 floor.",
+      "calibration_delta": "Alert assessment correct; held whole pair and avoided independent leg management.",
+      "lesson": "Literal criteria and same-event pair structure held through resolution.",
+      "resolved_at": "2027-01-01T12:44:56Z"
     },
     {
       "id": 150,
@@ -5343,9 +5348,9 @@
         "hle-source-risk"
       ],
       "slug": "will-the-highest-score-achieved-by-a-moonshot-kimi-model-on-humanitys-last-exam-in-2026-be-55-or-higher-20260723191206823",
-      "outcome": null,
-      "calibration_delta": null,
-      "lesson": null,
+      "outcome": "Resolved NO 2027-01-01: official HLE leaderboard never showed Kimi >=55%; Kimi YES paid $0.",
+      "calibration_delta": "Prediction that YES needed an official qualifying >=55 row was correct; it did not occur.",
+      "lesson": "Official-source admission risk dominated headline capability claims.",
       "execution_updates": [
         {
           "reviewed_utc": "2026-10-20T02:06:07.634854+00:00",
@@ -5360,7 +5365,8 @@
           "proof": "data/deep_review_20261017/work/tick012937_fill_primary_reconciled_0202.json",
           "action": "Retain10YES/noadd after fresh source/exit/conditional-fill/jointreview. Originalpendingprediction preserved historically; outcome remains unresolved, no calibration score from fill."
         }
-      ]
+      ],
+      "resolved_at": "2027-01-01T12:44:56Z"
     },
     {
       "id": 244,
@@ -5786,9 +5792,10 @@
         "regulatory_news"
       ],
       "slug": "will-the-highest-score-achieved-by-a-moonshot-kimi-model-on-humanitys-last-exam-in-2026-be-55-or-higher-20260723191206823",
-      "outcome": null,
-      "calibration_delta": null,
-      "lesson": null
+      "outcome": "Resolved NO 2027-01-01: no official Kimi >=55 HLE score; held YES expired $0.",
+      "calibration_delta": "Judgmental p_yes 34% overestimated binary outcome; source did not post a qualifying row.",
+      "lesson": "Frozen/limited official leaderboard should have carried more weight against vendor capability.",
+      "resolved_at": "2027-01-01T12:44:56Z"
     },
     {
       "id": 266,
@@ -5806,9 +5813,10 @@
         "forecast_revision"
       ],
       "slug": "will-the-highest-score-achieved-by-a-moonshot-kimi-model-on-humanitys-last-exam-in-2026-be-55-or-higher-20260723191206823",
-      "outcome": null,
-      "calibration_delta": null,
-      "lesson": null
+      "outcome": "Resolved NO 2027-01-01: Kimi K3.1 Pro issuer HLE did not translate to official >=55 row; YES paid $0.",
+      "calibration_delta": "Selected p 23.5% missed; official-source admission/update uncertainty resolved against YES.",
+      "lesson": "Issuer full HLE/tool scores are not interchangeable with named-source HLE Accuracy.",
+      "resolved_at": "2027-01-01T12:44:56Z"
     },
     {
       "id": 267,
@@ -5972,9 +5980,10 @@
         "forecast_revision"
       ],
       "slug": "will-the-highest-score-achieved-by-a-moonshot-kimi-model-on-humanitys-last-exam-in-2026-be-55-or-higher-20260723191206823",
-      "outcome": null,
-      "calibration_delta": null,
-      "lesson": null
+      "outcome": "Resolved NO 2027-01-01: official source stayed at Kimi K3.1 Pro 46.44 max; no qualifying >=55 row; 46.02 YES paid $0.",
+      "calibration_delta": "Stressed hold value 11.46% overestimated actual zero; taking $6.42 exit would have beaten holding ex post, though decision was judged on then-prior.",
+      "lesson": "Frozen leaderboard + near-deadline should have raised exit weight versus hold stress.",
+      "resolved_at": "2027-01-01T12:44:56Z"
     },
     {
       "id": 276,
@@ -6113,9 +6122,10 @@
         "renewal"
       ],
       "slug": "will-the-highest-score-achieved-by-a-moonshot-kimi-model-on-humanitys-last-exam-in-2026-be-55-or-higher-20260723191206823",
-      "outcome": null,
-      "calibration_delta": null,
-      "lesson": null
+      "outcome": "Order LGTC lifecycle: premium offer was pulled before fill (0 filled); later position resolved NO on 2027-01-01.",
+      "calibration_delta": "No fill occurred; later outcome confirmed NO.",
+      "lesson": "Premium resting offer never filled; unresolved order risk ended with zero payout.",
+      "resolved_at": "2027-01-01T12:44:56Z"
     },
     {
       "id": 283,

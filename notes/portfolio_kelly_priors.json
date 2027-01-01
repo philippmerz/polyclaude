@@ -1,6 +1,6 @@
 {
   "_comment": "Per-position P(win) priors for portfolio_kelly.py. cluster + rho_within define correlation-discount applied via Kelly fraction. cluster_frac is the existing-deployment-as-fraction-of-bankroll for that cluster — used as the discount factor. Resolved-market entries are pruned (git history preserves them).",
-  "_updated": "2027-01-01T07:08:40Z",
+  "_updated": "2027-01-01T12:44:45Z",
   "_groups": {
     "treasury-5y-monotonicity-2026": {
       "label": "Treasury 5-year yield 4.35%/4.45% monotonicity pair",
@@ -286,7 +286,10 @@
     "source_ack_reason": "2026-12-31 bounded check of White House releases/news feeds: entries dated Dec 30-31, 2026 show President Trump signing bills/proclamations and conducting administration business; no resignation, removal, sustained Section 4 transfer, or future-effective cessation announcement found. p_no 0.97 retained; 0.33 NO dust below 5-share minimum held to resolution.",
     "updated_utc": "2027-01-01T07:08:40Z",
     "review_note": "00:20Z alert review: no Trump-removal news flow (politics coverage = midterms/gas/Michigan); 0.970 central retained for the 0.33-sh dust NO.",
-    "criteria_sha256": "7401f960d5e75e4f04f93dca92c5b31a36d00e63fe9ee0da242742076f25edd9"
+    "criteria_sha256": "7401f960d5e75e4f04f93dca92c5b31a36d00e63fe9ee0da242742076f25edd9",
+    "retired": true,
+    "retired_utc": "2027-01-01T12:44:45Z",
+    "retired_reason": "Resolved NO 2027-01-01: Trump remained in office through 2026; NO paid $1; 0.33-share dust remains below practical UI redemption threshold."
   },
   "will-apple-release-a-touchscreen-macbook-in-2026": {
     "p_no": 0.35,
@@ -1104,7 +1107,10 @@
     "note": "PAIR-ONLY LEG. Never enter, add, trim, or exit independently. The 0.50 floor prior assigns zero probability to the 51-58 vote-count bonus state and values only the pair's guaranteed logical floor.",
     "current_assessment": "Oct23wholepairre-underwrite:exact2Gammaidentities/sharedcriteriaSHA35bc95...aab693 unchanged/currentactive-open. Rootreadfullliteralfirstfinalpassage/strictthreshold/exclusion/voice/no-voterules;faithful29/58/29 floorindependentofactualvotecount. SenatecurrentrollcallXML/HTML403/currentqualifyingvotestatusunknown; UMAstatusnotsupplied. .50legweights arepairflooraccounting only/notcalibratedmarginals. Retain29/29wholepair/noadd/neverindependentlegactions;failurecanremovefloor. See research/2026-10-23-0016-clarity-review.json.\n\n2026-12-31 re-derivation: no qualifying 2026 Senate final-passage vote occurred; Dec 29-31 coverage confirms Clarity Act stalled after Sept 49-50 cloture failure and expires with this Congress in Jan 2027. Both legs expected NO; event legs 29 NO + 50 YES held equal, pair floor $29. Hold whole pair to resolution; no independent-leg action; live endDate metadata mismatch remains a monitoring caveat.\n\n2027-01-01 re-derivation (cutoff 04:59Z passed): no qualifying Senate final-passage vote before 2026-12-31 23:59 ET; paired with >58 NO as one 29-share floor structure. Gamma >58 NO .9915, >50 YES .0045, both closed:false, umaResolutionStatus:null; expected NO on both legs (>58 NO $29, >50 YES $0). Pair held whole to resolution; p=.50 leg weights remain pair-floor accounting, not calibrated marginals.",
     "latest_catalyst": "Sep-22 topology reconciliation: live Gamma reports both event legs at endDate 2027-01-02T04:59Z while the stored topology used Jan-1; no archived raw snapshot establishes when or whether that metadata changed. Their identical text still admits only a qualifying vote before Jan-1. Both remain event 769594, active, open, negRisk=false and UMA-unproposed. Updating the stored operational end date restores validation without changing the semantic cutoff or $29 floor.",
-    "updated_utc": "2027-01-01T07:08:40Z"
+    "updated_utc": "2027-01-01T07:08:40Z",
+    "retired": true,
+    "retired_utc": "2027-01-01T12:44:45Z",
+    "retired_reason": "Clarity pair resolved 2027-01-01: no qualifying Senate final-passage vote; over-50 YES paid $0; paired over-58 NO paid $29 and redeemed."
   },
   "will-over-58-senators-vote-for-the-clarity-act-20260729193533309": {
     "p_no": 0.5,
@@ -1117,7 +1123,10 @@
     "note": "PAIR-ONLY LEG. Never enter, add, trim, or exit independently. The 0.50 floor prior assigns zero probability to the 51-58 vote-count bonus state and values only the pair's guaranteed logical floor.",
     "current_assessment": "Oct23wholepairre-underwrite:exact2Gammaidentities/sharedcriteriaSHA35bc95...aab693 unchanged/currentactive-open. Rootreadfullliteralfirstfinalpassage/strictthreshold/exclusion/voice/no-voterules;faithful29/58/29 floorindependentofactualvotecount. SenatecurrentrollcallXML/HTML403/currentqualifyingvotestatusunknown; UMAstatusnotsupplied. .50legweights arepairflooraccounting only/notcalibratedmarginals. Retain29/29wholepair/noadd/neverindependentlegactions;failurecanremovefloor. See research/2026-10-23-0016-clarity-review.json.\n\n2026-12-31 re-derivation: no qualifying 2026 Senate final-passage vote occurred; Dec 29-31 coverage confirms Clarity Act stalled after Sept 49-50 cloture failure and expires with this Congress in Jan 2027. Both legs expected NO; event legs 29 NO + 50 YES held equal, pair floor $29. Hold whole pair to resolution; no independent-leg action; live endDate metadata mismatch remains a monitoring caveat.\n\n2027-01-01 re-derivation (cutoff 04:59Z passed): no qualifying Senate final-passage vote before 2026-12-31 23:59 ET; paired with >50 YES as one 29-share floor structure (fair $29 logical floor). Gamma >58 NO .9915, >50 YES .0045, both closed:false, umaResolutionStatus:null; expected NO on both legs (>58 NO $29, >50 YES $0). Pair held whole to resolution; p=.50 leg weights remain pair-floor accounting, not calibrated marginals.",
     "latest_catalyst": "Sep-22 topology reconciliation: live Gamma reports both event legs at endDate 2027-01-02T04:59Z while the stored topology used Jan-1; no archived raw snapshot establishes when or whether that metadata changed. Their identical text still admits only a qualifying vote before Jan-1. Both remain event 769594, active, open, negRisk=false and UMA-unproposed. Updating the stored operational end date restores validation without changing the semantic cutoff or $29 floor.",
-    "updated_utc": "2027-01-01T07:08:40Z"
+    "updated_utc": "2027-01-01T07:08:40Z",
+    "retired": true,
+    "retired_utc": "2027-01-01T12:44:45Z",
+    "retired_reason": "Clarity pair resolved 2027-01-01: no qualifying Senate final-passage vote; over-58 NO paid $29 and redeemed tx 0x9fd74ca053a76b8eeeaae5c5f85aad9c510b829e6ea99296b640905532216020; over-50 YES paid $0."
   },
   "will-the-democratic-party-win-the-me-01-house-seat-20260720160014016": {
     "p_yes": 0.61,
@@ -1894,7 +1903,10 @@
     "divergence_ack": "2026-10-24",
     "divergence_ack_reason": "Oct24 actual unchanged-tree rederivation .10*.80+.90*.60*.70*.75+.90*.40*.12*.50=.3851;15ppreserve=>.2351. Latest motivated Oct23 22:51 issuer release unchanged/API403, official55 admission unknown; currentexit1.20+70dvariablecarry1.207744 vs2.351selected. Low-update.812/broad.80cashcases/nohedge/jointAI/full1.20loss reviewed. Mark.125 is observation, not forecast proof or forced size-up; globalBUYblock remains. research/2026-10-24-0019-daily-hold-review.json",
     "prior_rationale_history": "Oct23 official K3.1Pro issuer release: Full51.1/tools70/Diamond39.4; named HLE admission remains unverified/API403. New unfitted admission/additional-update tree .3851;15ppreserve .2351; range8–80. Not automatic vendor qualification.",
-    "note": "REFRESHED 2026-12-24: 7 calendar days left to Dec 31 2026 11:59 PM ET. Public leaderboards show Kimi K2.5 at 24% on HLE (ModelDisect Dec 24) and Kimi K3.2 Flash at 39.0% HLE-Diamond; agi.safe.ai has 0 Kimi entries. Only a surprise flagship drop jumping >=16pts in 7 days wins -> central p_yes=0.025, stressed p_yes_stress=0.010 (vs live executable bid ~0.008-0.009, total sell ~$0.70 -> HOLD, do not donate tail jump risk for $0.70)."
+    "note": "REFRESHED 2026-12-24: 7 calendar days left to Dec 31 2026 11:59 PM ET. Public leaderboards show Kimi K2.5 at 24% on HLE (ModelDisect Dec 24) and Kimi K3.2 Flash at 39.0% HLE-Diamond; agi.safe.ai has 0 Kimi entries. Only a surprise flagship drop jumping >=16pts in 7 days wins -> central p_yes=0.025, stressed p_yes_stress=0.010 (vs live executable bid ~0.008-0.009, total sell ~$0.70 -> HOLD, do not donate tail jump risk for $0.70).",
+    "retired": true,
+    "retired_utc": "2027-01-01T12:44:45Z",
+    "retired_reason": "Resolved NO 2027-01-01: official HLE leaderboard did not show a Kimi model at >=55%; held 46.02 YES expired $0; no live or pending position."
   },
   "will-anthropic-have-the-best-ai-model-at-the-end-of-december-2026": {
     "p_yes": 0.2329,

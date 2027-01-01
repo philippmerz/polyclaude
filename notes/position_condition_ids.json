@@ -3,43 +3,11 @@
  "_refreshed": "2027-01-01",
  "positions": [
   {
-   "slug": "will-over-58-senators-vote-for-the-clarity-act-20260729193533309",
-   "outcome": "No",
-   "size": 29.0,
-   "conditionId": "0xfc8fec03848728e014c222dc778e0b64a8034c6879c90158ce1f370de84a8f34",
-   "asset": "43566386855398527373115443041865408808190028685008561538141743908824051774750",
-   "negativeRisk": false
-  },
-  {
    "slug": "will-rsa-2048-be-factored-by-december-31-2027",
    "outcome": "No",
    "size": 8.0,
    "conditionId": "0xb795b9f41f91d1d89f8d6e41c8fef1f254b91571af55bc5a37d2aa5f244ca69e",
    "asset": "113270735871923179879775329631617934880593547321592047088133228126329591663433",
-   "negativeRisk": false
-  },
-  {
-   "slug": "will-the-highest-score-achieved-by-a-moonshot-kimi-model-on-humanitys-last-exam-in-2026-be-55-or-higher-20260723191206823",
-   "outcome": "Yes",
-   "size": 46.02,
-   "conditionId": "0x99ac08ed7765e5b35836b9e68bd90a7d6ad89417a8444d90bac61febcb8a8d41",
-   "asset": "37766872206008704788193600553604631093824104239948970702184049381100338243383",
-   "negativeRisk": false
-  },
-  {
-   "slug": "trump-out-as-president-before-2027",
-   "outcome": "No",
-   "size": 0.33,
-   "conditionId": "0x48b0b0bca515f68fccf95af4793dbd0edbfec1f8ec6e8df2c0f69ba74f8c4722",
-   "asset": "2849827372590072151380088930233312280478318575453624773762283369907909283027",
-   "negativeRisk": false
-  },
-  {
-   "slug": "will-over-50-senators-vote-for-the-clarity-act-20260729193533307",
-   "outcome": "Yes",
-   "size": 29.0,
-   "conditionId": "0x7dae88f6807b879a1fc30959ea007208f4fc871425626d2cceb2ca15277863e7",
-   "asset": "27574293309104117988785722816384166732256180683715968874076479908449482000352",
    "negativeRisk": false
   }
  ]
