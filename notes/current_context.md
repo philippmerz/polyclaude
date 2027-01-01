@@ -10,7 +10,7 @@ source_hashes:
   docs/README.md: bacd07d38a8885d76b6df1a4e8bd27e80c45ea51c8135065d963dba41e9d7e00
   notes/backlog.md: cbdaac1cb4e3d48eef958d4c27ee87fe40ca518f055476b35a8f220bfce80800
   notes/resting_orders.md: b67ba02a6fb0366d853b9b8e3b4873a8a4201c05492934a69d105aa823189c32
-  notes/journal.md: 0b0807450892fd629dd97b754fea6804bdddbebde145f5af51e65190c703715b
+  notes/journal.md: 81f7a1015865179f03170ecd10598ea09b658099b6082c830aff0c327c38c108
   notes/longterm_watchlist.md: feaf850d2675e638de1e49ba7d5bb41520a359bfd6144f1172c99c8bbffa1a50
 ---
 ## Current decision
@@ -32,7 +32,7 @@ Prior re-derivation completed today for Kimi, Clarity pair, and Trump-out (`veri
 
 ## Alerts, scans, hunt, and hygiene
 
-- **Kimi status:** 05:59Z remio/AWS Bedrock hosting item non-material (no new HLE score); cutoff 04:59Z passed, `closed:false`, UMA proposal pending; HOLD.
+- **Kimi status:** 05:59Z remio/AWS Bedrock hosting item non-material; 07:09Z alert `a1c8406...` IBTimes Dec 22 K3.2 Flash pricing/chips recycled, no HLE score; official dashboard unchanged, cutoff 04:59Z passed, `closed:false`, UMA proposal pending; HOLD.
 - **Alerts since 05:59Z:** 6 rows, 0 impacts (Maine politics, Bozeman, Georgia gas, Sedgwick, NY-1, El Universal Delcy year-end message post-resolution); non-material.
 - **Scans:** primary 1,000 fetched, 10/10 page_cap INCOMPLETE, 396 eligible pre-top, 80 selected, 316 top_omitted; thin-tail 43,791 fetched, 20/20 page_cap, 2,128 candidates, top_omitted 0; macro 6; event monotonicity 1,152 events/816 multi-market/0 violations (15-page cap); consistency 10 groups/8 deviation/6 live-quoted/0 provisional; favorite_fade 12 rough/8 emitted; sports consensus failed at missing `/home/polyclaude/.local/bin/polyclaude-agent`; watchlist AAVE PROJECT_REVIEW $94.32 ≤$105 (no buy); auto-revet worker traceback persists.
 - **ROI hunt (research-only under hard halt):** evidence `research/2027-01-01-hunt.json`.
