@@ -1,5 +1,5 @@
 ---
-reviewed_at: "2026-12-31T23:10:00Z"
+reviewed_at: "2027-01-01T02:50:00Z"
 valid_until: "2027-01-01T07:00:00Z"
 source_hashes:
   README.md: e6775dd99a1a31a1017f821deaee3a5bbdc5fea5e6dd67a800e486e52307a9d6
@@ -10,7 +10,7 @@ source_hashes:
   docs/README.md: bacd07d38a8885d76b6df1a4e8bd27e80c45ea51c8135065d963dba41e9d7e00
   notes/backlog.md: cbdaac1cb4e3d48eef958d4c27ee87fe40ca518f055476b35a8f220bfce80800
   notes/resting_orders.md: b67ba02a6fb0366d853b9b8e3b4873a8a4201c05492934a69d105aa823189c32
-  notes/journal.md: cd61f9a37c137c57a9c6bce1c36a03ffb3b624551ac763b7f63e624ad74d7e08
+  notes/journal.md: 105ccece23c167a02124bc7f8a14522fa6453aab0e03afa79f6c647d4b792092
   notes/longterm_watchlist.md: feaf850d2675e638de1e49ba7d5bb41520a359bfd6144f1172c99c8bbffa1a50
 ---
 ## Current decision
@@ -34,6 +34,7 @@ All standalone legs `exit_analysis` HOLD CANDIDATE; `check_marginal_apy` 0 flagg
 
 ## Alerts, scans, hunt, and hygiene
 
+- **Kimi wake (2027-01-01 02:48Z):** Quartz Dec 22 K3.2 Flash/chip-curb article recycled; official HLE unchanged (Kimi K3.1 Pro 46.44 highest; no K3.2 row), Gamma YES .0405 / NO .9595; HOLD to 04:59Z.
 - **Alerts since 18:48Z (29 rows; 1 material impact):** `3eb6e32991554cf2a7308df869193f390802bc40` (OrcaRouter, Kimi K4 headline) was a false alarm: Dec 24 article explicitly says **no Kimi K4 exists** (no model card/API/repo/AA page); no threshold hit; HOLD. Other rows non-material (Delcy post-resolution features/backstory, K3.2 Flash coverage HLE-Diamond 39%, Anthropic IPO commentary, sports/entertainment/gas).
 - **Scans:** primary 1000 fetched, 10/10 pages page_cap INCOMPLETE, 537 pre-top eligible, 80 selected, 457 top_omitted; thin-tail 45,369/20 pages page_cap, 2,323 hurdle candidates, top_omitted 0; macro 6; event monotonicity 1,172 events/893 multi-market/no violations; consistency 5,000 markets/49 pages, 453 negRisk/68 events, 16 groups requested/7 live quoted, 0 provisional; favorite_fade 14 candidates/9 emitted; sports consensus failed (missing helper).
 - **ROI hunt (research-only):** Evidence `research/2026-12-31-late-hunt.json`. KILLED: Fed Jan 25bp hike (.905 vs CME ~88%/Kalshi ~90%); BTC/ETH Dec28–Jan3 barrier ladder vs Deribit 3JAN27 IVs (raw ≤4.3c edges, all fail 10pp robust haircut); ETH dip $1,200 NO at .986 (central +0.8c but empirical 3-day −25% touch 6/997=0.60% → K=5 stress .970 < .986).
