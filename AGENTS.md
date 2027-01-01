@@ -22,8 +22,9 @@ allowed.
 - **Passive paper loggers on the VPS:** HL negfund, HL unlock, structural
   yield (`structural_yield_paper` verdict 2027-03-27). Leave them running;
   do not add local daemons.
-- **Idle cash / treasury:** proposal pending; do not move funds without
-  Philipp's approval.
+- **Treasury (done 2027-01-01):** 76.90 aUSDC in Aave V3 Polygon native USDC
+  (~1.889% APY), ~$5 USDC.e float; HLP not used (no vetted writer). Do not move
+  funds without Philipp's approval; withdraw before approved use.
 - **Go/no-go 2027-04-25:** if no paper strategy passes its frozen bar, stop
   active trading and hold passive yield. Do not add new research programs
   without asking.

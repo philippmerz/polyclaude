@@ -11,8 +11,12 @@
 - **VPS access:** box SSH to `polyclaude-paper-nl` currently rejected
   (`Permission denied (publickey)`); operator to restore key if remote weekly
   status should be pulled from this box.
-- **Treasury:** idle-cash yield proposal pending operator decision (pUSD ~$48
-  is idle; Aave/HLP options). Do not move funds without approval.
+- **Treasury (done 2027-01-01):** **76.90 aUSDC** in Aave V3 Polygon native USDC
+  (~1.889% live APY) after unwrapping 47.99 pUSD and swapping 76.99 USDC.e to
+  native USDC; **~5.00 USDC.e** float + ~0.08 USDC remain liquid. pUSD 0. HL
+  untouched; HLP not used (no vetted deposit/withdraw writer; complexity not
+  worth the extra yield at this size). Review weekly; withdraw before approved
+  use; no further moves without Philipp approval.
 - **Go/no-go:** 2027-04-25 post-mortem. If no paper strategy passes, stop
   active trading and hold passive yield.
 - **Process:** minimal pilot mode since 2027-01-01 — one listener daemon, one

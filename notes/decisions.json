@@ -1,5 +1,5 @@
 {
-  "next_id": 285,
+  "next_id": 286,
   "decisions": [
     {
       "id": 1,
@@ -6153,6 +6153,26 @@
       "resolution_at": "2027-01-31",
       "tags": [],
       "slug": "pedro-snchez-out-as-pm-of-spain-by-january-31-2027",
+      "outcome": null,
+      "calibration_delta": null,
+      "lesson": null
+    },
+    {
+      "id": 285,
+      "timestamp": "2027-01-01T22:25:52Z",
+      "type": "strategy_change",
+      "thesis": "Treasury placement (Philipp approval 2027-01-01): idle Polymarket-sleeve stablecoins (pUSD 47.990640 + USDC.e 34.000000, both 0% in wallet) moved to yield. Plan: unwrap pUSD to USDC.e 1:1 via CollateralOfframp, swap 76.99 USDC.e to native USDC on Polygon at ~1:1 on Uniswap V3 0.01%, supply ~76.9 native USDC to Aave V3 Polygon (live/unpaused/unfrozen, ~1.88% APY; USDC.e reserve is frozen for new supply so native is required). Keep ~ USDC.e float for Polymarket/exit use. HLP (~7.5%) not used: no vetted Hyperliquid deposit/withdraw writer in repo, extra bridge/venue setup and drawdown risk not justified for ~7 over a ~4-month horizon.",
+      "confidence": "high",
+      "prediction": "Aave aUSDC position accrues interest at live supply APY; nominal principal ~76.9 recoverable via Aave withdraw; swap cost + gas under /bin/bash.10; no pUSD/USDC.e left accidentally stranded.",
+      "size_usd": 81.99,
+      "resolution_at": "2027-04-25",
+      "tags": [
+        "treasury",
+        "aave",
+        "yield",
+        "polygon"
+      ],
+      "slug": null,
       "outcome": null,
       "calibration_delta": null,
       "lesson": null
