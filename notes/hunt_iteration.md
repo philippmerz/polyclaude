@@ -1321,3 +1321,15 @@ Screen: Gamma events ending 15 Dec–6 Jan (503 events, titles only, no prices) 
 
 ### F1. Fed January 2027 hike — KILL
 - Polymarket 25bp hike .905 (bid .90/ask .91) vs CME FedWatch ~88% and Kalshi ~90% on Dec 31; within 2pp and below 10pp robust gate. No lead.
+
+## Niche iteration — 2027-01-01 07:10 UTC (07:00 tick; research-only under entry halt)
+
+### E2. USGS 2026 M7+ annual count (14-16 bracket) — LEAD (halt-blocked, mechanical)
+- Event `how-many-7pt0-or-above-earthquakes-in-2026` (134977), market `will-there-be-between-14-and-16-earthquakes-of-magnitude-7pt0-or-higher-worldwide-in-2026` (1073792), endDate 2027-01-08T04:59Z.
+- Resolution source `https://earthquake.usgs.gov/earthquakes/browse/significant.php?year=2026` uses JS query `minsig=600` for UTC 2026; fetched official GeoJSON: 147 significant events, exactly **15** preferred magnitude ≥7.0. Only one at exact 7.0 (China us6000u43g); other 14 ≥7.1. Year ended; no pending qualifying event. One revision down leaves 14 inside; two needed to reach 13.
+- Book 07:05Z: YES bid .984 / ask **.994** (234 sh; next .995 ×72). If YES: +0.6% in <=7d (~32% APY). Full $47.99 pUSD buys ~48 sh → +$0.29; 15% ticket cap ($16) → ~$0.10. No fee rate listed. Mechanical K=5 tail stress at p=.999 -> .995 > .994; passes. **Not executed: 2026-12-16 hard halt blocks BUYs.** Generalization: annual-count USGS brackets are already decidable once the year ends; wider book only offers fractions of a cent because of 7-day lock, but still > hurdle at small size.
+
+### T2. Tesla Q4 2026 deliveries bracket 500k-525k at 95% — WATCH / DO NOT FADE (halt-blocked)
+- Event 1226870 / market 5999362; resolution source `https://ir.tesla.com/press`, report expected Jan 2 (not yet published). YES .9515, bid .954×1000 / ask .955×130; NO bid .045 / ask **.046×1000**; adjacent 475k-500k YES ask .04×214 / .041×1025.
+- Public consensus: Tesla company-compiled 28 analysts mean **481,871**, median 484,831, sd 19,670; Bloomberg 481,711; Visible Alpha 479,600; banks 482,500 (Piper) to 510,000 (Goldman). Normal approx at mean/sd gives P(500-525k) 16-20%; even shifting mean to 510k gives ~47%. Market 95% implies a strong private signal or concentrated flow. 24h +6pp, 7d from 54% Dec29; $6.2k two-wallet buying Dec31; whales net +$27.7k/7d; largest holder Cashdagger ~$39.9k at avg .826.
+- Financial math would make NO at .046 clear the 10pp robust gate even at conservative p_no .15-.25, but resolution depends on a future IR release we cannot check and the sharp unexplained move triggers AGENTS §3(a): presume informed flow, do not fade. **No order; halt also blocks.** Watch Jan 2 report. Evidence: `research/2027-01-01-hunt.json`.
