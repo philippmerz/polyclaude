@@ -1,5 +1,5 @@
 ---
-reviewed_at: "2027-01-01T21:50:00Z"
+reviewed_at: "2027-01-01T21:58:00Z"
 valid_until: "2027-01-01T23:00:00Z"
 source_hashes:
   README.md: e6775dd99a1a31a1017f821deaee3a5bbdc5fea5e6dd67a800e486e52307a9d6
@@ -10,7 +10,7 @@ source_hashes:
   docs/README.md: bacd07d38a8885d76b6df1a4e8bd27e80c45ea51c8135065d963dba41e9d7e00
   notes/backlog.md: cbdaac1cb4e3d48eef958d4c27ee87fe40ca518f055476b35a8f220bfce80800
   notes/resting_orders.md: b67ba02a6fb0366d853b9b8e3b4873a8a4201c05492934a69d105aa823189c32
-  notes/journal.md: 3616d54f83d5c01004159a895a0a376df6e62882b66c353dfd8596316365e38c
+  notes/journal.md: dd0408bc1d2d197ccbb03b363f37e60b0c46ec284dae533cfb4aa09aea5765a1
   notes/longterm_watchlist.md: feaf850d2675e638de1e49ba7d5bb41520a359bfd6144f1172c99c8bbffa1a50
 ---
 ## Current decision
@@ -39,3 +39,5 @@ Retired priors with resolution reasons: Kimi, Clarity pair, Trump-out. `exit_ana
 ## Next boundary
 
 **Next scheduled tick 2027-01-01 23:00 UTC.** Only RSA remains; keep entry halt; watch Tesla report Jan 2, USGS count Jan 8, tornado NCEI release Jan 11 16:00Z; no redemption pending except $0.33 Trump dust.
+
+- **Operator strategy review (21:58Z):** project is disciplined research but down −30.7% on contributed capital with no forward-validated strategy; keep discretionary halt and wait on the frozen paper candidates (Upbit KRW fade strongest historical prior; HL negfund/unlock and structural yield slower), with a hard go/no-go at 2027-04-25. No account changes.
