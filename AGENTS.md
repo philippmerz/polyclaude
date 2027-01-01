@@ -25,6 +25,13 @@ allowed.
 - **Treasury (done 2027-01-01):** 76.90 aUSDC in Aave V3 Polygon native USDC
   (~1.889% APY), ~$5 USDC.e float; HLP not used (no vetted writer). Do not move
   funds without Philipp's approval; withdraw before approved use.
+- **Research swarm (active):** continuous background research workers run
+  every 3h from `notes/research_queue.json` via `scripts/research_swarm.py`
+  (reports/state in gitignored `logs/swarm/`, latest digest at
+  `logs/swarm/latest_digest.md`). Workers are optimistic, read-only researchers
+  with no wallet/trading access. Main session reviews only `PROMISING_LEAD`
+  prompts and promotes verified leads to frozen paper specs; do not trade from
+  worker reports. Coordinate lane updates/queue edits in the main session.
 - **Go/no-go 2027-04-25:** if no paper strategy passes its frozen bar, stop
   active trading and hold passive yield. Do not add new research programs
   without asking.
@@ -90,6 +97,9 @@ a double-quoted shell argument. Inbound Telegram messages arrive through
 - `scripts/telegram.py`, `scripts/telegram_listener.py` — operator channel.
 - `scripts/upbit_krw_fade_paper.py`, `hl_negfund_paper.py`,
   `hl_unlock_paper.py` — paper loggers (run on the VPS; local copies dormant).
+- `scripts/research_swarm.py`, `notes/research_queue.json`,
+  `scripts/research_swarm_prompt.md` — continuous research swarm config/runner;
+  outputs in `logs/swarm/`.
 - `notes/current_context.md`, `notes/journal.md`, `notes/quant_research.md`,
   `notes/entry_review_gate.json` — state and research evidence.
 - `strategy/02_operations.md` — current minimal operations guide; historical

@@ -10,6 +10,11 @@ full pre-simplification catalog is preserved in
 
 - `pilot_check.sh` — weekly minimal status: `bankroll.py`, `positions.py`,
   `clob_v2.py orders`.
+- `research_swarm.py`, `research_swarm_prompt.md`, `research_swarm_cron.sh` —
+  continuous optimistic research swarm: 2 workers per batch every 3h, lanes in
+  `notes/research_queue.json`; reports/state in gitignored `logs/swarm/`;
+  `PROMISING_LEAD` queues a review prompt to the main session. Workers have no
+  wallet/trading access.
 - `bankroll.py` — authoritative marked total bankroll (PM MTM + Aave +
   stables + natives; warnings for unvalued items). Whole-account reports add
   HL venue balances separately; marks are not settled cash.

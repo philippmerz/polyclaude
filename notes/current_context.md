@@ -1,16 +1,16 @@
 ---
-reviewed_at: "2027-01-01T22:28:00Z"
+reviewed_at: "2027-01-01T23:13:00Z"
 valid_until: "2027-01-03T15:00:00Z"
 source_hashes:
   README.md: ea6c9724d91ea29f0970b76b6367a855884aad7cc0b4e8ea3a73ada9ce222cfa
   strategy/01_lessons.md: aea461739b174e7412c0a44bd71aeec152d86abed5c19c8a7bed607558ca67cf
   strategy/02_operations.md: 05b9b6b556d1afed4e1e63387a2e4549ff6be6ccd3e9ff3b8a0f598396048dce
   strategy/03_opportunity_method.md: bfa12a87b1fcabe7a8c31095ad7a878e4c56d462188e50d061acd20fee670105
-  scripts/README.md: a875f355d88813896fb91122a6a5a3f00f9202ac68c16c3eff69ef09609a0243
+  scripts/README.md: 4033b83167f638734ef4466caa0cd00e45d578fc3ffee62fbe755afa3a461e02
   docs/README.md: bacd07d38a8885d76b6df1a4e8bd27e80c45ea51c8135065d963dba41e9d7e00
-  notes/backlog.md: 059f38ab354480024cf514abc59649e82ef4e80569bb8d2f68a15af3d87114d3
+  notes/backlog.md: b0a4eded02f58de0505156eb25b8c0137a54010989d65a81eb07281226c832fa
   notes/resting_orders.md: aac874cc164bbe158d3ffbea69afdedc5eedff34baa35ba49e2124110cebf58f
-  notes/journal.md: 2cd0368045861210e6696489adeef737775d562976b2f60fd33e289b9d3db906
+  notes/journal.md: e029b1b294efdc0e23a57847e08381ad18a709ca0bd9e8fb2f756e0542a9cdce
   notes/longterm_watchlist.md: feaf850d2675e638de1e49ba7d5bb41520a359bfd6144f1172c99c8bbffa1a50
 ---
 ## Current state
@@ -38,6 +38,14 @@ HLP not used (no vetted Hyperliquid deposit/withdraw writer).
   `heartbeat_watch` stopped and removed from supervisor/keepalive. No wake
   replay, no hourly arb. Weekly cron **Sunday 15:00 UTC**; short weekly
   checklist; no hunts/scans. Policy: `scheduled_ticks=true`, `event_wakes=false`.
+- **Research swarm (active 23:12Z):** continuous optimistic swarm, 3 workers
+  per batch every 3h from `notes/research_queue.json` via
+  `scripts/research_swarm.py`/`research_swarm_cron.sh`; reports/state/digest
+  under gitignored `logs/swarm/`; only `PROMISING_LEAD` queues a main-session
+  review prompt. First batch `20270101T231221Z` launched with crypto-flow,
+  onchain-yield, event-markets. Workers are read-only on repo and have no
+  wallet/trading access; hard halt remains. Main session reviews/verifies leads
+  and promotes only verified ones to frozen paper specs/research notes.
 - **Docs:** `AGENTS.md`, `strategy/02_operations.md`, `scripts/README.md`,
   `notes/backlog.md` rewritten concise; old copies archived under
   `strategy/archive/`. `notes/resting_orders.md` marked historical (no open

@@ -19,5 +19,10 @@
   use; no further moves without Philipp approval.
 - **Go/no-go:** 2027-04-25 post-mortem. If no paper strategy passes, stop
   active trading and hold passive yield.
+- **Research swarm (active 2027-01-01):** continuous optimistic research workers,
+  2 per batch every 3h (first batch ran 3 to test box capacity), lanes in
+  `notes/research_queue.json`; reports under `logs/swarm/`; main session only
+  reviews `PROMISING_LEAD` reports and promotes verified leads to frozen paper
+  specs. Workers have no wallet/trading access.
 - **Process:** minimal pilot mode since 2027-01-01 — one listener daemon, one
-  weekly Sunday 15:00 UTC check, no watchers/scans/hunts.
+  weekly Sunday 15:00 UTC check, research swarm runs independently on cron.

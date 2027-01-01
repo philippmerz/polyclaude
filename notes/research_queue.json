@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "updated_at": "2027-01-01T23:10:00Z",
+  "coordinator": "polyclaude main session",
+  "default_workers": 2,
+  "timeout_s": 1200,
+  "effort": "max",
+  "models": [
+    "opencode-go/gpt-6-luna",
+    "opencode-go/deepseek-v4.1-flash",
+    "opencode-go/gemini-4-argon",
+    "opencode-go/kimi-k3.1-pro",
+    "opencode-go/qwen4-max",
+    "opencode-go/glm-5.4",
+    "opencode-go/grok-4.7"
+  ],
+  "fallback_model": "opencode-go/deepseek-v4.1-flash",
+  "usage_guard": {
+    "rolling_percent": 85,
+    "weekly_percent": 95,
+    "monthly_percent": 95
+  },
+  "prompt_template": "scripts/research_swarm_prompt.md",
+  "lanes": [
+    {
+      "id": "crypto-flow",
+      "title": "Crypto flow & microstructure",
+      "mandate": "Find a repeatable, scalable, legal crypto trading or arbitrage edge accessible without KYC/CEX from the Netherlands at $50-300 scale using public data and on-chain execution. Explore across Hyperliquid, dYdX, GMX, Gains, Ostium, spot DEXs, L2s and any live 2026-27 on-chain venue: funding/basis dislocations, perp-spot carry, listing/unlock/delisting event drift, liquidation cascades and post-liquidation flows, order-book imbalance, market-making/liquidity provision, cross-venue or cross-chain basis, liquidations, MEV/arbitrage, micro-cap momentum/mean-reversion, and new market structures. Build a reproducible test with live or historical public data, including realistic fees, funding, slippage and capacity. Prefer repeatable event/flow edges over one-off discretionary bets. Aim for real net return materially above the ~7.5% HLP benchmark.",
+      "seed_angles": [
+        "Hyperliquid vs other perp/spot venues: funding, fee, oracle or basis dislocations that persist, especially small/mid-cap coins and HIP-3 markets.",
+        "Liquidation cascades and forced-flow reversals on on-chain perps: measure post-liquidation drift/mean-reversion and design a bounded-risk entry/exit.",
+        "Token unlock, listing and delisting event flows across accessible on-chain perps and spot venues: test recent 2026-27 events for a repeatable net edge.",
+        "Short-horizon market making or liquidity provision in thin on-chain order books/pools where small capital fits; quantify adverse selection and inventory risk from live books."
+      ]
+    },
+    {
+      "id": "onchain-yield",
+      "title": "On-chain yield, incentives & points",
+      "mandate": "Find the highest realistic net yield or asymmetric incentive return for a legal $50-300 self-custody on-chain account without KYC/CEX. Look beyond standard 3-5% vaults: new 2026-27 protocol launches, points/airdrop programs, LP incentive programmes, governance/bribe markets, controlled looping or delta-neutral structures, tokenized RWAs, stablecoin/pool basis, cross-chain yield differentials, liquidity rewards and novel DeFi primitives. Quantify every cost (gas, bridge, exit fees, lockups, slippage) and smart-contract/peg risk, and convert rewards to realistic net USD. Prefer opportunities with >=15% net APR or meaningful asymmetric upside; identify exact contracts, routes and what is missing to execute from the project wallet (read-only research only).",
+      "seed_angles": [
+        "New 2026-27 DeFi protocol incentive programs or launches offering outsized rewards for small wallets.",
+        "Delta-neutral combinations: funding/basis, LP fees, lending/borrow and points stacked with hedged price risk.",
+        "Governance/bribe/liquidity-incentive markets or reward gauges accessible permissionlessly with <$200.",
+        "Points/airdrop farming with a clear exit and bounded capital: find programmes with favourable small-wallet economics and verify real terms."
+      ]
+    },
+    {
+      "id": "event-markets",
+      "title": "Event & prediction market structure",
+      "mandate": "Find a legal, on-chain-accessible event/prediction-market edge from the Netherlands (no CEX/KYC). Explore structural identities and mechanics (conditional tokens, event nesting/summation/bounds, mutually exclusive groups, negRisk-type structures), resolution-source timing and latency where public facts lead prices, market-making/liquidity rewards, cross-market linkages to spot/perp/macro data, and event-driven mispricings on lawful venues. Design a concrete repeatable strategy or scanner; quantify fees, gas, depth, capital efficiency and legal access. If a specific venue is not lawful/accessible for the project, identify alternative on-chain venues or explain exactly what lawful route could capture the edge.",
+      "seed_angles": [
+        "Structural bounds/nesting/summation across related event contracts: build a live scanner for executable riskless or positive-EV packages after fees.",
+        "Resolution-source latency in under-covered fields where a public data release or official page precedes repricing; test on real recent events.",
+        "Order-book/market-making and liquidity-reward economics on accessible on-chain event markets with small inventory.",
+        "Event-contract vs underlying linkage trades (crypto price ladders, macro prints, sports/other data) on legally accessible on-chain venues."
+      ]
+    },
+    {
+      "id": "asymmetric",
+      "title": "Asymmetric & non-obvious opportunities",
+      "mandate": "Hunt for asymmetric, less-crowded opportunities that do not fit standard quant lanes: new on-chain primitives, tokenized assets, AI/agent-economy markets, launch/airdrop mechanics with cheap upside, micro-cap corporate/treasury/governance events, NFT/culture or identity markets, and creative legal on-chain cashflows. Target a $50-300 test with bounded downside and high expected upside. Think like a founder hunting an exploitable niche, not a risk officer writing a veto memo. Validate with live data, primary sources or small experiments; quantify who pays and why the opportunity exists.",
+      "seed_angles": [
+        "New on-chain launch/airdrop/liquidity mechanics that give small wallets quantifiable cheap optionality.",
+        "Micro-cap token treasury, buyback, unlock or governance events with predictable flow and an on-chain execution route.",
+        "AI/agent-economy or new token-standard market structure: identify a mispricing, incentive or distribution edge.",
+        "On-chain fixed income, credit, RWA or structured-product mispricings accessible to a small self-custody wallet."
+      ]
+    },
+    {
+      "id": "open-wildcard",
+      "title": "Open wildcard / founder mode",
+      "mandate": "You have complete freedom to choose any legal, decentralized, self-custody strategy with positive expected return for a $50-300 account over the next 1-6 months. Do not limit yourself to existing project lanes. Survey the current 2026-2027 on-chain landscape, find a genuinely non-obvious edge, and test it now with real data or a small simulation. Aim high: a strategy that could plausibly return 20-100%+ or deliver repeatable high risk-adjusted return. Only constraints: lawful and decentralized (no CEX/KYC), no fabricated data, and a credible execution or paper-test path. Think like an ambitious quant founder: pick the best idea you see and push it as far as this session allows.",
+      "seed_angles": [
+        "Free choice: pick the single best legal on-chain opportunity you can find and test it with real data.",
+        "Find an unexploited 2026-27 crypto market structure or flow pattern not covered by the usual funding/listing plays.",
+        "Combine two existing on-chain primitives into a higher-return hedged or incentive-capturing structure.",
+        "Look outside crypto-native trading: legal on-chain cashflows, infrastructure rewards, or new protocol markets where small capital has an edge."
+      ]
+    }
+  ]
+}
