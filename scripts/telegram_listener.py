@@ -132,10 +132,17 @@ def _token() -> str:
     return TOKEN_PATH.read_text(encoding="utf-8").strip()
 
 
+def _outbound_enabled() -> bool:
+    value = os.environ.get("POLYCLAUDE_TELEGRAM_OUTBOUND")
+    if value is None or not value.strip():
+        return True
+    return value.strip().lower() not in {"0", "false", "no", "off"}
+
+
 def _notify_sender(token: str, chat_id: int, text: str) -> bool:
-    """Delivery-status note. Outbound Telegram is disabled (2026-11-02): the note
-    goes to the operator as a wake_webhook alert instead of the sender's chat."""
-    if os.environ.get("POLYCLAUDE_TELEGRAM_OUTBOUND") != "1":
+    """Delivery-status note. When outbound is explicitly disabled, route the
+    note to the operator as a wake_webhook alert instead of the sender's chat."""
+    if not _outbound_enabled():
         import wake_webhook
         wake_webhook.record_alert(f"[telegram_listener] {text}", source="telegram_listener",
                                   severity="warning")

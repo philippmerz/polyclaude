@@ -1,4 +1,4 @@
-"""Outbound Telegram is disabled: every send becomes a wake_webhook alert."""
+"""Explicitly disabled outbound Telegram: every send becomes a wake_webhook alert."""
 import importlib
 import json
 import sys
@@ -16,6 +16,7 @@ def box(tmp_path, monkeypatch):
     for k in list(__import__("os").environ):
         if k.startswith("POLYCLAUDE_WAKE") or k == "POLYCLAUDE_TELEGRAM_OUTBOUND":
             monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("POLYCLAUDE_TELEGRAM_OUTBOUND", "0")
     monkeypatch.setattr(ww, "REPO", tmp_path)
     for name in ("POLYCLAUDE_TELEGRAM_TOKEN", "POLYCLAUDE_TELEGRAM_STATE"):
         monkeypatch.setenv(name, str(tmp_path / "nonexistent" / name))

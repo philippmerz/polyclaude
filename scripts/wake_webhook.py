@@ -14,7 +14,7 @@ Subcommands (same CLI shape callers already use):
   alert --source NAME [--severity S]   text on stdin
       Operator alert (what used to be an outbound Telegram message). Same outbox,
       dedupe and rate limits as wakes, plus a severity (critical|warning|info).
-      scripts/telegram.py routes every send here; outbound Telegram is disabled.
+      scripts/telegram.py routes sends here when outbound Telegram is explicitly disabled.
   status        Print config presence (never values) and outbox counts.
   run ...       No model backend on the box: exit 75 (callers fail open).
   operator-live Exit 1 (there is no interactive operator process).

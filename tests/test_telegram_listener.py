@@ -28,6 +28,16 @@ def _update(update_id: int, chat_id: int, text: str, sent_at: int = 1_700_000_00
     }
 
 
+def test_listener_outbound_defaults_on_and_explicit_off(monkeypatch):
+    monkeypatch.delenv("POLYCLAUDE_TELEGRAM_OUTBOUND", raising=False)
+    assert listener._outbound_enabled() is True
+    for value in ("0", "false", "no", "off", " FALSE "):
+        monkeypatch.setenv("POLYCLAUDE_TELEGRAM_OUTBOUND", value)
+        assert listener._outbound_enabled() is False
+    monkeypatch.setenv("POLYCLAUDE_TELEGRAM_OUTBOUND", "1")
+    assert listener._outbound_enabled() is True
+
+
 def test_ingest_authorizes_spools_then_advances_cursor(tmp_path, monkeypatch, capsys):
     state_path = tmp_path / "state.json"
     queue_path = tmp_path / "queue.json"

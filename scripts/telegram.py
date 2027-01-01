@@ -19,12 +19,12 @@ Subcommands:
 
 All subcommands exit 0 on success, non-zero with a JSON error blob on failure.
 
-OUTBOUND TELEGRAM IS DISABLED (2026-11-02, box host). msg/file/md never contact
-Telegram: every send is recorded as an operator alert through
-scripts/wake_webhook.py (webhook to Grok Bot; queued in logs/wake_outbox.jsonl
-until POLYCLAUDE_WAKE_URL/KEY are set) and exits 0 once durably recorded.
-The only way back to real Telegram sends is POLYCLAUDE_TELEGRAM_OUTBOUND=1.
-Source is POLYCLAUDE_WAKE_SOURCE, else the calling script's name.
+Outbound Telegram is enabled by default. Set POLYCLAUDE_TELEGRAM_OUTBOUND=0
+(or false/no/off) to disable it explicitly; in that mode msg/file/md never
+contact Telegram: every send is recorded as an operator alert through
+scripts/wake_webhook.py (queued in logs/wake_outbox.jsonl until webhook
+delivery is configured) and exits 0 once durably recorded. Source for routed
+alerts is POLYCLAUDE_WAKE_SOURCE, else the calling script's name.
 """
 
 from __future__ import annotations
@@ -49,7 +49,10 @@ SMALL_MD_LIMIT = 3000  # send shorter md as text
 
 
 def _outbound_enabled() -> bool:
-    return os.environ.get("POLYCLAUDE_TELEGRAM_OUTBOUND") == "1"
+    value = os.environ.get("POLYCLAUDE_TELEGRAM_OUTBOUND")
+    if value is None or not value.strip():
+        return True
+    return value.strip().lower() not in {"0", "false", "no", "off"}
 
 
 def _caller_source() -> str:
@@ -120,7 +123,7 @@ def _chat_id() -> int:
 
 def cmd_setup(args: argparse.Namespace) -> int:
     if not _outbound_enabled():
-        print("telegram setup disabled: outbound Telegram is off on this host", file=sys.stderr)
+        print("telegram setup disabled: outbound Telegram is disabled by configuration", file=sys.stderr)
         return 3
     prior = _state()
     expected_chat_id = args.expected_chat_id or prior.get("chat_id")

@@ -61,6 +61,16 @@ def test_message_source_must_be_exactly_one(monkeypatch, tmp_path):
             raise AssertionError("ambiguous message source was accepted")
 
 
+def test_outbound_enabled_defaults_on_and_explicit_off_disables(monkeypatch):
+    monkeypatch.delenv("POLYCLAUDE_TELEGRAM_OUTBOUND", raising=False)
+    assert telegram._outbound_enabled() is True
+    for value in ("0", "false", "no", "off", " FALSE "):
+        monkeypatch.setenv("POLYCLAUDE_TELEGRAM_OUTBOUND", value)
+        assert telegram._outbound_enabled() is False
+    monkeypatch.setenv("POLYCLAUDE_TELEGRAM_OUTBOUND", "1")
+    assert telegram._outbound_enabled() is True
+
+
 def test_cmd_msg_rejects_missing_source_before_loading_credentials(monkeypatch):
     monkeypatch.setattr(
         telegram, "_token", lambda: (_ for _ in ()).throw(AssertionError("token read"))
@@ -70,7 +80,7 @@ def test_cmd_msg_rejects_missing_source_before_loading_credentials(monkeypatch):
 
 
 def test_cmd_msg_sends_stdin_body_without_changes(monkeypatch):
-    monkeypatch.setenv("POLYCLAUDE_TELEGRAM_OUTBOUND", "1")  # legacy opt-in path only
+    monkeypatch.delenv("POLYCLAUDE_TELEGRAM_OUTBOUND", raising=False)
     body = "Values: $170, $164.65, and $12.35\n"
     payloads = []
 
