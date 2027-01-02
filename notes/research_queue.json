@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2027-01-02T13:16:45Z",
+  "updated_at": "2027-01-02T18:40:00Z",
   "coordinator": "polyclaude main session",
   "default_workers": 2,
   "timeout_s": 1200,
@@ -32,7 +32,8 @@
         "Liquidation cascades and forced-flow reversals on on-chain perps: measure post-liquidation drift/mean-reversion and design a bounded-risk entry/exit.",
         "Token unlock, listing and delisting event flows across accessible on-chain perps and spot venues: test recent 2026-27 events for a repeatable net edge.",
         "Short-horizon market making or liquidity provision in thin on-chain order books/pools where small capital fits; quantify adverse selection and inventory risk from live books.",
-        "Lead follow-up (verified 2027-01-02): read-only forward liquidation-cascade overshoot fade paper test per research/2027-01-02-liquidation-hip4-review/LIQFADE_SPEC.md (HL liquidations + Lighter 5m boundary overshoot, live L2 book-walk, $100/signal, max 3 concurrent, zero-fee Standard, fixed 5m exit). Logger running 2027-01-02 (scripts/liqfade_paper.py; logs/paper/liqfade/); no orders/writer. Also verify event-time L2 fills versus candle proxy, feed gaps/latency and tail concentration."
+        "Lead follow-up (verified 2027-01-02): read-only forward liquidation-cascade overshoot fade paper test per research/2027-01-02-liquidation-hip4-review/LIQFADE_SPEC.md (HL liquidations + Lighter 5m boundary overshoot, live L2 book-walk, $100/signal, max 3 concurrent, zero-fee Standard, fixed 5m exit). Logger running 2027-01-02 (scripts/liqfade_paper.py; logs/paper/liqfade/); no orders/writer. Also verify event-time L2 fills versus candle proxy, feed gaps/latency and tail concentration.",
+        "Lead follow-up (verified 2027-01-02, corrected): read-only forward Lighter listing-day perp basis fade paper test per research/2027-01-02-lighter-listing-basis-review/LISTING_BASIS_SPEC.md (full post-created_at history including delayed launches, parity-valid HL reference 0.90-1.10, first complete UTC hour |b0|>=25bp and Lighter first-hour vol>=$5k, simultaneous live L2 book-walk $100/leg entry/exit at +24h, actual fees/funding; crypto-main reported separately from HIP-3). Corrected 30-event baseline weaker (|b0|>=25 n=19 mean +52.3bp, second half +14.2bp; liquid n=5 mean +48.9bp incl ARM -64bp); legal gate requires NL review/HIP-3 default excluded. No orders/writer/logger; any forward logger needs explicit operator approval."
       ]
     },
     {
@@ -84,7 +85,7 @@
     }
   ],
   "lead_followups": {
-    "updated_at": "2027-01-02T13:16:45Z",
+    "updated_at": "2027-01-02T18:40:00Z",
     "batches": [
       {
         "batch": "20270101T231221Z",
@@ -184,6 +185,23 @@
             "spec": null,
             "decision": "DEC-0292",
             "next": "NOT PROMOTED: NL gambling/Ksa and Outcome EU restrictions block access; 3.5%/day cap overstated 2x (correct 1.75%/day on total two-sided capital; median corrected ~$1.46/day at $100 total, top-3 $5.25/day on $300); ±0.4¢ mis-scores 1¢ bands (~0.2x not 2.8x); fees not zero; fill/adverse-selection unmeasured. No spec/orders; do not revisit for NL."
+          }
+        ]
+      },
+      {
+        "batch": "20270102T182002Z",
+        "reviewed_at": "2027-01-02T18:40:00Z",
+        "reports": [
+          "research/2027-01-02-lighter-listing-basis-review/REPORT.md"
+        ],
+        "leads": [
+          {
+            "lane": "crypto-flow",
+            "title": "Lighter listing-day perp basis vs Hyperliquid HIP-3 reference (zero-fee cross-venue fade)",
+            "status": "promising_lead_corrected_paper_spec",
+            "spec": "research/2027-01-02-lighter-listing-basis-review/LISTING_BASIS_SPEC.md",
+            "decision": "DEC-0294",
+            "next": "PARTIALLY VERIFIED/CORRECTED: worker 20-event headline had 72h coverage bias (10 delayed launches incl liquid ARM -64bp) and mislabeled xyz:ANT as crypto; corrected 30-event |b0|>=25 n=19 mean +52.3bp t=3.11 but second half +14.2bp, liquid n=5 mean +48.9bp, funding/fees/costs material, crypto-main liquid only n=1. Read-only paper spec only; no logger/writer/orders; NL legal/tax review required, HIP-3 default excluded."
           }
         ]
       }

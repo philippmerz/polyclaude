@@ -121,5 +121,24 @@
   ~0.20x on 35/42 1c-band markets, fees ~0.14% settlement not zero, fills/
   adverse selection unmeasured. Event-markets seed updated not to revisit;
   onchain-yield UNKNOWN not queued.
+- **Sixth-batch lead review (done 2027-01-02 ~18:40 UTC):**
+  `research/2027-01-02-lighter-listing-basis-review/REPORT.md`; Lighter
+  listing-day perp basis vs HL **partially verified / corrected**, read-only
+  paper spec only (`LISTING_BASIS_SPEC.md` sha256 `ccfcf0d7...`; DEC-0294).
+  Fresh 256 Lighter perps / 68 since June / 43 HL matches / 42 parity valid.
+  Worker 20-event headline reproduces (b0 +43.68bp; fade |b0|>=25 n=14
+  +80.05bp 92.9% win) but its `created_at+72h` hourly window dropped 10
+  delayed-launch listings incl liquid **ARM -64.3bp**. Corrected 30 events:
+  b0 +54.8bp, fade all +35.4bp; |b0|>=25 n=19 mean +52.31bp t=3.11 but
+  second half +14.2bp (t=0.61); liquid vol>=$5k n=5 mean +48.9bp (incl ARM);
+  true HL main-dex crypto only 4 events (only PONS liquid); worker
+  mislabeled xyz:ANT as crypto. Funding material (MRNA -23bp/NET +99bp),
+  live L2 costs ~2-100bp, growth-mode 0.9bp/fill fee only HIP-3
+  enabled/scale1 vs main ~4.5bp/fill; proxy net |b0|>=25 n=19 +42.2bp 68%
+  win, liquid n=5 +32.4bp; intrahold MTM tails huge (SOXS -838bp, IREN
+  -171bp). Pass >=180d/8 clean, mean>=+20bp net after live L2 walk/fees/
+  funding, cluster CI90>0, halves+/median+, depth/gaps, 365d fail-to-test;
+  crypto-main separate + NL legal/tax gate (HIP-3 default excluded). No
+  logger/writer/orders/cron; crypto-flow follow-up seed added.
 - **Process:** minimal pilot mode since 2027-01-01 — one listener daemon, one
   weekly Sunday 15:00 UTC check, research swarm runs independently on cron.

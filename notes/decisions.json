@@ -1,5 +1,5 @@
 {
-  "next_id": 294,
+  "next_id": 295,
   "decisions": [
     {
       "id": 1,
@@ -6338,6 +6338,28 @@
       "resolution_at": "2027-02-01",
       "tags": [
         "research,paper,logger,live_data,liqfade,hip4"
+      ],
+      "slug": null,
+      "outcome": null,
+      "calibration_delta": null,
+      "lesson": null
+    },
+    {
+      "id": 294,
+      "timestamp": "2027-01-02T18:40:01Z",
+      "type": "scaffolding",
+      "thesis": "Sixth swarm batch crypto-flow PROMISING_LEAD (Lighter listing-day perp basis vs Hyperliquid HIP-3 reference, zero-fee cross-venue fade) independently reviewed and corrected. Worker 20-event headline reproduces from cached raw (hour0 mean +43.68bp median +23.03 t=2.47; fade |b0|>=25 n=14 mean +80.05bp median +60.25 92.9% win; lv>=5000 n=4 mean +77.2 100% win; crypto n=5 mean +42.58) but has coverage/category/cost errors. Fresh Lighter orderBookDetails: 256 perps, 68 created since 2026-06, 43 active HL matches, 42 parity valid; worker 72h window from created_at missed 10 delayed-launch matched listings (NBIS, BE, ARM, AAOI, AVGO, KIOXIA, KORU, PURRDAT, NFLX, TQQQ); XTEN 16h HL overlap excluded; QNT ratio ~2.16 mismatch excluded. Corrected 30 exact-first-hour events: b0 mean +54.8bp median +23.0 t=3.15 80% positive; directional fade all mean +35.4bp median +36.2 t=2.90; |b0|>=25 n=19 mean +52.31 median +51.91 t=3.11 78.9% win but first half +94.7 vs second half +14.2 (t=0.61); first-hour Lighter vol>=$5k & |b0|>=25 n=5 mean +48.9 median +65.4 t=1.84 80% win (includes missed liquid ARM -64.3bp); vol>=$500 n=18 mean +41.2 t=2.11; vol>=$5k all n=7 mean +34.0 t=1.61. Worker mislabeled xyz:ANT as crypto; true HL main-dex crypto only 4 events, |b0|>=25 n=3, only PONS had vol>=$5k (INJ/ALGO ~$160/$134); HIP-3 tokenized-equity/pre-IPO dominates and needs NL legal/tax review. Costs/funding/fee errors: live current $100 L2 RT 2-100bp; funding material mixed (MRNA -23bp, NET +99bp, SHEIN -58bp); HL growth-mode 0.9bp/fill applies only HIP-3 xyz/io/para growthMode=enabled deployerFeeScale=1.0; HL main ~4.5bp/taker fill; proxy corrected |b0|>=25 n=19 net mean +42.2bp median +44.0 68% win, liquid n=5 mean +32.4 (ARM -75) but historical fills unmeasured; intrahold MTM tails large (SOXS -838bp, IREN -171bp). Froze read-only paper spec research/2027-01-02-lighter-listing-basis-review/LISTING_BASIS_SPEC.md (sha256 ccfcf0d705f6e44b553fc338d0c9f9c9ebd98cc846f775edbb18077effa7fa22); no orders/writer/logger/cron, halt unchanged.",
+      "confidence": "medium",
+      "prediction": "Read-only forward paper spec only: monitor >=180 days and >=8 clean directional signals (fail-to-test at 365d if <8); require mean net >=+20bp/event after live simultaneous L2 book-walk $100/leg entry/exit, actual fees and signed funding on both venues, date-cluster bootstrap CI90 lower bound >0, both chronological halves positive, median net >0, median top depth >=$30/leg and >=$100 walk depth both legs on every clean signal, <=2 unresolved feed/book/funding gaps, fee metadata consistent (Lighter 0/0 active; HL growthMode/deployerFeeScale known; main 4.5bp/fill vs HIP-3 0.9bp/fill). Report crypto_main separately; HIP-3 stats alone cannot authorize live. Any live pilot requires explicit Philipp approval, NL legal/tax review (default crypto-main only), vetted two-venue writer/collateral route, and hard-halt handling; no orders/wallet/runtime addition from this review.",
+      "size_usd": 0.0,
+      "resolution_at": "2027-07-01",
+      "tags": [
+        "research",
+        "swarm",
+        "paper_spec",
+        "lighter",
+        "listing_basis",
+        "cross-venue"
       ],
       "slug": null,
       "outcome": null,
