@@ -9,7 +9,7 @@ if [[ "${1:-status}" == "ensure" || "${1:-status}" == "start" ]]; then
     exec 7>logs/.box_ctl.lock
     flock 7
 fi
-DAEMONS="telegram_listener"
+DAEMONS="telegram_listener liqfade_paper hip4_basis_paper"
 sup_pid() { local p; p=$(cat logs/.box_supervisor.pid 2>/dev/null) || return 1; [[ -n "$p" ]] && grep -q box_supervisor "/proc/$p/cmdline" 2>/dev/null && echo "$p"; }
 heartbeat_age() {
     if [[ -e logs/.box_supervisor.heartbeat ]]; then

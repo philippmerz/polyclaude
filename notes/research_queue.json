@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2027-01-02T12:37:13Z",
+  "updated_at": "2027-01-02T13:16:45Z",
   "coordinator": "polyclaude main session",
   "default_workers": 2,
   "timeout_s": 1200,
@@ -32,7 +32,7 @@
         "Liquidation cascades and forced-flow reversals on on-chain perps: measure post-liquidation drift/mean-reversion and design a bounded-risk entry/exit.",
         "Token unlock, listing and delisting event flows across accessible on-chain perps and spot venues: test recent 2026-27 events for a repeatable net edge.",
         "Short-horizon market making or liquidity provision in thin on-chain order books/pools where small capital fits; quantify adverse selection and inventory risk from live books.",
-        "Lead follow-up (verified 2027-01-02): read-only forward liquidation-cascade overshoot fade paper test per research/2027-01-02-liquidation-hip4-review/LIQFADE_SPEC.md (HL liquidations + Lighter 5m boundary overshoot, live L2 book-walk, $100/signal, max 3 concurrent, zero-fee Standard, fixed 5m exit). No orders/writer; also verify event-time L2 fills versus candle proxy, feed gaps/latency and tail concentration."
+        "Lead follow-up (verified 2027-01-02): read-only forward liquidation-cascade overshoot fade paper test per research/2027-01-02-liquidation-hip4-review/LIQFADE_SPEC.md (HL liquidations + Lighter 5m boundary overshoot, live L2 book-walk, $100/signal, max 3 concurrent, zero-fee Standard, fixed 5m exit). Logger running 2027-01-02 (scripts/liqfade_paper.py; logs/paper/liqfade/); no orders/writer. Also verify event-time L2 fills versus candle proxy, feed gaps/latency and tail concentration."
       ]
     },
     {
@@ -76,7 +76,7 @@
       "mandate": "You have complete freedom to choose any legal, decentralized, self-custody strategy with positive expected return for a $50-300 account over the next 1-6 months. Do not limit yourself to existing project lanes. Survey the current 2026-2027 on-chain landscape, find a genuinely non-obvious edge, and test it now with real data or a small simulation. Aim high: a strategy that could plausibly return 20-100%+ or deliver repeatable high risk-adjusted return. Only constraints: lawful and decentralized (no CEX/KYC), no fabricated data, and a credible execution or paper-test path. Think like an ambitious quant founder: pick the best idea you see and push it as far as this session allows.",
       "seed_angles": [
         "Free choice: pick the single best legal on-chain opportunity you can find and test it with real data.",
-        "Lead follow-up (verified 2027-01-02): HIP-4 cross-deployer binary parity + event-window audit. Strict exact key (underlying,template,seconds,expiry,threshold,USDC) yields 16 active BTC/HYPE 60s fox/out pairs; 58/58 historical settlement parity and 11/11 near-key parity independently verified, but only over 4 daily expiries and off-peak live scan 09:55Z saw 0 crossings. Read-only WS l2Book event-window scanner 20:55-01:00 UTC daily rollover (1-3s, #<10*outcome+0>, top-cost/depth/duration), REST fallback, extend settledOutcome to 10+ daily expiries; resolve fox deployerFeeScale/auth userFees and batch encoding via preview. Paper only, no orders/wallet/halt.",
+        "Lead follow-up (verified 2027-01-02): HIP-4 cross-deployer binary parity + event-window audit. Strict exact key (underlying,template,seconds,expiry,threshold,USDC) yields 16 active BTC/HYPE 60s fox/out pairs; 58/58 historical settlement parity and 11/11 near-key parity independently verified, but only over 4 daily expiries and off-peak live scan 09:55Z saw 0 crossings. Read-only WS l2Book event-window scanner 20:55-01:00 UTC daily rollover (1-3s, #<10*outcome+0>, top-cost/depth/duration), REST fallback, extend settledOutcome to 10+ daily expiries; resolve fox deployerFeeScale/auth userFees and batch encoding via preview. Logger running 2027-01-02 (scripts/hip4_basis_paper.py; logs/paper/hip4_basis/); paper only, no orders/wallet/halt.",
         "Find an unexploited 2026-27 crypto market structure or flow pattern not covered by the usual funding/listing plays.",
         "Combine two existing on-chain primitives into a higher-return hedged or incentive-capturing structure.",
         "Look outside crypto-native trading: legal on-chain cashflows, infrastructure rewards, or new protocol markets where small capital has an edge."
@@ -84,7 +84,7 @@
     }
   ],
   "lead_followups": {
-    "updated_at": "2027-01-02T12:37:13Z",
+    "updated_at": "2027-01-02T13:16:45Z",
     "batches": [
       {
         "batch": "20270101T231221Z",
@@ -124,7 +124,7 @@
             "status": "promising_lead_verified_paper_spec",
             "spec": "research/2027-01-02-hip4-cross-venue-review/HIP4_SPEC.md",
             "decision": "DEC-0288",
-            "next": "read-only 48h+ scanner/settlement parity audit not yet scheduled; no orders/writer"
+            "next": "read-only forward paper logger implemented and running 2027-01-02 (scripts/hip4_basis_paper.py, supervised; logs/paper/hip4_basis/); 3 paper entries at 13:14Z; no orders/writer"
           }
         ]
       },
@@ -158,7 +158,7 @@
             "status": "promising_lead_verified_paper_spec",
             "spec": "research/2027-01-02-liquidation-hip4-review/LIQFADE_SPEC.md",
             "decision": "DEC-0290",
-            "next": "read-only forward paper logger not scheduled; stale worker 30-minute paper_spec replaced; no orders/writer"
+            "next": "read-only forward paper logger implemented and running 2027-01-02 (scripts/liqfade_paper.py, supervised; logs/paper/liqfade/); feed initialized, 0 signals so far; no orders/writer"
           },
           {
             "lane": "open-wildcard",
@@ -166,7 +166,7 @@
             "status": "promising_lead_verified_paper_spec",
             "spec": "research/2027-01-02-hip4-cross-venue-review/HIP4_SPEC.md",
             "decision": "DEC-0291",
-            "next": "existing HIP4_SPEC unchanged; event-window scanner and 10+ expiry parity audit not scheduled; no orders/writer"
+            "next": "existing HIP4_SPEC unchanged; read-only forward logger hip4_basis_paper.py running (logs/paper/hip4_basis/); 10+ daily-expiry settlement parity audit still pending; no orders/writer"
           }
         ]
       },

@@ -1,5 +1,6 @@
 #!/bin/bash
-# Minimal pilot keepalive — revives the one active daemon: telegram_listener.
+# Minimal pilot keepalive — revives telegram_listener plus the two read-only
+# forward paper loggers (no orders/wallet; added with explicit 2027-01-02 approval).
 # Former watchers are retired from the active supervisor; do not re-add them
 # here without Philipp's request. Identity check is /proc/<pid>/cmdline-based
 # via daemonctl.sh (positional argv match; PID files can go stale).
@@ -38,4 +39,6 @@ revive() {  # revive <needle> <python> <script-abs-path> start
 }
 
 revive "telegram_listener.py"  "$PY" "${REPO}/scripts/telegram_listener.py" start
+revive "liqfade_paper.py"      "$PY" "${REPO}/scripts/liqfade_paper.py" start
+revive "hip4_basis_paper.py"   "$PY" "${REPO}/scripts/hip4_basis_paper.py" start
 exit 0

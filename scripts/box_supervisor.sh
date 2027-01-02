@@ -1,5 +1,5 @@
 #!/bin/bash
-# Minimal pilot supervisor: keeps telegram_listener.py alive via keepalive.
+# Minimal pilot supervisor: keeps telegram_listener.py + read-only paper loggers alive via keepalive.
 # Scheduled weekly check is handled by crontab; all other watchers are retired.
 # Singleton via flock. Start:  setsid nohup scripts/box_supervisor.sh >> logs/box_supervisor.log 2>&1 < /dev/null &
 # Stop:   scripts/box_ctl.sh stop

@@ -83,6 +83,28 @@
   prior 17); off-peak scan 0 crossings min 1.00277; existing `HIP4_SPEC.md`
   unchanged + DEC-0291; follow-up event-window scanner + 10+ expiry parity;
   no orders/writer/logger.
+- **Forward read-only paper loggers (live 2027-01-02 13:14 UTC):**
+  implemented and supervised `scripts/liqfade_paper.py` and
+  `scripts/hip4_basis_paper.py` (no orders/wallet/signing/treasury; hard halt
+  unchanged). Specs frozen unchanged:
+  `research/2027-01-02-liquidation-hip4-review/LIQFADE_SPEC.md` and
+  `research/2027-01-02-hip4-cross-venue-review/HIP4_SPEC.md`; logs gitignored
+  under `logs/paper/liqfade/` and `logs/paper/hip4_basis/`; DEC-0293.
+  - LIQFADE polls HL liquidations + Lighter public books/candles/funding
+    (~2s loop); first run feed initialized, 0 native burst signals/positions.
+  - HIP4 polls 16 exact BTC/HYPE fox/out 60s USDC pairs every ~3.7s (mirrored
+    YES books + direct NO side1 confirmation; 3.7s respects HL 1200 weight/min);
+    first scan 13:14:02Z entered 3 paper positions: BTC 47500/48000/48500
+    fox-YES/out-NO, 35/30/35 shares at 0.9956/0.99524/0.999, total cost
+    $99.6682; ~13:16Z a 4th BTC 47000 reverse orientation 35 shares at 0.98886
+    ($34.61) brought open paper cost to $134.28 (<$150 cap), hold to 21:00Z
+    settlement. All 4 flagged `fee_metadata_clean=false` (fox deployerFeeScale
+    missing) while still conservatively deducting 0.14%.
+  - Forward gates: LIQFADE >=28d/>=100 clean, mean >=+5bp, CI90>0, both halves+,
+    median+, ex-best5>=0, +2bp stress>=+3bp; HIP4 >=14d/>=10 clean unique
+    (21d fail), mean >=+50bp after settlement fee/realized mismatch, both halves+,
+    median top depth>=$30, mismatch net-negative<=0.5% deployed, pause >1
+    mismatch in first 10. No live trading implied.
 - **Fifth-batch lead review (done 2027-01-02 ~12:37 UTC):**
   `research/2027-01-02-outcome-rewards-review/REPORT.md`; Outcome Season-2
   HIP-4 maker rewards **NOT PROMOTED** (DEC-0292), no spec/orders. Program/API

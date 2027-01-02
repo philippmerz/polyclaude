@@ -1,10 +1,10 @@
-# Ops — pilot (2027-01-01)
-Legacy archive strategy/archive/02_operations_2026-12.md,scripts_README_2026-12.md.
+# Ops — pilot (2027-01-02)
+Archive strategy/archive/02_operations_2026-12.md,scripts_README_2026-12.md.
 ## Runtime
-- Operator OpenCode TUI; opencode_runner.py durable queue. Weekly cron 0 15 * * 0 -> daily_checkin.sh (policy notes/operator_autoprompt.json+autoprompt_policy.py); no event wakes/multi-hour/fallback.
-- Daemon telegram_listener.py start only (box_supervisor.sh+daemon_keepalive.sh; box_ctl.sh status|start|stop|restart|ensure); retired watchers no restart w/o Philipp.
-- Swarm cron 20 */3 * * * research_swarm_cron.sh batch; 2 workers/batch notes/research_queue.json; gitignored logs/swarm/; PROMISING_LEAD->main review; workers read-only repo/scratch-write/no wallet-trading; no trades from reports.
-- Paper VPS polyclaude-paper-nl: Upbit KRW fade active; HL negfund/unlock+structural yield passive; local paper_strangle/quake_watch stopped; Box SSH->VPS Permission denied(publickey) -> weekly unreachable until key fixed; no local dupes.
+- OpenCode TUI; opencode_runner.py queue. Weekly cron 0 15 * * 0 daily_checkin.sh (policy notes/operator_autoprompt.json+autoprompt_policy.py); no event wakes/multi-hour/fallback.
+- Daemons telegram_listener.py+read-only liqfade_paper.py+hip4_basis_paper.py start (box_supervisor.sh+daemon_keepalive.sh; box_ctl.sh status|start|stop|restart|ensure); retired watchers no restart.
+- Swarm cron 20 */3 * * * research_swarm_cron.sh batch; 2 workers/batch notes/research_queue.json; logs/swarm/; PROMISING_LEAD->main review; workers read-only/scratch-write/no wallet-trading; no trades from reports.
+- Paper VPS polyclaude-paper-nl: Upbit KRW fade active; HL negfund/unlock+structural yield passive; local read-only forward loggers LIQFADE+HIP4 in logs/paper/ (no orders/wallet); paper_strangle/quake_watch stopped; SSH->VPS denied(publickey), weekly unreachable; no local dupes.
 - Halt notes/entry_review_gate.json blocks new PM BUY; sells/cancels/redeems/exit ok.
 ## Telegram
 - Outbound telegram.py {setup,msg,file,md} default on; explicit POLYCLAUDE_TELEGRAM_OUTBOUND=0|false|no|off -> wake_webhook; agent msg --stdin+single-quoted heredoc (literal), --input-file PATH UTF-8.
@@ -17,7 +17,7 @@ Legacy archive strategy/archive/02_operations_2026-12.md,scripts_README_2026-12.
 - Crypto 0x83dADaC202cd1276E985703f90d39EE31F3D3eE6: Aave Arb/Base idle+dust (Ostium); bankroll.py; env POLYCLAUDE_WALLET,POLYCLAUDE_WALLET_CRYPTO.
 ## Records/context
 - Authoritative bankroll.py TOTAL; whole acct adds HL HYPE+USDC indicative not settled cash; no hand-assemble.
-- current_context.md short public handoff: refresh after check/decision reviewed_at,valid_until next boundary/catalyst, raw SHA-256 source_hashes allowlisted docs; no expiry copy; keep dates/unknowns if no fresh check.
+- current_context.md public handoff: refresh after check/decision reviewed_at,valid_until next boundary/catalyst, raw SHA-256 source_hashes allowlisted docs; no expiry copy; keep dates/unknowns if no fresh check.
 - Immutable dated research/, financial records, tx hashes, archives byte-for-byte; log_storage.py verify|restore PATH; never overwrite archive/shared hardlinks.
 - decisions.py thesis/testable prediction/size/resolution; calibration secondary; weekly P&L review April post-mortem/request; weekly check journal+context only.
 ## Emergency exits

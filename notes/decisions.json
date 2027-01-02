@@ -1,5 +1,5 @@
 {
-  "next_id": 293,
+  "next_id": 294,
   "decisions": [
     {
       "id": 1,
@@ -6321,6 +6321,23 @@
         "outcome",
         "rewards",
         "legal"
+      ],
+      "slug": null,
+      "outcome": null,
+      "calibration_delta": null,
+      "lesson": null
+    },
+    {
+      "id": 293,
+      "timestamp": "2027-01-02T13:16:45Z",
+      "type": "scaffolding",
+      "thesis": "Operator authorized read-only live-data forward paper loggers ('paper logger first, didnt mean live with real money. just live data'). Implemented frozen-spec loggers scripts/liqfade_paper.py and scripts/hip4_basis_paper.py, supervised by box_supervisor/daemon_keepalive (no orders, wallet, signing, deposits, treasury moves; hard halt unchanged). LIQFADE polls HL liquidation feed + Lighter public books/candles/funding: >=100k >=3-user burst with 120s quiet, live L2 100 USD walk at next 5m boundary when overshoot <=-75bp, max 3 one-per-coin, fixed 5m exit, actual funding/fees, logs logs/paper/liqfade/. HIP4 polls 16 exact BTC/HYPE fox/out 60s USDC pairs ~3.7s within HL 1200 weight/min via mirrored YES books and direct NO side1 confirmation; paper entries <=50 USD/pair and <=150 USD aggregate, hold to settledOutcome, 0.14% winning-side fee, logs logs/paper/hip4_basis/. First live cycle 2027-01-02 13:14Z: HIP4 entered 3 paper positions BTC 47500/48000/48500 fox-YES/out-NO 35/30/35 shares at 0.9956/0.99524/0.999 total cost 99.6682 USD; all flagged fee_metadata_clean=false because fox deployerFeeScale missing; no real orders. LIQFADE feed initialized, 0 native burst signals so far. Focused tests 54 passed.",
+      "confidence": "high",
+      "prediction": "Both loggers keep running read-only through forward gates: LIQFADE >=28d and >=100 clean signals, mean >=+5bp after live L2 walk/funding, cluster CI90>0, both halves positive, median>0, ex-best5>=0, +2bp stress>=+3bp; HIP4 >=14d/>=10 clean unique signals (21d fail), mean >=+50bp after fees/settlement, both halves positive, median top depth >=30 USD, mismatch net-negative <=0.5% deployed and pause on >1 mismatch first 10. Any live trading still needs explicit Philipp approval, relevant hard-halt lift, legal/tax review, vetted writer; no orders/wallet/treasury move from loggers.",
+      "size_usd": 0.0,
+      "resolution_at": "2027-02-01",
+      "tags": [
+        "research,paper,logger,live_data,liqfade,hip4"
       ],
       "slug": null,
       "outcome": null,
