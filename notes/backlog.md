@@ -55,5 +55,17 @@
   `fox` deployerFeeScale absent 38/39 (global feeScale 1.0; verify pre-live);
   no HL writer, logger unscheduled. Open-wildcard follow-up seed added;
   asymmetric FloatProof HYPOTHESIS not promoted.
+
+- **Third-batch lead review (done 2027-01-02 ~06:43 UTC):**
+  `research/2027-01-02-bal-winddown-review/REPORT.md`; BIP-928 BAL
+  wind-down verified: Snapshot approved (yes50 12.18M wins), end-May 2027
+  round-one burn/claim, spec due Feb 2027, claim contract audited before round
+  one. 80BAL-20WETH pool active/non-paused 1% fee, reserves ~$3.97M; 0.2 ETH ->
+  2636.33 BAL effective $0.11564/BAL vs conservative live NAV $0.13317/BAL
+  (upside $0.15799) on 63.07M redeemable BAL; 13.16% discount, +15.16% gross
+  over 149d (~37.1% ann), 68% stable backing. Frozen `BAL_SPEC.md` + DEC-0289;
+  paper/monitor weekly, live gate requires Philipp approval + audited claim/
+  spec + >=10% discount and -30% crypto stress test; no swap/funds. Asymmetric
+  follow-up seed added; event-markets EIA HYPOTHESIS not promoted.
 - **Process:** minimal pilot mode since 2027-01-01 — one listener daemon, one
   weekly Sunday 15:00 UTC check, research swarm runs independently on cron.

@@ -1,5 +1,5 @@
 {
-  "next_id": 289,
+  "next_id": 290,
   "decisions": [
     {
       "id": 1,
@@ -6234,6 +6234,28 @@
         "paper_spec",
         "hip4",
         "cross-venue"
+      ],
+      "slug": null,
+      "outcome": null,
+      "calibration_delta": null,
+      "lesson": null
+    },
+    {
+      "id": 289,
+      "timestamp": "2027-01-02T06:42:48Z",
+      "type": "scaffolding",
+      "thesis": "Third swarm batch asymmetric PROMISING_LEAD independently verified: BIP-928 on Snapshot closed/approved (yes50 12.18M, yes100 4.91M, no 0.14M; 50% tetuBAL wins; 42 votes, quorum 5M); forum confirms end-May 2027 round-one burn/claim, 6mo claim window, implementation spec by Feb 2027, claim contract audited before round one. On-chain pool 0x5c6ee... 80BAL-20WETH swapFee 1%, not paused, reserves 27,723,120 BAL + 520.4087 WETH; weighted math gives 0.2 ETH -> 2636.33 BAL / effective 0.11564 USD per BAL at ETH 1524.32. Independent live DefiLlama/on-chain NAV: conservative base ~8,398,775 USD / 63,069,516 redeemable BAL = 0.13317/BAL; upside w/ DAO multisig/OP/OpCo residual/Aura ~9,964,619 = 0.15799/BAL. Discount 13.16%, gross +15.16% over 149d (~37.1% ann); 68% stable backing / 32% crypto, crypto break-even -41.6%. Froze paper/monitor spec research/2027-01-02-bal-winddown-review/BAL_SPEC.md; no swap/treasury move/halt unchanged.",
+      "confidence": "medium",
+      "prediction": "Paper monitor through 2027-05-31: recompute conservative/upside NAV using frozen BIP-928 method weekly and at Feb 2027 spec/audit/claim contract updates. Live swap gate requires conservative discount >=10%, conservative NAV after -30% crypto haircut still >= entry quote, audited claim contract/spec and permissionless burn/claim confirmed, operator approval, aUSDC withdrawn first, and live execution quote verified. If NAV falls below entry or BIP/claim terms worsen, stop; no live action under paper-only status.",
+      "size_usd": 0.0,
+      "resolution_at": "2027-05-31",
+      "tags": [
+        "research",
+        "swarm",
+        "paper_spec",
+        "bal",
+        "winddown",
+        "bip928"
       ],
       "slug": null,
       "outcome": null,

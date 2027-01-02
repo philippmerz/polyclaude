@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2027-01-02T00:31:57Z",
+  "updated_at": "2027-01-02T06:42:48Z",
   "coordinator": "polyclaude main session",
   "default_workers": 2,
   "timeout_s": 1200,
@@ -64,6 +64,7 @@
       "seed_angles": [
         "New on-chain launch/airdrop/liquidity mechanics that give small wallets quantifiable cheap optionality.",
         "Micro-cap token treasury, buyback, unlock or governance events with predictable flow and an on-chain execution route.",
+        "Lead follow-up (verified 2027-01-02): BAL/BIP-928 wind-down redemption monitor and claim-spec audit. Independently track weekly the 80BAL-20WETH pool quote/pause state, BAL totalSupply/DAO-held denominator, Treasury Safe/DefiLlama NAV vs approved BIP-928 formula, and stable/crypto stress; when the implementation specification/claim contract publishes (due Feb 2027), verify exact snapshot block, claim/burn permissionless eligibility, token consolidation, audit and final NAV. Paper/monitor only; no swap/treasury move/orders.",
         "AI/agent-economy or new token-standard market structure: identify a mispricing, incentive or distribution edge.",
         "On-chain fixed income, credit, RWA or structured-product mispricings accessible to a small self-custody wallet."
       ]
@@ -82,7 +83,7 @@
     }
   ],
   "lead_followups": {
-    "updated_at": "2027-01-02T00:31:57Z",
+    "updated_at": "2027-01-02T06:42:48Z",
     "batches": [
       {
         "batch": "20270101T231221Z",
@@ -123,6 +124,23 @@
             "spec": "research/2027-01-02-hip4-cross-venue-review/HIP4_SPEC.md",
             "decision": "DEC-0288",
             "next": "read-only 48h+ scanner/settlement parity audit not yet scheduled; no orders/writer"
+          }
+        ]
+      },
+      {
+        "batch": "20270102T062001Z",
+        "reviewed_at": "2027-01-02T06:42:48Z",
+        "reports": [
+          "research/2027-01-02-bal-winddown-review/REPORT.md"
+        ],
+        "leads": [
+          {
+            "lane": "asymmetric",
+            "title": "Balancer BAL wind-down redemption (BIP-928)",
+            "status": "promising_lead_verified_paper_monitor_spec",
+            "spec": "research/2027-01-02-bal-winddown-review/BAL_SPEC.md",
+            "decision": "DEC-0289",
+            "next": "weekly read-only monitor + Feb 2027 spec/claim audit gate; no swap/treasury move"
           }
         ]
       }
