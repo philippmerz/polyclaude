@@ -1,5 +1,5 @@
 {
-  "next_id": 288,
+  "next_id": 289,
   "decisions": [
     {
       "id": 1,
@@ -6213,6 +6213,27 @@
         "paper_spec",
         "bdusd",
         "onchain-yield"
+      ],
+      "slug": null,
+      "outcome": null,
+      "calibration_delta": null,
+      "lesson": null
+    },
+    {
+      "id": 288,
+      "timestamp": "2027-01-02T00:31:57Z",
+      "type": "scaffolding",
+      "thesis": "Second swarm batch open-wildcard PROMISING_LEAD independently verified live: 483 HIP-4 outcomes contain 17 exact multi-venue crypto-perp binary groups by (underlying, template:binaryPrice, strike, expiry), but fox trade-second-vwap-v2 vs out perp-mark priceSource differs so not rule-identical/riskless. At 00:27:39Z live top books: HYPE71 out#97850 YES 0.16841x110 + fox#97783 NO 0.80230x50 => cost 0.97071/share, 50sh net +287bp; BTC47000 fox#97792 YES 0.41689x35 + out#97835 NO 0.56795x261 => cost 0.98484/share, 35sh net +140bp; BTC48500 marginal ~+12bp net at $50 book-walk. Independent 3s monitor 00:28:24-00:28:55Z: HYPE71 and BTC47000 and BTC48500 all <1 in 8/8 snapshots, windows persist minutes. Official docs confirm opening buys free, winning-side settlement fee scale+max(scale,1), automatic settlement; outcomeMeta omits deployerFeeScale on 38/39 fox entries (global feeScale 1.0), conservative 0.14% fee assumed. Froze read-only paper spec research/2027-01-02-hip4-cross-venue-review/HIP4_SPEC.md; no orders/writer/halt unchanged.",
+      "confidence": "medium",
+      "prediction": "Forward read-only paper spec passes only if >=10 clean unique signals over >=14 days (fail-to-test by 21 days) have mean net >=+50bp/pair after conservative fees and realized settledOutcome outcomes, both calendar halves positive, median top depth >=$30, net-negative resolution-mismatch impact <=0.5% of deployed cost, and <=1 mismatch in first 10. Otherwise discard; any live pilot needs separate operator approval, writer/preview validation, userFees/fox fee-scale resolution, and mismatch audit.",
+      "size_usd": 0.0,
+      "resolution_at": "2027-02-15",
+      "tags": [
+        "research",
+        "swarm",
+        "paper_spec",
+        "hip4",
+        "cross-venue"
       ],
       "slug": null,
       "outcome": null,

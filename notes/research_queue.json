@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2027-01-01T23:59:39Z",
+  "updated_at": "2027-01-02T00:31:57Z",
   "coordinator": "polyclaude main session",
   "default_workers": 2,
   "timeout_s": 1200,
@@ -74,6 +74,7 @@
       "mandate": "You have complete freedom to choose any legal, decentralized, self-custody strategy with positive expected return for a $50-300 account over the next 1-6 months. Do not limit yourself to existing project lanes. Survey the current 2026-2027 on-chain landscape, find a genuinely non-obvious edge, and test it now with real data or a small simulation. Aim high: a strategy that could plausibly return 20-100%+ or deliver repeatable high risk-adjusted return. Only constraints: lawful and decentralized (no CEX/KYC), no fabricated data, and a credible execution or paper-test path. Think like an ambitious quant founder: pick the best idea you see and push it as far as this session allows.",
       "seed_angles": [
         "Free choice: pick the single best legal on-chain opportunity you can find and test it with real data.",
+        "Lead follow-up (verified 2027-01-02): HIP-4 cross-deployer binary parity audit. Run read-only 48h+ scanner over all exact crypto-perp (underlying, template:binaryPrice, strike, expiry) multi-venue pairs (fox/out/skew) with 3s L2 polling: measure top-of-book executable frequency, duration and whole-share depth; verify opening/settlement fee semantics including missing fox deployerFeeScale and authenticated userFees; check batch/asset encoding only via read-only preview; and capture settledOutcome parity fox vs out after 21:00 UTC expiry. Paper only, no orders/wallet/halt.",
         "Find an unexploited 2026-27 crypto market structure or flow pattern not covered by the usual funding/listing plays.",
         "Combine two existing on-chain primitives into a higher-return hedged or incentive-capturing structure.",
         "Look outside crypto-native trading: legal on-chain cashflows, infrastructure rewards, or new protocol markets where small capital has an edge."
@@ -81,27 +82,49 @@
     }
   ],
   "lead_followups": {
-    "batch": "20270101T231221Z",
-    "reviewed_at": "2027-01-01T23:59:39Z",
-    "reports": [
-      "research/2027-01-01-swarm-lead-review/REPORT.md"
-    ],
-    "leads": [
+    "updated_at": "2027-01-02T00:31:57Z",
+    "batches": [
       {
-        "lane": "crypto-flow",
-        "title": "HIP-3 SOXL cross-deployer basis reversion",
-        "status": "promising_lead_verified_paper_spec",
-        "spec": "research/2027-01-01-swarm-lead-review/SOXL_SPEC.md",
-        "decision": "DEC-0286",
-        "next": "read-only forward paper logger not yet scheduled; no orders/writer"
+        "batch": "20270101T231221Z",
+        "reviewed_at": "2027-01-01T23:59:39Z",
+        "reports": [
+          "research/2027-01-01-swarm-lead-review/REPORT.md"
+        ],
+        "leads": [
+          {
+            "lane": "crypto-flow",
+            "title": "HIP-3 SOXL cross-deployer basis reversion",
+            "status": "promising_lead_verified_paper_spec",
+            "spec": "research/2027-01-01-swarm-lead-review/SOXL_SPEC.md",
+            "decision": "DEC-0286",
+            "next": "read-only forward paper logger not yet scheduled; no orders/writer"
+          },
+          {
+            "lane": "onchain-yield",
+            "title": "IPOR Fusion bdUSD 2x sBTCD loop",
+            "status": "promising_lead_verified_paper_monitor_spec",
+            "spec": "research/2027-01-01-swarm-lead-review/BDUSD_SPEC.md",
+            "decision": "DEC-0287",
+            "next": "30-day monitor window 2027-01-01T23:57Z to 2027-01-31T23:57Z; no treasury move without Philipp approval"
+          }
+        ]
       },
       {
-        "lane": "onchain-yield",
-        "title": "IPOR Fusion bdUSD 2x sBTCD loop",
-        "status": "promising_lead_verified_paper_monitor_spec",
-        "spec": "research/2027-01-01-swarm-lead-review/BDUSD_SPEC.md",
-        "decision": "DEC-0287",
-        "next": "30-day monitor window 2027-01-01T23:57Z to 2027-01-31T23:57Z; no treasury move without Philipp approval"
+        "batch": "20270102T002002Z",
+        "reviewed_at": "2027-01-02T00:31:57Z",
+        "reports": [
+          "research/2027-01-02-hip4-cross-venue-review/REPORT.md"
+        ],
+        "leads": [
+          {
+            "lane": "open-wildcard",
+            "title": "HIP-4 cross-deployer binary-outcome basis",
+            "status": "promising_lead_verified_paper_spec",
+            "spec": "research/2027-01-02-hip4-cross-venue-review/HIP4_SPEC.md",
+            "decision": "DEC-0288",
+            "next": "read-only 48h+ scanner/settlement parity audit not yet scheduled; no orders/writer"
+          }
+        ]
       }
     ]
   }

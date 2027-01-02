@@ -43,5 +43,17 @@
   - **Queue follow-ups:** SOXL/EWY live microstructure + orientation/correlation;
     bdUSD drawdown/audit/exit/benchmark verification seeded in
     `notes/research_queue.json`; five lanes/config preserved.
+- **Second-batch lead review (done 2027-01-02 ~00:32 UTC):**
+  `research/2027-01-02-hip4-cross-venue-review/REPORT.md`; HIP-4 cross-deployer
+  binary basis verified live but not rule-identical/riskless (`fox` trade-VWAP
+  vs `out` perp mark), frozen `HIP4_SPEC.md` + DEC-0288; no orders/funds.
+  Live 00:27Z top: HYPE71 net +287bp, BTC47000 +140bp; 8/8 monitor snapshots
+  below 1. Pass: >=10 clean unique signals over >=14d (fail at 21d), mean net
+  >=+50bp after conservative 0.14% winning-side settlement fee and realized
+  settledOutcome, both halves positive, median top depth >=$30, net-negative
+  mismatch impact <=0.5% of deployed cost, <=1 mismatch in first 10.
+  `fox` deployerFeeScale absent 38/39 (global feeScale 1.0; verify pre-live);
+  no HL writer, logger unscheduled. Open-wildcard follow-up seed added;
+  asymmetric FloatProof HYPOTHESIS not promoted.
 - **Process:** minimal pilot mode since 2027-01-01 — one listener daemon, one
   weekly Sunday 15:00 UTC check, research swarm runs independently on cron.
