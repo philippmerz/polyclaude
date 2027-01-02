@@ -4,7 +4,7 @@ Archive strategy/archive/02_operations_2026-12.md,scripts_README_2026-12.md.
 - OpenCode TUI; opencode_runner.py queue. Weekly cron 0 15 * * 0 daily_checkin.sh (policy notes/operator_autoprompt.json+autoprompt_policy.py); no event wakes/multi-hour/fallback.
 - Daemons telegram_listener.py+read-only liqfade_paper.py+hip4_basis_paper.py start (box_supervisor.sh+daemon_keepalive.sh; box_ctl.sh status|start|stop|restart|ensure); retired watchers no restart.
 - Swarm cron 20 */3 * * * research_swarm_cron.sh batch; 2 workers/batch notes/research_queue.json; logs/swarm/; PROMISING_LEAD->main review; workers read-only/scratch-write/no wallet-trading; no trades from reports.
-- Paper VPS polyclaude-paper-nl: Upbit KRW fade active; HL negfund/unlock+structural yield passive; local read-only forward loggers LIQFADE+HIP4 in logs/paper/ (no orders/wallet); paper_strangle/quake_watch stopped; SSH->VPS denied(publickey), weekly unreachable; no local dupes.
+- Paper VPS polyclaude-paper-nl: Upbit KRW fade active; HL negfund/unlock+structural yield passive; local read-only forward loggers LIQFADE+HIP4 in logs/paper/ (no orders/wallet); paper_strangle/quake_watch stopped; SSH->VPS ok; no local dupes.
 - Halt notes/entry_review_gate.json blocks new PM BUY; sells/cancels/redeems/exit ok.
 ## Telegram
 - Outbound telegram.py {setup,msg,file,md} default on; explicit POLYCLAUDE_TELEGRAM_OUTBOUND=0|false|no|off -> wake_webhook; agent msg --stdin+single-quoted heredoc (literal), --input-file PATH UTF-8.

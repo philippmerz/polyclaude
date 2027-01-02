@@ -8,9 +8,12 @@
   CI90 low > 0, CAGR > HLP + 500 bps, MaxDD > −15%, then Philipp's decision.
 - **Passive loggers:** HL negfund, HL unlock, structural yield (verdict
   2027-03-27). Leave on VPS; no local daemons.
-- **VPS access:** box SSH to `polyclaude-paper-nl` currently rejected
-  (`Permission denied (publickey)`); operator to restore key if remote weekly
-  status should be pulled from this box.
+- **VPS access (fixed/verified 2027-01-02 15:57 UTC):** `paper-vps` SSH works
+  again. Upbit KRW paper status pull healthy: spec hash match, seeded
+  2026-12-27T13:30:19Z, 310 KRW markets, 587 polls, 0 errors, last poll
+  15:45:01Z; 2 new listings rejected (KRW-ICNT, KRW-USDGO; no active HL perp);
+  0 eligible trades/pending/open/closed, ref_1000 $1000 / shadow_120 $120,
+  0 drawdown. Pass bar unchanged n>=20 clean.
 - **Treasury (done 2027-01-01):** **76.90 aUSDC** in Aave V3 Polygon native USDC
   (~1.889% live APY) after unwrapping 47.99 pUSD and swapping 76.99 USDC.e to
   native USDC; **~5.00 USDC.e** float + ~0.08 USDC remain liquid. pUSD 0. HL

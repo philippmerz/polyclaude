@@ -5,7 +5,7 @@
 - Open RSA-2048 NO 8 sh only (exp 2027-12-31); 0 orders.
 - Treasury Aave Polygon aUSDC $76.90 @1.889%; USDC.e $5.00; USDC $0.08; pUSD 0; no moves w/o approval; withdraw aUSDC first.
 - Runtime: daemons telegram_listener+liqfade_paper+hip4_basis_paper (box_supervisor.sh+daemon_keepalive.sh; paper=read-only, no wallet/orders); weekly cron Sun 15:00 UTC daily_checkin.sh; swarm cron 20 */3 * * * 2/batch (research_swarm.py,notes/research_queue.json,logs/swarm/,latest_digest.md); main reviews PROMISING_LEAD; workers no wallet/trading.
-- Paper active Upbit KRW fade VPS polyclaude-paper-nl; pass n>=20 clean primary, mean>=+3%/trade, CI90>0, CAGR>HLP+500bps, MaxDD>-15% -> Philipp; passive HL negfund/unlock+structural yield (verdict 2027-03-27); VPS SSH rejected (publickey).
+- Paper active Upbit KRW fade VPS polyclaude-paper-nl; pass n>=20 clean primary, mean>=+3%/trade, CI90>0, CAGR>HLP+500bps, MaxDD>-15% -> Philipp; passive HL negfund/unlock+structural yield (verdict 2027-03-27); VPS SSH ok.
 - Go/no-go 2027-04-25: nothing passes -> stop active trading, hold passive yield.
 - Retired watchers news/opportunity/resting/source/heartbeat, multi-hour ticks, scans/hunts; no revive w/o Philipp.
 ## Weekly check
