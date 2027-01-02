@@ -1,5 +1,5 @@
 {
-  "next_id": 290,
+  "next_id": 292,
   "decisions": [
     {
       "id": 1,
@@ -6256,6 +6256,49 @@
         "bal",
         "winddown",
         "bip928"
+      ],
+      "slug": null,
+      "outcome": null,
+      "calibration_delta": null,
+      "lesson": null
+    },
+    {
+      "id": 290,
+      "timestamp": "2027-01-02T09:58:13Z",
+      "type": "scaffolding",
+      "thesis": "Fourth swarm batch crypto-flow PROMISING_LEAD independently verified: re-fetched 197,028 HL liquidation legs from test.hypurrscan.io (198 pages, Dec19-Jan2) and reproduced exact event grid from raw + Lighter 5m candles: 100k/-75/5m n=127 mean +9.28bp, median +7.51, win 57.5%, 6h-cluster CI90 [+2.65,+15.97], worst -189.7, p10 -58.2, h1 +16.2/h2 +2.47; neighbors 100k/-100 +11.49, 250k/-100 +13.14, 10m -0.82, 30m -18.34. Caveats: top5 winners 939 of 1178.7 sum bp (ex-top5 +1.96, ex-top10 -3.10); one-slot +3.32 n=96 vs 3-slot +9.80; forced-buy CI crosses 0; BTC-adjusted CI crosses 0. Lighter live metadata 12/12 active taker/maker 0.0000, Standard docs 0/0 regular perp/spot (300ms taker latency); live $100 RT costs 0.23-4.40bp. Worker paper_spec.md stale (30m hold/1% stop) and not promoted; froze corrected read-only LIQFADE_SPEC.md (sha256 239bc822e6a857ed98bcfa8518943eb514605102550f0558e20360381ea98fc6); no orders/writer/halt unchanged.",
+      "confidence": "medium",
+      "prediction": "Forward read-only paper test per LIQFADE_SPEC.md passes only if >=100 clean signals over >=28 days (fail-to-test at 42 days) have mean net >=+5bp after live L2 entry/exit book-walk/funding/fees, 6h-cluster CI90 low >0, both 14d halves positive, median >0, ex-best-5 mean >=0, +2bp friction stress mean >=+3bp, and no unresolved feed/book gaps; otherwise discard. Any live pilot needs Philipp approval, vetted Lighter writer/deposit-withdraw route and fresh fee/metadata checks.",
+      "size_usd": 0.0,
+      "resolution_at": "2027-02-27",
+      "tags": [
+        "research",
+        "swarm",
+        "paper_spec",
+        "liqfade",
+        "lighter"
+      ],
+      "slug": null,
+      "outcome": null,
+      "calibration_delta": null,
+      "lesson": null
+    },
+    {
+      "id": 291,
+      "timestamp": "2027-01-02T09:58:13Z",
+      "type": "scaffolding",
+      "thesis": "Fourth swarm batch open-wildcard PROMISING_LEAD (HIP-4 settlement parity + event-window audit) independently verified: all 116 legs of 58 exact fox/out pairs (56 daily across Dec29-Jan1 + 2 intraday xyz:CL) queried via settledOutcome: 0 missing, 0 mismatches, 33 pairs 1.0 /25 pairs 0.0; 11 near-key seconds-differing pairs also 11/11 matched. Cluster caveat: 4 daily expiries +2 intraday, near-strike mismatch remains unmeasured; fox 60s trade-VWAP vs out perp mark not rule-identical. Strict outcomeMeta key (underlying,template:binaryPrice,seconds,expiry,threshold,USDC) yields 16 active exact pairs (BTC 8+HYPE 8, seconds60); ETH1600 fox60/skew90 excluded, correcting prior 17 count. Fee metadata fox missing deployerFeeScale 36/36 binary perp (38/39 all), out 62/62=1.0, skew98/98=1.0; global feeScale1.0. Independent live scan 09:55:44Z 32 orientations 0 cost<1, min 1.00277 (2sh) then 1.00956; confirms off-peak no-crossing. Existing HIP4_SPEC.md (sha 7ee225f9370e81ac393219e1de48a13b67d45cdf406aa731c00ae029a72f8070) unchanged; no new spec, no orders/writer/halt.",
+      "confidence": "medium",
+      "prediction": "Existing HIP4_SPEC pass bar unchanged: >=10 clean unique signals over >=14d (fail-to-test 21d), mean net >=+50bp after conservative 0.14% settlement fee/realized settledOutcome, both halves positive, median top depth >=$30, net-negative mismatch <=0.5% deployed cost, <=1 mismatch first 10. Next read-only event-window scanner 20:55-01:00 UTC and 10+ daily-expiry settlement parity audit; any live pilot requires separate operator approval, userFees/fox fee-scale resolution, batch preview and vetted writer.",
+      "size_usd": 0.0,
+      "resolution_at": "2027-02-15",
+      "tags": [
+        "research",
+        "swarm",
+        "paper_spec",
+        "hip4",
+        "cross-venue",
+        "settlement-parity"
       ],
       "slug": null,
       "outcome": null,

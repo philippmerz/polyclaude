@@ -67,5 +67,21 @@
   paper/monitor weekly, live gate requires Philipp approval + audited claim/
   spec + >=10% discount and -30% crypto stress test; no swap/funds. Asymmetric
   follow-up seed added; event-markets EIA HYPOTHESIS not promoted.
+
+- **Fourth-batch lead review (done 2027-01-02 ~09:58 UTC):**
+  `research/2027-01-02-liquidation-hip4-review/REPORT.md`; Lighter
+  liquidation-cascade overshoot fade independently reproduced from re-fetched
+  197,028 HL legs: n=127, mean +9.28bp, median +7.51bp, CI90 [+2.65,+15.97],
+  worst -189.7bp; caveats tail-heavy (ex-top-5 +1.96bp), one-slot +3.32bp,
+  forced-buy/BTC-adjusted weak, candle-open proxy. Froze corrected read-only
+  `LIQFADE_SPEC.md` + DEC-0290 (`$100`/signal max 3, live L2 VWAP, fixed 5m
+  exit, >=28d/100 signals, mean >=+5bp, CI90>0, both halves+, median+,
+  ex-best-5>=0, +2bp stress>=+3bp); stale worker 30m/1% stop paper_spec
+  replaced; no orders/writer/logger. HIP-4 audit: 58/58 exact pairs matched
+  `settledOutcome` (0/116 missing/mismatch; cluster 4 daily+2 intraday), 11/11
+  near-key matched; 16 active exact BTC/HYPE pairs (strict seconds corrects
+  prior 17); off-peak scan 0 crossings min 1.00277; existing `HIP4_SPEC.md`
+  unchanged + DEC-0291; follow-up event-window scanner + 10+ expiry parity;
+  no orders/writer/logger.
 - **Process:** minimal pilot mode since 2027-01-01 — one listener daemon, one
   weekly Sunday 15:00 UTC check, research swarm runs independently on cron.
