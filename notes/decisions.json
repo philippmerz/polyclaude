@@ -1,5 +1,5 @@
 {
-  "next_id": 286,
+  "next_id": 288,
   "decisions": [
     {
       "id": 1,
@@ -6171,6 +6171,48 @@
         "aave",
         "yield",
         "polygon"
+      ],
+      "slug": null,
+      "outcome": null,
+      "calibration_delta": null,
+      "lesson": null
+    },
+    {
+      "id": 286,
+      "timestamp": "2027-01-01T23:59:33Z",
+      "type": "scaffolding",
+      "thesis": "First swarm batch crypto-flow PROMISING_LEAD independently verified: xyz:SOXL/io:SOXL metadata show growthMode enabled, deployerFeeScale 1.0, isolated-only, max leverage 10x/15x, last fee-scale changes 2026-08-06/2026-12-02. Live L2 books ~0.31bp xyz and ~3.1bp io full spread. Fresh 5,008-bar 5m replay weakly reproduced the edge: monitor20 n=17 net +16.8bp, grid15 n=16 net +28.0bp, fixed15 n=17 net +35.0bp, th25 n=11 net +32.3bp at 6.4bp cost; sample only 12 sessions and front-loaded. Froze read-only forward paper spec research/2027-01-01-swarm-lead-review/SOXL_SPEC.md; no orders, no writer, hard entry halt remains.",
+      "confidence": "medium",
+      "prediction": "If the frozen read-only logger collects >=20 clean RTH signals over >=4 weeks, evaluate mean net >=+10bp/trade after actual L2 book-walk fills and live growth fees, session-bootstrap CI90 >0, both halves positive, and both legs keeping growthMode enabled/deployerFeeScale 1.0; otherwise discard. No live order or account change.",
+      "size_usd": 0.0,
+      "resolution_at": "2027-02-26",
+      "tags": [
+        "research",
+        "swarm",
+        "paper_spec",
+        "soxl",
+        "hip3"
+      ],
+      "slug": null,
+      "outcome": null,
+      "calibration_delta": null,
+      "lesson": null
+    },
+    {
+      "id": 287,
+      "timestamp": "2027-01-01T23:59:33Z",
+      "type": "scaffolding",
+      "thesis": "First swarm batch onchain-yield PROMISING_LEAD independently verified on Ethereum: bdUSD 0xF8F226dA66244F89e70C5B5D1a5C5b0d505Eb1d8 totalAssets 957,862.296086 USDC / totalSupply 817,780.18766748 shares = share price 1.17129555 at blocks 26760809-26760827; EIP-1167 clone to impl 0x967fe60231ea5133f2c6516a3a14ae341c115286 (23,888B); 274d CAGR 23.44%; DeFiLlama 30d mean 25.0%, 90d 20.9%, 7d 13.6%, TVL 957,655. Docs indicate 2x sBTCD/wBTC Morpho loop, 50% LTV target/77% liquidation, 0.5% mgmt, 0.2% exit, limited audit scope. Worker Harvest benchmark unverified and reported 100% lent. Froze 30-day paper/monitor spec research/2027-01-01-swarm-lead-review/BDUSD_SPEC.md; no treasury move without Philipp approval.",
+      "confidence": "medium",
+      "prediction": "From baseline share price 1.17129555 at 2027-01-01T23:57Z, the 30-day monitor window to 2027-01-31 tests realized share-price CAGR >=18% gross, modeled net >=15% over an intended >=6-month hold at planned pilot size, max drawdown <=4%, exit route <=24h at <=0.2% all-in, and no LTV>65%/rate<8% 2wk/accounting/audit trigger. Failure blocks live request; any live move still requires explicit operator approval and prerequisite checks.",
+      "size_usd": 0.0,
+      "resolution_at": "2027-01-31",
+      "tags": [
+        "research",
+        "swarm",
+        "paper_spec",
+        "bdusd",
+        "onchain-yield"
       ],
       "slug": null,
       "outcome": null,

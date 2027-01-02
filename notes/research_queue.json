@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2027-01-01T23:10:00Z",
+  "updated_at": "2027-01-01T23:59:39Z",
   "coordinator": "polyclaude main session",
   "default_workers": 2,
   "timeout_s": 1200,
@@ -28,6 +28,7 @@
       "mandate": "Find a repeatable, scalable, legal crypto trading or arbitrage edge accessible without KYC/CEX from the Netherlands at $50-300 scale using public data and on-chain execution. Explore across Hyperliquid, dYdX, GMX, Gains, Ostium, spot DEXs, L2s and any live 2026-27 on-chain venue: funding/basis dislocations, perp-spot carry, listing/unlock/delisting event drift, liquidation cascades and post-liquidation flows, order-book imbalance, market-making/liquidity provision, cross-venue or cross-chain basis, liquidations, MEV/arbitrage, micro-cap momentum/mean-reversion, and new market structures. Build a reproducible test with live or historical public data, including realistic fees, funding, slippage and capacity. Prefer repeatable event/flow edges over one-off discretionary bets. Aim for real net return materially above the ~7.5% HLP benchmark.",
       "seed_angles": [
         "Hyperliquid vs other perp/spot venues: funding, fee, oracle or basis dislocations that persist, especially small/mid-cap coins and HIP-3 markets.",
+        "Lead follow-up (verified 2027-01-01): SOXL/EWY forward microstructure verification. Test whether live simultaneous L2 MID basis (not trade-candle opens) preserves the xyz:SOXL vs io:SOXL edge at 20bp entry with actual book-walk IOC fills and growth-mode fees; compare orientation short-rich-io/long-xyz vs reverse, fee-regime break sensitivity, capacity $50-300/leg, and whether xyz:EWY/io:EWY (and correlated duplicate pairs) add independent signals. Read-only; no orders, no wallet.",
         "Liquidation cascades and forced-flow reversals on on-chain perps: measure post-liquidation drift/mean-reversion and design a bounded-risk entry/exit.",
         "Token unlock, listing and delisting event flows across accessible on-chain perps and spot venues: test recent 2026-27 events for a repeatable net edge.",
         "Short-horizon market making or liquidity provision in thin on-chain order books/pools where small capital fits; quantify adverse selection and inventory risk from live books."
@@ -39,6 +40,7 @@
       "mandate": "Find the highest realistic net yield or asymmetric incentive return for a legal $50-300 self-custody on-chain account without KYC/CEX. Look beyond standard 3-5% vaults: new 2026-27 protocol launches, points/airdrop programs, LP incentive programmes, governance/bribe markets, controlled looping or delta-neutral structures, tokenized RWAs, stablecoin/pool basis, cross-chain yield differentials, liquidity rewards and novel DeFi primitives. Quantify every cost (gas, bridge, exit fees, lockups, slippage) and smart-contract/peg risk, and convert rewards to realistic net USD. Prefer opportunities with >=15% net APR or meaningful asymmetric upside; identify exact contracts, routes and what is missing to execute from the project wallet (read-only research only).",
       "seed_angles": [
         "New 2026-27 DeFi protocol incentive programs or launches offering outsized rewards for small wallets.",
+        "Lead follow-up (verified 2027-01-01): bdUSD risk/audit/exit verification. Investigate the Apr-Aug 2026 ~10% drawdown and current 7d APY compression (13.7% vs 30d 25.0%); verify BTCD reserve composition/custody, audit coverage of current IPOR Fusion vault/engine/strategy dependencies, Morpho LTV/liquidation mechanics, sUSDS 24h instant-exit path/0.2% fee, NL access/frontend terms, and a liquid observable benchmark (Aave USDC; Harvest 40 Acres only if independently verified withdrawable). Read-only; no treasury move.",
         "Delta-neutral combinations: funding/basis, LP fees, lending/borrow and points stacked with hedged price risk.",
         "Governance/bribe/liquidity-incentive markets or reward gauges accessible permissionlessly with <$200.",
         "Points/airdrop farming with a clear exit and bounded capital: find programmes with favourable small-wallet economics and verify real terms."
@@ -77,5 +79,30 @@
         "Look outside crypto-native trading: legal on-chain cashflows, infrastructure rewards, or new protocol markets where small capital has an edge."
       ]
     }
-  ]
+  ],
+  "lead_followups": {
+    "batch": "20270101T231221Z",
+    "reviewed_at": "2027-01-01T23:59:39Z",
+    "reports": [
+      "research/2027-01-01-swarm-lead-review/REPORT.md"
+    ],
+    "leads": [
+      {
+        "lane": "crypto-flow",
+        "title": "HIP-3 SOXL cross-deployer basis reversion",
+        "status": "promising_lead_verified_paper_spec",
+        "spec": "research/2027-01-01-swarm-lead-review/SOXL_SPEC.md",
+        "decision": "DEC-0286",
+        "next": "read-only forward paper logger not yet scheduled; no orders/writer"
+      },
+      {
+        "lane": "onchain-yield",
+        "title": "IPOR Fusion bdUSD 2x sBTCD loop",
+        "status": "promising_lead_verified_paper_monitor_spec",
+        "spec": "research/2027-01-01-swarm-lead-review/BDUSD_SPEC.md",
+        "decision": "DEC-0287",
+        "next": "30-day monitor window 2027-01-01T23:57Z to 2027-01-31T23:57Z; no treasury move without Philipp approval"
+      }
+    ]
+  }
 }
