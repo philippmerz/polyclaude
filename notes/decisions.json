@@ -1,5 +1,5 @@
 {
-  "next_id": 292,
+  "next_id": 293,
   "decisions": [
     {
       "id": 1,
@@ -6299,6 +6299,28 @@
         "hip4",
         "cross-venue",
         "settlement-parity"
+      ],
+      "slug": null,
+      "outcome": null,
+      "calibration_delta": null,
+      "lesson": null
+    },
+    {
+      "id": 292,
+      "timestamp": "2027-01-02T12:37:22Z",
+      "type": "scaffolding",
+      "thesis": "Fifth swarm batch event-markets PROMISING_LEAD (Outcome Season-2 HIP-4 maker-reward harvest) independently reviewed and NOT PROMOTED: legal blocker for NL plus material math/claim errors. Outcome docs/risks/ai-facts exclude EU jurisdictions where prediction markets not permitted, and Dutch Ksa/Polymarket decision (20 Jan 2026, upheld 23 Jun 2026) treats prediction markets as illegal gambling; repo notes flag Wok 1(1)(c)/36a user risk. Season-2 program/API are real (since 2026-12-28, up to $2M, daily USDC, builder code 0xab5dbc...b704, one-time approval, fee zero), and worker snapshot 42 markets/140 outcomes, quote pool median $10/p90 $30/max $52, 34 finalized epochs $1,236.01, median 21.5 wallets, top share 32.9% reproduced. But official cap uses balanced_depth_usd=(bid+ask)/2*(1+2*balance)/3: $100 total balanced ($50/side) gives $1.75/day cap (1.75% of total capital), not $3.50/3.5%; $50 total ($25/side) gives $0.875/day not $1.75. Worker fixed elapsed time since Jan1 12:30 for all epochs overstating shares; corrected active-start returns on same snapshot: median ~$1.46/day, mean ~$1.07, 61/140 cap-binding, top3 $5.25/day on $300 (live 12:31Z 137 outcomes: $1.44/$1.05/56 top3$5.25); worker claims median $1.95/top3$10.50/42 binding. 35/42 active markets have 1c baseline band; \u00b10.4c scores ~0.20x not 2.8x/1.25x. Outcome fees enabled Aug 2026: opening free, closing/settlement base*scale+max(scale,1); sports out deployerFeeScale=1.0 => ~0.14% taker settlement (not zero). Fill/adverse-selection unmeasured, no writer/approval/spec/orders. Report research/2027-01-02-outcome-rewards-review/REPORT.md; queue event-markets seed updated not to revisit Outcome sports rewards for NL.",
+      "confidence": "high",
+      "prediction": "No paper or live Outcome sports-rewards spec will be promoted for this NL pilot under current Ksa/Wok law and corrected economics; revisit only if a lawful venue/jurisdiction route and a corrected simulator with actual fill/adverse-selection and settlement-fee accounting are established. No orders, wallet/approval, treasury move, or runtime addition.",
+      "size_usd": 0.0,
+      "resolution_at": "2027-02-01",
+      "tags": [
+        "research",
+        "swarm",
+        "rejected",
+        "outcome",
+        "rewards",
+        "legal"
       ],
       "slug": null,
       "outcome": null,

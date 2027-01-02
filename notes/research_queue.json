@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2027-01-02T09:58:00Z",
+  "updated_at": "2027-01-02T12:37:13Z",
   "coordinator": "polyclaude main session",
   "default_workers": 2,
   "timeout_s": 1200,
@@ -54,7 +54,7 @@
       "seed_angles": [
         "Structural bounds/nesting/summation across related event contracts: build a live scanner for executable riskless or positive-EV packages after fees.",
         "Resolution-source latency in under-covered fields where a public data release or official page precedes repricing; test on real recent events.",
-        "Order-book/market-making and liquidity-reward economics on accessible on-chain event markets with small inventory.",
+        "Order-book/market-making and liquidity-reward economics on legally accessible on-chain event markets with small inventory. Already reviewed 2027-01-02 (NOT PROMOTED): Outcome Season-2 HIP-4 sports maker rewards are legally blocked from NL (Outcome prohibits EU jurisdictions where activity not permitted; Ksa treats prediction markets as illegal gambling; Wok 1(1)(c)/36a user risk) and worker math was wrong (3.5%/day cap overstated 2x; correct cap 1.75%/day on total two-sided capital, median ~$1.46/day on $100, top-3 $5.25/day on $300; ±0.4¢ scores ~0.2x on 1¢ bands; fees not zero; no fill/adverse-selection data). Do not revisit Outcome sports rewards for NL; seek lawful venues/structures.",
         "Event-contract vs underlying linkage trades (crypto price ladders, macro prints, sports/other data) on legally accessible on-chain venues."
       ]
     },
@@ -84,7 +84,7 @@
     }
   ],
   "lead_followups": {
-    "updated_at": "2027-01-02T09:58:00Z",
+    "updated_at": "2027-01-02T12:37:13Z",
     "batches": [
       {
         "batch": "20270101T231221Z",
@@ -167,6 +167,23 @@
             "spec": "research/2027-01-02-hip4-cross-venue-review/HIP4_SPEC.md",
             "decision": "DEC-0291",
             "next": "existing HIP4_SPEC unchanged; event-window scanner and 10+ expiry parity audit not scheduled; no orders/writer"
+          }
+        ]
+      },
+      {
+        "batch": "20270102T122001Z",
+        "reviewed_at": "2027-01-02T12:37:13Z",
+        "reports": [
+          "research/2027-01-02-outcome-rewards-review/REPORT.md"
+        ],
+        "leads": [
+          {
+            "lane": "event-markets",
+            "title": "Outcome Season-2 maker-reward harvest on Hyperliquid HIP-4 outcome markets",
+            "status": "promising_lead_rejected",
+            "spec": null,
+            "decision": "DEC-0292",
+            "next": "NOT PROMOTED: NL gambling/Ksa and Outcome EU restrictions block access; 3.5%/day cap overstated 2x (correct 1.75%/day on total two-sided capital; median corrected ~$1.46/day at $100 total, top-3 $5.25/day on $300); ±0.4¢ mis-scores 1¢ bands (~0.2x not 2.8x); fees not zero; fill/adverse-selection unmeasured. No spec/orders; do not revisit for NL."
           }
         ]
       }

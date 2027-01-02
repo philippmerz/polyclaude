@@ -83,5 +83,18 @@
   prior 17); off-peak scan 0 crossings min 1.00277; existing `HIP4_SPEC.md`
   unchanged + DEC-0291; follow-up event-window scanner + 10+ expiry parity;
   no orders/writer/logger.
+- **Fifth-batch lead review (done 2027-01-02 ~12:37 UTC):**
+  `research/2027-01-02-outcome-rewards-review/REPORT.md`; Outcome Season-2
+  HIP-4 maker rewards **NOT PROMOTED** (DEC-0292), no spec/orders. Program/API
+  real (Season 2 since Dec 28, up to $2M, daily USDC; 42 markets/140 outcomes;
+  quote pool median $10; 34 finalized epochs $1,236; Q935 top wallet $17.79),
+  but legally blocked from NL (Outcome docs exclude EU jurisdictions where
+  prediction markets not permitted; Ksa treats them as illegal gambling; Wok
+  user risk) and worker math/claims fail: cap formula halves balanced depth
+  ($100 total => $1.75/day max = 1.75%/day, not $3.50; corrected median
+  ~$1.46/day, top-3 $5.25/day on $300 vs worker $1.95/$10.50), ±0.4c scores
+  ~0.20x on 35/42 1c-band markets, fees ~0.14% settlement not zero, fills/
+  adverse selection unmeasured. Event-markets seed updated not to revisit;
+  onchain-yield UNKNOWN not queued.
 - **Process:** minimal pilot mode since 2027-01-01 — one listener daemon, one
   weekly Sunday 15:00 UTC check, research swarm runs independently on cron.
